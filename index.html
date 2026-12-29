@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Lavna — Room Tile Visualizer</title>
+<script src="lavna-fix.js"></script>
 <style>
 :root {
   color-scheme: light;
@@ -560,7 +561,7 @@ const MAX_GPU_TILE_TEX = IS_LOW_RAM ? 8 : 36;
 const REFL_SCALE = IS_LOW_RAM ? 0.5 : 1.0;
 
 const DEFAULT_SHADOW = 0.95;
-const MIN_GROUT_MM = 6.0;
+const MIN_GROUT_MM = 1.0;
 const DEFAULT_GROUT_MM = 6.0;
 const DEFAULT_GLOSS = 0.54;
 const DEFAULT_FEATHER = 1.0;
