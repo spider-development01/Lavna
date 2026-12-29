@@ -974,7 +974,6 @@ html[data-theme="dark"] .modal { border-color: rgba(212, 175, 55, 0.26); }
 </div>
 
 <div class="toast" id="toastEl"></div>
-
 <script>
 // =============================================================================
 // THEME SWITCHER: Platinum Pearl (Default Light) <-> Obsidian Studio (Dark)
@@ -1024,6 +1023,7 @@ const STATE = {
   origCanvas: null, origPixels: null,
   workW: 0, workH: 0, workRGBA: null,
   rawMasks: { floor: null },
+  cleanPlateCanvas: null, cleanPlateRGBA: null,
   surfaces: [], activeSurfaceIdx: -1,
   aiRefinedCanvas: null, aiRefinedDataUrl: null, aiRefinedActive: false, aiBusy: false,
   mode: 'view', compareOn: false, comparePct: 50,
@@ -1035,7 +1035,7 @@ const STATE = {
 };
 
 // =============================================================================
-// INDEXEDDB MASK CACHE (Instant repeat room detection)
+// INDEXEDDB CACHE (Masks + One-Time Clean Floor Plates)
 // =============================================================================
 const IDB = {
   db: null,
@@ -1312,7 +1312,7 @@ function buildDemoRooms() {
 }
 
 // =============================================================================
-// IMAGE PROCESSING + INTEGRATED SHADE/RELIGHT/HOLE-FILL/ZERO-HALO SNAP
+// IMAGE PROCESSING + OPTION 2 CLEAN-PLATE LIGHTING + ZERO-HALO SNAP
 // =============================================================================
 function boxBlurH(src, dst, w, h, r) {
   const inv = 1 / (r + r + 1);
@@ -1436,7 +1436,6 @@ function keepLargestOrTap(bin, w, h, tapXY = null, minFrac = 0.04) {
   return out;
 }
 
-// Fill tiny interior pinholes inside the floor that match floor color/chroma (prevents Swiss-cheese gaps!)
 function fillSmallFloorHoles(bin, w, h, a, b, locA, locB, maxChroma) {
   const seen = new Uint8Array(w * h), maxHole = Math.max(40, Math.round(w * h * 0.0035));
   for (let i = 0; i < w * h; i++) {
@@ -1460,7 +1459,6 @@ function fillSmallFloorHoles(bin, w, h, a, b, locA, locB, maxChroma) {
   return bin;
 }
 
-// Upgraded Floor Snapper: recovers missed shadowed strips & floor islands WITHOUT climbing pedestals/furniture
 function snapSurfaceMaskWork(rgba, w, h, rawBin) {
   let fg = keepLargestOrTap(rawBin, w, h, null, 0.015);
   const { L, a, b } = rgbToLabArr(rgba, w, h);
@@ -1490,7 +1488,6 @@ function snapSurfaceMaskWork(rgba, w, h, rawBin) {
     }
   }
 
-  // Trim unmistakable furniture chroma bleed on outer 2px rim
   const er1 = erodeBin(fg, w, h), er2 = erodeBin(er1, w, h);
   const bad = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
@@ -1499,8 +1496,6 @@ function snapSurfaceMaskWork(rgba, w, h, rawBin) {
     if (dc > cTrim || (dc > cStrict * 1.7 && edgeL[i] * 0.5 + edgeC[i] * 1.5 > 24)) { fg[i] = 0; bad[i] = 1; }
   }
 
-  // Adaptive limit: allow 5px geodesic expansion from raw mask so missed skirting/corner floor strips are recovered,
-  // while STILL refusing to climb tall vertical pedestals or furniture!
   let lim = rawBin; for (let k = 0; k < 5; k++) lim = dilateBin(lim, w, h, true);
 
   let yTop = h;
@@ -1527,12 +1522,9 @@ function snapSurfaceMaskWork(rgba, w, h, rawBin) {
   }
 
   cur = erodeBin(dilateBin(cur, w, h, false), w, h);
-  // Fill tiny floor pinholes
   cur = fillSmallFloorHoles(cur, w, h, a, b, locA, locB, cStrict);
-  // Keep main floor + significant peeking floor islands (>= 4% area)
   cur = keepLargestOrTap(cur, w, h, null, 0.04);
 
-  // Smooth jagged 1-2px stair-steps & close thin strips along photo edges (from lavnaFix2)
   const avg = boxBlur2D(Float32Array.from(cur), w, h, 2, 1);
   for (let i = 0; i < cur.length; i++) {
     if (avg[i] >= 0.75) cur[i] = 1; else if (avg[i] <= 0.35) cur[i] = 0;
@@ -1596,7 +1588,6 @@ function fastGuidedAlpha(fullCanvas, coarseBin, cw, ch) {
   return out;
 }
 
-// Integrated Stain-Free Lighting + Specular + Cast Shadow Map (from lavna-fix.js)
 function computeSmartShade(g, bin, w, h, userClean) {
   const min = Math.min(w, h), n = w * h;
   const core = Float32Array.from(erodeBin(erodeBin(bin, w, h), w, h));
@@ -1716,6 +1707,33 @@ function buildSurfaceMapAndRefl(s) {
   if (floorCnt >= 200) {
     L = computeSmartShade(gW, binW, ww, wh, s.clean);
     s.autoClean = L.autoClean;
+
+    // Option 2: Blend pure grout-free, stain-free lighting/shadows from the one-time AI clean plate
+    if (STATE.cleanPlateRGBA) {
+      const cRGBA = STATE.cleanPlateRGBA;
+      const gClean = new Float32Array(wn);
+      const samples = [];
+      for (let i = 0; i < wn; i++) {
+        gClean[i] = 0.299 * cRGBA[i * 4] + 0.587 * cRGBA[i * 4 + 1] + 0.114 * cRGBA[i * 4 + 2];
+        if (binW[i] && (i % 5 === 0)) samples.push(gClean[i]);
+      }
+      if (samples.length > 40) {
+        samples.sort((a, b) => a - b);
+        const p85 = clamp(samples[Math.floor(samples.length * 0.85)], 90, 252);
+        const p98 = clamp(samples[Math.floor(samples.length * 0.98)], p85, 255);
+        const gBlur = maskedBoxBlur(gClean, Float32Array.from(binW), ww, wh, 1);
+        const plateWt = s.clean ?? 1.0; // Stain Cleanup slider blends AI shadow plate vs heuristic
+        for (let i = 0; i < wn; i++) {
+          const aiShade = clamp(gBlur[i] / p85, 0.22, 1.06);
+          const aiSpec = clamp((gClean[i] - Math.max(p85 * 1.03, p98 * 0.92, 195)) / 95, 0, 0.35);
+          L.shade[i] = L.shade[i] * (1 - plateWt) + aiShade * plateWt;
+          L.spec[i] = L.spec[i] * (1 - plateWt) + aiSpec * plateWt;
+        }
+        s.autoClean = 1;
+      }
+    }
+
+    // Ambient room tint stays anchored to the ORIGINAL room's walls/white objects
     const sum = [0, 0, 0]; let c = 0;
     for (let i = 0; i < wn; i++) if (!binW[i] && gW[i] > 150 && gW[i] < 245) { c++; for (let j = 0; j < 3; j++) sum[j] += wD[i * 4 + j]; }
     const lum = 0.299 * sum[0] + 0.587 * sum[1] + 0.114 * sum[2];
@@ -1723,7 +1741,6 @@ function buildSurfaceMapAndRefl(s) {
     if (s.shadows && s.shadows.length) applyCastShadows(gW, binW, ww, wh, L.shade, s.shadows);
   }
 
-  // Soft edge contact shade (from lavnaFix2)
   const off = Float32Array.from({ length: wn }, (_, i) => binW[i] ? 0 : 1);
   const nearContact = CONTACT_SHADE ? boxBlur2D(off, ww, wh, Math.max(2, Math.round(Math.min(ww, wh) * 0.007)), 2) : null;
 
@@ -1757,7 +1774,6 @@ function buildSurfaceMapAndRefl(s) {
   mapCtx.putImageData(outImg, 0, 0);
   s.mapCanvas = mapCv;
 
-  // Floor reflection meta with horizontal median smoothing (removes vertical streaks!)
   const rw = Math.min(384, ww), rh = Math.max(64, Math.round(rw * (fh / fw)));
   const rCv = document.createElement('canvas'); rCv.width = rw; rCv.height = rh;
   const rCtx = rCv.getContext('2d', { willReadFrequently: true });
@@ -1937,7 +1953,6 @@ function solvePerspectiveCore(sourceCanvas, maskBin, mw, mh, camHeightFt) {
   };
 }
 function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
-  // Blur the old floor interior so stains/grout don't confuse 3D vanishing lines (from lavnaFix2)
   const real = STATE.origCanvas, W = real.width, H = real.height;
   const mk = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; };
   let core = maskBin; for (let k = 0; k < 6; k++) core = erodeBin(core, mw, mh);
@@ -1954,7 +1969,6 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
   cx.drawImage(real, 0, 0);
   cx.drawImage(soft, 0, 0);
 
-  // Multi-scale camera-height retry avoids generic fallback quad (from lavna-fix.js)
   let first;
   for (const k of [1, 1.5, 2.2]) {
     const r = solvePerspectiveCore(clean, maskBin, mw, mh, (camHeightFt || DEFAULT_CAM_H_FT) * k);
@@ -1967,7 +1981,6 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
   return first;
 }
 
-// 6-Tap "Fix Perspective" solver (from lavnaFix2)
 function solveMatchedPerspective(s, taps) {
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const unit = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
@@ -2004,7 +2017,7 @@ function solveMatchedPerspective(s, taps) {
 }
 
 // =============================================================================
-// UNIFIED HD GPU RENDERER (Includes all lavna-fix shader upgrades)
+// UNIFIED HD GPU RENDERER
 // =============================================================================
 const GL = { gl: null, progBase: null, progSurf: null, uBase: null, uSurf: null, vao: null, dummyTex: null, origTex: null, sceneFBO: null, sceneTex: null, sceneW: 0, sceneH: 0, tileTex: new Map(), anisoExt: null, maxAniso: 1 };
 const VS_SRC = `#version 300 es\nin vec2 a_pos;out vec2 v_uv;void main(){v_uv=(a_pos+1.0)*0.5;gl_Position=vec4(a_pos,0.0,1.0);}`;
@@ -2231,7 +2244,7 @@ function drawWebGL() {
 }
 
 // =============================================================================
-// THARAI AI FLOOR DETECTION & AI REFINEMENT (via server proxy, zero keys in UI)
+// OPTION 2: CLEAN FLOOR PLATE (FLUX 3.1) -> FLOOR MASK (SAM 3) -> AI REFINE
 // =============================================================================
 function loadImgElement(src) {
   return new Promise((res, rej) => {
@@ -2239,7 +2252,59 @@ function loadImgElement(src) {
     im.onload = () => res(im); im.onerror = () => rej(new Error('Image load failed')); im.src = src;
   });
 }
-async function fetchFloorMaskAI() {
+
+async function fetchCleanFloorPlate() {
+  if (STATE.cleanPlateCanvas && STATE.cleanPlateRGBA) return { canvas: STATE.cleanPlateCanvas, cached: true };
+  const key = `${STATE.roomSha}_cleanplate`;
+  const hydrate = async (dataUrl) => {
+    const img = await loadImgElement(dataUrl);
+    const full = document.createElement('canvas'); full.width = STATE.imgW; full.height = STATE.imgH;
+    full.getContext('2d').drawImage(img, 0, 0, STATE.imgW, STATE.imgH);
+    const work = document.createElement('canvas'); work.width = STATE.workW; work.height = STATE.workH;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    wctx.drawImage(img, 0, 0, STATE.workW, STATE.workH);
+    STATE.cleanPlateCanvas = full;
+    STATE.cleanPlateRGBA = wctx.getImageData(0, 0, STATE.workW, STATE.workH).data;
+    return full;
+  };
+  const cachedUrl = await IDB.get(key);
+  if (cachedUrl) {
+    try { return { canvas: await hydrate(cachedUrl), cached: true }; } catch (_) {}
+  }
+  try {
+    const sendCv = document.createElement('canvas'), s = Math.min(1, 1024 / Math.max(STATE.imgW, STATE.imgH));
+    sendCv.width = Math.max(320, Math.round(STATE.imgW * s)); sendCv.height = Math.max(320, Math.round(STATE.imgH * s));
+    sendCv.getContext('2d').drawImage(STATE.origCanvas, 0, 0, sendCv.width, sendCv.height);
+    const res = await fetch('/api/prep-floor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: sendCv.toDataURL('image/jpeg', 0.86), sha: STATE.roomSha }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    let imgUrl = data.image || null;
+    if (!imgUrl && data.id) {
+      let wait = 1800;
+      const deadline = Date.now() + 60000;
+      while (Date.now() < deadline) {
+        await new Promise(r => setTimeout(r, wait));
+        const pr = await fetch(`/api/sam3-result?id=${encodeURIComponent(data.id)}&kind=cleanplate&sha=${encodeURIComponent(STATE.roomSha)}`);
+        const pd = await pr.json();
+        if (!pr.ok) return null;
+        if (pd.status === 'completed' && pd.mask) { imgUrl = pd.mask; break; }
+        if (['failed', 'cancelled', 'timeout', 'deleted'].includes(pd.status)) return null;
+        wait = Math.min(4000, wait * 1.2);
+      }
+    }
+    if (!imgUrl) return null;
+    await IDB.set(key, imgUrl);
+    return { canvas: await hydrate(imgUrl), cached: !!data.cached };
+  } catch (_) {
+    return null; // Graceful silent fallback to standard floor detection
+  }
+}
+
+async function fetchFloorMaskAI(sourceCanvas = null) {
   const key = `${STATE.roomSha}_floor`;
   if (STATE.rawMasks.floor) return { img: STATE.rawMasks.floor, cached: true, ms: 0 };
   const idbUrl = await IDB.get(key);
@@ -2248,9 +2313,10 @@ async function fetchFloorMaskAI() {
     STATE.rawMasks.floor = img;
     return { img, cached: true, ms: 5 };
   }
-  const sendCv = document.createElement('canvas'), s = Math.min(1, 768 / Math.max(STATE.imgW, STATE.imgH));
-  sendCv.width = Math.max(320, Math.round(STATE.imgW * s)); sendCv.height = Math.max(320, Math.round(STATE.imgH * s));
-  sendCv.getContext('2d').drawImage(STATE.origCanvas, 0, 0, sendCv.width, sendCv.height);
+  const src = sourceCanvas || STATE.origCanvas;
+  const sendCv = document.createElement('canvas'), s = Math.min(1, 768 / Math.max(src.width, src.height));
+  sendCv.width = Math.max(320, Math.round(src.width * s)); sendCv.height = Math.max(320, Math.round(src.height * s));
+  sendCv.getContext('2d').drawImage(src, 0, 0, sendCv.width, sendCv.height);
   const jpegUri = sendCv.toDataURL('image/jpeg', 0.82);
 
   const t0 = performance.now();
@@ -2314,7 +2380,6 @@ async function refineWithAI() {
   btn.classList.add('busy');
   setVeil(true, 'Refining realism with THARAI AI...', 'Adding natural contact shadows, lighting & glossy reflections');
   try {
-    // Capture current Live simulation (never double-refine an already refined image)
     drawWebGL();
     const glCv = document.getElementById('glCanvas');
     const maxS = 1280;
@@ -2417,6 +2482,7 @@ function setupRoomCanvas(sourceCanvas, sha) {
   clearSurfaces();
   resetAiRefined(true);
   STATE.roomSha = sha; STATE.rawMasks = { floor: null };
+  STATE.cleanPlateCanvas = null; STATE.cleanPlateRGBA = null;
   STATE.imgW = sourceCanvas.width; STATE.imgH = sourceCanvas.height;
   STATE.origCanvas = sourceCanvas;
   document.getElementById('origImg').src = sourceCanvas.toDataURL('image/jpeg', 0.92);
@@ -2495,6 +2561,7 @@ async function applyMaskToSurface(s, maskImg) {
   const rawBin = new Uint8Array(ww * wh);
   for (let i = 0; i < ww * wh; i++) rawBin[i] = md[i * 4] > 127 ? 1 : 0;
 
+  // ALWAYS snap mask strictly against the ORIGINAL crisp photo (zero pixel drift!)
   const snapped = snapSurfaceMaskWork(STATE.workRGBA, ww, wh, rawBin);
   const alpha = fastGuidedAlpha(STATE.origCanvas, snapped, ww, wh);
   s.maskCanvas = makeMaskCanvasFromAlpha(alpha);
@@ -2506,16 +2573,29 @@ async function applyMaskToSurface(s, maskImg) {
 async function autoDetectActive() {
   const s = activeSurface(); if (!s || !STATE.origCanvas) return;
   resetAiRefined(true);
-  setVeil(true, 'THARAI AI is detecting your floor...', 'Finding edges, furniture & shadows');
+  const tStart = performance.now();
   try {
-    const { img, cached, ms } = await fetchFloorMaskAI();
+    // 1) Option 2 Pre-Pass: generate (or load cached) clean matte-white shadow plate
+    let prep = null;
+    if (!STATE.roomSha?.startsWith('demo_')) {
+      setVeil(true, 'Analyzing floor lighting & shadows...', 'One-time AI scan — instant on every tile after');
+      prep = await fetchCleanFloorPlate();
+    }
+    // 2) Segment the clean floor (far sharper edges than busy old tiles!), falling back to original
+    setVeil(true, 'Mapping exact floor boundaries...', 'Preserving furniture, skirting & corners');
+    const { img, cached } = await fetchFloorMaskAI(prep?.canvas || STATE.origCanvas);
+
+    // 3) Snap mask against ORIGINAL crisp photo + extract shadows from clean plate
     setVeil(true, 'Refining edges & 3D perspective...', 'Aligning tiles naturally to the room');
     await new Promise(r => setTimeout(r, 10));
     pushHistory(s);
     await applyMaskToSurface(s, img);
     syncControlsFromSurface(); renderSurfaceTabs(); renderFloatingBadges(); drawOverlay(); scheduleWebGL();
     triggerAiShimmer();
-    showToast(cached ? 'Floor ready instantly!' : `Floor detected (${(ms / 1000).toFixed(1)}s)`);
+    const secs = ((performance.now() - tStart) / 1000).toFixed(1);
+    showToast(cached && (!prep || prep.cached)
+      ? 'Floor & shadow map loaded instantly!'
+      : (prep ? `Floor & AI shadow map ready (${secs}s)` : `Floor detected (${secs}s)`));
   } catch (err) {
     showToast(err.message || 'Detection failed — try brush tools.', 4200);
     if (!s.maskCanvas) {
@@ -2673,7 +2753,6 @@ cmpLine.addEventListener('pointerup', e => {
   }
 });
 
-// Uses AI-Refined image automatically when active!
 function captureActiveOutputCanvas() {
   if (STATE.aiRefinedActive && STATE.aiRefinedCanvas) {
     const out = document.createElement('canvas');
@@ -2703,7 +2782,6 @@ function downloadHD() {
   triggerDownload(captureActiveOutputCanvas(), `tharai-${tag}-hd.jpg`);
 }
 
-// Share directly to WhatsApp (native file attach on phones, download + WhatsApp Web on desktop)
 async function shareToWhatsApp() {
   if (!STATE.origCanvas) return;
   const active = activeSurface(), ti = active ? STATE.tileMap[active.tile_id] : null;
@@ -2724,7 +2802,6 @@ async function shareToWhatsApp() {
         if (err && err.name === 'AbortError') return;
       }
     }
-    // Desktop fallback: save file & open WhatsApp Web with caption
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = fileName;
     document.body.appendChild(a); a.click(); a.remove();
@@ -2734,7 +2811,6 @@ async function shareToWhatsApp() {
   }, 'image/jpeg', 0.92);
 }
 
-// ALWAYS Side-by-Side Comparison Export (Original on LEFT, Simulation / AI Refined on RIGHT)
 function exportComparison() {
   if (!STATE.origCanvas) return;
   showToast('Building side-by-side comparison...');
@@ -2784,7 +2860,6 @@ function exportComparison() {
   drawPanel(orig, pad, pad, 'Original', 'rgba(17, 20, 24, 0.86)', '#F8F9FA', 'rgba(255, 255, 255, 0.46)');
   drawPanel(sim, pad + pw + gap, pad, STATE.aiRefinedActive ? 'AI Refined' : 'Simulation', 'rgba(212, 175, 55, 0.96)', '#111418', 'rgba(255, 255, 255, 0.65)');
 
-  // Footer with THARAI Isometric Diamond Logo
   const fy = out.height - footerH + Math.round(footerH * 0.14);
   const fh = Math.round(footerH * 0.68);
   const markS = Math.round(fh * 0.74);
@@ -3232,7 +3307,6 @@ window.addEventListener('pointermove', e => {
   if (s && STATE.dragging.type === 'quad') { s.quad[STATE.dragging.ptIdx] = getNormCoords(e); drawOverlay(); scheduleWebGL(); }
 });
 
-// Recover true floor patch proportions after dragging perspective corners (from lavna-fix.js)
 function updateQuadProportions(s) {
   if (!s || !s.quad || s.quad.length !== 4) return;
   const [tl, tr, br, bl] = s.quad.map(p => [(p[0] - 0.5) * STATE.imgW, (p[1] - 0.5) * STATE.imgH, 1]);
