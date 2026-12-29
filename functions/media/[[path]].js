@@ -1,10 +1,22 @@
 const BUCKET = "bhoomi-media";
+// Only catalog assets (tiles & demo rooms) may be served via /media/.
+// Private customer uploads (uploads/*) and AI cache (cache/*) are strictly blocked.
+const PUBLIC_PREFIXES = ["tiles/", "demos/"];
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const key = decodeURIComponent(url.pathname.slice("/media/".length));
-  if (!key || key.includes("..") || key.startsWith("/")) {
+  let key = "";
+  try {
+    key = decodeURIComponent(url.pathname.slice("/media/".length));
+  } catch (_) {
     return new Response("Bad key", { status: 400 });
+  }
+
+  if (!key || key.includes("..") || key.includes("\\") || key.startsWith("/") || key.endsWith(".json")) {
+    return new Response("Bad key", { status: 400 });
+  }
+  if (!PUBLIC_PREFIXES.some(prefix => key.startsWith(prefix))) {
+    return new Response("Forbidden", { status: 403 });
   }
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
     return new Response("Missing Supabase secrets", { status: 500 });
@@ -24,5 +36,6 @@ export async function onRequestGet({ request, env }) {
   headers.set("Cache-Control", "public, max-age=31536000, immutable");
   headers.set("Access-Control-Allow-Origin", "*");
   headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+  headers.set("X-Content-Type-Options", "nosniff");
   return new Response(r.body, { headers });
 }
