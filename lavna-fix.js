@@ -29,7 +29,9 @@ function relight(s) {
   const samples = []; for (let i = 0; i < n; i += 5) if (core[i]) samples.push(F[i]);
   samples.sort((a, b) => a - b);
   const yRef = clamp(samples[Math.floor(samples.length * 0.75)] || 180, 65, 250);
-  const expo = clamp(0.62 + yRef / 420, 0.8, 1);
+  const all = []; for (let i = 0; i < n; i += 7) all.push(g[i]);
+  all.sort((a, b) => a - b);
+  const expo = clamp(all[Math.floor(all.length * 0.95)] / 240, 0.68, 1);
   const lc = mk(w, h), img = ctxOf(lc).createImageData(w, h);
   for (let i = 0; i < n; i++) {
     // Fine dark detail is kept only next to objects (real contact shadows)
@@ -81,8 +83,8 @@ function patchShader() {
   float cx=clamp((min(dx+fw.x*0.5,hG)-max(dx-fw.x*0.5,-hG))/fw.x,0.0,1.0);
   float cy=clamp((min(dy+fw.y*0.5,hG)-max(dy-fw.y*0.5,-hG))/fw.y,0.0,1.0);
   float groutA=pow(max(cx,cy),0.85);`)
-    .replace('*(u_gloss*0.52)*mg);', `*(u_gloss*0.52)*mg);
-      litLin+=pow(max(rc,vec3(0.0)),vec3(2.2))*smoothstep(0.72,0.97,dot(rc,vec3(0.299,0.587,0.114)))*rm.b*u_gloss*0.5*mg;`)
+    .replace('*(u_gloss*0.52)*mg);', `*(u_gloss*0.3)*mg);
+      litLin+=pow(max(rc,vec3(0.0)),vec3(2.2))*smoothstep(0.72,0.97,dot(rc,vec3(0.299,0.587,0.114)))*rm.b*u_gloss*0.35*mg;`)
     .replace('litLin+=vec3(sMap.g*(u_gloss*0.45)*mg);', 'litLin+=(vec3(1.0)-min(litLin,vec3(1.0)))*sMap.g*u_gloss*1.3*mg;')
     .replace('vec3(bevel*(u_gloss*0.024))', 'vec3(bevel*(u_gloss*0.024))*tileCol');
   const gl = GL.gl, p = linkProgram(gl, VS_SRC, src);
@@ -100,7 +102,7 @@ snapSurfaceMaskWork = (rgba, w, h, raw, type) => {
   const out = snap0(rgba, w, h, raw, type);
   let lim = raw; for (let k = 0; k < 3; k++) lim = dilateBin(lim, w, h, true);
   for (let i = 0; i < out.length; i++) if (!lim[i]) out[i] = 0;
-  return out;
+  return type === 'floor' ? keepLargestOrTap(out, w, h, null, 0.12) : out;
 };
 
 // ---------- 5. Perspective: no silent generic fallback ----------
@@ -166,4 +168,15 @@ syncControlsFromSurface = () => {
   sync0();
 };
 syncSliderTrack(clean);
+
+// ---------- 7. Export footer fit + version mark ----------
+const export0 = exportComparison;
+exportComparison = () => {
+  const P = CanvasRenderingContext2D.prototype, fill = P.fillText;
+  P.fillText = function (t, x, y) {
+    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v2', x, y, x - 190) : fill.call(this, t, x, y);
+  };
+  try { export0(); } finally { P.fillText = fill; }
+};
+showToast('Lavna fix v2 loaded', 5000);
 })();
