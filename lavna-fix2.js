@@ -1,6 +1,6 @@
 /* Lavna add-on 2: load AFTER lavna-fix.js */
 function lavnaFix2() {
-  const CONTACT = 0.16; // edge grounding shade, 0 = off
+  const CONTACT = 0.05; // edge grounding shade, 0 = off
 
   // 1) Clean mask edges and fill the thin strip left along the photo borders
   const snap = snapSurfaceMaskWork;
@@ -38,6 +38,46 @@ function lavnaFix2() {
     }
     mx.putImageData(im, 0, 0);
     uploadSurfaceTextures(s);
+  };
+
+  // 4) Full-resolution colour edges (replaces the low-resolution soft filter)
+  fastGuidedAlpha = (full, bin, cw, ch) => {
+    const W = full.width, H = full.height, n = W * H;
+    const px = full.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+    const up = new Float32Array(n);
+    for (let y = 0; y < H; y++) {
+      const fy = clamp((y + 0.5) * ch / H - 0.5, 0, ch - 1), y0 = fy | 0, y1 = Math.min(ch - 1, y0 + 1), ty = fy - y0;
+      for (let x = 0; x < W; x++) {
+        const fx = clamp((x + 0.5) * cw / W - 0.5, 0, cw - 1), x0 = fx | 0, x1 = Math.min(cw - 1, x0 + 1), tx = fx - x0;
+        const v = (bin[y0*cw+x0] * (1-tx) + bin[y0*cw+x1] * tx) * (1-ty) + (bin[y1*cw+x0] * (1-tx) + bin[y1*cw+x1] * tx) * ty;
+        up[y * W + x] = v >= 0.5 ? 1 : 0;
+      }
+    }
+    const R = Math.max(4, Math.round(Math.max(W, H) * 0.009));
+    const avg = boxBlur2D(up, W, H, R, 1);
+    const inside = avg.map(v => v > 0.995 ? 1 : 0), outside = avg.map(v => v < 0.005 ? 1 : 0);
+    const wi = boxBlur2D(inside, W, H, R * 3, 1), wo = boxBlur2D(outside, W, H, R * 3, 1);
+    // Local floor colour and local object colour near each edge
+    const F = [], B = [], tmp = new Float32Array(n);
+    for (let c = 0; c < 3; c++) {
+      for (let i = 0; i < n; i++) tmp[i] = px[i*4+c] * inside[i];
+      F.push(boxBlur2D(tmp, W, H, R * 3, 1));
+      for (let i = 0; i < n; i++) tmp[i] = px[i*4+c] * outside[i];
+      B.push(boxBlur2D(tmp, W, H, R * 3, 1));
+    }
+    const a = Float32Array.from(up);
+    for (let i = 0; i < n; i++) {
+      if (avg[i] <= 0.005 || avg[i] >= 0.995 || wi[i] < 0.01 || wo[i] < 0.01) continue;
+      let dot = 0, len = 0;
+      for (let c = 0; c < 3; c++) {
+        const b = B[c][i] / wo[i], d = F[c][i] / wi[i] - b;
+        dot += (px[i*4+c] - b) * d; len += d * d;
+      }
+      if (len > 900) a[i] = dot / len > 0.5 ? 1 : 0; // only where the two colours clearly differ
+    }
+    // Remove speckles, keep a thin anti-aliased edge
+    const soft = boxBlur2D(a, W, H, 1, 2);
+    return Uint8ClampedArray.from(soft, v => clamp((v - 0.5) * 2 + 0.5, 0, 1) * 255);
   };
 
   // 3) Match Walls: two real-world parallel floor lines give the true horizon
