@@ -1,5 +1,66 @@
-const REFINE_PROMPT =
-  "Enhance the photographic realism of the floor tiles in this interior room photo without altering the room layout, furniture, walls, decor, or camera angle. Keep the exact tile design, pattern, color, size, scale, perspective, and grout line positions unchanged. Only refine the lighting, natural ambient shadows, and surface reflections so the floor blends seamlessly with the room: add soft realistic contact shadows under all furniture legs, rugs, baseboards, and cabinets, match the room's natural window light and color temperature across the tile surface, add subtle realistic reflections where light hits glossy areas, and gently clean up any artificial or jagged mask edges along the walls and furniture. Keep the final image sharp, natural, and true to the original photograph.";
+const REFINE_PROMPT = `Refine the photograph with a subtle, premium architectural photography finish. The previous result achieved a good polished floor appearance, so retain that overall direction while correcting harshness and preserving the original tile artwork.
+
+CRITICAL: DO NOT REGENERATE THE FLOOR DESIGN.
+
+TILE PATTERN LOCK:
+The original marble veining is an existing physical design and must remain completely unchanged.
+
+Preserve the exact original grey veins, including every irregular curve, branch, fine line, faded section, dark section and natural imperfection.
+
+Do not invent additional veins.
+Do not remove existing veins.
+Do not extend, shorten, relocate or reshape any vein.
+Do not increase vein thickness.
+Do not create new marble patterns.
+Do not reinterpret the marble texture.
+
+Treat the original marble pattern as a fixed photographic texture that must be retained, not recreated.
+
+LIGHTING CORRECTION:
+
+The previous result was slightly too harsh. Refine it with softer, more sophisticated lighting.
+
+- Reduce excessive contrast and harsh highlights.
+- Eliminate reddish, pinkish or orange colour casts.
+- Maintain a clean, neutral white balance with the original subtle warm-neutral character.
+- Use soft, diffused natural illumination.
+- Create gentle gradients of light rather than dramatic bright and dark patches.
+- Avoid hard-edged shadows and aggressive ambient occlusion.
+- Retain natural shadow depth beneath the sink pedestal and existing objects.
+- Keep the floor luminous without making it overexposed.
+
+POLISHED FLOOR FINISH:
+
+Retain a beautiful premium polished porcelain appearance.
+
+Use elegant, restrained glossy reflections with soft edges and realistic falloff.
+
+Reflections should enhance the existing floor rather than obscure its marble details.
+
+Maintain the original tile colour, grout lines, dimensions, perspective and surface pattern exactly.
+
+BACKGROUND PRESERVATION:
+
+Keep the entire background faithful to the original photograph.
+
+Do not alter the colour, brightness, contrast, texture or geometry of the sink, cabinet, doors, walls, faucet, soap, plumbing, hanging fabric or doorway.
+
+Do not introduce artificial sharpening, smoothing or reconstruction.
+
+FINAL AESTHETIC:
+
+Beautiful, premium, naturally illuminated marble flooring with refined gloss, soft architectural lighting, realistic contact shadows and excellent photographic depth.
+
+The final photograph should look professionally photographed, elegant and expensive, but completely natural.
+
+PRIORITY ORDER:
+1. Exact preservation of original marble veins.
+2. Preservation of original tile colour.
+3. Preservation of original background.
+4. Soft, realistic lighting.
+5. Beautiful polished reflections.
+
+Never sacrifice original image details for aesthetic enhancement.`;
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -17,11 +78,10 @@ export async function onRequestPost(context) {
       return new Response(JSON.stringify({ error: "Invalid image payload." }), { status: 400, headers: cors });
     }
 
-    // 1) Upload rendered simulation image to WaveSpeed media CDN to obtain a public HTTPS URL
     const [meta, b64] = image.split(",", 2);
     const mimeMatch = /data:([^;]+);/.exec(meta);
     const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
-    const ext = mime.includes("png") ? "png" : (mime.includes("webp") ? "webp" : "jpg");
+    const ext = mime.includes("png") ? "png" : "jpg";
     const binStr = atob(b64);
     const bytes = new Uint8Array(binStr.length);
     for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
@@ -43,19 +103,17 @@ export async function onRequestPost(context) {
       );
     }
 
-    // 2) Submit to openai/gpt-image-2.5-flare/edit with the exact requested parameters
-    const wsRes = await fetch("https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-flare/edit", {
+    const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        background: "opaque",
         images: [publicUrl],
-        output_format: "webp",
+        mode: "fast",
+        output_format: "jpeg",
         prompt: REFINE_PROMPT,
-        quality: "low",
         resolution: "1k",
       }),
     });
@@ -72,7 +130,7 @@ export async function onRequestPost(context) {
     if (d.status === "completed" && d.outputs && d.outputs.length > 0) {
       const r = await fetch(d.outputs[0]);
       const ab = await r.arrayBuffer();
-      const ct = (r.headers.get("Content-Type") || "image/webp").split(";")[0].trim();
+      const ct = (r.headers.get("Content-Type") || "image/jpeg").split(";")[0].trim();
       return new Response(
         JSON.stringify({ status: "completed", image: `data:${ct};base64,` + arrayBufferToBase64(ab) }),
         { status: 200, headers: cors }
