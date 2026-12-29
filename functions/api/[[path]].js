@@ -1,7 +1,7 @@
 // =============================================================================
 // BHOOMI — Cloudflare Pages Functions Unified API
 // Supabase REST + Private Storage (bhoomi-media) + WaveSpeed + Realtime Sync
-// + Private Pre-Rendered Photo Vault w/ EXIF & Device Metadata Sidecars
+// + Admin Flux Tile Slab Extractor + Bulk Actions + Private Photo Vault
 // =============================================================================
 
 const BUCKET = "bhoomi-media";
@@ -30,6 +30,16 @@ const REFINE_PROMPT = [
   "BACKGROUND LOCK:",
   "- Keep ALL non-floor areas (walls, furniture, doors, fixtures, decor, switches, fabrics, lighting, camera angle) 100% faithful to the original photograph with zero alteration.",
   "PRIORITY: 1) Exact tile artwork & veins, 2) Exact background preservation, 3) Exact grout/perspective/scale, 4) Realistic soft contact shadows & lighting, 5) Subtle natural reflections."
+].join("\n");
+
+const TILE_EXTRACT_PROMPT = [
+  "Extract the actual tile/stone slab shown in this image and output ONLY a clean, flat, top-down, orthorectified studio catalogue texture image of a single full tile filling the entire frame edge to edge.",
+  "CRITICAL REQUIREMENTS:",
+  "- Remove ALL perspective distortion, camera tilt, walls, furniture, floors around it, hands, rulers, text labels, logos, price tags, watermarks, room frames, and borders.",
+  "- If the input is a 3D room render or angled real-life photograph, flatten and isolate the genuine stone/ceramic/wood tile face so it looks like an official manufacturer studio scan.",
+  "- Keep the EXACT real-world base color, mineral veins, speckles, grain direction, and subtle stone character faithful to the source tile. Do NOT invent a completely different marble design.",
+  "- Produce completely even, soft diffused studio lighting with ZERO glare hotspots, window reflections, dark vignettes, cast shadows, or dust.",
+  "- Output sharp, clean natural surface detail with straight, borderless edges ready to be used directly as a realistic tile simulation texture."
 ].join("\n");
 
 const DEFAULT_SETTINGS = {
@@ -86,8 +96,9 @@ export async function onRequest({ request, env }) {
     if (path === "/api/bootstrap" && request.method === "GET") return handleUserBootstrap(request, env, cors);
     if (path === "/api/sync" && request.method === "GET") return handleUserSync(request, env, cors);
 
-    // User Pre-Rendered Room Photo Capture/Upload Logger
+    // User Room Photo Upload & Privacy Self-Delete
     if (path === "/api/photos" && request.method === "POST") return handleUserPhotoUpload(request, env, cors);
+    if (path === "/api/my-photos" && request.method === "DELETE") return handleUserDeleteOwnPhotos(request, env, cors);
 
     // User AI Endpoints
     if (path === "/api/sam3" && request.method === "POST") return handleSam3Submit(request, env, cors);
@@ -113,9 +124,12 @@ export async function onRequest({ request, env }) {
 
       if (p === "photos" && request.method === "GET") return handleAdminListPhotos(env, cors);
       if (p === "photos" && request.method === "DELETE") return handleAdminDeletePhotos(request, url, env, cors);
+      if (p === "photos/purge" && request.method === "POST") return handleAdminPurgeOldPhotos(request, env, cors);
 
       if (p === "users" && request.method === "GET") return handleAdminListUsers(env, cors);
       if (p === "users" && request.method === "POST") return handleAdminCreateUser(request, env, cors);
+      if (p === "users" && request.method === "DELETE") return handleAdminBulkDeleteUsers(request, env, cors);
+      if (p === "users/bulk-status" && request.method === "POST") return handleAdminBulkUserStatus(request, env, cors);
       if (p.startsWith("users/")) {
         const id = decodeURIComponent(p.slice(6));
         if (request.method === "POST" && id.endsWith("/reset")) return handleAdminResetUserQuota(id.slice(0, -6), env, cors);
@@ -123,8 +137,13 @@ export async function onRequest({ request, env }) {
         if (request.method === "DELETE") return handleAdminDeleteUser(id, env, cors);
       }
 
+      // Admin AI Tile Slab Extractor (Flux 3.1 Image Edit) — must come BEFORE tiles/*
+      if (p === "tiles/extract-ai" && request.method === "POST") return handleAdminTileExtractAI(request, env, cors);
+      if (p === "tiles/extract-result" && request.method === "GET") return handleAdminTileExtractPoll(url, env, cors);
+
       if (p === "tiles" && request.method === "GET") return handleAdminListTiles(env, cors);
       if (p === "tiles" && request.method === "POST") return handleAdminCreateTile(request, env, cors);
+      if (p === "tiles" && request.method === "DELETE") return handleAdminBulkDeleteTiles(request, env, cors);
       if (p.startsWith("tiles/")) {
         const id = decodeURIComponent(p.slice(6));
         if (request.method === "PUT") return handleAdminUpdateTile(id, request, env, cors);
@@ -133,6 +152,7 @@ export async function onRequest({ request, env }) {
 
       if (p === "demos" && request.method === "GET") return handleAdminListDemos(env, cors);
       if (p === "demos" && request.method === "POST") return handleAdminCreateDemo(request, env, cors);
+      if (p === "demos" && request.method === "DELETE") return handleAdminBulkDeleteDemos(request, env, cors);
       if (p.startsWith("demos/")) {
         const id = decodeURIComponent(p.slice(6));
         if (request.method === "PUT") return handleAdminUpdateDemo(id, request, env, cors);
@@ -142,11 +162,15 @@ export async function onRequest({ request, env }) {
       if (p === "cache" && request.method === "GET") return handleAdminListCache(env, cors);
       if (p === "cache" && request.method === "DELETE") {
         const qKey = url.searchParams.get("key");
-        return qKey ? handleAdminDeleteCacheItem(qKey, env, cors) : handleAdminPurgeCache(env, cors);
+        if (qKey) return handleAdminDeleteCacheItem(qKey, env, cors);
+        const body = await request.clone().json().catch(() => null);
+        if (Array.isArray(body?.keys) && body.keys.length) return handleAdminBulkDeleteCache(body.keys, env, cors);
+        return handleAdminPurgeCache(env, cors);
       }
       if (p.startsWith("cache/") && request.method === "DELETE") return handleAdminDeleteCacheItem(decodeURIComponent(p.slice(6)), env, cors);
 
       if (p === "logs" && request.method === "GET") return handleAdminListLogs(env, cors);
+      if (p === "logs" && request.method === "DELETE") return handleAdminClearLogs(env, cors);
       if (p === "export" && request.method === "GET") return handleAdminExport(env, cors);
     }
 
@@ -190,7 +214,7 @@ async function stGet(env, key) {
   });
   return res.ok ? res : null;
 }
-async function stList(env, prefix, limit = 200) {
+async function stList(env, prefix, limit = 250) {
   const res = await fetch(`${sbBase(env)}/storage/v1/object/list/${BUCKET}`, {
     method: "POST",
     headers: sbHeaders(env),
@@ -303,6 +327,9 @@ async function logEvent(env, user, action, detail, ip = "") {
     });
   } catch (_) {}
 }
+function encIn(ids) {
+  return `(${ids.map(x => `"${String(x).replace(/"/g, "")}"`).join(",")})`;
+}
 
 // =============================================================================
 // MEDIA & SETTINGS HELPERS
@@ -389,7 +416,7 @@ async function buildUserPayload(user, env) {
 }
 
 // =============================================================================
-// PRE-RENDERED CUSTOMER ROOM PHOTO VAULT (Zero SQL migration — Storage sidecars!)
+// PRIVATE CUSTOMER ROOM PHOTO VAULT
 // =============================================================================
 async function handleUserPhotoUpload(req, env, cors) {
   const user = await requireUser(req, env);
@@ -407,27 +434,18 @@ async function handleUserPhotoUpload(req, env, cors) {
 
   const source = ["camera", "native_camera", "upload"].includes(b.source) ? b.source : "upload";
   const meta = {
-    id,
-    image_key: imageKey,
-    meta_key: metaKey,
-    user_id: user.id,
-    user_name: user.name,
-    user_phone: user.phone || "",
+    id, image_key: imageKey, meta_key: metaKey,
+    user_id: user.id, user_name: user.name, user_phone: user.phone || "",
     source,
     filename: String(b.filename || `${source}_${id}.${ext}`).slice(0, 140),
     orig_mime: String(b.orig_mime || mime).slice(0, 60),
     orig_size_bytes: Number(b.orig_size_bytes || bytes.byteLength),
-    saved_size_bytes: bytes.byteLength,
-    saved_mime: mime,
-    orig_w: Number(b.orig_w || 0),
-    orig_h: Number(b.orig_h || 0),
-    saved_w: Number(b.saved_w || 0),
-    saved_h: Number(b.saved_h || 0),
+    saved_size_bytes: bytes.byteLength, saved_mime: mime,
+    orig_w: Number(b.orig_w || 0), orig_h: Number(b.orig_h || 0),
+    saved_w: Number(b.saved_w || 0), saved_h: Number(b.saved_h || 0),
     sha: /^[a-f0-9]{64}$/.test(b.sha || "") ? b.sha : "",
     captured_at: b.captured_at || new Date(ts).toISOString(),
-    uploaded_at: ts,
-    ip,
-    country: req.headers.get("CF-IPCountry") || "",
+    uploaded_at: ts, ip, country: req.headers.get("CF-IPCountry") || "",
     device: b.device && typeof b.device === "object" ? b.device : {},
     exif: b.exif && typeof b.exif === "object" ? b.exif : {},
   };
@@ -437,6 +455,34 @@ async function handleUserPhotoUpload(req, env, cors) {
   await logEvent(env, user, source === "upload" ? "photo_uploaded" : "photo_captured", meta.filename, ip);
   const version = await bumpSyncVersion(env, false);
   return json({ ok: true, id, version }, 201, cors);
+}
+
+async function handleUserDeleteOwnPhotos(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const files = await stList(env, "uploads", 250);
+  const jsonFiles = files.filter(f => f?.name?.endsWith(".json"));
+  const delKeys = [];
+  let count = 0;
+
+  await Promise.all(jsonFiles.map(async f => {
+    try {
+      const r = await stGet(env, `uploads/${f.name}`); if (!r) return;
+      const m = await r.json();
+      if (m?.user_id === user.id) {
+        if (m.image_key) delKeys.push(m.image_key);
+        if (m.meta_key) delKeys.push(m.meta_key);
+        count++;
+      }
+    } catch (_) {}
+  }));
+
+  if (delKeys.length) {
+    await stDel(env, delKeys);
+    await logEvent(env, user, "user_photos_self_deleted", `${count} photo(s)`, clientIp(req));
+  }
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, deleted: count, version }, 200, cors);
 }
 
 async function handleAdminListPhotos(env, cors) {
@@ -476,6 +522,7 @@ async function handleAdminPhotoFile(req, url, env) {
   const headers = new Headers();
   headers.set("Content-Type", r.headers.get("Content-Type") || "image/webp");
   headers.set("Cache-Control", "private, max-age=86400");
+  headers.set("X-Content-Type-Options", "nosniff");
   if (url.searchParams.get("dl") === "1") {
     const fn = (url.searchParams.get("name") || key.split("/").pop() || "photo.webp").replace(/[^A-Za-z0-9._-]/g, "_");
     headers.set("Content-Disposition", `attachment; filename="${fn}"`);
@@ -503,6 +550,35 @@ async function handleAdminDeletePhotos(req, url, env, cors) {
   }
   const version = await bumpSyncVersion(env, false);
   return json({ ok: true, deleted: Math.ceil(delSet.size / 2), version }, 200, cors);
+}
+
+async function handleAdminPurgeOldPhotos(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  const days = Math.max(0, Number(b.older_than_days ?? 30));
+  const cutoff = days === 0 ? Infinity : (Date.now() - days * 86400 * 1000);
+  const files = await stList(env, "uploads", 250);
+  const jsonFiles = files.filter(f => f?.name?.endsWith(".json"));
+  const delKeys = [];
+  let count = 0;
+
+  await Promise.all(jsonFiles.map(async f => {
+    try {
+      const r = await stGet(env, `uploads/${f.name}`); if (!r) return;
+      const m = await r.json();
+      if ((m?.uploaded_at || 0) <= cutoff) {
+        if (m.image_key) delKeys.push(m.image_key);
+        if (m.meta_key) delKeys.push(m.meta_key);
+        count++;
+      }
+    } catch (_) {}
+  }));
+
+  if (delKeys.length) {
+    await stDel(env, delKeys);
+    await logEvent(env, null, "photos_purged", days === 0 ? `All (${count})` : `>${days}d (${count})`);
+  }
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, deleted: count, version }, 200, cors);
 }
 
 // =============================================================================
@@ -550,7 +626,7 @@ async function handleAdminSync(url, env, cors) {
 }
 
 // =============================================================================
-// WAVESPEED AI PROXY
+// WAVESPEED AI PROXY (User + Admin Tile Extractor)
 // =============================================================================
 async function uploadWs(bytes, mime, ext, apiKey) {
   const form = new FormData(); form.append("file", new Blob([bytes], { type: mime }), `bhoomi.${ext}`);
@@ -568,6 +644,49 @@ async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
   if (cacheKey && sha) { const { bytes, mime } = dataUriToBytes(uri); await putCachedAsset(env, cacheKey, sha, kind, bytes, mime); }
   return uri;
 }
+async function handleAdminTileExtractAI(req, env, cors) {
+  const ip = clientIp(req);
+  if (!(await rateLimit(env, "adm_tile_ai", 20, 60))) return json({ error: "Too many AI requests — wait a moment." }, 429, cors);
+  const apiKey = (env.WAVESPEED_API_KEY || "").trim();
+  if (!apiKey) return json({ error: "Set WAVESPEED_API_KEY in Pages Secrets to use AI tile extraction." }, 401, cors);
+  const body = await req.json().catch(() => ({}));
+  const { bytes, mime, ext } = dataUriToBytes(body.image);
+  const note = String(body.hint || "").trim().slice(0, 120);
+  const prompt = note ? `${TILE_EXTRACT_PROMPT}\nAdditional hint: ${note}` : TILE_EXTRACT_PROMPT;
+
+  const pubUrl = await uploadWs(bytes, mime, ext, apiKey);
+  const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt, resolution: "1k" }),
+  });
+  const wsData = await wsRes.json().catch(() => ({}));
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
+    await logEvent(env, { name: env.ADMIN_USER || "admin" }, "tile_extract_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
+    return json({ error: wsData?.message || "Tile AI extraction failed." }, 502, cors);
+  }
+  await logEvent(env, { name: env.ADMIN_USER || "admin" }, "tile_ai_extract", note || "Slab extracted via Flux", ip);
+  const d = wsData.data;
+  if (d.status === "completed" && d.outputs?.length) {
+    return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") }, 200, cors);
+  }
+  return json({ status: d.status || "processing", id: d.id }, 202, cors);
+}
+async function handleAdminTileExtractPoll(url, env, cors) {
+  const id = (url.searchParams.get("id") || "").trim();
+  if (!id || !/^[A-Za-z0-9_-]{6,80}$/.test(id)) return json({ error: "Invalid task ID." }, 400, cors);
+  const apiKey = (env.WAVESPEED_API_KEY || "").trim();
+  if (!apiKey) return json({ error: "Missing WAVESPEED_API_KEY." }, 401, cors);
+  const wsRes = await fetch(`https://api.wavespeed.ai/api/v3/predictions/${encodeURIComponent(id)}/result`, { headers: { Authorization: `Bearer ${apiKey}` } });
+  const wsData = await wsRes.json().catch(() => ({}));
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) return json({ error: wsData?.message || "Poll failed." }, 502, cors);
+  const d = wsData.data, status = String(d.status || "").toLowerCase();
+  if (status === "completed" && d.outputs?.length) {
+    return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") }, 200, cors);
+  }
+  return json({ status, error: d.error || null }, 200, cors);
+}
+
 async function handleSam3Submit(req, env, cors) {
   const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
   const ip = clientIp(req); if (!(await rateLimit(env, `ai:${user.id}`, 18, 60))) return json({ error: "Too many requests — slow down a moment." }, 429, cors);
@@ -701,6 +820,8 @@ async function handleAdminSaveSettings(req, env, cors) {
   const version = await bumpSyncVersion(env, false);
   return json({ settings: await getGlobalSettings(env), version }, 200, cors);
 }
+
+// Users CRUD + Bulk
 async function handleAdminListUsers(env, cors) {
   const [users, maps] = await Promise.all([sbRest(env, "bhoomi_users?order=created_at.desc"), sbRest(env, "bhoomi_user_tiles?select=user_id,tile_id")]);
   const tm = {}; for (const m of maps) (tm[m.user_id] = tm[m.user_id] || []).push(m.tile_id);
@@ -730,7 +851,25 @@ async function handleAdminUpdateUser(id, req, env, cors) {
 }
 async function handleAdminResetUserQuota(id, env, cors) { await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ photos_used: 0, refines_used: 0 }) }); await logEvent(env, null, "quota_reset", id); return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors); }
 async function handleAdminDeleteUser(id, env, cors) { await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); await logEvent(env, null, "user_deleted", id); return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors); }
+async function handleAdminBulkDeleteUsers(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  const ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim());
+  if (!ids.length) return json({ error: "No users selected." }, 400, cors);
+  await sbRest(env, `bhoomi_users?id=in.${encodeURIComponent(encIn(ids))}`, { method: "DELETE" });
+  await logEvent(env, null, "users_bulk_deleted", `${ids.length} account(s)`);
+  return json({ ok: true, deleted: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
+async function handleAdminBulkUserStatus(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  const ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim());
+  if (!ids.length) return json({ error: "No users selected." }, 400, cors);
+  const patch = b.reset_quota ? { photos_used: 0, refines_used: 0 } : { active: !!b.active };
+  await sbRest(env, `bhoomi_users?id=in.${encodeURIComponent(encIn(ids))}`, { method: "PATCH", body: JSON.stringify(patch) });
+  await logEvent(env, null, b.reset_quota ? "quotas_bulk_reset" : "users_bulk_status", `${ids.length} account(s)`);
+  return json({ ok: true, updated: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
 
+// Tiles CRUD + Bulk
 async function handleAdminListTiles(env, cors) {
   const [tiles, maps] = await Promise.all([sbRest(env, "bhoomi_tiles?order=created_at.desc"), sbRest(env, "bhoomi_user_tiles?select=user_id,tile_id")]);
   const um = {}; for (const m of maps) (um[m.tile_id] = um[m.tile_id] || []).push(m.user_id);
@@ -773,7 +912,18 @@ async function handleAdminDeleteTile(id, env, cors) {
   await logEvent(env, null, "tile_deleted", cur?.name || id);
   return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
+async function handleAdminBulkDeleteTiles(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  const ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim());
+  if (!ids.length) return json({ error: "No tiles selected." }, 400, cors);
+  const rows = await sbRest(env, `bhoomi_tiles?id=in.${encodeURIComponent(encIn(ids))}&select=media_key`);
+  await stDel(env, (rows || []).map(r => r.media_key).filter(Boolean));
+  await sbRest(env, `bhoomi_tiles?id=in.${encodeURIComponent(encIn(ids))}`, { method: "DELETE" });
+  await logEvent(env, null, "tiles_bulk_deleted", `${ids.length} tile(s)`);
+  return json({ ok: true, deleted: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
 
+// Demos CRUD + Bulk
 async function handleAdminListDemos(env, cors) { return json({ demos: await sbRest(env, "bhoomi_demos?order=created_at.desc") }, 200, cors); }
 async function handleAdminCreateDemo(req, env, cors) {
   const b = await req.json().catch(() => ({})), name = String(b.name || "").trim();
@@ -798,9 +948,28 @@ async function handleAdminDeleteDemo(id, env, cors) {
   await logEvent(env, null, "demo_deleted", cur?.name || id);
   return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
+async function handleAdminBulkDeleteDemos(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  const ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim());
+  if (!ids.length) return json({ error: "No demos selected." }, 400, cors);
+  const rows = await sbRest(env, `bhoomi_demos?id=in.${encodeURIComponent(encIn(ids))}&select=media_key`);
+  await stDel(env, (rows || []).map(r => r.media_key).filter(Boolean));
+  await sbRest(env, `bhoomi_demos?id=in.${encodeURIComponent(encIn(ids))}`, { method: "DELETE" });
+  await logEvent(env, null, "demos_bulk_deleted", `${ids.length} demo(s)`);
+  return json({ ok: true, deleted: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
 
+// Cache & Logs CRUD + Bulk
 async function handleAdminListCache(env, cors) { return json({ items: await sbRest(env, "bhoomi_room_cache?order=last_hit_at.desc&limit=200") }, 200, cors); }
 async function handleAdminDeleteCacheItem(key, env, cors) { await stDel(env, key); await sbRest(env, `bhoomi_room_cache?cache_key=eq.${encodeURIComponent(key)}`, { method: "DELETE" }); return json({ ok: true, version: await bumpSyncVersion(env, true) }, 200, cors); }
+async function handleAdminBulkDeleteCache(keys, env, cors) {
+  const clean = keys.filter(k => typeof k === "string" && k.startsWith("cache/") && !k.includes(".."));
+  if (!clean.length) return json({ error: "No valid cache keys." }, 400, cors);
+  await stDel(env, clean);
+  await sbRest(env, `bhoomi_room_cache?cache_key=in.${encodeURIComponent(encIn(clean))}`, { method: "DELETE" });
+  await logEvent(env, null, "cache_bulk_deleted", `${clean.length} item(s)`);
+  return json({ deleted: clean.length, version: await bumpSyncVersion(env, true) }, 200, cors);
+}
 async function handleAdminPurgeCache(env, cors) {
   const rows = await sbRest(env, "bhoomi_room_cache?select=cache_key");
   await stDel(env, rows.map(r => r.cache_key));
@@ -809,6 +978,11 @@ async function handleAdminPurgeCache(env, cors) {
   return json({ deleted: rows.length, version: await bumpSyncVersion(env, true) }, 200, cors);
 }
 async function handleAdminListLogs(env, cors) { return json({ logs: await sbRest(env, "bhoomi_usage_logs?order=id.desc&limit=200") }, 200, cors); }
+async function handleAdminClearLogs(env, cors) {
+  await sbRest(env, "bhoomi_usage_logs?id=gt.0", { method: "DELETE" });
+  await logEvent(env, null, "logs_cleared", "Audit logs cleared");
+  return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
 async function handleAdminExport(env, cors) {
   const [users, tiles, demos, cache, logs, settings] = await Promise.all([
     sbRest(env, "bhoomi_users?select=id,name,phone,active,photo_limit,refine_limit,photos_used,refines_used,ws_key_last4,all_tiles,notes,created_at,last_seen_at&order=created_at.desc"),
