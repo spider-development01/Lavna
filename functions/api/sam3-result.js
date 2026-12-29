@@ -72,5 +72,3 @@ function arrayBufferToBase64(buf) {
   }
   return btoa(bin);
 }
-
-*(Note: I cannot execute browser tests in this environment, so every GLSL shader line, typed-array index, Cloudflare Function export, and pointer event was manually checked. If anything tweaks slightly on your real photo or phone, paste a screenshot or DevTools console message and I'll patch that exact line!)*
