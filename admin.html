@@ -2,237 +2,430 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>BHOOMI — Admin Studio</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234A5361'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234A5361'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%233E4652'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script>
+try {
+  const t = localStorage.getItem('bhoomi_theme');
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+} catch (_) {}
+</script>
 <style>
 :root{
   color-scheme:light;
-  --gold:#D4AF37;--gold-hover:#C59B27;--gold-soft:rgba(212,175,55,.15);--gold-ring:rgba(212,175,55,.38);
-  --copper:#C86236;--copper-hover:#B0522A;--copper-soft:rgba(200,98,54,.14);--copper-ring:rgba(200,98,54,.32);
-  --obsidian:#111418;--bg:#F8F9FA;--panel:rgba(255,255,255,.92);--card:#FFFFFF;--border:rgba(15,23,42,.09);
-  --text:#0F172A;--muted:#5A6577;--gold-text:#8C6D11;--copper-text:#B04E24;--danger:#D93025;--danger-soft:#FEF2F2;
-  --ok:#16A34A;--ok-soft:rgba(22,163,74,.12);--spring:cubic-bezier(.22,1,.36,1);
+  --gold:#D4AF37;--gold-hover:#C59B27;--gold-soft:rgba(212,175,55,.14);--gold-ring:rgba(212,175,55,.38);
+  --copper:#C86236;--copper-hover:#B0522A;--copper-soft:rgba(200,98,54,.12);--copper-ring:rgba(200,98,54,.30);
+  --obsidian:#111418;
+  --bg-mesh:radial-gradient(circle at 8% 8%,rgba(212,175,55,.13),transparent 42%),radial-gradient(circle at 92% 10%,rgba(200,98,54,.09),transparent 38%),radial-gradient(circle at 50% 96%,rgba(226,232,240,.65),transparent 46%),#F6F7F9;
+  --glass:rgba(255,255,255,.86);--glass-strong:rgba(255,255,255,.97);--card:#FFFFFF;--sub:#F8F9FB;
+  --border:rgba(15,23,42,.08);--border-strong:rgba(15,23,42,.13);
+  --text:#0F172A;--muted:#64748B;--gold-text:#8B6B0D;--copper-text:#AC4A20;
+  --ok:#16A34A;--ok-soft:rgba(22,163,74,.12);--warn:#D97706;--warn-soft:rgba(217,119,6,.13);
+  --danger:#DC2626;--danger-soft:rgba(220,38,38,.10);
+  --shadow:0 14px 36px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.03);
+  --spring:cubic-bezier(.22,1,.36,1);--bounce:cubic-bezier(.34,1.56,.64,1);
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#111418;--panel:rgba(26,31,38,.92);--card:#1D232C;--border:rgba(248,249,250,.10);
-  --text:#F1F5F9;--muted:#9BA5B4;--gold-text:#E5C760;--copper-text:#EB8E63;--danger:#EF5350;--danger-soft:rgba(239,83,80,.15);
-  --ok:#22C55E;--ok-soft:rgba(34,197,94,.16);
+  --bg-mesh:radial-gradient(circle at 8% 8%,rgba(212,175,55,.09),transparent 42%),radial-gradient(circle at 92% 10%,rgba(200,98,54,.10),transparent 38%),#0F1216;
+  --glass:rgba(24,29,36,.88);--glass-strong:rgba(24,29,36,.97);--card:#1D232C;--sub:#14181F;
+  --border:rgba(248,249,250,.09);--border-strong:rgba(248,249,250,.16);
+  --text:#F1F5F9;--muted:#94A3B8;--gold-text:#E9CA62;--copper-text:#F09268;
+  --ok:#22C55E;--ok-soft:rgba(34,197,94,.16);--warn:#F59E0B;--warn-soft:rgba(245,158,11,.16);
+  --danger:#F87171;--danger-soft:rgba(248,113,113,.15);
+  --shadow:0 18px 42px rgba(0,0,0,.44),0 2px 6px rgba(0,0,0,.28);
 }
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,sans-serif;background:radial-gradient(circle at 10% 10%,rgba(212,175,55,.10),transparent 42%),radial-gradient(circle at 90% 15%,rgba(200,98,54,.08),transparent 40%),var(--bg);color:var(--text);transition:background .25s ease,color .2s ease}
-body.modal-open .shell{filter:blur(9px) saturate(1.15);transform:scale(.99)}
-.shell{max-width:1360px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px;transition:filter .28s var(--spring),transform .28s var(--spring)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:99px;box-shadow:0 10px 30px rgba(15,23,42,.06);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.08em}
-.brand svg{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
-.brand small{font-size:10px;color:var(--gold-text);letter-spacing:.12em;text-transform:uppercase;margin-left:4px;font-weight:700}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--panel);border:1px solid var(--border);border-radius:99px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:none;background:transparent;color:var(--muted);padding:7.5px 14px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .18s var(--spring)}
-.tab.active{background:var(--copper);color:#FFF;font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 13px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .14s ease,background .15s ease,border-color .15s ease}
-.btn:hover{border-color:rgba(212,175,55,.55);transform:translateY(-1px)}
-.btn:active{transform:scale(.96)}
-.btn-gold{background:linear-gradient(135deg,#E6C761,#D4AF37,#C59B27);border-color:rgba(255,255,255,.35);color:var(--obsidian);font-weight:700}
-.btn-copper{background:var(--copper);border-color:var(--copper);color:#FFF;font-weight:700}
-.btn-danger{background:var(--danger-soft);border-color:rgba(217,48,37,.30);color:var(--danger)}
-.btn-sm{padding:5px 10px;font-size:11.5px}
-.panel{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 34px rgba(15,23,42,.06)}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,sans-serif;background:var(--bg-mesh);color:var(--text);-webkit-font-smoothing:antialiased;transition:background .25s ease,color .2s ease}
+button,input,select,textarea{font-family:inherit}
+svg.bi{flex-shrink:0;display:inline-block;vertical-align:-.125em}
+body.modal-open .layout{filter:blur(10px) saturate(1.16);transform:scale(.986)}
+
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:14px;min-height:100dvh;padding:14px;max-width:1540px;margin:0 auto;transition:filter .3s var(--spring),transform .3s var(--spring)}
+
+/* Persistent Glass Sidebar */
+.rail{background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:26px;padding:18px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:14px;height:calc(100dvh - 28px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 14px;border-bottom:1px solid var(--border)}
+.brand svg{width:38px;height:38px;border-radius:11px;box-shadow:0 6px 16px rgba(0,0,0,.22);flex-shrink:0}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.09em;line-height:1.1}
+.brand-sub{font-size:10px;font-weight:700;color:var(--gold-text);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.nav-list{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;border:none;background:transparent;color:var(--muted);padding:10.5px 13px;border-radius:14px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:all .18s var(--spring)}
+.nav-btn:hover{background:var(--sub);color:var(--text);transform:translateX(2px)}
+.nav-btn.active{background:linear-gradient(135deg,#C86236,#B8542A);color:#FFFFFF;font-weight:700;box-shadow:0 6px 16px rgba(200,98,54,.28)}
+.rail-foot{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--border)}
+
+/* Main Workspace */
+.main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.headbar{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:22px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head-title{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+.head-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.conn-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:700}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border-strong);background:var(--card);color:var(--text);padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s var(--bounce),background .15s,border-color .15s,box-shadow .18s}
+.btn:hover:not(:disabled){border-color:rgba(212,175,55,.55);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.95)}
+.btn-gold{background:linear-gradient(135deg,#E9CA62,#D4AF37 55%,#C59B27);border-color:rgba(255,255,255,.35);color:var(--obsidian);font-weight:700;box-shadow:0 6px 18px rgba(212,175,55,.26)}
+.btn-gold:hover:not(:disabled){box-shadow:0 8px 22px rgba(212,175,55,.38)}
+.btn-copper{background:linear-gradient(135deg,#D46E41,#C86236);border-color:rgba(255,255,255,.24);color:#FFF;font-weight:700;box-shadow:0 6px 16px rgba(200,98,54,.24)}
+.btn-danger{background:var(--danger-soft);border-color:rgba(220,38,38,.28);color:var(--danger)}
+.btn-sm{padding:5.5px 11px;font-size:11.5px}
+.btn-xs{padding:4px 9px;font-size:11px}
+
+/* Sections & Cards */
+.section{display:none;flex-direction:column;gap:14px;animation:slideUp .26s var(--spring)}
+.section.active{display:flex}
+.panel{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:24px;padding:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-title{font-size:14.5px;font-weight:700;margin:0;letter-spacing:-.01em}
+
+.hero-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:26px;background:linear-gradient(135deg,#151921 0%,#231F19 60%,#1A1F26 100%);color:#F8F9FA;border:1px solid rgba(212,175,55,.36);box-shadow:0 18px 44px rgba(15,23,42,.18)}
+.hero-banner h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hero-banner p{margin:0;font-size:12.5px;color:rgba(241,245,249,.74)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .18s var(--bounce),border-color .16s}
+.stat-card:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.45)}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--gold-soft);color:var(--gold-text)}
+.stat-ico.copper{background:var(--copper-soft);color:var(--copper-text)}
+.stat-ico.ok{background:var(--ok-soft);color:var(--ok)}
 .stat-k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.stat-v{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em;color:var(--text)}
-.stat-s{font-size:11px;color:var(--gold-text);margin-top:3px;font-weight:600}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.input,select,textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:12.5px;font-family:inherit;outline:none}
+.stat-v{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat-s{font-size:11.5px;color:var(--muted);font-weight:500}
+
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:1100px){.two-col{grid-template-columns:1fr}}
+
+/* Inputs & Filters */
+.input,select,textarea{width:100%;padding:8.5px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--card);color:var(--text);font-size:12.5px;outline:none;transition:border-color .15s,box-shadow .15s}
 .input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:10px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
-th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.pill{display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.search-box{position:relative;min-width:210px;max-width:300px;flex:1}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box .input{padding-left:32px;border-radius:99px}
+.filter-pills{display:flex;gap:5px;flex-wrap:wrap}
+.fpill{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:5.5px 12px;border-radius:99px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.fpill.active{background:var(--copper);border-color:var(--copper);color:#FFF;font-weight:700}
+
+/* Progress Bars & Pills */
+.pbar{height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:4px;min-width:90px}
+.pfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--copper));transition:width .3s var(--spring)}
+.pfill.warn{background:linear-gradient(90deg,var(--warn),var(--danger))}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.off{background:var(--danger-soft);color:var(--danger)}
 .pill.gold{background:var(--gold-soft);color:var(--gold-text);border:1px solid var(--gold-ring)}
-.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.m-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.m-card img{width:100%;height:150px;object-fit:cover;background:#1d232c}
-.m-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
-.m-title{font-weight:700;font-size:13px}
-.m-sub{font-size:11px;color:var(--muted)}
-.m-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill.copper{background:var(--copper-soft);color:var(--copper-text);border:1px solid var(--copper-ring)}
+
+/* Tables */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--sub)}
+
+/* Visual Media Cards (Tiles & Demos) */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:13px}
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--bounce),box-shadow .2s,border-color .16s}
+.m-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.48);box-shadow:0 14px 28px rgba(15,23,42,.10)}
+.m-img-wrap{position:relative;aspect-ratio:4/3;background:#1A1F26;overflow:hidden}
+.m-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--spring)}
+.m-card:hover .m-img-wrap img{transform:scale(1.04)}
+.m-badge{position:absolute;top:9px;left:9px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:rgba(17,20,24,.78);color:#FFF;backdrop-filter:blur(8px)}
+.m-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m-title{font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.grout-dot{width:14px;height:14px;border-radius:50%;border:2px solid #FFF;box-shadow:0 1px 4px rgba(0,0,0,.25);flex-shrink:0}
+.m-sub{font-size:11.5px;color:var(--muted)}
+.m-actions{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+
+/* Export Cards */
+.export-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.export-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:var(--text);transition:transform .18s var(--bounce),border-color .16s,box-shadow .18s}
+.export-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px rgba(15,23,42,.10)}
+.export-card strong{font-size:14.5px}.export-card span{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* Dropzone Upload Preview */
+.dropzone{border:1.5px dashed var(--border-strong);border-radius:16px;padding:14px;background:var(--sub);display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .16s,background .16s}
+.dropzone:hover{border-color:var(--gold);background:var(--gold-soft)}
+.dropzone img{width:64px;height:64px;border-radius:11px;object-fit:cover;background:#1A1F26;flex-shrink:0}
+.dropzone-txt{font-size:12px;color:var(--muted)}.dropzone-txt strong{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+
+/* Form Layout */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.check-list{max-height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.field label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.check-list{max-height:165px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--sub)}
 .check-row{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.34);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);z-index:90;display:none;align-items:center;justify-content:center;padding:14px}
-.modal-backdrop.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:24px;max-width:600px;width:100%;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 28px 68px rgba(0,0,0,.28)}
-.modal-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-head h3{margin:0;font-size:16px}
-.modal-body{padding:16px 18px;overflow-y:auto}
-.modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#111418;color:#F8F9FA;border:1px solid var(--gold-ring);padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:600;z-index:130;opacity:0;transition:all .25s var(--spring);pointer-events:none}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-.section{display:none}.section.active{display:block}
-@media(max-width:680px){.form-grid{grid-template-columns:1fr}.topbar{border-radius:20px}}
+.presets{display:flex;gap:5px;flex-wrap:wrap}
+
+/* Apple-style Frosted Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.32);backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);z-index:90;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-backdrop.open{display:flex}.modal-backdrop.open .modal{animation:popIn .32s var(--spring)}
+.modal{background:var(--glass-strong);border:1px solid rgba(255,255,255,.45);border-radius:26px;max-width:620px;width:100%;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 76px rgba(15,23,42,.30);color:var(--text)}
+html[data-theme="dark"] .modal{border-color:rgba(212,175,55,.26)}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{margin:0;font-size:16.5px;font-weight:800}
+.modal-body{padding:18px 20px;overflow-y:auto}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:var(--sub)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px) scale(.94);background:#111418;color:#F8F9FA;border:1px solid var(--gold-ring);padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:600;z-index:140;opacity:0;transition:all .26s var(--bounce);pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+
+/* Responsive Mobile Nav */
+.mob-bar{display:none}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr;padding:10px 10px 76px}
+  .rail{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .mob-bar{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:3px;overflow-x:auto;padding:5px;background:var(--glass-strong);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--border);border-radius:99px;box-shadow:0 14px 34px rgba(15,23,42,.18);scrollbar-width:none}
+  .mob-bar::-webkit-scrollbar{display:none}
+  .mob-btn{border:none;background:transparent;color:var(--muted);padding:9px 12px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap;flex:1;cursor:pointer}
+  .mob-btn.active{background:var(--copper);color:#FFF}
+}
 </style>
 </head>
-<body>
+<body class="modal-open">
 <script>
-// >>> PASTE YOUR CLOUDFLARE WORKER URL HERE (leave "" if served on same origin) <<<
-const DEFAULT_WORKER_URL = "";
+// >>> OPTIONAL: Paste your Cloudflare Worker URL here (leave "" if same origin) <<<
+const WORKER_URL = "";
 </script>
 
-<div class="shell" id="appShell" style="display:none;">
-  <header class="topbar">
+<div class="layout" id="appLayout" style="display:none;">
+  <aside class="rail">
     <div class="brand">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4A5361"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4A5361"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#3E4652"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
-      <span>BHOOMI <small>Admin Studio</small></span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><path d="M16,38 L35,51" stroke="#F3D98B" stroke-width="1.8"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><path d="M84,38 L66,51" stroke="#E5D9B5" stroke-width="1.8"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
+      <div><div class="brand-name">BHOOMI</div><div class="brand-sub">Admin Studio</div></div>
     </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-      <button class="btn btn-sm" onclick="toggleTheme()">Theme</button>
-      <button class="btn btn-sm" onclick="refreshAll()">Refresh</button>
-      <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Sign Out</button>
+    <nav class="nav-list" id="railNav">
+      <button class="nav-btn active" data-tab="overview"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8 2a.5.5 0 0 1 .5.5V4a.5.5 0 0 1-1 0V2.5A.5.5 0 0 1 8 2zM3.732 3.732a.5.5 0 0 1 .707 0l1.06 1.06a.5.5 0 1 1-.707.708l-1.06-1.06a.5.5 0 0 1 0-.708zm8.536 0a.5.5 0 0 1 0 .707l-1.06 1.06a.5.5 0 1 1-.707-.707l1.06-1.06a.5.5 0 0 1 .707 0zM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-5.5.5A.5.5 0 0 1 3 7h1.5a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm9 0a.5.5 0 0 1 .5-.5H13.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5z"/><path d="M1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8zm7-6a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/></svg><span>Overview</span></button>
+      <button class="nav-btn" data-tab="users"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Users &amp; Keys</span></button>
+      <button class="nav-btn" data-tab="tiles"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2zM1 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V7z"/></svg><span>Tiles Vault</span></button>
+      <button class="nav-btn" data-tab="demos"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/></svg><span>Demo Rooms</span></button>
+      <button class="nav-btn" data-tab="defaults"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3h9.05zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8h2.05zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1h9.05z"/></svg><span>Global Defaults</span></button>
+      <button class="nav-btn" data-tab="cache"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M3.904 1.777C4.978 1.289 6.427 1 8 1s3.022.289 4.096.777C13.125 2.245 14 2.993 14 4s-.875 1.755-1.904 2.223C11.022 6.711 9.573 7 8 7s-3.022-.289-4.096-.777C2.875 5.755 2 5.007 2 4s.875-1.755 1.904-2.223Z"/><path d="M2 6.161V7c0 1.007.875 1.755 1.904 2.223C4.978 9.71 6.427 10 8 10s3.022-.289 4.096-.777C13.125 8.755 14 8.007 14 7v-.839c-.457.432-1.004.751-1.49.972C11.278 7.693 9.682 8 8 8s-3.278-.307-4.51-.867c-.486-.22-1.033-.54-1.49-.972Z"/><path d="M2 9.161V10c0 1.007.875 1.755 1.904 2.223C4.978 12.711 6.427 13 8 13s3.022-.289 4.096-.777C13.125 11.755 14 11.007 14 10v-.839c-.457.432-1.004.751-1.49.972-1.232.56-2.828.867-4.51.867s-3.278-.307-4.51-.867c-.486-.22-1.033-.54-1.49-.972Z"/></svg><span>Global Cache</span></button>
+      <button class="nav-btn" data-tab="export"><svg class="bi" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg><span>Export &amp; Logs</span></button>
+    </nav>
+    <div class="rail-foot">
+      <button class="btn btn-sm" style="width:100%;" onclick="toggleTheme()"><span id="themeTxt">Switch to Dark Studio</span></button>
+      <button class="btn btn-danger btn-sm" style="width:100%;" onclick="logoutAdmin()">Sign Out</button>
     </div>
-  </header>
+  </aside>
 
-  <nav class="tabs" id="navTabs">
-    <button class="tab active" data-tab="overview">Overview</button>
-    <button class="tab" data-tab="users">Users &amp; Keys</button>
-    <button class="tab" data-tab="tiles">Tiles Vault</button>
-    <button class="tab" data-tab="demos">Demo Rooms</button>
-    <button class="tab" data-tab="defaults">Global Defaults</button>
-    <button class="tab" data-tab="cache">Global Cache</button>
-    <button class="tab" data-tab="export">Export &amp; Logs</button>
-  </nav>
-
-  <!-- OVERVIEW -->
-  <section class="panel section active" id="tab-overview">
-    <div class="stats-grid" id="statsGrid"></div>
-  </section>
-
-  <!-- USERS -->
-  <section class="panel section" id="tab-users">
-    <div class="toolbar">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <h3 style="margin:0;">Users, Quotas &amp; Individual API Keys</h3>
-        <input class="input" id="userSearch" placeholder="Search name or phone..." style="width:220px;" oninput="renderUsers()">
+  <main class="main">
+    <header class="headbar">
+      <div>
+        <h1 class="head-title" id="pageTitle">Overview</h1>
+        <div class="head-sub" id="pageSub">Live Supabase vault, users, WebP media &amp; global reuse cache</div>
       </div>
-      <button class="btn btn-gold" onclick="openUserModal()">+ Create User</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>API Key</th><th>Tiles</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div>
-  </section>
-
-  <!-- TILES -->
-  <section class="panel section" id="tab-tiles">
-    <div class="toolbar">
-      <h3 style="margin:0;">Tiles Vault (Stored on Cloudflare R2)</h3>
-      <button class="btn btn-gold" onclick="openTileModal()">+ Add Custom Tile</button>
-    </div>
-    <div class="grid-cards" id="tilesGrid"></div>
-  </section>
-
-  <!-- DEMOS -->
-  <section class="panel section" id="tab-demos">
-    <div class="toolbar">
-      <h3 style="margin:0;">Demo Room Photos</h3>
-      <button class="btn btn-gold" onclick="openDemoModal()">+ Upload Demo Room</button>
-    </div>
-    <div class="grid-cards" id="demosGrid"></div>
-  </section>
-
-  <!-- DEFAULTS -->
-  <section class="panel section" id="tab-defaults">
-    <div class="toolbar"><h3 style="margin:0;">Global Defaults (Inherited by All Users)</h3><button class="btn btn-gold" onclick="saveGlobalDefaults()">Save Defaults</button></div>
-    <div class="form-grid">
-      <div class="field"><label>Default Photo Quota (0 = Unlimited)</label><input type="number" class="input" id="defPhotoLimit" min="0"></div>
-      <div class="field"><label>Default AI Refine Quota (0 = Unlimited)</label><input type="number" class="input" id="defRefineLimit" min="0"></div>
-      <div class="field"><label>Quick Quota Presets</label><div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm" onclick="document.getElementById('defPhotoLimit').value=25">25</button><button class="btn btn-sm" onclick="document.getElementById('defPhotoLimit').value=50">50</button><button class="btn btn-sm" onclick="document.getElementById('defPhotoLimit').value=100">100</button><button class="btn btn-sm" onclick="document.getElementById('defPhotoLimit').value=1000">1000</button><button class="btn btn-sm" onclick="document.getElementById('defPhotoLimit').value=0">Unlimited</button></div></div>
-      <div class="field"><label>Default Launch Mode</label><select id="defAiMode"><option value="with_ai">With AI (Default)</option><option value="without_ai">Without AI</option></select></div>
-      <div class="field"><label>Default Brightness (-30 to 30)</label><input type="number" class="input" id="defBrightness" min="-30" max="30"></div>
-      <div class="field"><label>Default Stain Cleanup (0 to 100)</label><input type="number" class="input" id="defClean" min="0" max="100"></div>
-      <div class="field"><label>Default Edge Crispness (0 to 6 px)</label><input type="number" class="input" id="defFeather" min="0" max="6" step="0.25"></div>
-      <div class="field"><label>Default Grout (mm)</label><input type="number" class="input" id="defGrout" min="1" max="16" step="0.5"></div>
-      <div class="field"><label>Default Shadow Preservation (%)</label><input type="number" class="input" id="defShadow" min="0" max="100"></div>
-      <div class="field"><label>Default Gloss (%)</label><input type="number" class="input" id="defGloss" min="0" max="100"></div>
-    </div>
-  </section>
-
-  <!-- CACHE -->
-  <section class="panel section" id="tab-cache">
-    <div class="toolbar">
-      <h3 style="margin:0;">Global R2 Floor &amp; Lighting Cache</h3>
-      <button class="btn btn-danger" onclick="purgeCache()">Purge All Cache</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Room SHA</th><th>Type</th><th>Size</th><th>Reuse Hits</th><th>Last Used</th><th></th></tr></thead><tbody id="cacheBody"></tbody></table></div>
-  </section>
-
-  <!-- EXPORT & LOGS -->
-  <section class="panel section" id="tab-export">
-    <div class="toolbar">
-      <h3 style="margin:0;">Export Data &amp; Security Activity Logs</h3>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="exportData('csv')">Export .CSV</button>
-        <button class="btn btn-copper" onclick="exportData('xlsx')">Export .XLSX</button>
-        <button class="btn" onclick="exportData('html')">Export .HTML Report</button>
+      <div class="head-actions">
+        <span class="conn-pill"><span class="conn-dot"></span><span>Supabase Live</span></span>
+        <button class="btn btn-sm" onclick="refreshAll()">Refresh</button>
+        <button class="btn btn-gold btn-sm" onclick="openUserModal()">+ New User</button>
       </div>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="logsBody"></tbody></table></div>
-  </section>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="section active" id="tab-overview">
+      <div class="hero-banner">
+        <div>
+          <h2>Welcome back, <span id="admWelcome">Admin</span></h2>
+          <p>Manage showroom accounts, encrypted API keys, WebP tile slabs, demo rooms, and ₹0 repeat cache.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="openTileModal()">+ Add Tile</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:#FFF;border-color:rgba(255,255,255,.24);" onclick="openDemoModal()">+ Upload Demo</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Top User Quotas</h3><button class="btn btn-xs" onclick="switchTab('users')">Manage All</button></div>
+          <div id="ovUsers"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Recent Activity</h3><button class="btn btn-xs" onclick="switchTab('export')">Full Logs</button></div>
+          <div id="ovLogs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section class="section" id="tab-users">
+      <div class="panel">
+        <div class="panel-head">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1;">
+            <div class="search-box"><svg class="bi" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg><input class="input" id="userSearch" placeholder="Search showroom or phone..." oninput="renderUsers()"></div>
+            <div class="filter-pills" id="userFilters">
+              <button class="fpill active" data-uf="all">All</button>
+              <button class="fpill" data-uf="active">Active</button>
+              <button class="fpill" data-uf="paused">Paused</button>
+              <button class="fpill" data-uf="customkey">Custom Key</button>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="openUserModal()">+ Create User</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Showroom / User</th><th>Phone</th><th>Photo Quota</th><th>AI Refines</th><th>Key Vault</th><th>Tiles</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TILES -->
+    <section class="section" id="tab-tiles">
+      <div class="panel">
+        <div class="panel-head">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1;">
+            <div class="search-box"><svg class="bi" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg><input class="input" id="tileSearch" placeholder="Search tile name..." oninput="renderTiles()"></div>
+            <div class="filter-pills" id="tileFilters">
+              <button class="fpill active" data-tf="">All</button>
+              <button class="fpill" data-tf="Marble">Marble</button>
+              <button class="fpill" data-tf="Wood">Wood</button>
+              <button class="fpill" data-tf="Terrazzo">Terrazzo</button>
+              <button class="fpill" data-tf="Stone">Stone</button>
+              <button class="fpill" data-tf="Vitrified">Vitrified</button>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="openTileModal()">+ Add Custom Tile</button>
+        </div>
+        <div class="media-grid" id="tilesGrid"></div>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section class="section" id="tab-demos">
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">Demo Room Photos (Stored as single WebP)</h3><button class="btn btn-gold" onclick="openDemoModal()">+ Upload Demo Room</button></div>
+        <div class="media-grid" id="demosGrid"></div>
+      </div>
+    </section>
+
+    <!-- DEFAULTS -->
+    <section class="section" id="tab-defaults">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Default User Quotas</h3></div>
+          <div class="field"><label>Default Photo Limit (0 = Unlimited)</label><input type="number" class="input" id="defPhotoLimit" min="0"></div>
+          <div class="presets" style="margin-bottom:14px;">
+            <button class="btn btn-xs" onclick="defPhotoLimit.value=25">25</button>
+            <button class="btn btn-xs" onclick="defPhotoLimit.value=50">50</button>
+            <button class="btn btn-xs" onclick="defPhotoLimit.value=100">100</button>
+            <button class="btn btn-xs" onclick="defPhotoLimit.value=1000">1000</button>
+            <button class="btn btn-xs" onclick="defPhotoLimit.value=0">Unlimited</button>
+          </div>
+          <div class="field"><label>Default AI Refine Limit (0 = Unlimited)</label><input type="number" class="input" id="defRefineLimit" min="0"></div>
+          <div class="presets">
+            <button class="btn btn-xs" onclick="defRefineLimit.value=10">10</button>
+            <button class="btn btn-xs" onclick="defRefineLimit.value=25">25</button>
+            <button class="btn btn-xs" onclick="defRefineLimit.value=100">100</button>
+            <button class="btn btn-xs" onclick="defRefineLimit.value=0">Unlimited</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Studio Visual Defaults</h3><button class="btn btn-gold btn-sm" onclick="saveGlobalDefaults()">Save Defaults</button></div>
+          <div class="form-grid">
+            <div class="field"><label>Brightness (-30..30)</label><input type="number" class="input" id="defBrightness" min="-30" max="30"></div>
+            <div class="field"><label>Stain Cleanup (0..100)</label><input type="number" class="input" id="defClean" min="0" max="100"></div>
+            <div class="field"><label>Edge Crispness (px)</label><input type="number" class="input" id="defFeather" min="0" max="6" step="0.25"></div>
+            <div class="field"><label>Grout Width (mm)</label><input type="number" class="input" id="defGrout" min="1" max="16" step="0.5"></div>
+            <div class="field"><label>Shadow Strength (%)</label><input type="number" class="input" id="defShadow" min="0" max="100"></div>
+            <div class="field"><label>Gloss Reflection (%)</label><input type="number" class="input" id="defGloss" min="0" max="100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CACHE -->
+    <section class="section" id="tab-cache">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3 class="panel-title">Global WebP Cache (Private Supabase Bucket)</h3><div class="head-sub" id="cacheSummary">0 items · 0 MB · 0 reuse hits</div></div>
+          <button class="btn btn-danger btn-sm" onclick="purgeCache()">Purge All Cache</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Room SHA</th><th>Type</th><th>Size</th><th>Reuse Hits</th><th>Last Used</th><th></th></tr></thead><tbody id="cacheBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- EXPORT & LOGS -->
+    <section class="section" id="tab-export">
+      <div class="export-grid">
+        <button class="export-card" onclick="exportData('csv')"><span class="pill gold">Spreadsheet</span><strong>Export .CSV</strong><span>UTF-8 Excel-safe spreadsheet of all users, quotas, and tile counts.</span></button>
+        <button class="export-card" onclick="exportData('xlsx')"><span class="pill copper">Multi-Sheet</span><strong>Export .XLSX</strong><span>Full Excel workbook with Users, Tiles, Demos, Cache, and Logs tabs.</span></button>
+        <button class="export-card" onclick="exportData('html')"><span class="pill ok">Printable</span><strong>Export .HTML Report</strong><span>Luxury standalone BHOOMI report styled for sharing or printing.</span></button>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">Security &amp; Activity Logs</h3><span class="pill gold">Latest 150</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="logsBody"></tbody></table></div>
+      </div>
+    </section>
+  </main>
 </div>
 
-<!-- ADMIN LOGIN MODAL -->
+<nav class="mob-bar" id="mobBar" style="display:none;">
+  <button class="mob-btn active" data-tab="overview">Home</button>
+  <button class="mob-btn" data-tab="users">Users</button>
+  <button class="mob-btn" data-tab="tiles">Tiles</button>
+  <button class="mob-btn" data-tab="demos">Demos</button>
+  <button class="mob-btn" data-tab="defaults">Defaults</button>
+  <button class="mob-btn" data-tab="cache">Cache</button>
+  <button class="mob-btn" data-tab="export">Export</button>
+</nav>
+
+<!-- LOGIN MODAL (Zero URL box clutter!) -->
 <div class="modal-backdrop open" id="loginModal">
-  <div class="modal" style="max-width:420px;">
-    <div class="modal-head"><h3>BHOOMI Admin Sign In</h3></div>
-    <form class="modal-body" onsubmit="event.preventDefault();doAdminLogin();">
-      <div class="field"><label>Worker API URL</label><input class="input" id="admApiUrl" placeholder="https://bhoomi-api.yourname.workers.dev"></div>
-      <div class="field"><label>Username</label><input class="input" id="admUser" autocomplete="username" required></div>
-      <div class="field"><label>Password</label><input class="input" type="password" id="admPass" autocomplete="current-password" required></div>
-      <div id="admErr" style="color:var(--danger);font-size:12px;margin-top:4px;"></div>
-      <button type="submit" class="btn btn-gold" style="width:100%;margin-top:12px;padding:10px;">Sign In Securely</button>
+  <div class="modal" style="max-width:410px;">
+    <form class="modal-body" style="padding:30px 26px;text-align:center;" onsubmit="event.preventDefault();doAdminLogin();">
+      <svg viewBox="0 0 100 100" width="58" height="58" style="border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.24);margin-bottom:12px"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><path d="M16,38 L35,51" stroke="#F3D98B" stroke-width="1.8"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><path d="M84,38 L66,51" stroke="#E5D9B5" stroke-width="1.8"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
+      <h2 style="margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:.04em;">BHOOMI Admin</h2>
+      <p style="margin:0 0 18px;font-size:12.5px;color:var(--muted);">Secure showroom control studio</p>
+      <div class="field" style="text-align:left;"><label>Username</label><input class="input" id="admUser" autocomplete="username" placeholder="Admin username" required></div>
+      <div class="field" style="text-align:left;"><label>Password</label><input class="input" type="password" id="admPass" autocomplete="current-password" placeholder="Admin password" required></div>
+      <div id="admErr" style="color:var(--danger);font-size:12px;min-height:18px;margin-top:4px;"></div>
+      <button type="submit" class="btn btn-gold" id="admLoginBtn" style="width:100%;padding:11px;margin-top:8px;font-size:13.5px;">Sign In Securely</button>
     </form>
   </div>
 </div>
 
-<!-- USER EDIT MODAL -->
+<!-- USER MODAL -->
 <div class="modal-backdrop" id="userModal" onclick="if(event.target===this)closeModal('userModal')">
   <div class="modal">
     <div class="modal-head"><h3 id="userModalTitle">Create User</h3><button class="btn btn-sm" onclick="closeModal('userModal')">Close</button></div>
     <div class="modal-body">
       <input type="hidden" id="uId">
       <div class="form-grid">
-        <div class="field"><label>Name / Showroom</label><input class="input" id="uName" placeholder="e.g. Sharma Marble"></div>
+        <div class="field"><label>Showroom / Name</label><input class="input" id="uName" placeholder="e.g. Sharma Marble"></div>
         <div class="field"><label>Phone Number</label><input class="input" id="uPhone" placeholder="e.g. 9876543210"></div>
-        <div class="field"><label>Photo Limit (blank = global, 0 = ∞)</label><input type="number" class="input" id="uPhotoLim" min="0" placeholder="Global default"></div>
-        <div class="field"><label>AI Refine Limit (blank = global, 0 = ∞)</label><input type="number" class="input" id="uRefineLim" min="0" placeholder="Global default"></div>
+        <div class="field"><label>Photo Limit (blank = global, 0 = ∞)</label><input type="number" class="input" id="uPhotoLim" min="0" placeholder="Inherit global"></div>
+        <div class="field"><label>AI Refine Limit (blank = global, 0 = ∞)</label><input type="number" class="input" id="uRefineLim" min="0" placeholder="Inherit global"></div>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin:-4px 0 10px;">
-        <button type="button" class="btn btn-sm" onclick="document.getElementById('uPhotoLim').value=25">25</button>
-        <button type="button" class="btn btn-sm" onclick="document.getElementById('uPhotoLim').value=50">50</button>
-        <button type="button" class="btn btn-sm" onclick="document.getElementById('uPhotoLim').value=100">100</button>
-        <button type="button" class="btn btn-sm" onclick="document.getElementById('uPhotoLim').value=1000">1000</button>
-        <button type="button" class="btn btn-sm" onclick="document.getElementById('uPhotoLim').value=0">Unlimited</button>
+      <div class="presets" style="margin:-2px 0 12px;">
+        <button type="button" class="btn btn-xs" onclick="uPhotoLim.value=25">25 photos</button>
+        <button type="button" class="btn btn-xs" onclick="uPhotoLim.value=50">50</button>
+        <button type="button" class="btn btn-xs" onclick="uPhotoLim.value=100">100</button>
+        <button type="button" class="btn btn-xs" onclick="uPhotoLim.value=1000">1000</button>
+        <button type="button" class="btn btn-xs" onclick="uPhotoLim.value=0">Unlimited</button>
       </div>
-      <div class="field"><label>Individual WaveSpeed API Key (Vault — Encrypted, blank keeps existing)</label>
-        <div style="display:flex;gap:6px;"><input type="password" class="input" id="uWsKey" placeholder="Optional override key"><button type="button" class="btn btn-danger btn-sm" onclick="uClearKey=true;toast('Will clear key on save')">Clear</button></div>
+      <div class="field"><label>Individual WaveSpeed API Key (Encrypted Vault)</label>
+        <div style="display:flex;gap:6px;"><input type="password" class="input" id="uWsKey" placeholder="Optional personal key (blank keeps current)"><button type="button" class="btn btn-danger btn-sm" onclick="uClearKey=true;toast('Key will be cleared on save')">Clear</button></div>
         <div id="uKeyHint" style="font-size:11px;color:var(--muted);"></div>
       </div>
-      <details style="margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:14px;">
-        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--gold-text);">Per-User Default Overrides (Optional)</summary>
+      <details style="margin:10px 0;padding:11px;border:1px solid var(--border);border-radius:14px;background:var(--sub);">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--gold-text);">Expand Per-User Studio Defaults</summary>
         <div class="form-grid" style="margin-top:10px;">
           <div class="field"><label>Brightness (-30..30)</label><input type="number" class="input" id="uDefBright" placeholder="Global (-10)"></div>
           <div class="field"><label>Stain Cleanup (0..100)</label><input type="number" class="input" id="uDefClean" placeholder="Global (80)"></div>
-          <div class="field"><label>Edge Crispness (0..6)</label><input type="number" class="input" id="uDefFeather" step="0.25" placeholder="Global (4)"></div>
-          <div class="field"><label>Grout mm (1..16)</label><input type="number" class="input" id="uDefGrout" step="0.5" placeholder="Global (6)"></div>
+          <div class="field"><label>Edge Crispness (px)</label><input type="number" class="input" id="uDefFeather" step="0.25" placeholder="Global (4)"></div>
+          <div class="field"><label>Grout (mm)</label><input type="number" class="input" id="uDefGrout" step="0.5" placeholder="Global (6)"></div>
         </div>
       </details>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;"><input type="checkbox" id="uAllTiles" checked> Allow all global tiles + assigned tiles below</label></div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;"><input type="checkbox" id="uAllTiles" checked> Allow all global tiles + assigned below</label></div>
       <div class="field"><label>Assign Specific Tiles</label><div class="check-list" id="uTilesList"></div></div>
       <div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;"><input type="checkbox" id="uActive" checked> Account Active</label></div>
     </div>
@@ -240,12 +433,17 @@ const DEFAULT_WORKER_URL = "";
   </div>
 </div>
 
-<!-- TILE EDIT MODAL -->
+<!-- TILE MODAL -->
 <div class="modal-backdrop" id="tileModal" onclick="if(event.target===this)closeModal('tileModal')">
   <div class="modal">
     <div class="modal-head"><h3 id="tileModalTitle">Add Custom Tile</h3><button class="btn btn-sm" onclick="closeModal('tileModal')">Close</button></div>
     <div class="modal-body">
       <input type="hidden" id="tId">
+      <label class="dropzone" style="margin-bottom:12px;">
+        <img id="tPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23232A34'/%3E%3C/svg%3E" alt="">
+        <div class="dropzone-txt"><strong>Upload Tile Slab Face</strong>Stored once as crisp WebP in Supabase</div>
+        <input type="file" id="tFile" accept="image/*" hidden onchange="previewUpload(this,'tPreview')">
+      </label>
       <div class="form-grid">
         <div class="field"><label>Tile Name</label><input class="input" id="tName" placeholder="e.g. Statuario Poem F1"></div>
         <div class="field"><label>Category</label><select id="tCat"><option>Marble</option><option>Wood</option><option>Terrazzo</option><option>Stone</option><option>Vitrified</option></select></div>
@@ -254,29 +452,32 @@ const DEFAULT_WORKER_URL = "";
         <div class="field"><label>Width (mm)</label><input type="number" class="input" id="tW" value="1200"></div>
         <div class="field"><label>Height (mm)</label><input type="number" class="input" id="tH" value="1800"></div>
         <div class="field"><label>Gloss (0..100%)</label><input type="number" class="input" id="tGloss" value="54" min="0" max="100"></div>
-        <div class="field"><label>Tile Face Image</label><input type="file" class="input" id="tFile" accept="image/*"></div>
+        <div class="field" style="justify-content:center;"><label style="display:flex;align-items:center;gap:8px;text-transform:none;margin-top:16px;"><input type="checkbox" id="tGlobal" checked> Visible to all users (Global)</label></div>
       </div>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;"><input type="checkbox" id="tGlobal" checked> Visible to all users (Global)</label></div>
       <div class="field"><label>Assign to Specific Users</label><div class="check-list" id="tUsersList"></div></div>
     </div>
     <div class="modal-foot"><button class="btn" onclick="closeModal('tileModal')">Cancel</button><button class="btn btn-gold" onclick="saveTile()">Save Tile</button></div>
   </div>
 </div>
 
-<!-- DEMO EDIT MODAL -->
+<!-- DEMO MODAL -->
 <div class="modal-backdrop" id="demoModal" onclick="if(event.target===this)closeModal('demoModal')">
   <div class="modal">
     <div class="modal-head"><h3 id="demoModalTitle">Upload Demo Room</h3><button class="btn btn-sm" onclick="closeModal('demoModal')">Close</button></div>
     <div class="modal-body">
       <input type="hidden" id="dId">
-      <div class="field"><label>Demo Room Title</label><input class="input" id="dName" placeholder="e.g. Modern Marble Living Room"></div>
+      <label class="dropzone" style="margin-bottom:12px;">
+        <img id="dPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23232A34'/%3E%3C/svg%3E" alt="">
+        <div class="dropzone-txt"><strong>Upload Room Photo</strong>Stored once as crisp WebP in Supabase</div>
+        <input type="file" id="dFile" accept="image/*" hidden onchange="previewUpload(this,'dPreview')">
+      </label>
+      <div class="field"><label>Demo Room Title</label><input class="input" id="dName" placeholder="e.g. Modern Living Room"></div>
       <div class="form-grid">
         <div class="field"><label>Subtitle</label><input class="input" id="dType" value="Floor Demo"></div>
-        <div class="field"><label>Room Photo</label><input type="file" class="input" id="dFile" accept="image/*"></div>
+        <div class="field"><label>Active</label><select id="dActive"><option value="1">Active (Visible)</option><option value="0">Hidden</option></select></div>
         <div class="field"><label>Floor Patch W (ft)</label><input type="number" class="input" id="dSW" value="8"></div>
         <div class="field"><label>Floor Patch D (ft)</label><input type="number" class="input" id="dSH" value="8"></div>
       </div>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;"><input type="checkbox" id="dActive" checked> Active</label></div>
     </div>
     <div class="modal-foot"><button class="btn" onclick="closeModal('demoModal')">Cancel</button><button class="btn btn-gold" onclick="saveDemo()">Save Demo</button></div>
   </div>
@@ -286,328 +487,255 @@ const DEFAULT_WORKER_URL = "";
 
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let API = (localStorage.getItem('bhoomi_api_url') || DEFAULT_WORKER_URL || '').replace(/\/+$/, '');
+const API = (WORKER_URL || '').replace(/\/+$/, '');
 let TOKEN = sessionStorage.getItem('bhoomi_admin_token') || '';
-let DATA = { users: [], tiles: [], demos: [], cache: [], logs: [], settings: {} };
-let uClearKey = false;
+let DATA = { overview:{}, users:[], tiles:[], demos:[], cache:[], logs:[], settings:{} };
+let uFilter = 'all', tFilter = '', uClearKey = false;
+const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23232A34'/%3E%3C/svg%3E";
+const PAGE_META = {
+  overview: ['Overview','Live Supabase vault, users, WebP media & reuse cache'],
+  users: ['Users & API Keys','Manage showroom logins, quotas, per-user defaults & vault keys'],
+  tiles: ['Tiles Vault','Upload real WebP slabs and assign them globally or per showroom'],
+  demos: ['Demo Rooms','Manage ready-to-test showroom room photos'],
+  defaults: ['Global Defaults','Configure baseline quotas and rendering settings'],
+  cache: ['Global Cache','Deduplicated WebP room scans saved in private storage'],
+  export: ['Export & Logs','Download CSV / XLSX / HTML reports and audit security logs'],
+};
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800);}
-function toggleTheme(){const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('bhoomi_theme',n);}
-if(localStorage.getItem('bhoomi_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('themeTxt').textContent=d?'Switch to Light Pearl':'Switch to Dark Studio';}
+function toggleTheme(){const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('bhoomi_theme',n);syncTheme();}
 function openModal(id){document.getElementById(id).classList.add('open');document.body.classList.add('modal-open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open');}
 
-async function api(path, opts={}){
-  const r = await fetch(`${API}${path}`, {
-    ...opts,
-    headers: {'Content-Type':'application/json', ...(TOKEN ? {Authorization:`Bearer ${TOKEN}`} : {}), ...(opts.headers||{})},
+function switchTab(name){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===`tab-${name}`));
+  const [ti,su] = PAGE_META[name] || ['Overview',''];
+  document.getElementById('pageTitle').textContent=ti; document.getElementById('pageSub').textContent=su;
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.getElementById('userFilters').addEventListener('click',e=>{const b=e.target.closest('.fpill');if(!b)return;document.querySelectorAll('#userFilters .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');uFilter=b.dataset.uf;renderUsers();});
+document.getElementById('tileFilters').addEventListener('click',e=>{const b=e.target.closest('.fpill');if(!b)return;document.querySelectorAll('#tileFilters .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');tFilter=b.dataset.tf;renderTiles();});
+
+function previewUpload(inp, imgId){
+  const f = inp.files[0]; if(!f) return;
+  const u = URL.createObjectURL(f); document.getElementById(imgId).src = u;
+}
+// Convert ALL uploads to ONE optimized WebP file before storing in Supabase
+function fileToWebpDataUrl(file, maxDim = 1600, q = 0.86){
+  return new Promise((res,rej)=>{
+    createImageBitmap(file).then(bmp=>{
+      const sc = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+      const cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(bmp.width * sc)); cv.height = Math.max(16, Math.round(bmp.height * sc));
+      cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); if(bmp.close) bmp.close();
+      const out = cv.toDataURL('image/webp', q);
+      res(out.startsWith('data:image/webp') ? out : cv.toDataURL('image/jpeg', 0.90));
+    }).catch(rej);
   });
+}
+
+async function api(path, opts={}){
+  const r = await fetch(`${API}${path}`, {...opts, headers:{'Content-Type':'application/json',...(TOKEN?{Authorization:`Bearer ${TOKEN}`}:{}),...(opts.headers||{})}});
   const d = await r.json().catch(()=>({}));
-  if(r.status===401 && !path.endsWith('/login')){ logoutAdmin(); throw new Error('Session expired'); }
+  if(r.status===401 && !path.endsWith('/login')){logoutAdmin();throw new Error('Session expired');}
   if(!r.ok) throw new Error(d.error || `Request failed (${r.status})`);
   return d;
 }
-
-function fileToDataUrl(file){
-  return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file);});
-}
-
-document.getElementById('admApiUrl').value = API;
-document.getElementById('navTabs').addEventListener('click', e=>{
-  const b = e.target.closest('.tab'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  document.getElementById(`tab-${b.dataset.tab}`).classList.add('active');
-});
-
 async function doAdminLogin(){
-  const err = document.getElementById('admErr'); err.textContent='';
-  API = document.getElementById('admApiUrl').value.trim().replace(/\/+$/,'');
-  localStorage.setItem('bhoomi_api_url', API);
-  try {
-    const res = await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:document.getElementById('admUser').value.trim(),password:document.getElementById('admPass').value})});
-    TOKEN = res.token; sessionStorage.setItem('bhoomi_admin_token', TOKEN);
+  const err=document.getElementById('admErr'), btn=document.getElementById('admLoginBtn');
+  err.textContent=''; btn.disabled=true; btn.textContent='Signing in...';
+  try{
+    const res = await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:admUser.value.trim(),password:admPass.value})});
+    TOKEN=res.token; sessionStorage.setItem('bhoomi_admin_token',TOKEN);
+    document.getElementById('admWelcome').textContent = res.username || 'Admin';
     closeModal('loginModal');
-    document.getElementById('appShell').style.display='flex';
+    appLayout.style.display='grid'; mobBar.style.display='';
     await refreshAll();
-  } catch(e){ err.textContent = e.message; }
+  }catch(e){err.textContent=e.message;}
+  finally{btn.disabled=false;btn.textContent='Sign In Securely';}
 }
-function logoutAdmin(){
-  TOKEN=''; sessionStorage.removeItem('bhoomi_admin_token');
-  document.getElementById('appShell').style.display='none';
-  openModal('loginModal');
-}
+function logoutAdmin(){TOKEN='';sessionStorage.removeItem('bhoomi_admin_token');appLayout.style.display='none';mobBar.style.display='none';openModal('loginModal');}
 
 async function refreshAll(){
-  try {
-    const [ov, u, t, d, s, c, l] = await Promise.all([
-      api('/api/admin/overview'), api('/api/admin/users'), api('/api/admin/tiles'),
-      api('/api/admin/demos'), api('/api/admin/settings'), api('/api/admin/cache'), api('/api/admin/logs'),
+  try{
+    const [ov,u,t,d,s,c,l] = await Promise.all([
+      api('/api/admin/overview'),api('/api/admin/users'),api('/api/admin/tiles'),
+      api('/api/admin/demos'),api('/api/admin/settings'),api('/api/admin/cache'),api('/api/admin/logs'),
     ]);
-    DATA = { overview: ov, users: u.users, tiles: t.tiles, demos: d.demos, settings: s.settings, cache: c.items, logs: l.logs };
-    renderOverview(); renderUsers(); renderTiles(); renderDemos(); renderDefaults(); renderCache(); renderLogs();
-  } catch(e){ toast(e.message); }
+    DATA={overview:ov,users:u.users||[],tiles:t.tiles||[],demos:d.demos||[],settings:s.settings||{},cache:c.items||[],logs:l.logs||[]};
+    renderOverview();renderUsers();renderTiles();renderDemos();renderDefaults();renderCache();renderLogs();
+  }catch(e){toast(e.message);}
 }
 
 function renderOverview(){
-  const o = DATA.overview || {};
-  const mb = ((o.cache_bytes||0)/(1024*1024)).toFixed(2);
+  const o=DATA.overview, mb=((o.cache_bytes||0)/(1024*1024)).toFixed(2);
   document.getElementById('statsGrid').innerHTML = [
-    ['Users', o.users||0, `${o.photos_used||0} photos scanned`],
-    ['AI Refines', o.refines_used||0, o.has_global_ws_key ? 'Global key active' : 'No global key'],
-    ['Tiles Vault', o.tiles||0, 'Stored in R2'],
-    ['Demo Rooms', o.demos||0, 'Live in visualizer'],
-    ['Global Cache', o.cache_items||0, `${mb} MB · ${o.cache_hits||0} ₹0 hits`],
-    ['Audit Logs', o.logs||0, 'Security & usage'],
-  ].map(([k,v,s])=>`<div class="stat-card"><div class="stat-k">${esc(k)}</div><div class="stat-v">${esc(v)}</div><div class="stat-s">${esc(s)}</div></div>`).join('');
+    ['Users',o.users||0,`${o.photos_used||0} floor scans`,'gold'],
+    ['AI Refines',o.refines_used||0,o.has_global_ws_key?'Global key active':'Add WAVESPEED key','copper'],
+    ['Tiles Vault',o.tiles||0,'Stored as WebP','gold'],
+    ['Demo Rooms',o.demos||0,'Live in visualizer','ok'],
+    ['Cache Saved',`${o.cache_hits||0} hits`,`${o.cache_items||0} files · ${mb} MB`,'ok'],
+    ['Audit Logs',o.logs||0,'Security events','copper'],
+  ].map(([k,v,s,cls])=>`<div class="stat-card"><div class="stat-top"><span class="stat-k">${esc(k)}</span><span class="stat-ico ${cls}">●</span></div><div class="stat-v">${esc(v)}</div><div class="stat-s">${esc(s)}</div></div>`).join('');
+
+  document.getElementById('ovUsers').innerHTML = DATA.users.slice(0,5).map(u=>{
+    const lim = u.photo_limit===0?0:(u.photo_limit ?? DATA.settings.photo_limit ?? 50);
+    const pct = lim>0 ? Math.min(100,Math.round((u.photos_used/lim)*100)) : 0;
+    return `<div style="padding:9px 0;border-bottom:1px solid var(--border);"><div style="display:flex;justify-content:space-between;font-size:12.5px;"><strong>${esc(u.name)}</strong><span style="color:var(--muted)">${u.photos_used} / ${lim===0?'∞':lim}</span></div><div class="pbar"><div class="pfill ${pct>=90?'warn':''}" style="width:${lim===0?12:pct}%"></div></div></div>`;
+  }).join('') || '<div style="color:var(--muted);font-size:12.5px;">Create your first showroom user.</div>';
+
+  document.getElementById('ovLogs').innerHTML = DATA.logs.slice(0,6).map(l=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;"><span><strong>${esc(l.user_name||'system')}</strong> · ${esc(l.action)}</span><span style="color:var(--muted);white-space:nowrap;">${new Date(l.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div>`).join('') || '<div style="color:var(--muted);font-size:12.5px;">No activity yet.</div>';
 }
 
 function renderUsers(){
-  const q = document.getElementById('userSearch').value.trim().toLowerCase();
-  const list = DATA.users.filter(u => !q || u.name.toLowerCase().includes(q) || (u.phone||'').includes(q));
-  document.getElementById('usersBody').innerHTML = list.map(u => {
-    const pLim = u.photo_limit===0?'∞':(u.photo_limit ?? `${DATA.settings.photo_limit||50} (def)`);
-    const rLim = u.refine_limit===0?'∞':(u.refine_limit ?? `${DATA.settings.refine_limit||25} (def)`);
+  const q=userSearch.value.trim().toLowerCase();
+  const list=DATA.users.filter(u=>{
+    if(q && !u.name.toLowerCase().includes(q) && !(u.phone||'').includes(q)) return false;
+    if(uFilter==='active' && !u.active) return false;
+    if(uFilter==='paused' && u.active) return false;
+    if(uFilter==='customkey' && !u.has_custom_key) return false;
+    return true;
+  });
+  usersBody.innerHTML = list.map(u=>{
+    const pLim=u.photo_limit===0?0:(u.photo_limit ?? DATA.settings.photo_limit ?? 50);
+    const rLim=u.refine_limit===0?0:(u.refine_limit ?? DATA.settings.refine_limit ?? 25);
+    const pct=pLim>0?Math.min(100,Math.round(u.photos_used/pLim*100)):0;
     return `<tr>
-      <td><strong>${esc(u.name)}</strong></td>
+      <td><strong>${esc(u.name)}</strong>${u.notes?`<div style="font-size:11px;color:var(--muted)">${esc(u.notes)}</div>`:''}</td>
       <td>${esc(u.phone||'—')}</td>
-      <td>${u.photos_used} / ${esc(pLim)}</td>
-      <td>${u.refines_used} / ${esc(rLim)}</td>
-      <td>${u.has_custom_key ? `<span class="pill gold">Vault ••${esc(u.key_last4)}</span>` : '<span style="color:var(--muted)">Global</span>'}</td>
-      <td>${u.all_tiles ? 'All + '+u.tile_ids.length : u.tile_ids.length+' assigned'}</td>
+      <td><div>${u.photos_used} / ${pLim===0?'∞':pLim}</div><div class="pbar"><div class="pfill ${pct>=90?'warn':''}" style="width:${pLim===0?10:pct}%"></div></div></td>
+      <td>${u.refines_used} / ${rLim===0?'∞':rLim}</td>
+      <td>${u.has_custom_key?`<span class="pill gold">Vault ••${esc(u.key_last4)}</span>`:'<span style="color:var(--muted);font-size:11.5px;">Global</span>'}</td>
+      <td>${u.all_tiles?`<span class="pill copper">All + ${u.tile_ids.length}</span>`:`${u.tile_ids.length} only`}</td>
       <td><span class="pill ${u.active?'ok':'off'}">${u.active?'Active':'Paused'}</span></td>
-      <td style="white-space:nowrap;">
-        <button class="btn btn-sm" onclick="openUserModal('${esc(u.id)}')">Edit</button>
-        <button class="btn btn-sm" onclick="resetUserQuota('${esc(u.id)}')">Reset</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteUser('${esc(u.id)}')">Del</button>
-      </td>
+      <td style="white-space:nowrap;"><button class="btn btn-xs" onclick="openUserModal('${esc(u.id)}')">Edit</button> <button class="btn btn-xs" onclick="resetQuota('${esc(u.id)}')">Reset</button> <button class="btn btn-danger btn-xs" onclick="delUser('${esc(u.id)}')">Del</button></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="8" style="color:var(--muted);text-align:center;">No users yet — click + Create User</td></tr>';
+  }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No users match filter.</td></tr>';
 }
-
 function openUserModal(id=''){
-  uClearKey = false;
-  const u = DATA.users.find(x=>x.id===id);
-  document.getElementById('userModalTitle').textContent = u ? `Edit: ${u.name}` : 'Create User';
-  document.getElementById('uId').value = u?.id || '';
-  document.getElementById('uName').value = u?.name || '';
-  document.getElementById('uPhone').value = u?.phone || '';
-  document.getElementById('uPhotoLim').value = u?.photo_limit ?? '';
-  document.getElementById('uRefineLim').value = u?.refine_limit ?? '';
-  document.getElementById('uWsKey').value = '';
-  document.getElementById('uKeyHint').textContent = u?.has_custom_key ? `Encrypted key saved (ending in ••${u.key_last4}). Leave blank to keep.` : 'Uses global WaveSpeed secret if blank.';
-  document.getElementById('uDefBright').value = u?.defaults?.brightness ?? '';
-  document.getElementById('uDefClean').value = u?.defaults?.clean ?? '';
-  document.getElementById('uDefFeather').value = u?.defaults?.feather ?? '';
-  document.getElementById('uDefGrout').value = u?.defaults?.grout_mm ?? '';
-  document.getElementById('uAllTiles').checked = u ? u.all_tiles : true;
-  document.getElementById('uActive').checked = u ? u.active : true;
-  const assigned = new Set(u?.tile_ids || []);
-  document.getElementById('uTilesList').innerHTML = DATA.tiles.map(t=>`<label class="check-row"><input type="checkbox" value="${esc(t.id)}" ${assigned.has(t.id)?'checked':''}> ${esc(t.name)} (${t.w_mm}×${t.h_mm} mm)</label>`).join('') || '<span style="color:var(--muted);font-size:12px;">No custom tiles uploaded yet</span>';
+  uClearKey=false; const u=DATA.users.find(x=>x.id===id);
+  userModalTitle.textContent=u?`Edit: ${u.name}`:'Create User';
+  uId.value=u?.id||''; uName.value=u?.name||''; uPhone.value=u?.phone||'';
+  uPhotoLim.value=u?.photo_limit??''; uRefineLim.value=u?.refine_limit??'';
+  uWsKey.value=''; uKeyHint.textContent=u?.has_custom_key?`Encrypted key stored (••${u.key_last4}). Leave blank to keep.`:'Uses global secret if blank.';
+  uDefBright.value=u?.defaults?.brightness??''; uDefClean.value=u?.defaults?.clean??''; uDefFeather.value=u?.defaults?.feather??''; uDefGrout.value=u?.defaults?.grout_mm??'';
+  uAllTiles.checked=u?u.all_tiles:true; uActive.checked=u?u.active:true;
+  const set=new Set(u?.tile_ids||[]);
+  uTilesList.innerHTML=DATA.tiles.map(t=>`<label class="check-row"><input type="checkbox" value="${esc(t.id)}" ${set.has(t.id)?'checked':''}> ${esc(t.name)} <span style="color:var(--muted)">(${t.w_mm}×${t.h_mm})</span></label>`).join('') || '<span style="color:var(--muted);font-size:12px;">Upload custom tiles first</span>';
   openModal('userModal');
 }
-
 async function saveUser(){
-  const id = document.getElementById('uId').value;
-  const defaults = {};
-  const b = document.getElementById('uDefBright').value; if(b!=='') defaults.brightness=Number(b);
-  const c = document.getElementById('uDefClean').value; if(c!=='') defaults.clean=Number(c);
-  const f = document.getElementById('uDefFeather').value; if(f!=='') defaults.feather=Number(f);
-  const g = document.getElementById('uDefGrout').value; if(g!=='') defaults.grout_mm=Number(g);
-  const tile_ids = [...document.querySelectorAll('#uTilesList input:checked')].map(i=>i.value);
-  const body = {
-    name: document.getElementById('uName').value.trim(),
-    phone: document.getElementById('uPhone').value.trim(),
-    photo_limit: document.getElementById('uPhotoLim').value,
-    refine_limit: document.getElementById('uRefineLim').value,
-    wavespeed_api_key: document.getElementById('uWsKey').value.trim(),
-    clear_api_key: uClearKey,
-    defaults, all_tiles: document.getElementById('uAllTiles').checked,
-    active: document.getElementById('uActive').checked, tile_ids,
-  };
-  try {
-    await api(id ? `/api/admin/users/${id}` : '/api/admin/users', {method: id?'PUT':'POST', body: JSON.stringify(body)});
-    closeModal('userModal'); toast('User saved!'); await refreshAll();
-  } catch(e){ toast(e.message); }
+  const id=uId.value, defaults={};
+  if(uDefBright.value!=='') defaults.brightness=Number(uDefBright.value);
+  if(uDefClean.value!=='') defaults.clean=Number(uDefClean.value);
+  if(uDefFeather.value!=='') defaults.feather=Number(uDefFeather.value);
+  if(uDefGrout.value!=='') defaults.grout_mm=Number(uDefGrout.value);
+  const body={name:uName.value.trim(),phone:uPhone.value.trim(),photo_limit:uPhotoLim.value,refine_limit:uRefineLim.value,wavespeed_api_key:uWsKey.value.trim(),clear_api_key:uClearKey,defaults,all_tiles:uAllTiles.checked,active:uActive.checked,tile_ids:[...document.querySelectorAll('#uTilesList input:checked')].map(i=>i.value)};
+  try{await api(id?`/api/admin/users/${id}`:'/api/admin/users',{method:id?'PUT':'POST',body:JSON.stringify(body)});closeModal('userModal');toast('User saved!');await refreshAll();}catch(e){toast(e.message);}
 }
-async function resetUserQuota(id){ if(!confirm('Reset photo & refine usage counters to 0?')) return; await api(`/api/admin/users/${id}/reset`,{method:'POST'}); toast('Quota reset'); await refreshAll(); }
-async function deleteUser(id){ if(!confirm('Delete this user permanently?')) return; await api(`/api/admin/users/${id}`,{method:'DELETE'}); toast('User deleted'); await refreshAll(); }
+async function resetQuota(id){if(!confirm('Reset photo & refine counters to 0?'))return;await api(`/api/admin/users/${id}/reset`,{method:'POST'});toast('Counters reset');await refreshAll();}
+async function delUser(id){if(!confirm('Delete this user permanently?'))return;await api(`/api/admin/users/${id}`,{method:'DELETE'});toast('User deleted');await refreshAll();}
 
 function renderTiles(){
-  document.getElementById('tilesGrid').innerHTML = DATA.tiles.map(t=>`<div class="m-card">
-    <img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}">
+  const q=tileSearch.value.trim().toLowerCase();
+  const list=DATA.tiles.filter(t=>(!tFilter||t.cat===tFilter)&&(!q||t.name.toLowerCase().includes(q)));
+  tilesGrid.innerHTML = list.map(t=>`<div class="m-card">
+    <div class="m-img-wrap"><img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}"><span class="m-badge">${t.is_global?'Global':`Assigned (${t.user_ids.length})`}</span></div>
     <div class="m-body">
-      <div class="m-title">${esc(t.name)}</div>
+      <div class="m-title"><span>${esc(t.name)}</span><span class="grout-dot" style="background:${esc(t.grout_color)}" title="Grout"></span></div>
       <div class="m-sub">${esc(t.cat)} · ${esc(t.finish)} · ${t.w_mm}×${t.h_mm} mm</div>
-      <div class="m-sub">Gloss ${Math.round(t.gloss*100)}% · ${t.is_global?'Global':'Assigned ('+t.user_ids.length+')'}</div>
-      <div class="m-actions">
-        <button class="btn btn-sm" onclick="openTileModal('${esc(t.id)}')">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteTile('${esc(t.id)}')">Delete</button>
-      </div>
-    </div></div>`).join('') || '<div style="color:var(--muted);">No custom tiles uploaded yet.</div>';
+      <div class="m-sub">Gloss ${Math.round(t.gloss*100)}%</div>
+      <div class="m-actions"><button class="btn btn-sm" style="flex:1;" onclick="openTileModal('${esc(t.id)}')">Edit</button><button class="btn btn-danger btn-sm" onclick="delTile('${esc(t.id)}')">Delete</button></div>
+    </div></div>`).join('') || '<div style="color:var(--muted);padding:20px;">No tiles uploaded yet.</div>';
 }
 function openTileModal(id=''){
-  const t = DATA.tiles.find(x=>x.id===id);
-  document.getElementById('tileModalTitle').textContent = t ? `Edit: ${t.name}` : 'Add Custom Tile';
-  document.getElementById('tId').value = t?.id || '';
-  document.getElementById('tName').value = t?.name || '';
-  document.getElementById('tCat').value = t?.cat || 'Marble';
-  document.getElementById('tFinish').value = t?.finish || 'Polished';
-  document.getElementById('tGrout').value = t?.grout_color || '#c9c6be';
-  document.getElementById('tW').value = t?.w_mm || 1200;
-  document.getElementById('tH').value = t?.h_mm || 1800;
-  document.getElementById('tGloss').value = Math.round((t?.gloss ?? 0.54)*100);
-  document.getElementById('tGlobal').checked = t ? t.is_global : true;
-  document.getElementById('tFile').value = '';
-  const us = new Set(t?.user_ids || []);
-  document.getElementById('tUsersList').innerHTML = DATA.users.map(u=>`<label class="check-row"><input type="checkbox" value="${esc(u.id)}" ${us.has(u.id)?'checked':''}> ${esc(u.name)} (${esc(u.phone||'no phone')})</label>`).join('') || '<span style="color:var(--muted);font-size:12px;">No users created yet</span>';
+  const t=DATA.tiles.find(x=>x.id===id); tileModalTitle.textContent=t?`Edit: ${t.name}`:'Add Custom Tile';
+  tId.value=t?.id||''; tName.value=t?.name||''; tCat.value=t?.cat||'Marble'; tFinish.value=t?.finish||'Polished'; tGrout.value=t?.grout_color||'#c9c6be';
+  tW.value=t?.w_mm||1200; tH.value=t?.h_mm||1800; tGloss.value=Math.round((t?.gloss??0.54)*100); tGlobal.checked=t?t.is_global:true; tFile.value='';
+  tPreview.src=t?`${API}/media/${t.media_key}`:BLANK_IMG;
+  const us=new Set(t?.user_ids||[]);
+  tUsersList.innerHTML=DATA.users.map(u=>`<label class="check-row"><input type="checkbox" value="${esc(u.id)}" ${us.has(u.id)?'checked':''}> ${esc(u.name)}</label>`).join('')||'<span style="color:var(--muted);font-size:12px;">No users yet</span>';
   openModal('tileModal');
 }
 async function saveTile(){
-  const id = document.getElementById('tId').value;
-  const file = document.getElementById('tFile').files[0];
-  const body = {
-    name: document.getElementById('tName').value.trim(),
-    cat: document.getElementById('tCat').value,
-    finish: document.getElementById('tFinish').value.trim(),
-    grout_color: document.getElementById('tGrout').value,
-    w_mm: Number(document.getElementById('tW').value)||600,
-    h_mm: Number(document.getElementById('tH').value)||1200,
-    gloss: Number(document.getElementById('tGloss').value)/100,
-    is_global: document.getElementById('tGlobal').checked,
-    user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i=>i.value),
-  };
-  if(file) body.image = await fileToDataUrl(file);
-  try {
-    await api(id ? `/api/admin/tiles/${id}` : '/api/admin/tiles', {method:id?'PUT':'POST',body:JSON.stringify(body)});
-    closeModal('tileModal'); toast('Tile saved!'); await refreshAll();
-  } catch(e){ toast(e.message); }
+  const id=tId.value, f=tFile.files[0];
+  const body={name:tName.value.trim(),cat:tCat.value,finish:tFinish.value.trim(),grout_color:tGrout.value,w_mm:Number(tW.value)||600,h_mm:Number(tH.value)||1200,gloss:Number(tGloss.value)/100,is_global:tGlobal.checked,user_ids:[...document.querySelectorAll('#tUsersList input:checked')].map(i=>i.value)};
+  if(f) body.image=await fileToWebpDataUrl(f, 1536, 0.88);
+  try{await api(id?`/api/admin/tiles/${id}`:'/api/admin/tiles',{method:id?'PUT':'POST',body:JSON.stringify(body)});closeModal('tileModal');toast('Tile saved as WebP!');await refreshAll();}catch(e){toast(e.message);}
 }
-async function deleteTile(id){ if(!confirm('Delete this tile from R2 & vault?')) return; await api(`/api/admin/tiles/${id}`,{method:'DELETE'}); toast('Tile deleted'); await refreshAll(); }
+async function delTile(id){if(!confirm('Delete tile from Supabase storage?'))return;await api(`/api/admin/tiles/${id}`,{method:'DELETE'});toast('Tile deleted');await refreshAll();}
 
 function renderDemos(){
-  document.getElementById('demosGrid').innerHTML = DATA.demos.map(d=>`<div class="m-card">
-    <img src="${esc(API)}/media/${esc(d.media_key)}" alt="${esc(d.name)}">
-    <div class="m-body">
-      <div class="m-title">${esc(d.name)}</div>
-      <div class="m-sub">${esc(d.type_label)} · ${d.span_w_ft}×${d.span_h_ft} ft · ${d.active?'Active':'Hidden'}</div>
-      <div class="m-actions">
-        <button class="btn btn-sm" onclick="openDemoModal('${esc(d.id)}')">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteDemo('${esc(d.id)}')">Delete</button>
-      </div>
-    </div></div>`).join('') || '<div style="color:var(--muted);">No demo rooms uploaded yet.</div>';
+  demosGrid.innerHTML = DATA.demos.map(d=>`<div class="m-card">
+    <div class="m-img-wrap"><img src="${esc(API)}/media/${esc(d.media_key)}" alt="${esc(d.name)}"><span class="m-badge">${d.active?'Active':'Hidden'}</span></div>
+    <div class="m-body"><div class="m-title">${esc(d.name)}</div><div class="m-sub">${esc(d.type_label)} · ${d.span_w_ft}×${d.span_h_ft} ft</div>
+    <div class="m-actions"><button class="btn btn-sm" style="flex:1;" onclick="openDemoModal('${esc(d.id)}')">Edit</button><button class="btn btn-danger btn-sm" onclick="delDemo('${esc(d.id)}')">Delete</button></div></div></div>`).join('') || '<div style="color:var(--muted);padding:20px;">No demo rooms uploaded yet.</div>';
 }
 function openDemoModal(id=''){
-  const d = DATA.demos.find(x=>x.id===id);
-  document.getElementById('demoModalTitle').textContent = d ? `Edit: ${d.name}` : 'Upload Demo Room';
-  document.getElementById('dId').value = d?.id || '';
-  document.getElementById('dName').value = d?.name || '';
-  document.getElementById('dType').value = d?.type_label || 'Floor Demo';
-  document.getElementById('dSW').value = d?.span_w_ft || 8;
-  document.getElementById('dSH').value = d?.span_h_ft || 8;
-  document.getElementById('dActive').checked = d ? d.active : true;
-  document.getElementById('dFile').value = '';
-  openModal('demoModal');
+  const d=DATA.demos.find(x=>x.id===id); demoModalTitle.textContent=d?`Edit: ${d.name}`:'Upload Demo Room';
+  dId.value=d?.id||''; dName.value=d?.name||''; dType.value=d?.type_label||'Floor Demo'; dSW.value=d?.span_w_ft||8; dSH.value=d?.span_h_ft||8; dActive.value=d?(d.active?'1':'0'):'1'; dFile.value='';
+  dPreview.src=d?`${API}/media/${d.media_key}`:BLANK_IMG; openModal('demoModal');
 }
 async function saveDemo(){
-  const id = document.getElementById('dId').value, file = document.getElementById('dFile').files[0];
-  const body = { name:document.getElementById('dName').value.trim(), type_label:document.getElementById('dType').value.trim(), span_w_ft:Number(document.getElementById('dSW').value)||8, span_h_ft:Number(document.getElementById('dSH').value)||8, active:document.getElementById('dActive').checked };
-  if(file) body.image = await fileToDataUrl(file);
-  try {
-    await api(id ? `/api/admin/demos/${id}` : '/api/admin/demos', {method:id?'PUT':'POST',body:JSON.stringify(body)});
-    closeModal('demoModal'); toast('Demo saved!'); await refreshAll();
-  } catch(e){ toast(e.message); }
+  const id=dId.value, f=dFile.files[0];
+  const body={name:dName.value.trim(),type_label:dType.value.trim(),span_w_ft:Number(dSW.value)||8,span_h_ft:Number(dSH.value)||8,active:dActive.value==='1'};
+  if(f) body.image=await fileToWebpDataUrl(f, 1600, 0.86);
+  try{await api(id?`/api/admin/demos/${id}`:'/api/admin/demos',{method:id?'PUT':'POST',body:JSON.stringify(body)});closeModal('demoModal');toast('Demo room saved as WebP!');await refreshAll();}catch(e){toast(e.message);}
 }
-async function deleteDemo(id){ if(!confirm('Delete this demo room?')) return; await api(`/api/admin/demos/${id}`,{method:'DELETE'}); toast('Demo deleted'); await refreshAll(); }
+async function delDemo(id){if(!confirm('Delete demo room?'))return;await api(`/api/admin/demos/${id}`,{method:'DELETE'});toast('Demo deleted');await refreshAll();}
 
 function renderDefaults(){
-  const s = DATA.settings;
-  document.getElementById('defPhotoLimit').value = s.photo_limit ?? 50;
-  document.getElementById('defRefineLimit').value = s.refine_limit ?? 25;
-  document.getElementById('defAiMode').value = s.ai_mode || 'with_ai';
-  document.getElementById('defBrightness').value = s.brightness ?? -10;
-  document.getElementById('defClean').value = s.clean ?? 80;
-  document.getElementById('defFeather').value = s.feather ?? 4.0;
-  document.getElementById('defGrout').value = s.grout_mm ?? 6.0;
-  document.getElementById('defShadow').value = s.shadow ?? 95;
-  document.getElementById('defGloss').value = s.gloss ?? 54;
+  const s=DATA.settings;
+  defPhotoLimit.value=s.photo_limit??50; defRefineLimit.value=s.refine_limit??25;
+  defBrightness.value=s.brightness??-10; defClean.value=s.clean??80;
+  defFeather.value=s.feather??4; defGrout.value=s.grout_mm??6; defShadow.value=s.shadow??95; defGloss.value=s.gloss??54;
 }
 async function saveGlobalDefaults(){
-  try {
-    await api('/api/admin/settings',{method:'PUT',body:JSON.stringify({
-      photo_limit:Number(document.getElementById('defPhotoLimit').value)||0,
-      refine_limit:Number(document.getElementById('defRefineLimit').value)||0,
-      ai_mode:document.getElementById('defAiMode').value,
-      brightness:Number(document.getElementById('defBrightness').value),
-      clean:Number(document.getElementById('defClean').value),
-      feather:Number(document.getElementById('defFeather').value),
-      grout_mm:Number(document.getElementById('defGrout').value),
-      shadow:Number(document.getElementById('defShadow').value),
-      gloss:Number(document.getElementById('defGloss').value),
-    })});
-    toast('Global defaults saved!'); await refreshAll();
-  } catch(e){ toast(e.message); }
+  try{await api('/api/admin/settings',{method:'PUT',body:JSON.stringify({photo_limit:Number(defPhotoLimit.value)||0,refine_limit:Number(defRefineLimit.value)||0,brightness:Number(defBrightness.value),clean:Number(defClean.value),feather:Number(defFeather.value),grout_mm:Number(defGrout.value),shadow:Number(defShadow.value),gloss:Number(defGloss.value),ai_mode:'with_ai'})});toast('Global defaults updated!');await refreshAll();}catch(e){toast(e.message);}
 }
-
 function renderCache(){
-  document.getElementById('cacheBody').innerHTML = DATA.cache.map(c=>`<tr>
-    <td><code>${esc(c.sha.slice(0,14))}…</code></td><td>${esc(c.kind)}</td><td>${(c.size_bytes/1024).toFixed(1)} KB</td>
-    <td><span class="pill gold">${c.hits} hits</span></td><td>${new Date(c.last_hit_at).toLocaleString()}</td>
-    <td><button class="btn btn-danger btn-sm" onclick="delCache('${esc(c.cache_key)}')">Delete</button></td>
-  </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);">Cache empty</td></tr>';
+  const mb=(DATA.cache.reduce((a,c)=>a+(c.size_bytes||0),0)/(1024*1024)).toFixed(2);
+  const hits=DATA.cache.reduce((a,c)=>a+(c.hits||0),0);
+  cacheSummary.textContent=`${DATA.cache.length} WebP items · ${mb} MB · ${hits} ₹0 reuse hits`;
+  cacheBody.innerHTML=DATA.cache.map(c=>`<tr><td><code>${esc(c.sha.slice(0,14))}…</code></td><td><span class="pill copper">${esc(c.kind)}</span></td><td>${(c.size_bytes/1024).toFixed(1)} KB</td><td><span class="pill gold">${c.hits} hits</span></td><td>${new Date(c.last_hit_at).toLocaleString()}</td><td><button class="btn btn-danger btn-xs" onclick="delCache('${esc(c.cache_key)}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Cache empty</td></tr>';
 }
-async function delCache(k){ await api(`/api/admin/cache/${encodeURIComponent(k)}`,{method:'DELETE'}); toast('Removed cache item'); await refreshAll(); }
-async function purgeCache(){ if(!confirm('Purge all cached room masks & clean plates?')) return; await api('/api/admin/cache',{method:'DELETE'}); toast('Cache purged'); await refreshAll(); }
-
+async function delCache(k){await api(`/api/admin/cache/${encodeURIComponent(k)}`,{method:'DELETE'});toast('Deleted item');await refreshAll();}
+async function purgeCache(){if(!confirm('Purge all cached WebP masks & lighting plates?'))return;await api('/api/admin/cache',{method:'DELETE'});toast('Cache purged');await refreshAll();}
 function renderLogs(){
-  document.getElementById('logsBody').innerHTML = DATA.logs.map(l=>`<tr>
-    <td style="white-space:nowrap;">${new Date(l.created_at).toLocaleString()}</td>
-    <td>${esc(l.user_name||'system')}</td><td><span class="pill gold">${esc(l.action)}</span></td>
-    <td>${esc(l.detail||'')}</td><td>${esc(l.ip||'')}</td>
-  </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No logs yet</td></tr>';
+  logsBody.innerHTML=DATA.logs.map(l=>`<tr><td style="white-space:nowrap;">${new Date(l.created_at).toLocaleString()}</td><td>${esc(l.user_name||'system')}</td><td><span class="pill gold">${esc(l.action)}</span></td><td>${esc(l.detail||'')}</td><td>${esc(l.ip||'')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No logs yet</td></tr>';
 }
 
-function dlBlob(content, name, mime){
-  const b = content instanceof Blob ? content : new Blob([content], {type:mime});
-  const u = URL.createObjectURL(b), a = document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),10000);
-}
+function dlBlob(content, name, mime){const b=content instanceof Blob?content:new Blob([content],{type:mime});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);}
 async function exportData(fmt){
-  try {
-    const dump = await api('/api/admin/export');
-    const stamp = new Date().toISOString().slice(0,10);
+  try{
+    const dump=await api('/api/admin/export'), stamp=new Date().toISOString().slice(0,10);
     if(fmt==='csv'){
-      const q = v => `"${String(v??'').replace(/"/g,'""')}"`;
-      const lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')];
+      const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+      const lines=[['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')];
       dump.users.forEach(u=>lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(',')));
-      dlBlob('\uFEFF'+lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;');
-    } else if(fmt==='xlsx'){
+      dlBlob('\uFEFF'+lines.join('\r\n'),`bhoomi-users-${stamp}.csv`,'text/csv;charset=utf-8;');
+    }else if(fmt==='xlsx'){
       if(window.XLSX){
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs');
-        XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`);
-      } else {
-        toast('Excel library unavailable — downloading CSV instead.');
-        return exportData('csv');
-      }
-    } else if(fmt==='html'){
-      const rows = (arr, cols) => arr.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}</tr>`).join('');
-      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Export ${stamp}</title><style>body{font-family:-apple-system,Segoe UI,sans-serif;background:#F8F9FA;color:#0F172A;padding:28px;max-width:1100px;margin:auto}h1{color:#0F172A;border-bottom:3px solid #D4AF37;padding-bottom:8px}h2{color:#C86236;margin-top:26px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.05)}th,td{padding:9px 12px;border-bottom:1px solid #E2E8F0;font-size:12px;text-align:left}th{background:#111418;color:#D4AF37}</style></head><body><h1>BHOOMI Executive Report</h1><p>Exported: ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles Vault (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W mm</th><th>H mm</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Global Cache (${dump.cache.length})</h2><table><thead><tr><th>SHA</th><th>Kind</th><th>Bytes</th><th>Hits</th></tr></thead><tbody>${rows(dump.cache,['sha','kind','size_bytes','hits'])}</tbody></table></body></html>`;
-      dlBlob(html, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;');
+        const wb=XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(dump.users),'Users');
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(dump.tiles),'Tiles');
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(dump.demos),'Demos');
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(dump.cache),'Cache');
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(dump.logs),'Logs');
+        XLSX.writeFile(wb,`bhoomi-export-${stamp}.xlsx`);
+      }else return exportData('csv');
+    }else{
+      const rows=(arr,cols)=>arr.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}</tr>`).join('');
+      const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Segoe UI,sans-serif;background:#F6F7F9;color:#0F172A;padding:30px;max-width:1120px;margin:auto}h1{border-bottom:3px solid #D4AF37;padding-bottom:8px;letter-spacing:.04em}h2{color:#C86236;margin-top:26px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.05)}th,td{padding:10px 12px;border-bottom:1px solid #E2E8F0;font-size:12px;text-align:left}th{background:#111418;color:#D4AF37}</style></head><body><h1>BHOOMI Executive Report</h1><p>Exported: ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles Vault (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W mm</th><th>H mm</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Global Cache (${dump.cache.length})</h2><table><thead><tr><th>SHA</th><th>Kind</th><th>Bytes</th><th>Hits</th></tr></thead><tbody>${rows(dump.cache,['sha','kind','size_bytes','hits'])}</tbody></table></body></html>`;
+      dlBlob(html,`bhoomi-report-${stamp}.html`,'text/html;charset=utf-8;');
     }
     toast(`Exported .${fmt.toUpperCase()}`);
-  } catch(e){ toast(e.message); }
+  }catch(e){toast(e.message);}
 }
 
-if(TOKEN && API){
-  closeModal('loginModal');
-  document.getElementById('appShell').style.display='flex';
-  refreshAll();
-}
+syncTheme();
+if(TOKEN){closeModal('loginModal');appLayout.style.display='grid';mobBar.style.display='';refreshAll();}
 </script>
 </body>
 </html>
