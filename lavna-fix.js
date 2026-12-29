@@ -56,7 +56,27 @@ function lavnaShade(g, bin, w, h, userClean) {
     spec[i] = keep * clamp((fine[i] - Math.max(F[i] * 1.05, 170)) / 90, 0, 0.45)
       + (1 - keep) * clamp((fine[i] - Math.max(F[i] * 1.15, 205)) / 110, 0, 0.3);
   }
+  // Anchor the floor's white level to the photo, so light tiles don't turn grey
+  const lift = clamp(expo / pct(shade, 0.8, core), 0.9, 1.35);
+  for (let i = 0; i < n; i++) shade[i] *= lift;
   return { shade, spec, autoClean, rough };
+}
+// Real cast shadows marked by the user: shape and darkness come from the photo
+function lavnaCast(g, bin, w, h, shade, list) {
+  const sm = boxBlur2D(g, w, h, 3, 2), floor = Float32Array.from(bin);
+  for (const [cx, cy, rx, ry] of list) {
+    const dist = new Float32Array(w * h), inner = [], ring = [];
+    for (let i = 0; i < w * h; i++) {
+      const d = dist[i] = Math.hypot((i % w - cx * w) / (rx * w), (((i / w) | 0) - cy * h) / (ry * h));
+      if (bin[i] && d < 0.6) inner.push(sm[i]); else if (bin[i] && d > 1.15 && d < 1.5) ring.push(sm[i]);
+    }
+    if (!inner.length || !ring.length) continue;
+    const med = a => a.sort((x, y) => x - y)[a.length >> 1], mi = med(inner), mo = med(ring);
+    const k = clamp(mi / mo, 0.35, 0.85), thr = (mi + mo) / 2;
+    const hit = Float32Array.from(dist, (d, i) => bin[i] && d < 1.1 && sm[i] < thr ? 1 : 0);
+    const a = maskedBoxBlur(hit, floor, w, h, Math.max(3, Math.round(Math.min(rx * w, ry * h) * 0.08)));
+    for (let i = 0; i < w * h; i++) if (dist[i] < 1.4) shade[i] *= 1 - clamp(a[i] * 1.25, 0, 1) * (1 - k) * 0.72;
+  }
 }
 function relight(s) {
   const w = STATE.workW, h = STATE.workH, n = w * h, px = STATE.workRGBA;
@@ -73,6 +93,7 @@ function relight(s) {
   if (count < 200) return;
   const L = lavnaShade(g, bin, w, h, s.clean);
   s.autoClean = L.autoClean;
+  if (s.shadows) lavnaCast(g, bin, w, h, L.shade, s.shadows);
   const lc = mk(w, h), img = ctxOf(lc).createImageData(w, h);
   for (let i = 0; i < n; i++) { img.data[i*4] = L.shade[i] / 1.25 * 255; img.data[i*4+1] = L.spec[i] * 255; img.data[i*4+3] = 255; }
   ctxOf(lc).putImageData(img, 0, 0);
@@ -209,11 +230,45 @@ const export0 = exportComparison;
 exportComparison = () => {
   const P = CanvasRenderingContext2D.prototype, fill = P.fillText;
   P.fillText = function (t, x, y) {
-    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v4', x, y, x - 190) : fill.call(this, t, x, y);
+    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v5', x, y, x - 190) : fill.call(this, t, x, y);
   };
   try { export0(); } finally { P.fillText = fill; }
 };
-showToast('Lavna fix v4 loaded', 5000);
+// ---------- 8. Keep Shadow tool: drag over a real shadow ----------
+const addBtn = (host) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-sm'; b.dataset.mode = 'shadow'; b.textContent = 'Keep Shadow';
+  b.addEventListener('click', () => {
+    setMode('shadow');
+    document.getElementById('hintText').textContent = 'Drag a box around a real shadow. Tap inside it to remove.';
+  });
+  host.appendChild(b);
+};
+addBtn(document.querySelector('.tb-row-tools .tool-group'));
+addBtn(document.querySelectorAll('#mobileToolsMenu .mt-grid')[1]);
+let from = null, ring = null;
+const svg = document.getElementById('overlaySvg');
+const box = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(a[0] - b[0]) / 2, Math.abs(a[1] - b[1]) / 2];
+svg.addEventListener('pointerdown', e => {
+  if (STATE.mode !== 'shadow' || !activeSurface()?.maskCanvas) return;
+  e.stopPropagation(); from = getNormCoords(e);
+  ring = svgEl('ellipse', { fill: 'rgba(6,182,212,0.2)', stroke: '#06b6d4', 'stroke-width': 3 });
+  svg.appendChild(ring);
+});
+window.addEventListener('pointermove', e => {
+  if (!from) return;
+  const [cx, cy, rx, ry] = box(from, getNormCoords(e)).map(v => v * 1000);
+  for (const [k, v] of Object.entries({ cx, cy, rx, ry })) ring.setAttribute(k, v);
+});
+window.addEventListener('pointerup', e => {
+  if (!from) return;
+  const s = activeSurface(), to = getNormCoords(e), b = box(from, to);
+  from = null; ring.remove();
+  if (b[2] > 0.015 && b[3] > 0.01) (s.shadows = s.shadows || []).push(b);
+  else s.shadows = (s.shadows || []).filter(([cx, cy, rx, ry]) => Math.hypot((to[0] - cx) / rx, (to[1] - cy) / ry) > 1);
+  buildSurfaceMapAndRefl(s); scheduleWebGL();
+});
+showToast('Lavna fix v5 loaded', 5000);
 }
 if (typeof buildSurfaceMapAndRefl === 'function') lavnaFix();
 else document.addEventListener('DOMContentLoaded', lavnaFix);
