@@ -5,8 +5,8 @@ export async function onRequestGet(context) {
   try {
     const url = new URL(request.url);
     const id = (url.searchParams.get("id") || "").trim();
-    const kind = url.searchParams.get("kind") === "refine" ? "refine" : "mask";
-    const prompt = "floor";
+    const rawKind = url.searchParams.get("kind");
+    const kind = rawKind === "refine" ? "refine" : (rawKind === "cleanplate" ? "cleanplate" : "mask");
     const sha = /^[a-f0-9]{64}$/.test(url.searchParams.get("sha") || "") ? url.searchParams.get("sha") : "";
 
     if (!id || !/^[A-Za-z0-9_-]{6,80}$/.test(id)) {
@@ -33,24 +33,23 @@ export async function onRequestGet(context) {
     const status = String(d.status || "").toLowerCase();
     if (status === "completed" && d.outputs && d.outputs.length > 0) {
       const item = d.outputs[0];
-      const fallbackMime = kind === "refine" ? "image/webp" : "image/png";
+      const fallbackMime = kind === "mask" ? "image/png" : "image/jpeg";
+      const cacheKey = kind === "cleanplate" ? `${sha}_cleanplate.jpg` : (kind === "mask" ? `${sha}_floor.png` : null);
       let outUri;
 
       if (typeof item === "string" && (item.startsWith("http://") || item.startsWith("https://"))) {
         const r = await fetch(item);
         const ab = await r.arrayBuffer();
         const ct = (r.headers.get("Content-Type") || fallbackMime).split(";")[0].trim();
-        if (kind === "mask" && env.LAVNA_CACHE && sha) {
-          await env.LAVNA_CACHE.put(`${sha}_${prompt}.png`, ab);
-        }
+        if (cacheKey && env.LAVNA_CACHE && sha) await env.LAVNA_CACHE.put(cacheKey, ab);
         outUri = `data:${ct};base64,` + arrayBufferToBase64(ab);
       } else {
         outUri = item.startsWith("data:") ? item : (`data:${fallbackMime};base64,` + item);
-        if (kind === "mask" && env.LAVNA_CACHE && sha) {
+        if (cacheKey && env.LAVNA_CACHE && sha) {
           const bin = atob(outUri.split(",", 2)[1]);
           const arr = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-          await env.LAVNA_CACHE.put(`${sha}_${prompt}.png`, arr.buffer);
+          await env.LAVNA_CACHE.put(cacheKey, arr.buffer);
         }
       }
       return new Response(JSON.stringify({ status: "completed", mask: outUri }), { status: 200, headers: cors });
