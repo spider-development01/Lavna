@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>BHOOMI — Room Tile Visualizer</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234A5361'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234A5361'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%233E4652'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
 <script>
 try {
-  const savedTheme = localStorage.getItem('bhoomi_theme');
-  document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+  const t = localStorage.getItem('bhoomi_theme');
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
 } catch (_) {
   document.documentElement.setAttribute('data-theme', 'light');
 }
@@ -18,7 +18,7 @@ try {
   color-scheme:light;
   --gold:#D4AF37;--gold-hover:#C59B27;--gold-soft:rgba(212,175,55,.16);--gold-ring:rgba(212,175,55,.38);
   --copper:#C86236;--copper-hover:#B0522A;--copper-soft:rgba(200,98,54,.14);--copper-ring:rgba(200,98,54,.34);
-  --obsidian:#111418;--obsidian-panel:#1A1F26;
+  --obsidian:#111418;
   --bg-mesh:radial-gradient(circle at 12% 14%,rgba(212,175,55,.12),transparent 45%),radial-gradient(circle at 86% 18%,rgba(200,98,54,.08),transparent 42%),radial-gradient(circle at 50% 92%,rgba(226,232,240,.65),transparent 48%),#F8F9FA;
   --glass-bg:rgba(255,255,255,.88);--glass-bg-strong:rgba(255,255,255,.96);--glass-bg-soft:rgba(248,249,250,.74);
   --glass-border:rgba(15,23,42,.09);--glass-hairline:rgba(15,23,42,.08);
@@ -50,16 +50,16 @@ button,input{font-family:inherit}button{-webkit-appearance:none;appearance:none}
 svg.bi{display:inline-block;vertical-align:-.125em;flex-shrink:0}
 *::-webkit-scrollbar{width:6px;height:6px}*::-webkit-scrollbar-thumb{background:rgba(148,163,184,.32);border-radius:99px}
 
-/* Apple-style background blur for ALL popups, mobile sheets & dropdown menus! */
+/* Apple-style background blur behind modals, sheets & menus */
 .app-shell{display:flex;flex-direction:column;height:100dvh;width:100%;overflow:hidden;padding:10px 10px max(10px,env(safe-area-inset-bottom));gap:10px;transition:filter .32s var(--spring),transform .32s var(--spring);will-change:filter,transform}
 body.modal-open .app-shell{filter:blur(10px) saturate(1.18);transform:scale(.984)}
-.ui-blur-scrim{position:fixed;inset:0;z-index:55;display:none;background:rgba(15,23,42,.18);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);transition:opacity .24s ease}
-.ui-blur-scrim.open{display:block;animation:fadeIn .22s ease}
-body.sheet-open .stage-wrap,body.sheet-open .topbar{filter:blur(6px) saturate(1.12);transition:filter .26s var(--spring)}
+.ui-blur-scrim{position:fixed;inset:0;z-index:55;display:none;background:rgba(15,23,42,.20);backdrop-filter:blur(16px) saturate(155%);-webkit-backdrop-filter:blur(16px) saturate(155%)}
+.ui-blur-scrim.open{display:block;animation:fadeIn .2s ease}
+body.sheet-open .stage-wrap,body.sheet-open .topbar{filter:blur(6px) saturate(1.12)}
 
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes popIn{from{opacity:0;transform:scale(.91) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes menuDrop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes shimmerSweep{0%{background-position:-200% 0}100%{background-position:200% 0}}
 @keyframes aiFlashSweep{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}25%{opacity:.85}100%{transform:translateX(220%) skewX(-18deg);opacity:0}}
@@ -70,10 +70,10 @@ body.sheet-open .stage-wrap,body.sheet-open .topbar{filter:blur(6px) saturate(1.
 .brand-mark{width:35px;height:35px;border-radius:10px;flex-shrink:0;display:block;box-shadow:0 4px 12px rgba(0,0,0,.22)}
 .brand small{font-weight:700;color:var(--gold-text);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;margin-left:3px}
 .top-actions,.desktop-only-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.more-menu{position:fixed;right:12px;top:64px;width:262px;background:var(--glass-bg-strong);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--glass-border);box-shadow:0 24px 52px rgba(15,23,42,.24);border-radius:18px;padding:6px;display:none;z-index:96;flex-direction:column;gap:3px}
+.more-menu{position:fixed;right:12px;top:64px;width:258px;background:var(--glass-bg-strong);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--glass-border);box-shadow:0 24px 52px rgba(15,23,42,.24);border-radius:18px;padding:6px;display:none;z-index:96;flex-direction:column;gap:3px}
 .more-menu.open{display:flex;animation:menuDrop .22s var(--spring)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--glass-border);background-color:var(--surface-elev);color:var(--text);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .16s var(--bounce),background .16s ease,border-color .16s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--glass-border);background-color:var(--surface-elev);color:var(--text);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .16s var(--bounce),background .16s,border-color .16s}
 .btn:hover:not(:disabled){background-color:var(--surface-elev-hover);border-color:rgba(212,175,55,.45);transform:translateY(-1px)}
 .btn:active:not(:disabled){transform:scale(.94)}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
@@ -124,7 +124,7 @@ body.sheet-open .stage-wrap,body.sheet-open .topbar{filter:blur(6px) saturate(1.
 .surf-pill{padding:4.5px 12px;border-radius:99px;border:1px solid var(--glass-border);background:var(--surface-elev);color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .surf-pill.active{background:var(--copper);border-color:var(--copper);color:#FFF;font-weight:700}
 
-.mobile-tools-bar{display:none;align-items:center;justify-content:space-between;gap:6px;width:100%;position:relative}
+.mobile-tools-bar{display:none;align-items:center;justify-content:space-between;gap:6px;width:100%}
 .mobile-tools-menu{position:fixed;right:12px;top:116px;width:min(306px,calc(100vw - 24px));max-height:62dvh;overflow-y:auto;background:var(--glass-bg-strong);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--glass-border);box-shadow:0 22px 52px rgba(15,23,42,.26);border-radius:18px;padding:8px;display:none;z-index:96;flex-direction:column;gap:3px}
 .mobile-tools-menu.open{display:flex;animation:menuDrop .22s var(--spring)}
 .mt-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-text);padding:6px 10px 3px}
@@ -140,9 +140,9 @@ html[data-theme="dark"] .status-badge.ai-done{color:#86EFAC}
 .brush-bar.open{display:flex}
 
 .canvas-stage{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;touch-action:none}
-.empty-state{text-align:center;max-width:490px;width:100%;background:var(--glass-bg-strong);padding:30px 24px;border-radius:26px;border:1px solid var(--glass-border);box-shadow:0 22px 54px rgba(15,23,42,.10);animation:popIn .42s var(--spring)}
+.empty-state{text-align:center;max-width:490px;width:100%;background:var(--glass-bg-strong);padding:32px 24px;border-radius:26px;border:1px solid var(--glass-border);box-shadow:0 22px 54px rgba(15,23,42,.10);animation:popIn .42s var(--spring)}
 .empty-logo-hero{width:68px;height:68px;border-radius:18px;margin:0 auto 12px;box-shadow:0 12px 28px rgba(0,0,0,.24);overflow:hidden}
-.empty-brand-chip{display:inline-flex;padding:4px 12px;border-radius:99px;background:var(--copper-soft);border:1px solid var(--copper-ring);color:var(--copper-text);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.empty-brand-chip{display:inline-flex;padding:4px 12px;border-radius:99px;background:var(--gold-soft);border:1px solid var(--gold-ring);color:var(--gold-text);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .empty-state h2{margin:0 0 8px;font-size:22px}.empty-state p{margin:0 0 20px;font-size:13px;color:var(--muted);line-height:1.55}
 .empty-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.empty-actions .btn{padding:9.5px 18px;font-size:13px}
 
@@ -210,15 +210,6 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 .tpl-card{border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;cursor:pointer;background:var(--surface-card)}
 .tpl-card img{width:100%;height:132px;object-fit:cover;display:block}.tpl-card-body{padding:10px 12px}.tpl-card-title{font-size:13px;font-weight:700}.tpl-card-type{font-size:11px;color:var(--muted)}
 
-.mode-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.mode-choice-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:18px 16px;border-radius:20px;border:1.5px solid var(--glass-border);background:var(--surface-card);color:var(--text);cursor:pointer;transition:transform .2s var(--bounce),border-color .18s}
-.mode-choice-card.ai-card{border-color:var(--gold);background:linear-gradient(145deg,rgba(212,175,55,.15),var(--surface-card) 62%);box-shadow:0 8px 24px rgba(212,175,55,.18)}
-.mc-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:99px}
-.ai-card .mc-badge{background:var(--gold);color:var(--obsidian)}.std-card .mc-badge{background:var(--copper-soft);color:var(--copper-text)}
-.mc-title{font-size:17px;font-weight:800}.mc-desc{font-size:12px;color:var(--muted);line-height:1.45}
-.mc-cta{margin-top:auto;padding-top:6px;font-size:12px;font-weight:700}.ai-card .mc-cta{color:var(--gold-text)}.std-card .mc-cta{color:var(--copper-text)}
-@media(max-width:520px){.mode-choice-grid{grid-template-columns:1fr}}
-
 .cam-viewport{position:relative;width:100%;aspect-ratio:4/3;max-height:60dvh;background:#0B0D10;border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,55,.30);display:flex;align-items:center;justify-content:center}
 #camVideo{width:100%;height:100%;object-fit:cover;display:block}
 .cam-guide{position:absolute;inset:14px;border:1.5px dashed rgba(212,175,55,.55);border-radius:14px;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
@@ -250,9 +241,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 }
 </style>
 </head>
-<body class="modal-open">
+<body>
 <script>
-// >>> PASTE YOUR CLOUDFLARE WORKER URL HERE (e.g. "https://bhoomi-api.yourname.workers.dev") <<<
+// >>> OPTIONAL: Paste your Cloudflare Worker URL here (leave "" if same origin) <<<
 const WORKER_URL = "";
 </script>
 
@@ -262,7 +253,6 @@ const WORKER_URL = "";
 <div class="app-shell">
 <header class="topbar">
   <div class="brand">
-    <!-- Crisp High-Contrast BHOOMI Isometric Gold + Slate Diamond Logo -->
     <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/>
       <polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/>
@@ -328,7 +318,7 @@ const WORKER_URL = "";
         </div>
       </div>
       <div class="search-wrap">
-        <svg class="bi" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+        <svg class="bi" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
         <input type="text" class="input" id="tileSearch" placeholder="Search tile name, finish..." oninput="filterTiles()">
       </div>
       <div class="cat-pills" id="catPills">
@@ -375,7 +365,7 @@ const WORKER_URL = "";
     </div>
 
     <div class="hint-bar">
-      <span class="hint-text" id="hintText">BHOOMI Studio · Natural shadows · Instant preview.</span>
+      <span class="hint-text" id="hintText">BHOOMI AI · Real shadows · Instant tile preview.</span>
       <span class="status-badge" id="renderStatus">Ready</span>
     </div>
 
@@ -390,7 +380,7 @@ const WORKER_URL = "";
     <div class="canvas-stage" id="canvasStage">
       <div class="upload-veil" id="uploadVeil">
         <span class="spin" style="width:28px;height:28px;border-width:3px;"></span>
-        <span id="uploadVeilText">Processing...</span>
+        <span id="uploadVeilText">Processing with BHOOMI AI...</span>
         <span class="veil-sub" id="uploadVeilSub">Blending shadows, lighting &amp; edges</span>
       </div>
 
@@ -398,9 +388,9 @@ const WORKER_URL = "";
         <div class="empty-logo-hero">
           <svg viewBox="0 0 100 100" width="68" height="68" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><path d="M16,38 L35,51" stroke="#F3D98B" stroke-width="1.8"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><path d="M84,38 L66,51" stroke="#E5D9B5" stroke-width="1.8"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
         </div>
-        <div class="empty-brand-chip" id="emptyModeBadge">BHOOMI · With AI</div>
+        <div class="empty-brand-chip">BHOOMI AI Studio</div>
         <h2>BHOOMI Room Tile Visualizer</h2>
-        <p id="welcomeUserText">Upload any room photo or snap one live with your camera to preview real tiles instantly.</p>
+        <p id="welcomeUserText">Upload any room photo or capture one live with your camera to preview real tiles instantly with AI lighting &amp; shadows.</p>
         <div class="empty-actions">
           <button type="button" class="btn btn-primary" onclick="document.getElementById('roomFileInput').click()">Upload Room Photo</button>
           <button type="button" class="btn btn-copper-outline" onclick="openCameraModal()">Open Live Camera</button>
@@ -418,7 +408,7 @@ const WORKER_URL = "";
         <svg id="overlaySvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
       </div>
 
-      <!-- Floating Action Bar for Perspective / Manual Tools -->
+      <!-- Floating Done Bar for Perspective / Fix Perspective / Align / Shadow -->
       <div class="mode-action-bar" id="modeActionBar">
         <span id="modeActionLabel">Drag copper corners</span>
         <button type="button" class="btn btn-sm btn-ghost-dark" id="modeAutoBtn" onclick="onModeAuxClick()" style="display:none;">Auto 3D</button>
@@ -506,9 +496,8 @@ const WORKER_URL = "";
 </nav>
 </div>
 
-<!-- Fixed-Layer Popover Menus (stay crisp above blur scrim!) -->
+<!-- Fixed-Layer Popover Menus -->
 <div class="more-menu" id="moreMenu">
-  <button type="button" class="btn" onclick="openModal('aiChoiceModal'); closeAllOverlays();"><span id="mAiModeLabel">Mode: With AI (Switch)</span></button>
   <button type="button" class="btn" onclick="openTemplatesModal(); closeAllOverlays();">Demo Rooms</button>
   <button type="button" class="btn" onclick="openCameraModal(); closeAllOverlays();">Live Camera</button>
   <button type="button" class="btn" onclick="toggleTheme(); closeAllOverlays();"><span id="themeLabel">Switch to Dark Studio</span></button>
@@ -548,42 +537,14 @@ const WORKER_URL = "";
 <!-- User Login Modal (Phone OR Name) -->
 <div class="modal-backdrop" id="loginModal">
   <div class="modal" style="max-width:420px;">
-    <div class="modal-head"><h3>Sign In to BHOOMI</h3></div>
-    <form class="modal-body" onsubmit="event.preventDefault();doUserLogin();">
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">Enter your registered <strong>phone number</strong> or <strong>name</strong> to access your showroom tiles &amp; credits.</p>
+    <form class="modal-body" style="padding:28px 24px;text-align:center;" onsubmit="event.preventDefault();doUserLogin();">
+      <svg viewBox="0 0 100 100" width="54" height="54" style="border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.22);margin-bottom:12px"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
+      <h3 style="margin:0 0 6px;font-size:20px;">Sign In to BHOOMI</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Enter your registered <strong>phone number</strong> or <strong>name</strong> to open your tiles &amp; studio credits.</p>
       <div class="field"><input class="input" id="loginIdentifier" placeholder="Phone number or name" required></div>
-      <div id="loginErr" style="color:var(--danger);font-size:12px;margin:6px 0;"></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;">Continue</button>
+      <div id="loginErr" style="color:var(--danger);font-size:12px;min-height:16px;margin:6px 0;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:10.5px;">Continue</button>
     </form>
-  </div>
-</div>
-
-<!-- Launch Choice Modal (With AI Default, shown every visit) -->
-<div class="modal-backdrop open" id="aiChoiceModal">
-  <div class="modal" style="max-width:540px;">
-    <div class="modal-head" style="justify-content:center;border-bottom:none;padding-bottom:2px;">
-      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;">
-        <svg viewBox="0 0 100 100" width="54" height="54" style="border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.22)"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
-        <h3 style="font-size:20px;margin:0;">Welcome to BHOOMI</h3>
-        <div style="font-size:12.5px;color:var(--muted);">Choose how to process room floors for this session:</div>
-      </div>
-    </div>
-    <div class="modal-body" style="padding-top:8px;">
-      <div class="mode-choice-grid">
-        <button type="button" class="mode-choice-card ai-card" onclick="selectLaunchMode('with_ai')">
-          <span class="mc-badge">Default · Recommended</span>
-          <span class="mc-title">With AI</span>
-          <span class="mc-desc">Enhanced lighting &amp; stain-free floor scan for sharper edges and more natural shadows on every tile.</span>
-          <span class="mc-cta">Start With AI →</span>
-        </button>
-        <button type="button" class="mode-choice-card std-card" onclick="selectLaunchMode('without_ai')">
-          <span class="mc-badge">Fastest</span>
-          <span class="mc-title">Without AI</span>
-          <span class="mc-desc">Best-effort floor detection with local shadow &amp; glossy reflection tuning.</span>
-          <span class="mc-cta">Start Without AI →</span>
-        </button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -620,12 +581,12 @@ const TILE_MAX_DIM = IS_LOW_RAM ? 1024 : 2048;
 const MAX_GPU_TILE_TEX = IS_LOW_RAM ? 8 : 36;
 const REFL_SCALE = IS_LOW_RAM ? 0.75 : 1.0;
 
-// Updated defaults: Brightness -10, Stain Cleanup 80, Edge Crispness 4.00, With AI default!
+// Defaults: Brightness -10, Stain Cleanup 80, Edge Crispness 4.00, WITH AI always default!
 const CONTACT_SHADE = 0.10;
-let DEFAULTS = { brightness: -10, clean: 80, feather: 4.0, grout_mm: 6.0, shadow: 95, gloss: 54, ai_mode: 'with_ai' };
+let DEFAULTS = { brightness: -10, clean: 80, feather: 4.0, grout_mm: 6.0, shadow: 95, gloss: 54 };
 
 const STATE = {
-  aiMode: 'with_ai',
+  backendOnline: false,
   token: localStorage.getItem('bhoomi_user_token') || '',
   user: null,
   roomSha: null, imgW: 0, imgH: 0,
@@ -641,7 +602,15 @@ const STATE = {
 };
 
 // =============================================================================
-// THEME, MODE & APPLE BLUR OVERLAY HELPERS
+// WEBP UPLOAD HELPER (Stores single optimized WebP in Supabase; Exports JPEG 0.95!)
+// =============================================================================
+function canvasToWebpDataUrl(cv, q = 0.86) {
+  const out = cv.toDataURL('image/webp', q);
+  return out.startsWith('data:image/webp') ? out : cv.toDataURL('image/jpeg', q);
+}
+
+// =============================================================================
+// THEME & APPLE-BLUR OVERLAY HELPERS
 // =============================================================================
 function syncThemeUI() {
   const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
@@ -652,15 +621,7 @@ function toggleTheme() {
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('bhoomi_theme', next); } catch (_) {}
-  syncThemeUI();
-  showToast(next === 'dark' ? 'Obsidian Studio (Dark)' : 'Platinum Pearl (Light)');
-}
-function selectLaunchMode(mode) {
-  STATE.aiMode = mode === 'without_ai' ? 'without_ai' : 'with_ai';
-  document.getElementById('mAiModeLabel').textContent = `Mode: ${STATE.aiMode === 'with_ai' ? 'With AI' : 'Without AI'} (Switch)`;
-  document.getElementById('emptyModeBadge').textContent = `BHOOMI · ${STATE.aiMode === 'with_ai' ? 'With AI' : 'Fast Mode'}`;
-  closeModal('aiChoiceModal');
-  if (API_BASE && !STATE.token) openModal('loginModal');
+  syncThemeUI(); showToast(next === 'dark' ? 'Obsidian Studio (Dark)' : 'Platinum Pearl (Light)');
 }
 function openModal(id) { document.getElementById(id).classList.add('open'); document.body.classList.add('modal-open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); if (!document.querySelector('.modal-backdrop.open')) document.body.classList.remove('modal-open'); }
@@ -679,20 +640,18 @@ function closeAllOverlays() {
   document.getElementById('mnavRoom')?.classList.add('active');
   syncScrim();
 }
-function toggleMoreMenu(e) { e.stopPropagation(); const m = document.getElementById('moreMenu'); const op = m.classList.contains('open'); closeAllOverlays(); if (!op) { m.classList.add('open'); syncScrim(); } }
-function toggleMobileTools(e) { e.stopPropagation(); const m = document.getElementById('mobileToolsMenu'); const op = m.classList.contains('open'); closeAllOverlays(); if (!op) { m.classList.add('open'); syncScrim(); } }
+function toggleMoreMenu(e) { e.stopPropagation(); const m = document.getElementById('moreMenu'), op = m.classList.contains('open'); closeAllOverlays(); if (!op) { m.classList.add('open'); syncScrim(); } }
+function toggleMobileTools(e) { e.stopPropagation(); const m = document.getElementById('mobileToolsMenu'), op = m.classList.contains('open'); closeAllOverlays(); if (!op) { m.classList.add('open'); syncScrim(); } }
 function toggleMobileSheet(id, btn) { const el = document.getElementById(id), op = el.classList.contains('open'); closeAllOverlays(); if (!op) { el.classList.add('open'); document.querySelectorAll('.mnav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); syncScrim(); } }
 
 // =============================================================================
-// AUTH & BOOTSTRAP (Phone OR Name via Cloudflare Worker)
+// AUTH & BOOTSTRAP (Phone OR Name against Supabase-backed Worker)
 // =============================================================================
-function authHeaders() {
-  return { 'Content-Type': 'application/json', ...(STATE.token ? { Authorization: `Bearer ${STATE.token}` } : {}) };
-}
+function authHeaders() { return { 'Content-Type': 'application/json', ...(STATE.token ? { Authorization: `Bearer ${STATE.token}` } : {}) }; }
 function applyBootstrap(data) {
   if (data.user) {
     STATE.user = data.user;
-    document.getElementById('welcomeUserText').textContent = `Welcome, ${data.user.name}. Upload any room photo or snap one live.`;
+    document.getElementById('welcomeUserText').textContent = `Welcome, ${data.user.name}. Upload any room photo or capture one live with BHOOMI AI.`;
     document.getElementById('mSignOutBtn').style.display = '';
     updateQuotaUI();
   }
@@ -729,15 +688,22 @@ async function doUserLogin() {
 function signOutUser() {
   STATE.token = ''; STATE.user = null; localStorage.removeItem('bhoomi_user_token');
   document.getElementById('mSignOutBtn').style.display = 'none';
-  if (API_BASE) openModal('loginModal');
+  if (STATE.backendOnline) openModal('loginModal');
 }
-async function bootstrapIfConfigured() {
-  if (!API_BASE || !STATE.token) return;
+async function bootstrapBackend() {
   try {
+    const hr = await fetch(`${API_BASE}/api/health`);
+    if (!hr.ok) return;
+    STATE.backendOnline = true;
+    if (!STATE.token) { openModal('loginModal'); return; }
     const r = await fetch(`${API_BASE}/api/bootstrap`, { headers: authHeaders() });
-    if (r.status === 401) { STATE.token = ''; localStorage.removeItem('bhoomi_user_token'); return; }
+    if (r.status === 401) { STATE.token = ''; localStorage.removeItem('bhoomi_user_token'); openModal('loginModal'); return; }
     if (r.ok) applyBootstrap(await r.json());
   } catch (_) {}
+}
+async function refreshQuotaSilent() {
+  if (!STATE.backendOnline || !STATE.token) return;
+  try { const r = await fetch(`${API_BASE}/api/bootstrap`, { headers: authHeaders() }); if (r.ok) { const d = await r.json(); if (d.user) { STATE.user = d.user; updateQuotaUI(); } } } catch (_) {}
 }
 
 // =============================================================================
@@ -767,7 +733,7 @@ function triggerAiShimmer() { const el = document.getElementById('aiFlash'); if 
 function loadImgElement(src) { return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => rej(new Error('Image load failed')); im.src = src; }); }
 
 // =============================================================================
-// CATALOG (Built-in Procedural + Dynamic Remote Worker Tiles & Demos)
+// CATALOG & DEMOS
 // =============================================================================
 function makeNoise(w, h, freq, seed) {
   let s = seed >>> 0; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -792,7 +758,7 @@ function generateNaturalMarble(W, H, seed, base, vein, accent) {
   }
   ctx.putImageData(img, 0, 0); return cv;
 }
-const MARBLE_LOOKS = { calacatta: [[242,240,235],[152,148,142],[188,154,108]], statuario: [[243,243,244],[128,131,138],[150,152,158]], ivory: [[236,228,214],[190,173,150],[208,192,166]], nero: [[28,29,32],[200,202,206],[135,136,142]], emerald: [[36,70,56],[176,162,126],[108,136,118]] };
+const MARBLE_LOOKS = { calacatta:[[242,240,235],[152,148,142],[188,154,108]], statuario:[[243,243,244],[128,131,138],[150,152,158]], ivory:[[236,228,214],[190,173,150],[208,192,166]], nero:[[28,29,32],[200,202,206],[135,136,142]], emerald:[[36,70,56],[176,162,126],[108,136,118]] };
 function generateProceduralTileCanvas(style, w, h, seed) {
   if (MARBLE_LOOKS[style]) return generateNaturalMarble(w, h, seed, ...MARBLE_LOOKS[style]);
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
@@ -813,44 +779,32 @@ function generateProceduralTileCanvas(style, w, h, seed) {
   return cv;
 }
 const DEMO_TILE_DEFS = [
-  { id: 't1', name: 'Calacatta Gold', cat: 'Marble', finish: 'High Gloss', w_mm: 1200, h_mm: 1800, gloss: 0.62, style: 'calacatta', cw: 512, ch: 768, seed: 11 },
-  { id: 't2', name: 'Statuario Venato', cat: 'Marble', finish: 'Polished', w_mm: 1200, h_mm: 1800, gloss: 0.58, style: 'statuario', cw: 512, ch: 768, seed: 22 },
-  { id: 't3', name: 'Imperial Ivory', cat: 'Marble', finish: 'High Gloss', w_mm: 1200, h_mm: 1800, gloss: 0.60, style: 'ivory', cw: 512, ch: 768, seed: 33 },
-  { id: 't4', name: 'Nero Marquina', cat: 'Marble', finish: 'High Gloss', w_mm: 1200, h_mm: 1800, gloss: 0.62, style: 'nero', cw: 512, ch: 768, seed: 44 },
-  { id: 't5', name: 'Venetian Terrazzo', cat: 'Terrazzo', finish: 'Matte', w_mm: 600, h_mm: 600, gloss: 0.08, style: 'terrazzo', cw: 512, ch: 512, seed: 55 },
-  { id: 't6', name: 'Nordic Smoked Oak', cat: 'Wood', finish: 'Matte', w_mm: 200, h_mm: 1200, gloss: 0.06, style: 'oak', cw: 256, ch: 768, seed: 66 },
-  { id: 't7', name: 'Travertine Grey', cat: 'Stone', finish: 'Satin', w_mm: 600, h_mm: 1200, gloss: 0.18, style: 'travertine', cw: 384, ch: 768, seed: 77 },
-  { id: 't9', name: 'Emerald Onyx', cat: 'Marble', finish: 'Glossy', w_mm: 1200, h_mm: 1800, gloss: 0.58, style: 'emerald', cw: 512, ch: 768, seed: 99 },
-  { id: 't10', name: 'Alpine Slate', cat: 'Stone', finish: 'Textured', w_mm: 600, h_mm: 600, gloss: 0.04, style: 'slate', cw: 512, ch: 512, seed: 111 },
+  { id:'t1', name:'Calacatta Gold', cat:'Marble', finish:'High Gloss', w_mm:1200, h_mm:1800, gloss:0.62, style:'calacatta', cw:512, ch:768, seed:11 },
+  { id:'t2', name:'Statuario Venato', cat:'Marble', finish:'Polished', w_mm:1200, h_mm:1800, gloss:0.58, style:'statuario', cw:512, ch:768, seed:22 },
+  { id:'t3', name:'Imperial Ivory', cat:'Marble', finish:'High Gloss', w_mm:1200, h_mm:1800, gloss:0.60, style:'ivory', cw:512, ch:768, seed:33 },
+  { id:'t4', name:'Nero Marquina', cat:'Marble', finish:'High Gloss', w_mm:1200, h_mm:1800, gloss:0.62, style:'nero', cw:512, ch:768, seed:44 },
+  { id:'t5', name:'Venetian Terrazzo', cat:'Terrazzo', finish:'Matte', w_mm:600, h_mm:600, gloss:0.08, style:'terrazzo', cw:512, ch:512, seed:55 },
+  { id:'t6', name:'Nordic Smoked Oak', cat:'Wood', finish:'Matte', w_mm:200, h_mm:1200, gloss:0.06, style:'oak', cw:256, ch:768, seed:66 },
+  { id:'t7', name:'Travertine Grey', cat:'Stone', finish:'Satin', w_mm:600, h_mm:1200, gloss:0.18, style:'travertine', cw:384, ch:768, seed:77 },
+  { id:'t9', name:'Emerald Onyx', cat:'Marble', finish:'Glossy', w_mm:1200, h_mm:1800, gloss:0.58, style:'emerald', cw:512, ch:768, seed:99 },
+  { id:'t10', name:'Alpine Slate', cat:'Stone', finish:'Textured', w_mm:600, h_mm:600, gloss:0.04, style:'slate', cw:512, ch:512, seed:111 },
 ];
 function clearCatalogUI() { document.getElementById('tileGrid').innerHTML = ''; document.getElementById('mobileQuickStrip').innerHTML = ''; STATE.tiles = []; STATE.tileMap = {}; }
 function initCatalog() {
   clearCatalogUI();
-  DEMO_TILE_DEFS.forEach((def, idx) => {
-    const cv = generateProceduralTileCanvas(def.style, def.cw, def.ch, def.seed);
-    const t = Object.assign({}, def, { canvas: cv, thumb: cv.toDataURL('image/jpeg', 0.86), autoGrout: autoGroutHexFromCanvas(cv) });
-    STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, idx);
-  });
+  DEMO_TILE_DEFS.forEach((def, idx) => { const cv = generateProceduralTileCanvas(def.style, def.cw, def.ch, def.seed); const t = Object.assign({}, def, { canvas: cv, thumb: cv.toDataURL('image/jpeg', 0.86), autoGrout: autoGroutHexFromCanvas(cv) }); STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, idx); });
   document.getElementById('tileCount').textContent = STATE.tiles.length;
 }
-function loadRemoteTiles(remoteTiles) {
+function loadRemoteTiles(list) {
   clearCatalogUI();
-  remoteTiles.forEach((rt, idx) => {
-    const t = { id: rt.id, name: rt.name, cat: rt.cat, finish: rt.finish, w_mm: rt.w_mm, h_mm: rt.h_mm, gloss: rt.gloss, autoGrout: rt.autoGrout || '#c9c6be', thumb: rt.thumb || rt.url, url: rt.url, canvas: null };
-    STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, idx);
-  });
+  list.forEach((rt, idx) => { const t = { id: rt.id, name: rt.name, cat: rt.cat, finish: rt.finish, w_mm: rt.w_mm, h_mm: rt.h_mm, gloss: rt.gloss, autoGrout: rt.autoGrout || '#c9c6be', thumb: rt.thumb || rt.url, url: rt.url, canvas: null }; STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, idx); });
   document.getElementById('tileCount').textContent = STATE.tiles.length;
 }
 async function ensureTileCanvas(t) {
-  if (t.canvas) return t.canvas;
-  if (!t.url) return null;
-  const img = await loadImgElement(t.url);
-  const sc = Math.min(1, TILE_MAX_DIM / Math.max(img.width, img.height));
-  const cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(img.width * sc)); cv.height = Math.max(16, Math.round(img.height * sc));
-  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-  t.canvas = cv;
-  if (!t.autoGrout) t.autoGrout = autoGroutHexFromCanvas(cv);
-  return cv;
+  if (t.canvas) return t.canvas; if (!t.url) return null;
+  const img = await loadImgElement(t.url), sc = Math.min(1, TILE_MAX_DIM / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+  cv.width = Math.max(16, Math.round(img.width * sc)); cv.height = Math.max(16, Math.round(img.height * sc)); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  t.canvas = cv; if (!t.autoGrout) t.autoGrout = autoGroutHexFromCanvas(cv); return cv;
 }
 function appendTileCard(t, prepend, idx = 0) {
   const grid = document.getElementById('tileGrid'), mq = document.getElementById('mobileQuickStrip');
@@ -871,20 +825,11 @@ function appendTileCard(t, prepend, idx = 0) {
   const ms = document.createElement('span'); ms.textContent = t.name;
   m.append(mi, ms); if (prepend) mq.prepend(m); else mq.appendChild(m);
 }
-function loadRemoteDemos(remoteDemos) {
+function loadRemoteDemos(list) {
   const dg = document.getElementById('demoGrid'); dg.innerHTML = '';
-  for (const r of remoteDemos) {
+  for (const r of list) {
     const card = document.createElement('div'); card.className = 'tpl-card';
-    card.onclick = async () => {
-      closeModal('templatesModal');
-      setVeil(true, 'Loading demo room...');
-      try {
-        const resp = await fetch(r.url, { mode: 'cors' });
-        const blob = await resp.blob();
-        await processRoomBlob(blob);
-      } catch (e) { showToast('Could not load demo room.'); }
-      finally { setVeil(false); }
-    };
+    card.onclick = async () => { closeModal('templatesModal'); setVeil(true, 'Loading demo room...'); try { const resp = await fetch(r.url, { mode: 'cors' }); await processRoomBlob(await resp.blob()); } catch (_) { showToast('Could not load demo room.'); } finally { setVeil(false); } };
     const img = document.createElement('img'); img.crossOrigin = 'anonymous'; img.src = r.url; img.alt = r.name;
     const body = document.createElement('div'); body.className = 'tpl-card-body';
     const ti = document.createElement('div'); ti.className = 'tpl-card-title'; ti.textContent = r.name;
@@ -893,37 +838,26 @@ function loadRemoteDemos(remoteDemos) {
   }
 }
 function buildDemoRooms() {
-  const mkRoom = (id, name, type, drawFn, surfaces) => {
-    const w = 1280, h = 850, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    drawFn(cv.getContext('2d'), w, h); return { id, name, type, canvas: cv, thumb: cv.toDataURL('image/jpeg', 0.85), surfaces };
-  };
-  const living = mkRoom('living', 'Sunlit Living Room', 'Floor Demo', (ctx, w, h) => {
-    const hy = h * 0.52;
-    const wg = ctx.createLinearGradient(0, 0, 0, hy); wg.addColorStop(0, '#eef1f3'); wg.addColorStop(1, '#d7dce0'); ctx.fillStyle = wg; ctx.fillRect(0, 0, w, hy);
-    ctx.fillStyle = '#fbfdff'; ctx.fillRect(w * 0.52, h * 0.10, w * 0.25, h * 0.34);
-    const fg = ctx.createLinearGradient(0, hy, 0, h); fg.addColorStop(0, '#e3e5e6'); fg.addColorStop(1, '#cfd2d4'); ctx.fillStyle = fg; ctx.fillRect(0, hy, w, h - hy);
-    ctx.fillStyle = 'rgba(25,28,32,0.40)'; ctx.beginPath(); ctx.ellipse(w * 0.31, h * 0.59, 175, 28, 0, 0, 6.28); ctx.fill();
-    ctx.fillStyle = '#8b5e3c'; ctx.fillRect(w * 0.17, h * 0.37, w * 0.28, h * 0.20);
-  }, [{ id: 's1', name: 'Floor', type: 'floor', poly: [[0.14,0.52],[0.86,0.52],[1,0.66],[1,1],[0,1],[0,0.66]], excl: [[[0.17,0.52],[0.45,0.52],[0.45,0.57],[0.17,0.57]]], quad: [[0.20,0.54],[0.80,0.54],[0.96,0.92],[0.04,0.92]], span_w_ft: 10, span_h_ft: 10 }]);
-  STATE.demoRooms = [living];
+  const w = 1280, h = 850, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), hy = h * 0.52;
+  const wg = ctx.createLinearGradient(0, 0, 0, hy); wg.addColorStop(0, '#eef1f3'); wg.addColorStop(1, '#d7dce0'); ctx.fillStyle = wg; ctx.fillRect(0, 0, w, hy);
+  ctx.fillStyle = '#fbfdff'; ctx.fillRect(w * 0.52, h * 0.10, w * 0.25, h * 0.34);
+  const fg = ctx.createLinearGradient(0, hy, 0, h); fg.addColorStop(0, '#e3e5e6'); fg.addColorStop(1, '#cfd2d4'); ctx.fillStyle = fg; ctx.fillRect(0, hy, w, h - hy);
+  ctx.fillStyle = 'rgba(25,28,32,0.40)'; ctx.beginPath(); ctx.ellipse(w * 0.31, h * 0.59, 175, 28, 0, 0, 6.28); ctx.fill();
+  ctx.fillStyle = '#8b5e3c'; ctx.fillRect(w * 0.17, h * 0.37, w * 0.28, h * 0.20);
+  const demo = { id: 'living', name: 'Sunlit Living Room', type: 'Floor Demo', canvas: cv, thumb: cv.toDataURL('image/jpeg', 0.85), surfaces: [{ id:'s1', name:'Floor', type:'floor', poly:[[0.14,0.52],[0.86,0.52],[1,0.66],[1,1],[0,1],[0,0.66]], excl:[[[0.17,0.52],[0.45,0.52],[0.45,0.57],[0.17,0.57]]], quad:[[0.20,0.54],[0.80,0.54],[0.96,0.92],[0.04,0.92]], span_w_ft:10, span_h_ft:10 }] };
   const dg = document.getElementById('demoGrid'); dg.innerHTML = '';
-  for (const r of STATE.demoRooms) {
-    const card = document.createElement('div'); card.className = 'tpl-card'; card.onclick = () => { closeModal('templatesModal'); loadDemoRoom(r); };
-    const img = document.createElement('img'); img.src = r.thumb; img.alt = r.name;
-    const body = document.createElement('div'); body.className = 'tpl-card-body';
-    const ti = document.createElement('div'); ti.className = 'tpl-card-title'; ti.textContent = r.name;
-    const ty = document.createElement('div'); ty.className = 'tpl-card-type'; ty.textContent = r.type;
-    body.append(ti, ty); card.append(img, body); dg.appendChild(card);
-  }
+  const card = document.createElement('div'); card.className = 'tpl-card'; card.onclick = () => { closeModal('templatesModal'); loadDemoRoom(demo); };
+  const img = document.createElement('img'); img.src = demo.thumb; const body = document.createElement('div'); body.className = 'tpl-card-body';
+  body.innerHTML = `<div class="tpl-card-title">${demo.name}</div><div class="tpl-card-type">${demo.type}</div>`; card.append(img, body); dg.appendChild(card);
 }
 
 // =============================================================================
-// IMAGE PROCESSING (Smooth Anti-Aliased Edges + High-Res Linear Reflections!)
+// IMAGE PROCESSING (Smooth Anti-Aliased Edges + High-Res Linear Reflections)
 // =============================================================================
-function boxBlurH(src, dst, w, h, r) { const inv = 1 / (r + r + 1); for (let y = 0; y < h; y++) { const row = y * w; let sum = 0; for (let k = -r; k <= r; k++) sum += src[row + clamp(k, 0, w - 1)]; for (let x = 0; x < w; x++) { dst[row + x] = sum * inv; sum += src[row + clamp(x + r + 1, 0, w - 1)] - src[row + clamp(x - r, 0, w - 1)]; } } }
-function boxBlurV(src, dst, w, h, r) { const inv = 1 / (r + r + 1); for (let x = 0; x < w; x++) { let sum = 0; for (let k = -r; k <= r; k++) sum += src[clamp(k, 0, h - 1) * w + x]; for (let y = 0; y < h; y++) { dst[y * w + x] = sum * inv; sum += src[clamp(y + r + 1, 0, h - 1) * w + x] - src[clamp(y - r, 0, h - 1) * w + x]; } } }
+function boxBlurH(s, d, w, h, r) { const inv = 1 / (r + r + 1); for (let y = 0; y < h; y++) { const row = y * w; let sum = 0; for (let k = -r; k <= r; k++) sum += s[row + clamp(k, 0, w - 1)]; for (let x = 0; x < w; x++) { d[row + x] = sum * inv; sum += s[row + clamp(x + r + 1, 0, w - 1)] - s[row + clamp(x - r, 0, w - 1)]; } } }
+function boxBlurV(s, d, w, h, r) { const inv = 1 / (r + r + 1); for (let x = 0; x < w; x++) { let sum = 0; for (let k = -r; k <= r; k++) sum += s[clamp(k, 0, h - 1) * w + x]; for (let y = 0; y < h; y++) { d[y * w + x] = sum * inv; sum += s[clamp(y + r + 1, 0, h - 1) * w + x] - s[clamp(y - r, 0, h - 1) * w + x]; } } }
 function boxBlur2D(src, w, h, r, passes = 2) { const tmp = new Float32Array(w * h); let cur = new Float32Array(src), out = new Float32Array(w * h); for (let p = 0; p < passes; p++) { boxBlurH(cur, tmp, w, h, r); boxBlurV(tmp, out, w, h, r); if (p < passes - 1) cur.set(out); } return out; }
-function maskedBoxBlur(src, maskF, w, h, r) { const num = new Float32Array(w * h); for (let i = 0; i < w * h; i++) num[i] = src[i] * maskF[i]; const bN = boxBlur2D(num, w, h, r, 2), bD = boxBlur2D(maskF, w, h, r, 2); let sum = 0, cnt = 0; for (let i = 0; i < w * h; i++) if (maskF[i] > 0.5) { sum += src[i]; cnt++; } const fb = cnt ? sum / cnt : 180, out = new Float32Array(w * h); for (let i = 0; i < w * h; i++) out[i] = bD[i] > 1e-3 ? bN[i] / bD[i] : fb; return out; }
+function maskedBoxBlur(src, mF, w, h, r) { const num = new Float32Array(w * h); for (let i = 0; i < w * h; i++) num[i] = src[i] * mF[i]; const bN = boxBlur2D(num, w, h, r, 2), bD = boxBlur2D(mF, w, h, r, 2); let sum = 0, cnt = 0; for (let i = 0; i < w * h; i++) if (mF[i] > 0.5) { sum += src[i]; cnt++; } const fb = cnt ? sum / cnt : 180, out = new Float32Array(w * h); for (let i = 0; i < w * h; i++) out[i] = bD[i] > 1e-3 ? bN[i] / bD[i] : fb; return out; }
 function rgbToLabArr(rgba, w, h) {
   const n = w * h, L = new Float32Array(n), a = new Float32Array(n), b = new Float32Array(n);
   for (let i = 0; i < n; i++) {
@@ -937,7 +871,7 @@ function rgbToLabArr(rgba, w, h) {
 }
 function dilateBin(s, w, h, cross = true) { const o = new Uint8Array(w * h); for (let y = 0; y < h; y++) { const r = y * w; for (let x = 0; x < w; x++) { let v = s[r + x]; if (!v) { if (x > 0 && s[r + x - 1]) v = 1; else if (x < w - 1 && s[r + x + 1]) v = 1; else if (y > 0 && s[r - w + x]) v = 1; else if (y < h - 1 && s[r + w + x]) v = 1; else if (!cross) { if (x > 0 && y > 0 && s[r - w + x - 1]) v = 1; else if (x < w - 1 && y > 0 && s[r - w + x + 1]) v = 1; else if (x > 0 && y < h - 1 && s[r + w + x - 1]) v = 1; else if (x < w - 1 && y < h - 1 && s[r + w + x + 1]) v = 1; } } o[r + x] = v; } } return o; }
 function erodeBin(s, w, h) { const o = new Uint8Array(w * h); for (let y = 1; y < h - 1; y++) { const r = y * w; for (let x = 1; x < w - 1; x++) if (s[r + x] && s[r + x - 1] && s[r + x + 1] && s[r - w + x] && s[r + w + x]) o[r + x] = 1; } return o; }
-function keepLargestOrTap(bin, w, h, minFrac = 0.04) {
+function keepLargest(bin, w, h, minFrac = 0.04) {
   const labels = new Int32Array(w * h), stack = [], areas = [0]; let cur = 0;
   for (let i = 0; i < w * h; i++) {
     if (!bin[i] || labels[i]) continue; cur++; let cnt = 0; stack.push(i); labels[i] = cur;
@@ -948,30 +882,24 @@ function keepLargestOrTap(bin, w, h, minFrac = 0.04) {
   for (let i = 0; i < w * h; i++) if (labels[i] > 0 && areas[labels[i]] >= Math.max(80, maxA * minFrac)) out[i] = 1;
   return out;
 }
-function snapSurfaceMaskWork(rgba, w, h, rawBin, aggressive = false) {
-  let fg = keepLargestOrTap(rawBin, w, h, 0.015);
+function snapSurfaceMaskWork(rgba, w, h, rawBin) {
+  let fg = keepLargest(rawBin, w, h, 0.015);
   const { L, a, b } = rgbToLabArr(rgba, w, h), n = w * h;
   let core = erodeBin(erodeBin(fg, w, h), w, h); let cc = 0; for (let i = 0; i < n; i++) if (core[i]) cc++; if (cc < 40) core = fg;
   const cf = Float32Array.from(core), locL = maskedBoxBlur(L, cf, w, h, 14), locA = maskedBoxBlur(a, cf, w, h, 14), locB = maskedBoxBlur(b, cf, w, h, 14);
   const sc = []; for (let i = 0; i < n; i += 7) if (core[i]) sc.push(Math.hypot(a[i] - locA[i], b[i] - locB[i])); sc.sort((x, y) => x - y);
-  const p90 = sc.length ? sc[Math.floor(sc.length * 0.90)] : 3.0;
-  const cStrict = clamp(Math.max(aggressive ? 5.6 : 5.0, p90 * (aggressive ? 1.6 : 1.5)), 5.0, 11.2);
-  let lim = rawBin; for (let k = 0; k < (aggressive ? 7 : 5); k++) lim = dilateBin(lim, w, h, true);
+  const cStrict = clamp(Math.max(5.0, (sc.length ? sc[Math.floor(sc.length * 0.90)] : 3) * 1.5), 5.0, 10.8);
+  let lim = rawBin; for (let k = 0; k < 5; k++) lim = dilateBin(lim, w, h, true);
   const cand = new Uint8Array(n);
-  for (let i = 0; i < n; i++) {
-    if (fg[i] || !lim[i]) continue;
-    const dc = Math.hypot(a[i] - locA[i], b[i] - locB[i]), dl = L[i] - locL[i];
-    if ((dc <= cStrict && Math.abs(dl) <= 25) || (dc <= Math.min(9.2, cStrict * 1.32) && dl < 2.5 && L[i] >= 5.5)) cand[i] = 1;
-  }
-  let cur = fg; for (let s = 0; s < (aggressive ? 12 : 10); s++) { const d = dilateBin(cur, w, h, true); let ch = false; for (let i = 0; i < n; i++) if (!cur[i] && d[i] && cand[i]) { cur[i] = 1; ch = true; } if (!ch) break; }
-  cur = keepLargestOrTap(erodeBin(dilateBin(cur, w, h, false), w, h), w, h, 0.04);
+  for (let i = 0; i < n; i++) { if (fg[i] || !lim[i]) continue; const dc = Math.hypot(a[i] - locA[i], b[i] - locB[i]), dl = L[i] - locL[i]; if ((dc <= cStrict && Math.abs(dl) <= 25) || (dc <= Math.min(9.0, cStrict * 1.3) && dl < 2.5 && L[i] >= 5.5)) cand[i] = 1; }
+  let cur = fg; for (let s = 0; s < 10; s++) { const d = dilateBin(cur, w, h, true); let ch = false; for (let i = 0; i < n; i++) if (!cur[i] && d[i] && cand[i]) { cur[i] = 1; ch = true; } if (!ch) break; }
+  cur = keepLargest(erodeBin(dilateBin(cur, w, h, false), w, h), w, h, 0.04);
   for (let y = 0; y < h; y++) for (let k = 0; k < 3; k++) { cur[y * w + k] = cur[y * w + 3]; cur[y * w + w - 1 - k] = cur[y * w + w - 4]; }
   for (let x = 0; x < w; x++) for (let k = 0; k < 3; k++) cur[(h - 1 - k) * w + x] = cur[(h - 4) * w + x];
   return { bin: cur, softF: boxBlur2D(Float32Array.from(cur), w, h, 2, 2) };
 }
 function fastGuidedAlpha(fullCanvas, softMaskF, cw, ch) {
-  const fw = fullCanvas.width, fh = fullCanvas.height, sc = Math.min(1, GUIDED_SUB_DIM / Math.max(fw, fh));
-  const sw = Math.max(32, Math.round(fw * sc)), sh = Math.max(32, Math.round(fh * sc));
+  const fw = fullCanvas.width, fh = fullCanvas.height, sc = Math.min(1, GUIDED_SUB_DIM / Math.max(fw, fh)), sw = Math.max(32, Math.round(fw * sc)), sh = Math.max(32, Math.round(fh * sc));
   const sub = document.createElement('canvas'); sub.width = sw; sub.height = sh; const sCtx = sub.getContext('2d', { willReadFrequently: true }); sCtx.drawImage(fullCanvas, 0, 0, sw, sh);
   const sD = sCtx.getImageData(0, 0, sw, sh).data, sn = sw * sh, I = new Float32Array(sn), p = new Float32Array(sn);
   for (let y = 0; y < sh; y++) { const fy = (y / sh) * (ch - 1), y0 = Math.floor(fy), y1 = Math.min(ch - 1, y0 + 1), ty = fy - y0; for (let x = 0; x < sw; x++) { const fx = (x / sw) * (cw - 1), x0 = Math.floor(fx), x1 = Math.min(cw - 1, x0 + 1), tx = fx - x0, i = y * sw + x; I[i] = (0.299 * sD[i * 4] + 0.587 * sD[i * 4 + 1] + 0.114 * sD[i * 4 + 2]) / 255; p[i] = (softMaskF[y0 * cw + x0] * (1 - tx) + softMaskF[y0 * cw + x1] * tx) * (1 - ty) + (softMaskF[y1 * cw + x0] * (1 - tx) + softMaskF[y1 * cw + x1] * tx) * ty; } }
@@ -979,8 +907,7 @@ function fastGuidedAlpha(fullCanvas, softMaskF, cw, ch) {
   for (let i = 0; i < sn; i++) { II[i] = I[i] * I[i]; Ip[i] = I[i] * p[i]; }
   const mII = boxBlur2D(II, sw, sh, r, 1), mIp = boxBlur2D(Ip, sw, sh, r, 1), aA = new Float32Array(sn), bA = new Float32Array(sn);
   for (let i = 0; i < sn; i++) { aA[i] = (mIp[i] - mI[i] * mp[i]) / (Math.max(0, mII[i] - mI[i] * mI[i]) + eps); bA[i] = mp[i] - aA[i] * mI[i]; }
-  const ma = boxBlur2D(aA, sw, sh, r, 1), mb = boxBlur2D(bA, sw, sh, r, 1);
-  const fD = fullCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, fw, fh).data, out = new Uint8ClampedArray(fw * fh);
+  const ma = boxBlur2D(aA, sw, sh, r, 1), mb = boxBlur2D(bA, sw, sh, r, 1), fD = fullCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, fw, fh).data, out = new Uint8ClampedArray(fw * fh);
   for (let y = 0; y < fh; y++) { const fy = (y / fh) * (sh - 1), y0 = Math.floor(fy), y1 = Math.min(sh - 1, y0 + 1), ty = fy - y0; for (let x = 0; x < fw; x++) { const fx = (x / fw) * (sw - 1), x0 = Math.floor(fx), x1 = Math.min(sw - 1, x0 + 1), tx = fx - x0, i00 = y0 * sw + x0, i01 = y0 * sw + x1, i10 = y1 * sw + x0, i11 = y1 * sw + x1, A = (ma[i00] * (1 - tx) + ma[i01] * tx) * (1 - ty) + (ma[i10] * (1 - tx) + ma[i11] * tx) * ty, B = (mb[i00] * (1 - tx) + mb[i01] * tx) * (1 - ty) + (mb[i10] * (1 - tx) + mb[i11] * tx) * ty, fi = y * fw + x, g = (0.299 * fD[fi * 4] + 0.587 * fD[fi * 4 + 1] + 0.114 * fD[fi * 4 + 2]) / 255; out[fi] = Math.round(clamp(((A * g + B) - 0.46) * 3.4 + 0.5, 0, 1) * 255); } }
   return out;
 }
@@ -995,7 +922,7 @@ function computeSmartShade(g, bin, w, h, userClean) {
   const mid = maskedBoxBlur(g, core, w, h, Math.max(4, Math.round(min * 0.03))), ym = Math.max(1, pct(mid, 0.8, core)), aoS = boxBlur2D(ao, w, h, 4, 2), shade = new Float32Array(n), spec = new Float32Array(n);
   for (let i = 0; i < n; i++) { const flat = clamp(Math.pow(Math.max(0.01, mid[i] / ym), 0.36), 0.62, 1.04), real = clamp(soft[i] / yd, 0.28, 1.05); shade[i] = (flat + (real - flat) * keep) * (1 - (1 - aoS[i]) * (1 - 0.55 * keep)) * expo; spec[i] = keep * clamp((fine[i] - Math.max(F[i] * 1.05, 170)) / 90, 0, 0.45) + (1 - keep) * clamp((fine[i] - Math.max(F[i] * 1.15, 205)) / 110, 0, 0.30); }
   const lift = clamp(expo / Math.max(0.1, pct(shade, 0.8, core)), 0.9, 1.32); for (let i = 0; i < n; i++) shade[i] *= lift;
-  return { shade, spec, autoClean: 0.80 };
+  return { shade, spec };
 }
 function applyCastShadows(g, bin, w, h, shade, list) {
   const sm = boxBlur2D(g, w, h, 3, 2), floor = Float32Array.from(bin);
@@ -1011,14 +938,14 @@ function buildSurfaceMapAndRefl(s) {
   if (!s.maskCanvas) return;
   const fw = STATE.imgW, fh = STATE.imgH, mCv = document.createElement('canvas'); mCv.width = fw; mCv.height = fh;
   const mCtx = mCv.getContext('2d', { willReadFrequently: true }), fpx = Number(s.feather_px ?? DEFAULTS.feather);
-  if (fpx > 0.6) mCtx.filter = `blur(${(Math.max(0.5, fpx * 0.42)).toFixed(2)}px)`;
+  if (fpx > 0.6) mCtx.filter = `blur(${Math.max(0.5, fpx * 0.42).toFixed(2)}px)`;
   mCtx.drawImage(s.maskCanvas, 0, 0, fw, fh); mCtx.filter = 'none';
   const mD = mCtx.getImageData(0, 0, fw, fh).data, ww = STATE.workW, wh = STATE.workH, wn = ww * wh, gW = new Float32Array(wn), binW = new Uint8Array(wn), wD = STATE.workRGBA;
   let fc = 0; for (let y = 0; y < wh; y++) { const fy = Math.min(fh - 1, Math.floor((y / wh) * fh)); for (let x = 0; x < ww; x++) { const i = y * ww + x, fx = Math.min(fw - 1, Math.floor((x / ww) * fw)); gW[i] = 0.299 * wD[i * 4] + 0.587 * wD[i * 4 + 1] + 0.114 * wD[i * 4 + 2]; fc += (binW[i] = mD[(fy * fw + fx) * 4 + 3] > 110 ? 1 : 0); } }
   let L = null;
   if (fc >= 200) {
     L = computeSmartShade(gW, binW, ww, wh, s.clean);
-    if (STATE.aiMode === 'with_ai' && STATE.cleanPlateRGBA) {
+    if (STATE.cleanPlateRGBA) {
       const cRGBA = STATE.cleanPlateRGBA, gC = new Float32Array(wn), smp = [];
       for (let i = 0; i < wn; i++) { gC[i] = 0.299 * cRGBA[i * 4] + 0.587 * cRGBA[i * 4 + 1] + 0.114 * cRGBA[i * 4 + 2]; if (binW[i] && i % 5 === 0) smp.push(gC[i]); }
       if (smp.length > 40) { smp.sort((a, b) => a - b); const p85 = clamp(smp[Math.floor(smp.length * 0.85)], 90, 252), p98 = clamp(smp[Math.floor(smp.length * 0.98)], p85, 255), gB = maskedBoxBlur(gC, Float32Array.from(binW), ww, wh, 1), wt = s.clean ?? 0.80; for (let i = 0; i < wn; i++) { L.shade[i] = L.shade[i] * (1 - wt) + clamp(gB[i] / p85, 0.20, 1.06) * wt; L.spec[i] = L.spec[i] * (1 - wt) + clamp((gC[i] - Math.max(p85 * 1.03, p98 * 0.92, 195)) / 95, 0, 0.35) * wt; } }
@@ -1037,7 +964,6 @@ function buildSurfaceMapAndRefl(s) {
       const idx = (y * fw + x) * 4; oD[idx] = Math.round(rV); oD[idx + 1] = Math.round(gV); oD[idx + 2] = mD[idx + 3]; oD[idx + 3] = 255; } }
   mapCtx.putImageData(outImg, 0, 0); s.mapCanvas = mapCv;
 
-  // High-res silky LINEAR-filtered reflection map (ZERO pixelation!)
   const rw = Math.min(768, ww), rh = Math.max(96, Math.round(rw * (fh / fw))), rCv = document.createElement('canvas'); rCv.width = rw; rCv.height = rh;
   const rCtx = rCv.getContext('2d', { willReadFrequently: true }); rCtx.drawImage(s.maskCanvas, 0, 0, rw, rh);
   const rd = rCtx.getImageData(0, 0, rw, rh).data, yA = new Float32Array(rw * rh), wA = new Float32Array(rw * rh);
@@ -1049,33 +975,17 @@ function buildSurfaceMapAndRefl(s) {
 }
 
 // =============================================================================
-// OVERHAULED PERSPECTIVE ENGINE (Full-Perimeter RANSAC + Vertical VP + Sobel!)
+// PERSPECTIVE ENGINE (Full-Perimeter RANSAC + 3x3 Sobel + Vertical VP)
 // =============================================================================
-function so3Basis(pd, rd, yd) {
-  const cp = Math.cos(pd), sp = Math.sin(pd), cr = Math.cos(rd), sr = Math.sin(rd), cy = Math.cos(yd), sy = Math.sin(yd);
-  const rx0 = [cr, sr, 0], ry = [-sr * cp, cr * cp, sp], rz0 = [sr * sp, -cr * sp, cp];
-  return { u: [cy * rx0[0] + sy * rz0[0], cy * rx0[1] + sy * rz0[1], cy * rx0[2] + sy * rz0[2]], ry, v: [-sy * rx0[0] + cy * rz0[0], -sy * rx0[1] + cy * rz0[1], -sy * rx0[2] + cy * rz0[2]] };
-}
+function so3Basis(pd, rd, yd) { const cp = Math.cos(pd), sp = Math.sin(pd), cr = Math.cos(rd), sr = Math.sin(rd), cy = Math.cos(yd), sy = Math.sin(yd), rx0 = [cr, sr, 0], ry = [-sr * cp, cr * cp, sp], rz0 = [sr * sp, -cr * sp, cp]; return { u: [cy * rx0[0] + sy * rz0[0], cy * rx0[1] + sy * rz0[1], cy * rx0[2] + sy * rz0[2]], ry, v: [-sy * rx0[0] + cy * rz0[0], -sy * rx0[1] + cy * rz0[1], -sy * rx0[2] + cy * rz0[2]] }; }
 function fitAllFloorBoundaryLines(maskBin, mw, mh, w, h) {
   const cx = w * 0.5, cy = h * 0.5, allSets = [[], [], []];
-  for (let x = Math.round(mw * 0.04); x < Math.round(mw * 0.96); x += 2) {
-    for (let y = 3; y < mh - 3; y++) if (maskBin[y * mw + x]) { allSets[0].push([(x / mw) * w, (y / mh) * h]); break; }
-  }
-  for (let y = Math.round(mh * 0.15); y < Math.round(mh * 0.96); y += 2) {
-    for (let x = 3; x < mw - 3; x++) if (maskBin[y * mw + x]) { allSets[1].push([(x / mw) * w, (y / mh) * h]); break; }
-    for (let x = mw - 4; x >= 3; x--) if (maskBin[y * mw + x]) { allSets[2].push([(x / mw) * w, (y / mh) * h]); break; }
-  }
+  for (let x = Math.round(mw * 0.04); x < Math.round(mw * 0.96); x += 2) for (let y = 3; y < mh - 3; y++) if (maskBin[y * mw + x]) { allSets[0].push([(x / mw) * w, (y / mh) * h]); break; }
+  for (let y = Math.round(mh * 0.15); y < Math.round(mh * 0.96); y += 2) { for (let x = 3; x < mw - 3; x++) if (maskBin[y * mw + x]) { allSets[1].push([(x / mw) * w, (y / mh) * h]); break; } for (let x = mw - 4; x >= 3; x--) if (maskBin[y * mw + x]) { allSets[2].push([(x / mw) * w, (y / mh) * h]); break; } }
   const out = [];
   for (const pts of allSets) {
-    if (pts.length < 16) continue;
-    let best = null; const step = Math.max(1, Math.floor(pts.length / 28));
-    for (let i = 0; i < pts.length; i += step) for (let j = i + step * 2; j < pts.length; j += step) {
-      const dx = pts[j][0] - pts[i][0], dy = pts[j][1] - pts[i][1], len = Math.hypot(dx, dy);
-      if (len < Math.min(w, h) * 0.12) continue;
-      const nx = -dy / len, ny = dx / len, rho = nx * (pts[i][0] - cx) + ny * (pts[i][1] - cy);
-      let inl = 0; for (const p of pts) if (Math.abs(nx * (p[0] - cx) + ny * (p[1] - cy) - rho) < 4.5) inl++;
-      if (!best || inl > best.inl) best = { nx, ny, rho, wt: inl * 4.5, inl };
-    }
+    if (pts.length < 16) continue; let best = null; const step = Math.max(1, Math.floor(pts.length / 28));
+    for (let i = 0; i < pts.length; i += step) for (let j = i + step * 2; j < pts.length; j += step) { const dx = pts[j][0] - pts[i][0], dy = pts[j][1] - pts[i][1], len = Math.hypot(dx, dy); if (len < Math.min(w, h) * 0.12) continue; const nx = -dy / len, ny = dx / len, rho = nx * (pts[i][0] - cx) + ny * (pts[i][1] - cy); let inl = 0; for (const p of pts) if (Math.abs(nx * (p[0] - cx) + ny * (p[1] - cy) - rho) < 4.5) inl++; if (!best || inl > best.inl) best = { nx, ny, rho, wt: inl * 4.5, inl }; }
     if (best && best.inl >= Math.max(10, pts.length * 0.25)) out.push(best);
   }
   return out;
@@ -1083,89 +993,59 @@ function fitAllFloorBoundaryLines(maskBin, mw, mh, w, h) {
 function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
   const w = Math.min(480, STATE.workW), h = Math.max(64, Math.round(w * (STATE.imgH / STATE.imgW)));
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(STATE.origCanvas, 0, 0, w, h);
-  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, gray = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) gray[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
-  const sm = boxBlur2D(gray, w, h, 1, 2), cx = w * 0.5, cy = h * 0.5, S = Math.max(w, h);
-  const maxRho = Math.ceil(Math.hypot(w, h) * 0.55), rBins = maxRho * 2 + 1, acc = new Float32Array(180 * rBins);
+  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, gray = new Float32Array(w * h); for (let i = 0; i < w * h; i++) gray[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  const sm = boxBlur2D(gray, w, h, 1, 2), cx = w * 0.5, cy = h * 0.5, S = Math.max(w, h), maxRho = Math.ceil(Math.hypot(w, h) * 0.55), rBins = maxRho * 2 + 1, acc = new Float32Array(180 * rBins);
   const gxA = new Float32Array(w * h), gyA = new Float32Array(w * h), magA = new Float32Array(w * h), mags = [];
-  for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
-    const i = y * w + x;
-    const gx = -sm[i - w - 1] + sm[i - w + 1] - 2 * sm[i - 1] + 2 * sm[i + 1] - sm[i + w - 1] + sm[i + w + 1];
-    const gy = -sm[i - w - 1] - 2 * sm[i - w] - sm[i - w + 1] + sm[i + w - 1] + 2 * sm[i + w] + sm[i + w + 1];
-    const m = Math.hypot(gx, gy); gxA[i] = gx; gyA[i] = gy; magA[i] = m; if (((x | y) & 1) === 0) mags.push(m);
-  }
+  for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) { const i = y * w + x, gx = -sm[i-w-1]+sm[i-w+1]-2*sm[i-1]+2*sm[i+1]-sm[i+w-1]+sm[i+w+1], gy = -sm[i-w-1]-2*sm[i-w]-sm[i-w+1]+sm[i+w-1]+2*sm[i+w]+sm[i+w+1], m = Math.hypot(gx, gy); gxA[i] = gx; gyA[i] = gy; magA[i] = m; if (((x | y) & 1) === 0) mags.push(m); }
   mags.sort((a, b) => a - b); const thr = Math.max(60, mags[Math.floor(mags.length * 0.89)] || 85);
   let yTop = h; for (let y = 0; y < mh; y++) { for (let x = 0; x < mw; x++) if (maskBin[y * mw + x]) { yTop = (y / mh) * h; break; } if (yTop < h) break; }
-
-  for (let y = 4; y < h - 4; y++) for (let x = 4; x < w - 4; x++) {
-    const i = y * w + x, mag = magA[i]; if (mag < thr) continue;
-    let th = Math.atan2(gyA[i], gxA[i]); if (th < 0) th += Math.PI;
-    const ti = Math.min(179, Math.floor((th / Math.PI) * 180)), isVert = ti <= 10 || ti >= 170;
-    if (!isVert && y < yTop - h * 0.14) continue;
-    const nx = gxA[i] / mag, ny = gyA[i] / mag, rho = Math.round(((x - cx) * nx + (y - cy) * ny) * 0.5) + maxRho;
-    if (rho < 0 || rho >= rBins) continue;
-    const mx = Math.min(mw - 1, Math.floor((x / w) * mw)), my = Math.min(mh - 1, Math.floor((y / h) * mh));
-    acc[ti * rBins + rho] += (isVert ? 2.2 : (maskBin[my * mw + mx] ? 2.1 : 1.0)) * Math.min(3.5, mag / thr);
-  }
-  const peaks = [];
-  for (let ti = 0; ti < 180; ti++) for (let r = 2; r < rBins - 2; r++) {
-    const v = acc[ti * rBins + r]; if (v < 36) continue; let ok = true;
-    for (let dt = -2; dt <= 2 && ok; dt++) { const t2 = (ti + dt + 180) % 180; for (let dr = -3; dr <= 3; dr++) if (acc[t2 * rBins + r + dr] > v) { ok = false; break; } }
-    if (ok) peaks.push({ v, ti, rho: (r - maxRho) * 2 });
-  }
+  for (let y = 4; y < h - 4; y++) for (let x = 4; x < w - 4; x++) { const i = y * w + x, mag = magA[i]; if (mag < thr) continue; let th = Math.atan2(gyA[i], gxA[i]); if (th < 0) th += Math.PI; const ti = Math.min(179, Math.floor((th / Math.PI) * 180)), isVert = ti <= 10 || ti >= 170; if (!isVert && y < yTop - h * 0.14) continue; const nx = gxA[i] / mag, ny = gyA[i] / mag, rho = Math.round(((x - cx) * nx + (y - cy) * ny) * 0.5) + maxRho; if (rho < 0 || rho >= rBins) continue; const mx = Math.min(mw - 1, Math.floor((x / w) * mw)), my = Math.min(mh - 1, Math.floor((y / h) * mh)); acc[ti * rBins + rho] += (isVert ? 2.2 : (maskBin[my * mw + mx] ? 2.1 : 1.0)) * Math.min(3.5, mag / thr); }
+  const peaks = []; for (let ti = 0; ti < 180; ti++) for (let r = 2; r < rBins - 2; r++) { const v = acc[ti * rBins + r]; if (v < 36) continue; let ok = true; for (let dt = -2; dt <= 2 && ok; dt++) { const t2 = (ti + dt + 180) % 180; for (let dr = -3; dr <= 3; dr++) if (acc[t2 * rBins + r + dr] > v) { ok = false; break; } } if (ok) peaks.push({ v, ti, rho: (r - maxRho) * 2 }); }
   peaks.sort((a, b) => b.v - a.v);
   const topH = fitAllFloorBoundaryLines(maskBin, mw, mh, w, h), topV = [];
   for (const pk of peaks) { const th = (pk.ti + 0.5) * Math.PI / 180, item = { nx: Math.cos(th), ny: Math.sin(th), rho: pk.rho, wt: pk.v }; if (pk.ti <= 10 || pk.ti >= 170) { if (topV.length < 24) topV.push(item); } else { if (topH.length < 44) topH.push(item); } }
-
   const mkN = (arr, f) => arr.map(l => { const nz = -l.rho / f, len = Math.hypot(l.nx, l.ny, nz) || 1; return [l.nx / len, l.ny / len, nz / len, l.wt]; });
-  const score = (fr, pd, rd, yd, tau = 0.042) => {
-    const f = fr * S, { u, ry, v } = so3Basis(pd * Math.PI / 180, rd * Math.PI / 180, yd * Math.PI / 180), Mh = mkN(topH, f), Mv = mkN(topV, f); let sc = 0;
-    for (const n of Mh) { const eb = Math.min(Math.abs(n[0] * u[0] + n[1] * u[1] + n[2] * u[2]), Math.abs(n[0] * v[0] + n[1] * v[1] + n[2] * v[2])); if (eb < tau) sc += n[3] * (1 - (eb / tau) ** 2); }
-    for (const n of Mv) { const ey = Math.abs(n[0] * ry[0] + n[1] * ry[1] + n[2] * ry[2]); if (ey < tau * 1.1) sc += 0.9 * n[3] * (1 - (ey / (tau * 1.1)) ** 2); }
-    return sc * (1 - 0.04 * ((fr - 0.80) ** 2));
-  };
-  const maxYh = Math.min(0.56, (yTop / h) - 0.015);
-  let best = { sc: -1, fr: 0.80, pd: 11, rd: 0, yd: 0 };
+  const score = (fr, pd, rd, yd, tau = 0.042) => { const f = fr * S, { u, ry, v } = so3Basis(pd * Math.PI / 180, rd * Math.PI / 180, yd * Math.PI / 180), Mh = mkN(topH, f), Mv = mkN(topV, f); let sc = 0; for (const n of Mh) { const eb = Math.min(Math.abs(n[0]*u[0]+n[1]*u[1]+n[2]*u[2]), Math.abs(n[0]*v[0]+n[1]*v[1]+n[2]*v[2])); if (eb < tau) sc += n[3]*(1-(eb/tau)**2); } for (const n of Mv) { const ey = Math.abs(n[0]*ry[0]+n[1]*ry[1]+n[2]*ry[2]); if (ey < tau*1.1) sc += 0.9*n[3]*(1-(ey/(tau*1.1))**2); } return sc*(1-0.04*((fr-0.80)**2)); };
+  const maxYh = Math.min(0.56, (yTop / h) - 0.015); let best = { sc: -1, fr: 0.80, pd: 11, rd: 0, yd: 0 };
   if (topH.length >= 2 || topV.length >= 2) {
     for (const fr of [0.70, 0.80, 0.94, 1.10]) { const f = fr * S, pMin = Math.max(-2, Math.atan2(cy - maxYh * h, f) * 180 / Math.PI); for (let pd = pMin; pd <= 34; pd += 2) for (let yd = 0; yd < 90; yd += 2.5) { const s = score(fr, pd, 0, yd, 0.046); if (s > best.sc) best = { sc: s, fr, pd, rd: 0, yd }; } }
     for (const [sp, sr, sy, sf] of [[1.0, 0.8, 1.1, 0.05], [0.3, 0.25, 0.35, 0.02]]) for (let k = 0; k < 4; k++) { let bv = [best.fr, best.pd, best.rd, best.yd][k], bs = -1; for (let d2 = -2; d2 <= 2; d2++) { let fr = best.fr, pd = best.pd, rd = best.rd, yd = best.yd; if (k === 0) fr = clamp(fr + d2 * sf, 0.62, 1.32); else if (k === 1) pd = clamp(pd + d2 * sp, -2, 34); else if (k === 2) rd = clamp(rd + d2 * sr, -5, 5); else yd = (yd + d2 * sy + 90) % 90; const s = score(fr, pd, rd, yd, 0.034); if (s > bs) { bs = s; bv = [fr, pd, rd, yd][k]; } } if (k === 0) best.fr = bv; else if (k === 1) best.pd = bv; else if (k === 2) best.rd = bv; else best.yd = bv; }
   }
   const f = best.fr * S; let { u, ry, v } = so3Basis(best.pd * Math.PI / 180, best.rd * Math.PI / 180, best.yd * Math.PI / 180);
-  const cands = [v, u, [-v[0], -v[1], -v[2]], [-u[0], -u[1], -u[2]]]; let vc = cands[0]; for (const c of cands) if (c[2] > vc[2]) vc = c;
-  let uc = [ry[1] * vc[2] - ry[2] * vc[1], ry[2] * vc[0] - ry[0] * vc[2], ry[0] * vc[1] - ry[1] * vc[0]]; const ul = Math.hypot(uc[0], uc[1], uc[2]) || 1; uc = [uc[0] / ul, uc[1] / ul, uc[2] / ul];
+  const cands = [v, u, [-v[0],-v[1],-v[2]], [-u[0],-u[1],-u[2]]]; let vc = cands[0]; for (const c of cands) if (c[2] > vc[2]) vc = c;
+  let uc = [ry[1]*vc[2]-ry[2]*vc[1], ry[2]*vc[0]-ry[0]*vc[2], ry[0]*vc[1]-ry[1]*vc[0]]; const ul = Math.hypot(uc[0], uc[1], uc[2]) || 1; uc = [uc[0]/ul, uc[1]/ul, uc[2]/ul];
   const yhNorm = (cy - f * (ry[2] / Math.max(ry[1], 1e-4))) / h;
   let sumX = 0, sumY = 0, cnt = 0; for (let y = 0; y < mh; y += 2) for (let x = 0; x < mw; x += 2) if (maskBin[y * mw + x]) { sumX += x; sumY += y; cnt++; }
   const ax = cnt ? (sumX / cnt) / mw : 0.5, ay = cnt ? clamp((sumY / cnt) / mh, 0.55, 0.85) : 0.72, ray = [(ax * w - cx) / f, (ay * h - cy) / f, 1.0];
-  const den = Math.max(0.06, ry[0] * ray[0] + ry[1] * ray[1] + ry[2] * ray[2]), hCamM = clamp((camHeightFt || 4.4) / 3.28084, 0.6, 3.0), Pc = ray.map(q => q * (hCamM / den));
+  const den = Math.max(0.06, ry[0]*ray[0]+ry[1]*ray[1]+ry[2]*ray[2]), hCamM = clamp((camHeightFt || 4.4) / 3.28084, 0.6, 3.0), Pc = ray.map(q => q * (hCamM / den));
   const proj = P => P[2] <= 0.35 ? null : [Number(((f * P[0] / P[2] + cx) / w).toFixed(4)), Number(((f * P[1] / P[2] + cy) / h).toFixed(4))];
-  const addP = (hm, su, sv) => [Pc[0] + su * hm * uc[0] + sv * hm * vc[0], Pc[1] + su * hm * uc[1] + sv * hm * vc[1], Pc[2] + su * hm * uc[2] + sv * hm * vc[2]];
-  let quad = [[0.18, 0.54], [0.82, 0.54], [0.96, 0.94], [0.04, 0.94]], spanFt = 7.5;
-  for (const hm of [1.85, 1.50, 1.25, 1.05, 0.88, 0.72, 0.58, 0.45]) {
-    const pts = [proj(addP(hm, -1, 1)), proj(addP(hm, 1, 1)), proj(addP(hm, 1, -1)), proj(addP(hm, -1, -1))];
+  const addP = (hm, su, sv) => [Pc[0]+su*hm*uc[0]+sv*hm*vc[0], Pc[1]+su*hm*uc[1]+sv*hm*vc[1], Pc[2]+su*hm*uc[2]+sv*hm*vc[2]];
+  let quad = [[0.18,0.54],[0.82,0.54],[0.96,0.94],[0.04,0.94]], spanFt = 7.5;
+  for (const hm of [1.85,1.50,1.25,1.05,0.88,0.72,0.58,0.45]) {
+    const pts = [proj(addP(hm,-1,1)),proj(addP(hm,1,1)),proj(addP(hm,1,-1)),proj(addP(hm,-1,-1))];
     if (pts.some(p => !p)) continue; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     if (Math.min(...xs) < 0.03 || Math.max(...xs) > 0.97 || Math.min(...ys) < 0.04 || Math.max(...ys) > 0.97) continue;
-    const [tl, tr, br, bl] = pts;
-    if (((tr[0] - tl[0]) * (bl[1] - tl[1]) - (tr[1] - tl[1]) * (bl[0] - tl[0])) > 0.012 && tl[1] < bl[1] && tr[1] < br[1]) { quad = pts; spanFt = Number((2 * hm * 3.28084).toFixed(2)); break; }
+    const [tl, tr, br, bl] = pts; if (((tr[0]-tl[0])*(bl[1]-tl[1])-(tr[1]-tl[1])*(bl[0]-tl[0])) > 0.012 && tl[1] < bl[1] && tr[1] < br[1]) { quad = pts; spanFt = Number((2*hm*3.28084).toFixed(2)); break; }
   }
   return { quad, span_w_ft: spanFt, span_h_ft: spanFt, rotation: 0, meta: { mode: 'Auto', horizon_y: Number(yhNorm.toFixed(4)) } };
 }
 function solveMatchedPerspective(s, taps) {
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
-  const W = STATE.imgW, H = STATE.imgH, cx = W / 2, cy = H / 2, f = 0.75 * Math.max(W, H), p = taps.map(q => [q[0] * W - cx, q[1] * H - cy, 1]);
-  const v = cross(cross(p[0], p[1]), cross(p[2], p[3])); let n = unit([v[0], v[1], f * v[2]]); if (n[1] < 0) n = n.map(q => -q);
-  let D = unit(cross(n, cross([p[4][0], p[4][1], f], [p[5][0], p[5][1], f]))); if (D[2] < 0) D = D.map(q => -q);
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
+  const W = STATE.imgW, H = STATE.imgH, cx = W / 2, cy = H / 2, f = 0.75 * Math.max(W, H), p = taps.map(q => [q[0]*W-cx, q[1]*H-cy, 1]);
+  const v = cross(cross(p[0], p[1]), cross(p[2], p[3])); let n = unit([v[0], v[1], f*v[2]]); if (n[1] < 0) n = n.map(q => -q);
+  let D = unit(cross(n, cross([p[4][0],p[4][1],f], [p[5][0],p[5][1],f]))); if (D[2] < 0) D = D.map(q => -q);
   let S = unit(cross(n, D)); if (S[0] < 0) S = S.map(q => -q);
-  const cam = s.cam_height_ft || 4.4, ray = [0, H * 0.82 - cy, f], den = n[1] * ray[1] + n[2] * ray[2]; if (!(den > 0) || n[1] < 0.5) return false;
-  const P = ray.map(q => q * cam / den), half = cam * 0.4, quad = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => { const Q = P.map((q, i) => q + half * (a * S[i] + b * D[i])); return [(f * Q[0] / Q[2] + cx) / W, (f * Q[1] / Q[2] + cy) / H]; });
+  const cam = s.cam_height_ft || 4.4, ray = [0, H*0.82-cy, f], den = n[1]*ray[1]+n[2]*ray[2]; if (!(den > 0) || n[1] < 0.5) return false;
+  const P = ray.map(q => q*cam/den), half = cam*0.4, quad = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([a, b]) => { const Q = P.map((q, i) => q+half*(a*S[i]+b*D[i])); return [(f*Q[0]/Q[2]+cx)/W, (f*Q[1]/Q[2]+cy)/H]; });
   if (!quad.flat().every(isFinite)) return false;
-  s.quad = quad; s.match = taps; s.span_w_ft = s.span_h_ft = +(half * 2).toFixed(2); s.rotation = 0; s.persp_meta = { mode: 'Matched', horizon_y: (cy - f * n[2] / n[1]) / H };
+  s.quad = quad; s.match = taps; s.span_w_ft = s.span_h_ft = +(half*2).toFixed(2); s.rotation = 0; s.persp_meta = { mode: 'Matched', horizon_y: (cy - f*n[2]/n[1]) / H };
   return true;
 }
 
 // =============================================================================
-// WEBGL2 HD RENDERER (Smooth 9-Tap LINEAR Reflections + Zero Mirror Seams!)
+// WEBGL2 HD RENDERER
 // =============================================================================
-const GL = { gl: null, progBase: null, progSurf: null, uBase: null, uSurf: null, vao: null, dummyTex: null, origTex: null, sceneFBO: null, sceneTex: null, sceneW: 0, sceneH: 0, tileTex: new Map(), anisoExt: null, maxAniso: 1 };
+const GL = { gl:null, progBase:null, progSurf:null, uBase:null, uSurf:null, vao:null, dummyTex:null, origTex:null, sceneFBO:null, sceneTex:null, sceneW:0, sceneH:0, tileTex:new Map(), anisoExt:null, maxAniso:1 };
 const VS_SRC = `#version 300 es\nin vec2 a_pos;out vec2 v_uv;void main(){v_uv=(a_pos+1.0)*0.5;gl_Position=vec4(a_pos,0.0,1.0);}`;
 const FS_BASE_SRC = `#version 300 es\nprecision highp float;in vec2 v_uv;uniform sampler2D u_tex;out vec4 outColor;void main(){outColor=vec4(texture(u_tex,v_uv).rgb,1.0);}`;
 const FS_SURF_SRC = `#version 300 es
@@ -1201,49 +1081,43 @@ void main(){
 function compileShader(gl, t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; }
 function linkProgram(gl, v, f) { const vs = compileShader(gl, gl.VERTEX_SHADER, v), fs = compileShader(gl, gl.FRAGMENT_SHADER, f); if (!vs || !fs) return null; const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; }
 function initWebGL() {
-  const cv = document.getElementById('glCanvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: true, preserveDrawingBuffer: true });
+  const cv = document.getElementById('glCanvas'), gl = cv.getContext('webgl2', { alpha:false, antialias:true, preserveDrawingBuffer:true });
   if (!gl) return false; const pb = linkProgram(gl, VS_SRC, FS_BASE_SRC), ps = linkProgram(gl, VS_SRC, FS_SURF_SRC); if (!pb || !ps) return false;
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pb, 'a_pos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const d = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, d); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0,255]));
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   const ext = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-  GL.gl = gl; GL.progBase = pb; GL.progSurf = ps; GL.vao = vao; GL.dummyTex = d; GL.anisoExt = ext; GL.maxAniso = ext ? Math.min(16, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
-  GL.uBase = { u_tex: gl.getUniformLocation(pb, 'u_tex') }; GL.uSurf = {}; ['u_surfMap','u_reflMeta','u_scene','u_tile','u_H_inv','u_tileMM','u_rotRad','u_offset','u_layout','u_vary','u_isSquare','u_hasRefl','u_groutMM','u_groutRGB','u_shadow','u_gloss','u_bright','u_refl','u_tint'].forEach(n => GL.uSurf[n] = gl.getUniformLocation(ps, n));
-  STATE.glReady = true; return true;
+  GL.gl=gl; GL.progBase=pb; GL.progSurf=ps; GL.vao=vao; GL.dummyTex=d; GL.anisoExt=ext; GL.maxAniso=ext?Math.min(16,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
+  GL.uBase={u_tex:gl.getUniformLocation(pb,'u_tex')}; GL.uSurf={}; ['u_surfMap','u_reflMeta','u_scene','u_tile','u_H_inv','u_tileMM','u_rotRad','u_offset','u_layout','u_vary','u_isSquare','u_hasRefl','u_groutMM','u_groutRGB','u_shadow','u_gloss','u_bright','u_refl','u_tint'].forEach(n=>GL.uSurf[n]=gl.getUniformLocation(ps,n));
+  STATE.glReady=true; return true;
 }
 function makeTex(src, mode) {
-  const gl = GL.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  const gl = GL.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
   if (mode === 'tile') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (GL.anisoExt && GL.maxAniso > 1) gl.texParameterf(gl.TEXTURE_2D, GL.anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, GL.maxAniso); }
   else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
   return t;
 }
 function uploadSurfaceTextures(s) { if (!STATE.glReady || !s.mapCanvas) return; if (s.mapTex) GL.gl.deleteTexture(s.mapTex); s.mapTex = makeTex(s.mapCanvas, 'linear'); if (s.reflTex) { GL.gl.deleteTexture(s.reflTex); s.reflTex = null; } if (s.reflCanvas) s.reflTex = makeTex(s.reflCanvas, 'linear'); }
-function getTileTex(id) {
-  const k = String(id), ex = GL.tileTex.get(k); if (ex) { GL.tileTex.delete(k); GL.tileTex.set(k, ex); return ex; }
-  const t = STATE.tileMap[k]; if (!t || !t.canvas) return null; const tex = makeTex(t.canvas, 'tile'); GL.tileTex.set(k, tex);
-  while (GL.tileTex.size > MAX_GPU_TILE_TEX) { const o = GL.tileTex.keys().next().value; GL.gl.deleteTexture(GL.tileTex.get(o)); GL.tileTex.delete(o); } return tex;
-}
+function getTileTex(id) { const k = String(id), ex = GL.tileTex.get(k); if (ex) { GL.tileTex.delete(k); GL.tileTex.set(k, ex); return ex; } const t = STATE.tileMap[k]; if (!t?.canvas) return null; const tex = makeTex(t.canvas, 'tile'); GL.tileTex.set(k, tex); while (GL.tileTex.size > MAX_GPU_TILE_TEX) { const o = GL.tileTex.keys().next().value; GL.gl.deleteTexture(GL.tileTex.get(o)); GL.tileTex.delete(o); } return tex; }
 function ensureSceneFBO(w, h) {
-  const gl = GL.gl, rw = Math.max(64, Math.round(w * REFL_SCALE)), rh = Math.max(64, Math.round(h * REFL_SCALE));
-  if (GL.sceneFBO && GL.sceneW === rw && GL.sceneH === rh) return true;
+  const gl = GL.gl, rw = Math.max(64, Math.round(w * REFL_SCALE)), rh = Math.max(64, Math.round(h * REFL_SCALE)); if (GL.sceneFBO && GL.sceneW === rw && GL.sceneH === rh) return true;
   if (GL.sceneFBO) gl.deleteFramebuffer(GL.sceneFBO); if (GL.sceneTex) gl.deleteTexture(GL.sceneTex);
   const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, rw, rh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
   const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  if (!ok) { gl.deleteFramebuffer(f); gl.deleteTexture(t); GL.sceneFBO = null; GL.sceneTex = null; return false; } GL.sceneFBO = f; GL.sceneTex = t; GL.sceneW = rw; GL.sceneH = rh; return true;
+  if (!ok) { gl.deleteFramebuffer(f); gl.deleteTexture(t); GL.sceneFBO = GL.sceneTex = null; return false; } GL.sceneFBO = f; GL.sceneTex = t; GL.sceneW = rw; GL.sceneH = rh; return true;
 }
-function solveHomography(src, dst) { const A = [], b = []; for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); } for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]]; const d = A[c][c]; if (Math.abs(d) < 1e-10) return null; for (let j = c; j < 8; j++) A[c][j] /= d; b[c] /= d; for (let r = 0; r < 8; r++) { if (r === c) continue; const f = A[r][c]; for (let j = c; j < 8; j++) A[r][j] -= f * A[c][j]; b[r] -= f * b[c]; } } return [b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], 1.0]; }
-function computeHomographyInv(q, sw, sh) { const h = solveHomography(q, [[0,0],[sw,0],[sw,sh],[0,sh]]); if (!h) return [1,0,0,0,1,0,0,0,1]; const s = (h[6]*(q[0][0]+q[1][0]+q[2][0]+q[3][0])*0.25 + h[7]*(q[0][1]+q[1][1]+q[2][1]+q[3][1])*0.25 + h[8]) < 0 ? -1 : 1; return [h[0]*s,h[3]*s,h[6]*s,h[1]*s,h[4]*s,h[7]*s,h[2]*s,h[5]*s,h[8]*s]; }
+function solveHomography(src, dst) { const A = [], b = []; for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i]; A.push([x,y,1,0,0,0,-u*x,-u*y]); b.push(u); A.push([0,0,0,x,y,1,-v*x,-v*y]); b.push(v); } for (let c = 0; c < 8; c++) { let p = c; for (let r = c+1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c],A[p]]=[A[p],A[c]]; [b[c],b[p]]=[b[p],b[c]]; const d = A[c][c]; if (Math.abs(d) < 1e-10) return null; for (let j = c; j < 8; j++) A[c][j] /= d; b[c] /= d; for (let r = 0; r < 8; r++) { if (r === c) continue; const f = A[r][c]; for (let j = c; j < 8; j++) A[r][j] -= f*A[c][j]; b[r] -= f*b[c]; } } return [...b, 1.0]; }
+function computeHomographyInv(q, sw, sh) { const h = solveHomography(q, [[0,0],[sw,0],[sw,sh],[0,sh]]); if (!h) return [1,0,0,0,1,0,0,0,1]; const s = (h[6]*(q[0][0]+q[1][0]+q[2][0]+q[3][0])*0.25+h[7]*(q[0][1]+q[1][1]+q[2][1]+q[3][1])*0.25+h[8]) < 0 ? -1 : 1; return [h[0]*s,h[3]*s,h[6]*s,h[1]*s,h[4]*s,h[7]*s,h[2]*s,h[5]*s,h[8]*s]; }
 function computeHomographyFwd(q) { return solveHomography([[0,0],[1,0],[1,1],[0,1]], q); }
-function projectPtH(H, u, v) { const d = H[6]*u + H[7]*v + H[8]; return Math.abs(d) < 1e-6 ? null : [(H[0]*u + H[1]*v + H[2])/d, (H[3]*u + H[4]*v + H[5])/d]; }
+function projectPtH(H, u, v) { const d = H[6]*u+H[7]*v+H[8]; return Math.abs(d) < 1e-6 ? null : [(H[0]*u+H[1]*v+H[2])/d, (H[3]*u+H[4]*v+H[5])/d]; }
 function drawBatch(surfs, useRefl) {
-  const gl = GL.gl, u = GL.uSurf, lm = { straight: 0, brick: 1, diagonal: 2, rotate4: 3 };
+  const gl = GL.gl, u = GL.uSurf, lm = { straight:0, brick:1, diagonal:2, rotate4:3 };
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(GL.progSurf);
   for (const s of surfs) {
-    if (!s.visible || !s.tile_id || !s.mapTex || !s.quad || s.quad.length !== 4) continue; const tt = getTileTex(s.tile_id); if (!tt) continue;
+    if (!s.visible || !s.tile_id || !s.mapTex || s.quad?.length !== 4) continue; const tt = getTileTex(s.tile_id); if (!tt) continue;
     const li = lm[s.layout] || 0, sc = clamp(Number(s.scale || 1), 0.25, 4), tw = Math.max(40, Number(s.tile_w_mm || 600) * sc), th = Math.max(40, Number(s.tile_h_mm || 600) * sc);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.mapTex); gl.uniform1i(u.u_surfMap, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tt); gl.uniform1i(u.u_tile, 1);
@@ -1268,7 +1142,7 @@ function drawWebGL() {
 }
 
 // =============================================================================
-// AI ENDPOINTS (Uses Cloudflare Worker API + Global R2 Cache + User Quotas)
+// WITH AI PIPELINE (Always default — WebP uploads, silent fallback if prep fails)
 // =============================================================================
 async function fetchCleanFloorPlate() {
   if (STATE.cleanPlateCanvas && STATE.cleanPlateRGBA) return { canvas: STATE.cleanPlateCanvas, cached: true };
@@ -1281,7 +1155,7 @@ async function fetchCleanFloorPlate() {
   const cu = await IDB.get(key); if (cu) { try { return { canvas: await hydrate(cu), cached: true }; } catch (_) {} }
   try {
     const sc = Math.min(1, 1024 / Math.max(STATE.imgW, STATE.imgH)), sCv = document.createElement('canvas'); sCv.width = Math.max(320, Math.round(STATE.imgW * sc)); sCv.height = Math.max(320, Math.round(STATE.imgH * sc)); sCv.getContext('2d').drawImage(STATE.origCanvas, 0, 0, sCv.width, sCv.height);
-    const r = await fetch(`${API_BASE}/api/prep-floor`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: sCv.toDataURL('image/jpeg', 0.86), sha: STATE.roomSha }) });
+    const r = await fetch(`${API_BASE}/api/prep-floor`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: canvasToWebpDataUrl(sCv, 0.86), sha: STATE.roomSha }) });
     if (!r.ok) return null; const d = await r.json(); let url = d.image || null;
     if (!url && d.id) { const end = Date.now() + 65000; let w = 1800; while (Date.now() < end) { await new Promise(x => setTimeout(x, w)); const pr = await fetch(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&kind=cleanplate&sha=${encodeURIComponent(STATE.roomSha)}`, { headers: authHeaders() }); const pd = await pr.json(); if (pd.status === 'completed' && pd.mask) { url = pd.mask; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) return null; w = Math.min(4000, w * 1.2); } }
     if (!url) return null; await IDB.set(key, url); return { canvas: await hydrate(url), cached: !!d.cached };
@@ -1291,45 +1165,37 @@ async function fetchFloorMaskAI(srcCanvas = null) {
   const key = `${STATE.roomSha}_floor`; if (STATE.rawMasks.floor) return { img: STATE.rawMasks.floor, cached: true };
   const iu = await IDB.get(key); if (iu) { const im = await loadImgElement(iu); STATE.rawMasks.floor = im; return { img: im, cached: true }; }
   const src = srcCanvas || STATE.origCanvas, sc = Math.min(1, 768 / Math.max(src.width, src.height)), sCv = document.createElement('canvas'); sCv.width = Math.max(320, Math.round(src.width * sc)); sCv.height = Math.max(320, Math.round(src.height * sc)); sCv.getContext('2d').drawImage(src, 0, 0, sCv.width, sCv.height);
-  const r = await fetch(`${API_BASE}/api/sam3`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: sCv.toDataURL('image/jpeg', 0.84), prompt: 'floor', sha: STATE.roomSha }) });
+  const r = await fetch(`${API_BASE}/api/sam3`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: canvasToWebpDataUrl(sCv, 0.84), prompt: 'floor', sha: STATE.roomSha }) });
   const d = await r.json(); if (!r.ok) { if (r.status === 401) openModal('loginModal'); throw new Error(d.error || 'Floor detection failed.'); }
   let url = d.mask || null;
   if (!url && d.id) { const end = Date.now() + 90000; let w = 1800; while (Date.now() < end) { await new Promise(x => setTimeout(x, w)); const pr = await fetch(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&sha=${encodeURIComponent(STATE.roomSha)}&prompt=floor`, { headers: authHeaders() }); const pd = await pr.json(); if (pd.status === 'completed' && pd.mask) { url = pd.mask; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Detection stopped.'); w = Math.min(4500, w * 1.25); } }
-  if (!url) throw new Error('Detection timed out.'); await IDB.set(key, url); const im = await loadImgElement(url); STATE.rawMasks.floor = im; bootstrapIfConfigured(); return { img: im, cached: !!d.cached };
+  if (!url) throw new Error('Detection timed out.'); await IDB.set(key, url); const im = await loadImgElement(url); STATE.rawMasks.floor = im; refreshQuotaSilent(); return { img: im, cached: !!d.cached };
 }
 async function refineWithAI() {
   if (!STATE.origCanvas || STATE.aiBusy) return; STATE.aiBusy = true; const btn = document.getElementById('refineBtn'); btn.classList.add('busy');
   setVeil(true, 'Refining realism with BHOOMI AI...', 'Adding natural shadows, lighting & glossy reflections');
   try {
     drawWebGL(); const g = document.getElementById('glCanvas'), sc = Math.min(1, 1280 / Math.max(g.width, g.height)), sCv = document.createElement('canvas'); sCv.width = Math.max(320, Math.round(g.width * sc)); sCv.height = Math.max(320, Math.round(g.height * sc)); sCv.getContext('2d').drawImage(g, 0, 0, sCv.width, sCv.height);
-    const r = await fetch(`${API_BASE}/api/refine`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: sCv.toDataURL('image/jpeg', 0.90) }) });
+    const r = await fetch(`${API_BASE}/api/refine`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: canvasToWebpDataUrl(sCv, 0.90) }) });
     const d = await r.json(); if (!r.ok) { if (r.status === 401) openModal('loginModal'); throw new Error(d.error || 'AI refinement failed.'); }
     let url = d.image || null;
     if (!url && d.id) { const end = Date.now() + 120000; let w = 2500; while (Date.now() < end) { await new Promise(x => setTimeout(x, w)); const pr = await fetch(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&kind=refine`, { headers: authHeaders() }); const pd = await pr.json(); if (pd.status === 'completed' && pd.mask) { url = pd.mask; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Refine stopped.'); w = Math.min(5000, w * 1.18); } }
     if (!url) throw new Error('AI refinement timed out.');
     const im = await loadImgElement(url), refCv = document.createElement('canvas'); refCv.width = STATE.imgW; refCv.height = STATE.imgH; refCv.getContext('2d').drawImage(im, 0, 0, STATE.imgW, STATE.imgH);
-    STATE.aiRefinedCanvas = refCv; document.getElementById('refinedImg').src = url; document.getElementById('aiTogglePill').classList.add('open'); setAiView(true); triggerAiShimmer(); bootstrapIfConfigured(); showToast('Refined with BHOOMI AI!');
+    STATE.aiRefinedCanvas = refCv; document.getElementById('refinedImg').src = url; document.getElementById('aiTogglePill').classList.add('open'); setAiView(true); triggerAiShimmer(); refreshQuotaSilent(); showToast('Refined with BHOOMI AI!');
   } catch (e) { showToast(e.message, 4200); } finally { STATE.aiBusy = false; btn.classList.remove('busy'); setVeil(false); }
 }
 function resetAiRefined(clearCache = false) { STATE.aiRefinedActive = false; document.getElementById('refinedImg').classList.remove('visible'); if (clearCache) { STATE.aiRefinedCanvas = null; document.getElementById('refinedImg').src = ''; document.getElementById('aiTogglePill').classList.remove('open'); } else { document.getElementById('aiBtnLive')?.classList.add('active'); document.getElementById('aiBtnRefined')?.classList.remove('active'); } document.getElementById('lblAfter').textContent = 'Simulation'; applyCompareClip(); }
 function setAiView(show) { if (show && !STATE.aiRefinedCanvas) return; STATE.aiRefinedActive = !!show; document.getElementById('refinedImg').classList.toggle('visible', STATE.aiRefinedActive); document.getElementById('aiBtnLive').classList.toggle('active', !STATE.aiRefinedActive); document.getElementById('aiBtnRefined').classList.toggle('active', STATE.aiRefinedActive); document.getElementById('lblAfter').textContent = STATE.aiRefinedActive ? 'AI Refined' : 'Simulation'; applyCompareClip(); }
 
 // =============================================================================
-// ROOM LOADING, SURFACES, CONTROLS, CAMERA, COMPARE, SHARE & EXPORT
+// ROOM LOADING, SURFACES, CONTROLS, CAMERA, COMPARE, SHARE & HIGH-QUALITY JPEG EXPORT
 // =============================================================================
 function makeMaskCanvasFromAlpha(u8) { const cv = document.createElement('canvas'); cv.width = STATE.imgW; cv.height = STATE.imgH; const ctx = cv.getContext('2d'), im = ctx.createImageData(STATE.imgW, STATE.imgH); for (let i = 0; i < u8.length; i++) { im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = u8[i]; } ctx.putImageData(im, 0, 0); return cv; }
-function makeMaskCanvasFromPoly(poly, excl) { const cv = document.createElement('canvas'); cv.width = STATE.imgW; cv.height = STATE.imgH; const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.beginPath(); poly.forEach((p, i) => i ? ctx.lineTo(p[0] * cv.width, p[1] * cv.height) : ctx.moveTo(p[0] * cv.width, p[1] * cv.height)); ctx.closePath(); ctx.fill(); ctx.globalCompositeOperation = 'destination-out'; for (const ex of excl || []) { ctx.beginPath(); ex.forEach((p, i) => i ? ctx.lineTo(p[0] * cv.width, p[1] * cv.height) : ctx.moveTo(p[0] * cv.width, p[1] * cv.height)); ctx.closePath(); ctx.fill(); } ctx.globalCompositeOperation = 'source-over'; return cv; }
+function makeMaskCanvasFromPoly(poly, excl) { const cv = document.createElement('canvas'); cv.width = STATE.imgW; cv.height = STATE.imgH; const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.beginPath(); poly.forEach((p, i) => i ? ctx.lineTo(p[0]*cv.width, p[1]*cv.height) : ctx.moveTo(p[0]*cv.width, p[1]*cv.height)); ctx.closePath(); ctx.fill(); ctx.globalCompositeOperation = 'destination-out'; for (const ex of excl || []) { ctx.beginPath(); ex.forEach((p, i) => i ? ctx.lineTo(p[0]*cv.width, p[1]*cv.height) : ctx.moveTo(p[0]*cv.width, p[1]*cv.height)); ctx.closePath(); ctx.fill(); } ctx.globalCompositeOperation = 'source-over'; return cv; }
 function defaultFloor(idx) {
-  const t = STATE.tiles[0] || { id: '', w_mm: 1200, h_mm: 1800, gloss: 0.54, autoGrout: '#c9c6be' };
-  return {
-    id: 's' + Date.now() + '_' + idx, name: idx ? 'Floor ' + (idx + 1) : 'Floor', type: 'floor', visible: true,
-    maskCanvas: null, history: [], mapCanvas: null, reflCanvas: null, mapTex: null, reflTex: null,
-    shadows: [], clean: DEFAULTS.clean / 100, autoClean: 0.80, tint: [1, 1, 1], match: null,
-    quad: [[0.18, 0.52], [0.82, 0.52], [0.96, 0.94], [0.04, 0.94]], span_w_ft: 7.5, span_h_ft: 7.5, cam_height_ft: 4.4, persp_meta: null,
-    tile_id: t.id, tile_w_mm: t.w_mm, tile_h_mm: t.h_mm, layout: 'straight', rotation: 0, scale: 1.0, offset_x: 0, offset_y: 0,
-    grout_mm: DEFAULTS.grout_mm, grout_color: t.autoGrout, shadow_strength: DEFAULTS.shadow / 100,
-    gloss_strength: t.gloss ?? (DEFAULTS.gloss / 100), brightness: DEFAULTS.brightness / 100, feather_px: DEFAULTS.feather, vary_tiles: true,
-  };
+  const t = STATE.tiles[0] || { id:'', w_mm:1200, h_mm:1800, gloss:0.54, autoGrout:'#c9c6be' };
+  return { id:'s'+Date.now()+'_'+idx, name:idx?'Floor '+(idx+1):'Floor', type:'floor', visible:true, maskCanvas:null, history:[], mapCanvas:null, reflCanvas:null, mapTex:null, reflTex:null, shadows:[], clean:DEFAULTS.clean/100, tint:[1,1,1], match:null, quad:[[0.18,0.52],[0.82,0.52],[0.96,0.94],[0.04,0.94]], span_w_ft:7.5, span_h_ft:7.5, cam_height_ft:4.4, persp_meta:null, tile_id:t.id, tile_w_mm:t.w_mm, tile_h_mm:t.h_mm, layout:'straight', rotation:0, scale:1.0, offset_x:0, offset_y:0, grout_mm:DEFAULTS.grout_mm, grout_color:t.autoGrout, shadow_strength:DEFAULTS.shadow/100, gloss_strength:t.gloss??(DEFAULTS.gloss/100), brightness:DEFAULTS.brightness/100, feather_px:DEFAULTS.feather, vary_tiles:true };
 }
 function activeSurface() { return STATE.activeSurfaceIdx >= 0 ? STATE.surfaces[STATE.activeSurfaceIdx] : null; }
 function clearSurfaces() { for (const s of STATE.surfaces) { if (s.mapTex && STATE.glReady) GL.gl.deleteTexture(s.mapTex); if (s.reflTex && STATE.glReady) GL.gl.deleteTexture(s.reflTex); } STATE.surfaces = []; STATE.activeSurfaceIdx = -1; }
@@ -1363,27 +1229,31 @@ document.getElementById('camFallbackInput').addEventListener('change', async e =
 document.getElementById('customTileInput').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
   try { const bmp = await createImageBitmap(f), sc = Math.min(1, TILE_MAX_DIM / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(bmp.width * sc)); cv.height = Math.max(16, Math.round(bmp.height * sc)); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); if (bmp.close) bmp.close();
-    const id = 'cust_' + Date.now(), t = { id, name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 32) || 'Custom Tile', cat: 'Custom', finish: 'Custom', w_mm: 600, h_mm: 1200, gloss: 0.54, canvas: cv, thumb: cv.toDataURL('image/jpeg', 0.85), autoGrout: autoGroutHexFromCanvas(cv) };
+    const id = 'cust_' + Date.now(), t = { id, name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 32) || 'Custom Tile', cat: 'Custom', finish: 'Custom', w_mm: 600, h_mm: 1200, gloss: 0.54, canvas: cv, thumb: cv.toDataURL('image/webp', 0.86), autoGrout: autoGroutHexFromCanvas(cv) };
     STATE.tiles.unshift(t); STATE.tileMap[id] = t; appendTileCard(t, true, 0); document.getElementById('tileCount').textContent = STATE.tiles.length; selectTile(id);
   } catch (_) { showToast('Invalid tile image.'); }
 });
 async function applyMaskToSurface(s, maskImg) {
   const ww = STATE.workW, wh = STATE.workH, mc = document.createElement('canvas'); mc.width = ww; mc.height = wh; mc.getContext('2d').drawImage(maskImg, 0, 0, ww, wh);
   const md = mc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, ww, wh).data, raw = new Uint8Array(ww * wh); for (let i = 0; i < ww * wh; i++) raw[i] = md[i * 4] > 127 ? 1 : 0;
-  const { bin, softF } = snapSurfaceMaskWork(STATE.workRGBA, ww, wh, raw, STATE.aiMode === 'without_ai');
+  const { bin, softF } = snapSurfaceMaskWork(STATE.workRGBA, ww, wh, raw);
   s.maskCanvas = makeMaskCanvasFromAlpha(fastGuidedAlpha(STATE.origCanvas, softF, ww, wh));
   const p = solvePerspective3DJS(bin, ww, wh, s.cam_height_ft); s.quad = p.quad; s.span_w_ft = p.span_w_ft; s.span_h_ft = p.span_h_ft; s.rotation = 0; s.persp_meta = p.meta; s.match = null;
   buildSurfaceMapAndRefl(s);
 }
 async function autoDetectActive() {
   const s = activeSurface(); if (!s || !STATE.origCanvas) return; resetAiRefined(true);
-  const useExtraAI = STATE.aiMode === 'with_ai' && !STATE.roomSha?.startsWith('demo_');
   try {
-    let prep = null; if (useExtraAI) { setVeil(true, 'Analyzing floor lighting & shadows...', 'One-time scan — instant on every tile swap'); prep = await fetchCleanFloorPlate(); }
-    setVeil(true, 'Mapping exact floor boundaries...', useExtraAI ? 'Preserving furniture, skirting & corners' : 'Best-effort recovery');
+    let prep = null;
+    if (!STATE.roomSha?.startsWith('demo_')) {
+      setVeil(true, 'Analyzing floor lighting & shadows...', 'One-time AI scan — instant on every tile after');
+      prep = await fetchCleanFloorPlate();
+    }
+    setVeil(true, 'Mapping exact floor boundaries...', 'Preserving furniture, skirting & corners');
     const { img, cached } = await fetchFloorMaskAI(prep?.canvas || STATE.origCanvas);
     setVeil(true, 'Refining edges & perspective...'); await new Promise(r => setTimeout(r, 10)); pushHistory(s); await applyMaskToSurface(s, img);
-    syncControlsFromSurface(); renderSurfaceTabs(); drawOverlay(); scheduleWebGL(); triggerAiShimmer(); showToast(cached ? 'Floor loaded instantly!' : 'Floor ready!');
+    syncControlsFromSurface(); renderSurfaceTabs(); drawOverlay(); scheduleWebGL(); triggerAiShimmer();
+    showToast(cached ? 'Floor loaded instantly!' : 'Floor & AI shadow map ready!');
   } catch (e) { showToast(e.message || 'Detection failed.', 4200); if (!s.maskCanvas) { s.maskCanvas = makeMaskCanvasFromPoly([[0.08,0.54],[0.92,0.54],[1,1],[0,1]], []); buildSurfaceMapAndRefl(s); scheduleWebGL(); } }
   finally { setVeil(false); }
 }
@@ -1397,9 +1267,8 @@ function resolvePerspective3D() {
 }
 async function selectTile(id) {
   document.querySelectorAll('.tile-card,.mq-item').forEach(c => c.classList.toggle('selected', c.dataset.id === String(id)));
-  const s = activeSurface(), t = STATE.tileMap[String(id)]; if (!s || !t) return;
-  resetAiRefined(false);
-  try { await ensureTileCanvas(t); } catch (_) { showToast('Could not load tile image.'); return; }
+  const s = activeSurface(), t = STATE.tileMap[String(id)]; if (!s || !t) return; resetAiRefined(false);
+  try { await ensureTileCanvas(t); } catch (_) { return showToast('Could not load tile image.'); }
   s.tile_id = String(id); s.tile_w_mm = t.w_mm; s.tile_h_mm = t.h_mm;
   if (document.getElementById('ctrlAutoMatch').checked) { s.grout_color = t.autoGrout; s.gloss_strength = t.gloss; }
   syncControlsFromSurface(); scheduleWebGL();
@@ -1460,10 +1329,7 @@ function onControlChange() {
 function pushHistory(s) { if (!s.maskCanvas) return; const c = document.createElement('canvas'); c.width = s.maskCanvas.width; c.height = s.maskCanvas.height; c.getContext('2d').drawImage(s.maskCanvas, 0, 0); s.history.push(c); if (s.history.length > 8) s.history.shift(); }
 function undoMask() { const s = activeSurface(); if (!s || !s.history.length) return showToast('Nothing to undo'); resetAiRefined(false); s.maskCanvas = s.history.pop(); buildSurfaceMapAndRefl(s); scheduleWebGL(); showToast('Undone'); }
 function renderSurfaceTabs() {
-  const mk = (wrap, compact) => {
-    wrap.innerHTML = ''; STATE.surfaces.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'surf-pill' + (i === STATE.activeSurfaceIdx ? ' active' : ''); b.textContent = s.name; b.onclick = () => { STATE.activeSurfaceIdx = i; renderSurfaceTabs(); syncControlsFromSurface(); drawOverlay(); }; wrap.appendChild(b); });
-    if (!compact) { const af = document.createElement('button'); af.type = 'button'; af.className = 'btn btn-sm'; af.textContent = '+ Floor'; af.disabled = !STATE.origCanvas; af.onclick = addFloorZone; wrap.appendChild(af); }
-  };
+  const mk = (wrap, compact) => { wrap.innerHTML = ''; STATE.surfaces.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'surf-pill' + (i === STATE.activeSurfaceIdx ? ' active' : ''); b.textContent = s.name; b.onclick = () => { STATE.activeSurfaceIdx = i; renderSurfaceTabs(); syncControlsFromSurface(); drawOverlay(); }; wrap.appendChild(b); }); if (!compact) { const af = document.createElement('button'); af.type = 'button'; af.className = 'btn btn-sm'; af.textContent = '+ Floor'; af.disabled = !STATE.origCanvas; af.onclick = addFloorZone; wrap.appendChild(af); } };
   mk(document.getElementById('surfaceTabs'), false); mk(document.getElementById('mSurfaceTabs'), true);
   const s = activeSurface(), showDel = !!(s && STATE.surfaces.length > 1);
   document.getElementById('delSurfaceBtn').style.display = showDel ? '' : 'none'; document.getElementById('mtDelSurf').style.display = showDel ? '' : 'none';
@@ -1482,7 +1348,7 @@ function setMode(m) {
   if (m !== 'view' && m !== 'pan' && STATE.aiRefinedActive) setAiView(false);
   if (m !== 'view' && m !== 'pan' && STATE.compareOn) toggleCompare();
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-  const names = { view: 'Tools', pan: 'Pan', add_brush: 'Add', erase_brush: 'Erase', shadow: 'Shadow', quad: '3D Grid', vp: 'Fix 3D', align: 'Align' };
+  const names = { view:'Tools', pan:'Pan', add_brush:'Add', erase_brush:'Erase', shadow:'Shadow', quad:'3D Grid', vp:'Fix 3D', align:'Align' };
   document.getElementById('mToolsBtnLabel').textContent = names[m] || 'Tools';
   document.getElementById('brushBar').classList.toggle('open', m === 'add_brush' || m === 'erase_brush');
   document.getElementById('brushModeTag').textContent = m === 'add_brush' ? 'Add' : 'Erase';
@@ -1499,7 +1365,7 @@ function setMode(m) {
 document.getElementById('catPills').addEventListener('click', e => { const b = e.target.closest('.cat-pill'); if (!b) return; document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active')); b.classList.add('active'); filterTiles(); });
 function filterTiles() { const q = document.getElementById('tileSearch').value.trim().toLowerCase(), cat = document.querySelector('.cat-pill.active')?.dataset.cat || ''; let n = 0; document.querySelectorAll('.tile-card').forEach(c => { const ok = (!cat || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q) || c.dataset.finish.includes(q)); c.style.display = ok ? '' : 'none'; if (ok) n++; }); document.getElementById('tileCount').textContent = n; }
 
-// Camera, Compare, Share & Export
+// Camera, Compare, Share & HIGH-QUALITY JPEG (0.95) Export
 let camStream = null, camFacing = 'environment';
 function stopCameraStream() { if (camStream) { try { camStream.getTracks().forEach(t => t.stop()); } catch (_) {} camStream = null; } const v = document.getElementById('camVideo'); if (v) v.srcObject = null; }
 async function startCameraStream() {
@@ -1516,7 +1382,7 @@ async function captureCameraFrame() {
   const v = document.getElementById('camVideo'); if (!v?.videoWidth) return triggerNativeCamera();
   document.getElementById('camFlash').classList.add('on'); setTimeout(() => document.getElementById('camFlash').classList.remove('on'), 180);
   const cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight; cv.getContext('2d').drawImage(v, 0, 0); closeCameraModal();
-  cv.toBlob(async b => { if (b) await processRoomBlob(b); }, 'image/jpeg', 0.92);
+  cv.toBlob(async b => { if (b) await processRoomBlob(b); }, 'image/jpeg', 0.94);
 }
 function toggleCompare() {
   if (!STATE.origCanvas) return; if (STATE.mode !== 'view' && STATE.mode !== 'pan') setMode('view');
@@ -1531,8 +1397,8 @@ cmpLine.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDef
 cmpLine.addEventListener('pointermove', e => { if (STATE.dragging?.type !== 'compare') return; const r = document.getElementById('canvasFrame').getBoundingClientRect(); STATE.comparePct = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 100, 2, 98); applyCompareClip(); });
 cmpLine.addEventListener('pointerup', () => { if (STATE.dragging?.type === 'compare') STATE.dragging = null; });
 function captureActiveOutputCanvas() { if (STATE.aiRefinedActive && STATE.aiRefinedCanvas) { const o = document.createElement('canvas'); o.width = STATE.aiRefinedCanvas.width; o.height = STATE.aiRefinedCanvas.height; o.getContext('2d').drawImage(STATE.aiRefinedCanvas, 0, 0); return o; } drawWebGL(); const g = document.getElementById('glCanvas'), o = document.createElement('canvas'); o.width = g.width; o.height = g.height; o.getContext('2d').drawImage(g, 0, 0); return o; }
-function triggerDownload(cv, fn) { cv.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000); }, 'image/jpeg', 0.94); }
-function downloadHD() { if (!STATE.origCanvas) return; showToast('Exporting HD image...'); triggerDownload(captureActiveOutputCanvas(), `bhoomi-${STATE.aiRefinedActive ? 'ai-refined' : 'simulation'}-hd.jpg`); }
+function triggerDownload(cv, fn) { cv.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000); }, 'image/jpeg', 0.95); }
+function downloadHD() { if (!STATE.origCanvas) return; showToast('Exporting high-quality JPEG...'); triggerDownload(captureActiveOutputCanvas(), `bhoomi-${STATE.aiRefinedActive ? 'ai-refined' : 'simulation'}-hd.jpg`); }
 async function shareToWhatsApp() {
   if (!STATE.origCanvas) return; const s = activeSurface(), ti = s ? STATE.tileMap[s.tile_id] : null;
   const caption = ti ? `BHOOMI Preview: ${ti.name} (${s.tile_w_mm}×${s.tile_h_mm} mm)${STATE.aiRefinedActive ? ' · AI Refined' : ''}` : 'Floor preview from BHOOMI!';
@@ -1540,13 +1406,13 @@ async function shareToWhatsApp() {
     if (!blob) return; const fn = `bhoomi-${STATE.aiRefinedActive ? 'ai' : 'floor'}.jpg`, file = new File([blob], fn, { type: 'image/jpeg' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'BHOOMI Preview', text: caption }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
     const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000);
-    window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, '_blank', 'noopener,noreferrer'); showToast('Image saved! Attach it in WhatsApp.', 3400);
-  }, 'image/jpeg', 0.92);
+    window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, '_blank', 'noopener,noreferrer'); showToast('JPEG saved! Attach it in WhatsApp.', 3400);
+  }, 'image/jpeg', 0.95);
 }
 function exportComparison() {
-  if (!STATE.origCanvas) return; showToast('Building side-by-side comparison...');
+  if (!STATE.origCanvas) return; showToast('Building side-by-side JPEG...');
   const orig = STATE.origCanvas, sim = captureActiveOutputCanvas(), isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
-  const maxS = IS_LOW_RAM ? 1050 : 1400, sc = Math.min(1, maxS / Math.max(orig.width, orig.height)), pw = Math.round(orig.width * sc), ph = Math.round(orig.height * sc);
+  const maxS = IS_LOW_RAM ? 1100 : 1500, sc = Math.min(1, maxS / Math.max(orig.width, orig.height)), pw = Math.round(orig.width * sc), ph = Math.round(orig.height * sc);
   const pad = Math.round(Math.max(22, pw * 0.025)), gap = Math.round(pad * 0.72), fH = Math.round(Math.max(76, pw * 0.068));
   const out = document.createElement('canvas'); out.width = pw * 2 + gap + pad * 2; out.height = ph + pad * 2 + fH;
   const ctx = out.getContext('2d'), bg = ctx.createLinearGradient(0, 0, out.width, out.height);
@@ -1600,33 +1466,30 @@ function svgEl(t, a = {}) { const e = document.createElementNS('http://www.w3.or
 function shadowBox(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(a[0] - b[0]) / 2, Math.abs(a[1] - b[1]) / 2]; }
 function drawOverlay() {
   const svg = document.getElementById('overlaySvg'); svg.innerHTML = ''; const s = activeSurface(); if (!s) return; const S = 1000;
-  if (STATE.mode === 'shadow' && s.shadows?.length) s.shadows.forEach(([cx, cy, rx, ry]) => svg.appendChild(svgEl('ellipse', { cx: cx * S, cy: cy * S, rx: rx * S, ry: ry * S, fill: 'rgba(212,175,55,.14)', stroke: '#D4AF37', 'stroke-width': 2, 'stroke-dasharray': '6 5' })));
-  if (STATE.mode === 'align' && STATE.alignPts.length) STATE.alignPts.forEach(p => svg.appendChild(svgEl('circle', { cx: p[0] * S, cy: p[1] * S, r: 9, fill: '#D4AF37', stroke: '#FFF', 'stroke-width': 2.5 })));
-  if (STATE.mode === 'vp' && STATE.vpPts.length) {
-    for (let i = 0; i + 1 < STATE.vpPts.length; i += 2) svg.appendChild(svgEl('line', { x1: STATE.vpPts[i][0] * S, y1: STATE.vpPts[i][1] * S, x2: STATE.vpPts[i + 1][0] * S, y2: STATE.vpPts[i + 1][1] * S, stroke: i < 4 ? '#D4AF37' : '#C86236', 'stroke-width': 2.5 }));
-    STATE.vpPts.forEach((p, i) => svg.appendChild(svgEl('circle', { cx: p[0] * S, cy: p[1] * S, r: 8, fill: i < 4 ? '#D4AF37' : '#C86236', stroke: '#FFF', 'stroke-width': 2 })));
-  }
-  if ((STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') && STATE.brushStroke.length) svg.appendChild(svgEl('polyline', { points: STATE.brushStroke.map(p => `${p[0] * S},${p[1] * S}`).join(' '), fill: 'none', stroke: STATE.mode === 'add_brush' ? 'rgba(212,175,55,.68)' : 'rgba(217,48,37,.68)', 'stroke-width': Number(document.getElementById('brushRadius').value) * 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  if (STATE.mode === 'shadow' && s.shadows?.length) s.shadows.forEach(([cx, cy, rx, ry]) => svg.appendChild(svgEl('ellipse', { cx: cx*S, cy: cy*S, rx: rx*S, ry: ry*S, fill:'rgba(212,175,55,.14)', stroke:'#D4AF37', 'stroke-width':2, 'stroke-dasharray':'6 5' })));
+  if (STATE.mode === 'align' && STATE.alignPts.length) STATE.alignPts.forEach(p => svg.appendChild(svgEl('circle', { cx: p[0]*S, cy: p[1]*S, r:9, fill:'#D4AF37', stroke:'#FFF', 'stroke-width':2.5 })));
+  if (STATE.mode === 'vp' && STATE.vpPts.length) { for (let i = 0; i + 1 < STATE.vpPts.length; i += 2) svg.appendChild(svgEl('line', { x1: STATE.vpPts[i][0]*S, y1: STATE.vpPts[i][1]*S, x2: STATE.vpPts[i+1][0]*S, y2: STATE.vpPts[i+1][1]*S, stroke: i < 4 ? '#D4AF37' : '#C86236', 'stroke-width':2.5 })); STATE.vpPts.forEach((p, i) => svg.appendChild(svgEl('circle', { cx: p[0]*S, cy: p[1]*S, r:8, fill: i < 4 ? '#D4AF37' : '#C86236', stroke:'#FFF', 'stroke-width':2 }))); }
+  if ((STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') && STATE.brushStroke.length) svg.appendChild(svgEl('polyline', { points: STATE.brushStroke.map(p => `${p[0]*S},${p[1]*S}`).join(' '), fill:'none', stroke: STATE.mode === 'add_brush' ? 'rgba(212,175,55,.68)' : 'rgba(217,48,37,.68)', 'stroke-width': Number(document.getElementById('brushRadius').value) * 20, 'stroke-linecap':'round', 'stroke-linejoin':'round' }));
   if (STATE.mode === 'quad' && s.quad.length === 4) {
-    if (s.persp_meta && s.persp_meta.horizon_y >= 0 && s.persp_meta.horizon_y <= 1) svg.appendChild(svgEl('line', { x1: 0, y1: s.persp_meta.horizon_y * S, x2: S, y2: s.persp_meta.horizon_y * S, stroke: 'rgba(212,175,55,.92)', 'stroke-width': 1.8, 'stroke-dasharray': '8 6' }));
+    if (s.persp_meta && s.persp_meta.horizon_y >= 0 && s.persp_meta.horizon_y <= 1) svg.appendChild(svgEl('line', { x1:0, y1: s.persp_meta.horizon_y*S, x2:S, y2: s.persp_meta.horizon_y*S, stroke:'rgba(212,175,55,.92)', 'stroke-width':1.8, 'stroke-dasharray':'8 6' }));
     const H = computeHomographyFwd(s.quad);
-    if (H) for (let k = -2; k <= 6; k++) { const t = k / 4, a1 = projectPtH(H, t, -0.5), a2 = projectPtH(H, t, 1.5), b1 = projectPtH(H, -0.5, t), b2 = projectPtH(H, 1.5, t); if (a1 && a2) svg.appendChild(svgEl('line', { x1: a1[0] * S, y1: a1[1] * S, x2: a2[0] * S, y2: a2[1] * S, stroke: (k >= 0 && k <= 4) ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.32)', 'stroke-width': (k >= 0 && k <= 4) ? 1.5 : 1, 'stroke-dasharray': '5 4' })); if (b1 && b2) svg.appendChild(svgEl('line', { x1: b1[0] * S, y1: b1[1] * S, x2: b2[0] * S, y2: b2[1] * S, stroke: (k >= 0 && k <= 4) ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.32)', 'stroke-width': (k >= 0 && k <= 4) ? 1.5 : 1, 'stroke-dasharray': '5 4' })); }
-    svg.appendChild(svgEl('polygon', { points: s.quad.map(p => `${p[0] * S},${p[1] * S}`).join(' '), fill: 'rgba(200,98,54,.12)', stroke: '#C86236', 'stroke-width': 2.5 }));
-    ['TL','TR','BR','BL'].forEach((lbl, i) => { const p = s.quad[i], g = svgEl('g', { style: 'cursor:grab;' }), r = window.innerWidth <= 1024 ? 20 : 14; g.appendChild(svgEl('circle', { cx: p[0] * S, cy: p[1] * S, r, fill: '#C86236', stroke: '#FFF', 'stroke-width': 2.5 })); const t = svgEl('text', { x: p[0] * S, y: p[1] * S + 4, 'text-anchor': 'middle', fill: '#FFF', 'font-size': 10, 'font-weight': 700 }); t.textContent = lbl; g.appendChild(t); g.addEventListener('pointerdown', ev => { ev.stopPropagation(); STATE.dragging = { type: 'quad', ptIdx: i }; }); svg.appendChild(g); });
+    if (H) for (let k = -2; k <= 6; k++) { const t = k / 4, a1 = projectPtH(H, t, -0.5), a2 = projectPtH(H, t, 1.5), b1 = projectPtH(H, -0.5, t), b2 = projectPtH(H, 1.5, t); if (a1 && a2) svg.appendChild(svgEl('line', { x1:a1[0]*S, y1:a1[1]*S, x2:a2[0]*S, y2:a2[1]*S, stroke:(k>=0&&k<=4)?'rgba(255,255,255,.92)':'rgba(255,255,255,.32)', 'stroke-width':(k>=0&&k<=4)?1.5:1, 'stroke-dasharray':'5 4' })); if (b1 && b2) svg.appendChild(svgEl('line', { x1:b1[0]*S, y1:b1[1]*S, x2:b2[0]*S, y2:b2[1]*S, stroke:(k>=0&&k<=4)?'rgba(255,255,255,.92)':'rgba(255,255,255,.32)', 'stroke-width':(k>=0&&k<=4)?1.5:1, 'stroke-dasharray':'5 4' })); }
+    svg.appendChild(svgEl('polygon', { points: s.quad.map(p => `${p[0]*S},${p[1]*S}`).join(' '), fill:'rgba(200,98,54,.12)', stroke:'#C86236', 'stroke-width':2.5 }));
+    ['TL','TR','BR','BL'].forEach((lbl, i) => { const p = s.quad[i], g = svgEl('g', { style:'cursor:grab;' }), r = window.innerWidth <= 1024 ? 20 : 14; g.appendChild(svgEl('circle', { cx:p[0]*S, cy:p[1]*S, r, fill:'#C86236', stroke:'#FFF', 'stroke-width':2.5 })); const t = svgEl('text', { x:p[0]*S, y:p[1]*S+4, 'text-anchor':'middle', fill:'#FFF', 'font-size':10, 'font-weight':700 }); t.textContent = lbl; g.appendChild(t); g.addEventListener('pointerdown', ev => { ev.stopPropagation(); STATE.dragging = { type:'quad', ptIdx:i }; }); svg.appendChild(g); });
   }
 }
 document.getElementById('overlaySvg').addEventListener('pointerdown', e => {
   if (!STATE.origCanvas || e.button === 1 || STATE.spaceDown || STATE.mode === 'pan' || STATE.pointers.size >= 2) return;
   const s = activeSurface(); if (!s) return;
-  if (STATE.mode === 'shadow' && s.maskCanvas) { e.stopPropagation(); STATE.shadowFrom = getNormCoords(e); STATE.shadowRing = svgEl('ellipse', { fill: 'rgba(212,175,55,.22)', stroke: '#D4AF37', 'stroke-width': 3 }); document.getElementById('overlaySvg').appendChild(STATE.shadowRing); return; }
+  if (STATE.mode === 'shadow' && s.maskCanvas) { e.stopPropagation(); STATE.shadowFrom = getNormCoords(e); STATE.shadowRing = svgEl('ellipse', { fill:'rgba(212,175,55,.22)', stroke:'#D4AF37', 'stroke-width':3 }); document.getElementById('overlaySvg').appendChild(STATE.shadowRing); return; }
   if (STATE.mode === 'vp' && e.isPrimary) { e.stopPropagation(); STATE.vpPts.push(getNormCoords(e)); drawOverlay(); const n = STATE.vpPts.length; if (n < 4) document.getElementById('modeActionLabel').textContent = `Tap vertical edges (${n}/6)`; else if (n < 6) document.getElementById('modeActionLabel').textContent = `Tap wall-floor line (${n}/6)`; else { const ok = solveMatchedPerspective(s, STATE.vpPts.slice(0, 6)); STATE.vpPts = []; resetAiRefined(false); syncControlsFromSurface(); setMode('view'); scheduleWebGL(); showToast(ok ? 'Perspective matched!' : 'Tap points farther apart.'); } return; }
-  if (STATE.mode === 'align') { e.stopPropagation(); STATE.alignPts.push(getNormCoords(e)); if (STATE.alignPts.length === 2) { const [p1, p2] = STATE.alignPts; STATE.alignPts = []; const H = computeHomographyInv(s.quad, Math.max(300, s.span_w_ft * 304.8), Math.max(300, s.span_h_ft * 304.8)), mp = p => { const u = H[0]*p[0]+H[3]*p[1]+H[6], v = H[1]*p[0]+H[4]*p[1]+H[7], w = Math.max(1e-5, H[2]*p[0]+H[5]*p[1]+H[8]); return [u/w, v/w]; }, a = mp(p1), b = mp(p2); s.rotation = Math.round(((Math.atan2(b[1]-a[1], b[0]-a[0])*180/Math.PI+45)%90+90)%90-45); resetAiRefined(false); syncControlsFromSurface(); setMode('view'); scheduleWebGL(); showToast(`Aligned (${s.rotation}°)`); return; } document.getElementById('modeActionLabel').textContent = 'Tap 2nd point on floor line'; drawOverlay(); return; }
-  if (STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') { e.stopPropagation(); STATE.dragging = { type: 'brush' }; STATE.brushStroke = [getNormCoords(e)]; drawOverlay(); }
+  if (STATE.mode === 'align') { e.stopPropagation(); STATE.alignPts.push(getNormCoords(e)); if (STATE.alignPts.length === 2) { const [p1, p2] = STATE.alignPts; STATE.alignPts = []; const H = computeHomographyInv(s.quad, Math.max(300, s.span_w_ft*304.8), Math.max(300, s.span_h_ft*304.8)), mp = p => { const u = H[0]*p[0]+H[3]*p[1]+H[6], v = H[1]*p[0]+H[4]*p[1]+H[7], w = Math.max(1e-5, H[2]*p[0]+H[5]*p[1]+H[8]); return [u/w, v/w]; }, a = mp(p1), b = mp(p2); s.rotation = Math.round(((Math.atan2(b[1]-a[1], b[0]-a[0])*180/Math.PI+45)%90+90)%90-45); resetAiRefined(false); syncControlsFromSurface(); setMode('view'); scheduleWebGL(); showToast(`Aligned (${s.rotation}°)`); return; } document.getElementById('modeActionLabel').textContent = 'Tap 2nd point on floor line'; drawOverlay(); return; }
+  if (STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') { e.stopPropagation(); STATE.dragging = { type:'brush' }; STATE.brushStroke = [getNormCoords(e)]; drawOverlay(); }
 });
 window.addEventListener('pointermove', e => {
   if (STATE.shadowFrom && STATE.shadowRing) { const [cx, cy, rx, ry] = shadowBox(STATE.shadowFrom, getNormCoords(e)).map(v => v * 1000); for (const [k, v] of Object.entries({ cx, cy, rx, ry })) STATE.shadowRing.setAttribute(k, v); return; }
   if (STATE.pointers.has(e.pointerId)) STATE.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (STATE.pinchStart && STATE.pointers.size === 2) { const pts = Array.from(STATE.pointers.values()); STATE.zoom = clamp(STATE.pinchStart.zoom * (Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) / STATE.pinchStart.dist), 1, 5); STATE.panX = STATE.pinchStart.panX + ((pts[0].x + pts[1].x) / 2 - STATE.pinchStart.mx); STATE.panY = STATE.pinchStart.panY + ((pts[0].y + pts[1].y) / 2 - STATE.pinchStart.my); applyZoomTransform(); return; }
+  if (STATE.pinchStart && STATE.pointers.size === 2) { const pts = Array.from(STATE.pointers.values()); STATE.zoom = clamp(STATE.pinchStart.zoom * (Math.hypot(pts[1].x-pts[0].x, pts[1].y-pts[0].y) / STATE.pinchStart.dist), 1, 5); STATE.panX = STATE.pinchStart.panX + ((pts[0].x+pts[1].x)/2 - STATE.pinchStart.mx); STATE.panY = STATE.pinchStart.panY + ((pts[0].y+pts[1].y)/2 - STATE.pinchStart.my); applyZoomTransform(); return; }
   if (!STATE.dragging || STATE.dragging.type === 'compare') return;
   if (STATE.dragging.type === 'pan') { STATE.panX = STATE.dragging.px + (e.clientX - STATE.dragging.sx); STATE.panY = STATE.dragging.py + (e.clientY - STATE.dragging.sy); applyZoomTransform(); return; }
   if (STATE.dragging.type === 'brush') { STATE.brushStroke.push(getNormCoords(e)); drawOverlay(); return; }
@@ -1634,7 +1497,7 @@ window.addEventListener('pointermove', e => {
 });
 function updateQuadProportions(s) {
   if (!s?.quad || s.quad.length !== 4) return;
-  const [tl, tr, br, bl] = s.quad.map(p => [(p[0] - 0.5) * STATE.imgW, (p[1] - 0.5) * STATE.imgH, 1]), cr = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const [tl, tr, br, bl] = s.quad.map(p => [(p[0]-0.5)*STATE.imgW, (p[1]-0.5)*STATE.imgH, 1]), cr = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const d2 = dot(cr(tr, br), bl), d3 = dot(cr(bl, br), tr); if (Math.abs(d2) < 1e-6 || Math.abs(d3) < 1e-6) return;
   const k2 = dot(cr(tl, br), bl) / d2, k3 = dot(cr(tl, br), tr) / d3, u = tr.map((q, i) => k2*q - tl[i]), v = bl.map((q, i) => k3*q - tl[i]), S = Math.max(STATE.imgW, STATE.imgH);
   let f2 = -(u[0]*v[0]+u[1]*v[1]) / (u[2]*v[2]); if (!(f2 > 0.25*S*S && f2 < 4*S*S)) f2 = (0.85*S)**2;
@@ -1665,8 +1528,9 @@ syncThemeUI();
 initCatalog();
 buildDemoRooms();
 initWebGL();
+updateLabels();
 syncAllSliders();
-bootstrapIfConfigured();
+bootstrapBackend();
 </script>
 </body>
 </html>
