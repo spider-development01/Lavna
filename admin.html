@@ -1,71 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>BHOOMI — Admin Console</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script>
 try {
-  const t = localStorage.getItem('bhoomi_theme');
-  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-} catch (_) {}
+  // Dark mode is DEFAULT for Admin Console!
+  const t = localStorage.getItem('bhoomi_admin_theme');
+  document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+} catch (_) {
+  document.documentElement.setAttribute('data-theme', 'dark');
+}
 </script>
 <style>
 :root {
-  color-scheme: light;
-  --bg: #F4F5F7;
-  --surface: #FFFFFF;
-  --surface-2: #F8F9FB;
-  --hover: #EFF1F4;
-  --border: #E6E8EC;
-  --border-strong: #D0D5DD;
-  --text: #0F172A;
-  --text-2: #475569;
-  --muted: #64748B;
-
-  --accent: #0F172A;
-  --accent-fg: #FFFFFF;
-  --brass: #B88E1F;
-  --brass-bright: #D4AF37;
-  --brass-soft: rgba(212, 175, 55, 0.13);
-  --brass-border: rgba(184, 142, 31, 0.34);
-
-  --ok: #15803D;
-  --ok-soft: #ECFDF5;
-  --ok-border: #BBF7D0;
-  --warn: #B45309;
-  --danger: #DC2626;
-  --danger-soft: #FEF2F2;
-  --danger-border: #FECACA;
-
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
-  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --pill: 999px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0B0D11;
-  --surface: #12151C;
+  --bg: #090B0E;
+  --surface: #11141B;
   --surface-2: #171B24;
   --hover: #1E2430;
-  --border: #232936;
-  --border-strong: #323A4B;
-  --text: #F1F5F9;
+  --border: #232A36;
+  --border-strong: #323B4D;
+  --text: #F2F4F8;
   --text-2: #CBD5E1;
-  --muted: #8B97A8;
+  --muted: #8C98AA;
 
-  --accent: #F1F5F9;
-  --accent-fg: #0B0D11;
-  --brass: #E0BD4E;
-  --brass-bright: #E5C760;
-  --brass-soft: rgba(212, 175, 55, 0.13);
-  --brass-border: rgba(212, 175, 55, 0.32);
+  --accent: #F2F4F8;
+  --accent-fg: #090B0E;
+  --brass: #E2C15A;
+  --brass-bright: #D4AF37;
+  --brass-soft: rgba(212, 175, 55, 0.14);
+  --brass-border: rgba(212, 175, 55, 0.34);
 
   --ok: #4ADE80;
   --ok-soft: rgba(34, 197, 94, 0.12);
@@ -75,9 +44,46 @@ html[data-theme="dark"] {
   --danger-soft: rgba(239, 68, 68, 0.13);
   --danger-border: rgba(239, 68, 68, 0.30);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
-  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.44);
+  --shadow-bar: 0 16px 40px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.72);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EAE7E0;
+  --surface: #F6F4EF;
+  --surface-2: #ECE9E2;
+  --hover: #E3DFD6;
+  --border: rgba(30, 34, 42, 0.09);
+  --border-strong: rgba(30, 34, 42, 0.16);
+  --text: #1F242B;
+  --text-2: #434B57;
+  --muted: #646D7A;
+
+  --accent: #1F242B;
+  --accent-fg: #F6F4EF;
+  --brass: #9A7411;
+  --brass-bright: #D4AF37;
+  --brass-soft: rgba(202, 163, 47, 0.14);
+  --brass-border: rgba(154, 116, 17, 0.32);
+
+  --ok: #15803D;
+  --ok-soft: rgba(21, 128, 61, 0.11);
+  --ok-border: rgba(21, 128, 61, 0.28);
+  --warn: #B45309;
+  --danger: #C92A2A;
+  --danger-soft: rgba(201, 42, 42, 0.10);
+  --danger-border: rgba(201, 42, 42, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(20, 20, 18, 0.05);
+  --shadow-sm: 0 6px 18px rgba(20, 20, 18, 0.08);
+  --shadow-bar: 0 14px 34px rgba(20, 20, 18, 0.16), 0 2px 6px rgba(20, 20, 18, 0.08);
+  --shadow-lg: 0 26px 64px rgba(20, 20, 18, 0.22);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -93,83 +99,69 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 input[type="number"] { -moz-appearance: textfield; }
 *::-webkit-scrollbar { width: 6px; height: 6px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.34); border-radius: 999px; }
+*::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.30); border-radius: 999px; }
 svg.ico { display: block; flex-shrink: 0; }
 .tnum { font-variant-numeric: tabular-nums; }
-.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; }
 
-/* Custom Checkbox (Zero raw OS square!) */
+/* Custom Checkboxes */
 .cbox-wrap { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; user-select: none; color: var(--text); }
 .cbox-wrap input[type="checkbox"] {
   -webkit-appearance: none; appearance: none; margin: 0; flex-shrink: 0;
   width: 20px; height: 20px; border-radius: 7px; border: 1.5px solid var(--border-strong);
   background: var(--surface); cursor: pointer; display: grid; place-content: center;
-  transition: background 0.16s, border-color 0.16s, transform 0.14s var(--bounce), box-shadow 0.14s;
+  transition: background 0.16s, border-color 0.16s, box-shadow 0.14s;
 }
 .cbox-wrap input[type="checkbox"]:hover { border-color: var(--brass); }
 .cbox-wrap input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brass-soft); }
 .cbox-wrap input[type="checkbox"]::before {
-  content: ""; width: 11px; height: 11px; transform: scale(0); transition: transform 0.15s var(--bounce);
-  background-color: #0F1216;
+  content: ""; width: 11px; height: 11px; transform: scale(0); transition: transform 0.14s var(--bounce);
+  background-color: #090B0E;
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 .cbox-wrap input[type="checkbox"]:checked { background: var(--brass-bright); border-color: var(--brass-bright); }
 .cbox-wrap input[type="checkbox"]:checked::before { transform: scale(1); }
 
-/* Custom Rounded Dropdown (Replaces native OS <select> popup completely!) */
+/* Custom Select Dropdown */
 select.native-enhanced { display: none !important; }
 .csel { position: relative; width: 100%; }
 .csel-trigger {
   width: 100%; height: 40px; padding: 0 14px; border-radius: var(--r-md);
-  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   cursor: pointer; font-size: 13px; font-weight: 500; text-align: left;
-  transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
+  transition: border-color 0.14s, box-shadow 0.14s;
 }
-.csel-trigger:hover { background: var(--surface-2); border-color: var(--brass); }
+.csel-trigger:hover { border-color: var(--brass); }
 .csel-trigger[aria-expanded="true"] { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
 .csel-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csel-chev { transition: transform 0.18s var(--ease); color: var(--muted); flex-shrink: 0; }
 .csel-trigger[aria-expanded="true"] .csel-chev { transform: rotate(180deg); color: var(--brass); }
 .csel-portal {
-  position: fixed; z-index: 220; background: var(--surface); border: 1px solid var(--border-strong);
+  position: fixed; z-index: 260; background: var(--surface); border: 1px solid var(--border-strong);
   border-radius: 16px; padding: 6px; box-shadow: var(--shadow-lg);
   display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto;
-  animation: popDrop 0.16s var(--ease);
+  animation: popDrop 0.15s var(--ease);
 }
 @keyframes popDrop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.csel-opt {
-  width: 100%; border: none; background: transparent; color: var(--text);
-  padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500;
-  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
-  transition: background 0.12s;
-}
+.csel-opt { width: 100%; border: none; background: transparent; color: var(--text); padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
 .csel-opt:hover { background: var(--hover); }
-.csel-opt.selected { background: var(--brass-soft); color: var(--text); font-weight: 700; }
-.csel-opt svg { color: var(--brass); flex-shrink: 0; }
+.csel-opt.selected { background: var(--brass-soft); color: var(--brass); font-weight: 700; }
 
-/* Custom Color Swatch Pill */
-.color-pill {
-  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 8px;
-  border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer;
-}
-.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 1px 4px rgba(0,0,0,0.22); position: relative; overflow: hidden; flex-shrink: 0; }
+/* Custom Color Pill & Range Slider */
+.color-pill { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 8px; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.75); box-shadow: 0 1px 4px rgba(0,0,0,0.3); position: relative; overflow: hidden; flex-shrink: 0; }
 .color-dot input[type="color"] { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; border: none; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: var(--border-strong); outline: none; cursor: pointer; }
+input[type="range"]:disabled { opacity: 0.40; cursor: not-allowed; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brass-bright); border: 2.5px solid var(--surface); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--brass-bright); border: 2.5px solid var(--surface); }
 
 /* Login */
-.login-shell {
-  min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px;
-  background-color: var(--bg);
-  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
-                    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-.login-card {
-  width: 100%; max-width: 396px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r-xl); padding: 34px 28px; box-shadow: var(--shadow-lg);
-}
+.login-shell { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; background-color: var(--bg); background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 46px 46px; }
+.login-card { width: 100%; max-width: 396px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 34px 28px; box-shadow: var(--shadow-lg); }
 .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.login-brand svg { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; }
+.login-brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
 .login-brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.05em; }
 .login-brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .login-err { min-height: 18px; font-size: 12px; color: var(--danger); margin: 4px 0 10px; }
@@ -177,28 +169,41 @@ select.native-enhanced { display: none !important; }
 /* Shell */
 .app-shell { display: none; min-height: 100dvh; }
 .app-shell.visible { display: flex; }
-
-.sidebar {
-  position: fixed; inset: 0 auto 0 0; width: 248px; z-index: 40;
-  background: var(--surface); border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; padding: 16px 14px;
-  transition: transform 0.26s var(--ease), visibility 0.26s;
-}
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 248px; z-index: 40; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 14px; transition: transform 0.25s var(--ease), visibility 0.25s; }
 .sb-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
 .sb-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.sb-brand svg { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+.sb-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
 .sb-brand-name { font-weight: 800; font-size: 14.5px; letter-spacing: 0.08em; line-height: 1.1; }
 .sb-brand-tag { font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
-.sb-close { display: none; }
+
+/* Buttons — strict cascade order + perfect circles (never ovals!) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 15px; border-radius: var(--pill);
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  box-shadow: var(--shadow-xs); transition: background 0.14s, border-color 0.14s, transform 0.12s var(--bounce);
+}
+.btn:hover:not(:disabled) { background: var(--hover); border-color: var(--brass-border); }
+.btn:active:not(:disabled) { transform: scale(0.95); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-primary:hover:not(:disabled) { opacity: 0.90; background: var(--accent); }
+.btn-gold { background: linear-gradient(135deg, #E5C661, #C59B27); border-color: rgba(255,255,255,0.22); color: #090B0E; font-weight: 700; }
+.btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); box-shadow: none; }
+.btn-danger:hover:not(:disabled) { background: var(--danger); color: #FFF; border-color: var(--danger); }
+.btn-ghost { border-color: transparent; background: transparent; box-shadow: none; }
+.btn-ghost:hover:not(:disabled) { background: var(--hover); }
+.btn-sm { height: 31px; padding: 0 12px; font-size: 12px; }
+.btn-icon { width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; flex-shrink: 0; aspect-ratio: 1 / 1; }
+
+/* STRICTLY hidden on desktop (beats .btn display!) */
+.sb-close, .menu-toggle { display: none !important; }
 
 .sb-group-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 12px 12px 5px; }
 .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
-.nav-btn {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  width: 100%; border: none; background: transparent; color: var(--text-2);
-  padding: 10px 12px; border-radius: var(--r-md); font-size: 13px; font-weight: 500;
-  cursor: pointer; text-align: left; transition: background 0.14s, color 0.14s;
-}
+.nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; border: none; background: transparent; color: var(--text-2); padding: 10px 12px; border-radius: var(--r-md); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.14s, color 0.14s; }
 .nav-btn-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nav-btn:hover { background: var(--hover); color: var(--text); }
 .nav-btn.active { background: var(--brass-soft); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--brass-border); }
@@ -206,30 +211,18 @@ select.native-enhanced { display: none !important; }
 .nav-count { font-size: 10.5px; font-weight: 700; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 1.5px 8px; border-radius: var(--pill); font-variant-numeric: tabular-nums; }
 .sb-foot { padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
 .sb-user { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; }
-.sb-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.sb-user-meta { min-width: 0; }
-.sb-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sb-user-role { font-size: 10.5px; color: var(--muted); }
+.sb-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brass-bright); color: #090B0E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.sb-user-meta { min-width: 0; } .sb-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sb-user-role { font-size: 10.5px; color: var(--muted); }
 
-/* Main Column */
+/* Main Area */
 .main-col { flex: 1; margin-left: 248px; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
-.topbar {
-  position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 24px;
-  background: var(--surface); border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-/* STRICTLY hidden on desktop! */
-.menu-toggle { display: none !important; }
-.tb-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; }
-.tb-sep { color: var(--border-strong); }
+.topbar { position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.tb-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-sep { color: var(--border-strong); flex-shrink: 0; }
 .tb-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.live-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--pill);
-  background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok);
-  font-size: 11px; font-weight: 700; white-space: nowrap;
-}
+.tb-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--pill); background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: livePulse 2s infinite; }
 @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
@@ -238,64 +231,28 @@ select.native-enhanced { display: none !important; }
 .section.active { display: flex; animation: fadeSlide 0.2s var(--ease); }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Pill Buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 38px; padding: 0 16px; border-radius: var(--pill);
-  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-  font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; box-shadow: var(--shadow-xs);
-  transition: background 0.14s, border-color 0.14s, transform 0.12s var(--bounce);
-}
-.btn:hover:not(:disabled) { background: var(--hover); }
-.btn:active:not(:disabled) { transform: scale(0.96); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.btn-primary:hover:not(:disabled) { opacity: 0.90; background: var(--accent); }
-.btn-gold { background: var(--brass-bright); border-color: #B8911E; color: #0F1216; font-weight: 700; }
-.btn-gold:hover:not(:disabled) { background: #C8A126; }
-.btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); box-shadow: none; }
-.btn-danger:hover:not(:disabled) { background: var(--danger); color: #FFF; border-color: var(--danger); }
-.btn-ghost { border-color: transparent; background: transparent; box-shadow: none; }
-.btn-ghost:hover:not(:disabled) { background: var(--hover); }
-.btn-sm { height: 32px; padding: 0 12px; font-size: 12px; }
-.btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
-
-/* Rounded Inputs */
-.input, textarea {
-  width: 100%; height: 40px; padding: 0 14px; border: 1px solid var(--border-strong);
-  border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: 13px; outline: none;
-  transition: border-color 0.14s, box-shadow 0.14s;
-}
+/* Inputs */
+.input, textarea { width: 100%; height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-size: 13px; outline: none; transition: border-color 0.14s, box-shadow 0.14s; }
 textarea { height: auto; padding: 10px 14px; resize: vertical; }
 .input:focus, textarea:focus { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
-.search-wrap { position: relative; flex: 1; min-width: 190px; max-width: 320px; }
+.search-wrap { position: relative; flex: 1; min-width: 0; max-width: 340px; }
 .search-wrap svg.ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .search-wrap .input { padding-left: 36px; height: 38px; border-radius: var(--pill); }
 
-/* Clean Non-Wrapping Segmented Filter Strip */
-.seg {
-  display: inline-flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-  padding: 4px; border-radius: var(--pill); background: var(--surface-2); border: 1px solid var(--border);
-  gap: 2px; max-width: 100%;
-}
+.seg { display: inline-flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: var(--pill); background: var(--surface-2); border: 1px solid var(--border); gap: 2px; max-width: 100%; }
 .seg::-webkit-scrollbar { display: none; }
-.seg button {
-  border: none; background: transparent; color: var(--muted); padding: 6px 13px;
-  border-radius: var(--pill); font-size: 12px; font-weight: 600; cursor: pointer;
-  white-space: nowrap; flex-shrink: 0; transition: all 0.14s;
-}
+.seg button { border: none; background: transparent; color: var(--muted); padding: 6px 13px; border-radius: var(--pill); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 .seg button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
 
-/* Cards & Toolbars */
+/* Cards */
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-xs); overflow: hidden; }
 .card-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
-.card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; flex-wrap: wrap; }
 .card-head-inline { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .card-title { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
 .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .card-body { padding: 18px 20px; }
 
-/* KPI Grid */
 .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
@@ -326,35 +283,51 @@ tbody tr:hover { background: var(--surface-2); }
 .badge-gold { background: var(--brass-soft); color: var(--brass); border-color: var(--brass-border); }
 .badge-neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 
-/* Media Grids */
-.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
-.m-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s; }
+/* Media & Photos Grid */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 14px; }
+.m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s; }
 .m-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
-.m-img-box { position: relative; aspect-ratio: 4 / 3; background: #161920; overflow: hidden; border-bottom: 1px solid var(--border); }
-.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.m-img-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: var(--pill); font-size: 10.5px; font-weight: 600; background: rgba(11, 13, 17, 0.78); color: #FFF; }
+.m-img-box { position: relative; aspect-ratio: 4 / 3; background: #0B0D11; overflow: hidden; border-bottom: 1px solid var(--border); cursor: pointer; }
+.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s var(--ease); }
+.m-img-box:hover img { transform: scale(1.03); }
+.m-img-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: var(--pill); font-size: 10.5px; font-weight: 700; background: rgba(9, 11, 14, 0.80); color: #FFF; backdrop-filter: blur(8px); }
 .m-img-tag.off { background: rgba(220, 38, 38, 0.88); }
-.m-body { padding: 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.m-img-check { position: absolute; top: 9px; right: 9px; z-index: 2; background: rgba(9, 11, 14, 0.65); padding: 4px; border-radius: 10px; backdrop-filter: blur(8px); display: flex; }
+.m-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .m-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .grout-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex-shrink: 0; }
 .m-meta { font-size: 11.5px; color: var(--muted); }
-.m-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
+.m-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+
+/* Collapsible EXIF & Device Metadata Dropdown inside Photo Cards */
+details.meta-drop { margin-top: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+details.meta-drop > summary {
+  list-style: none; cursor: pointer; padding: 7.5px 11px; font-size: 11.5px; font-weight: 600;
+  color: var(--brass); display: flex; align-items: center; justify-content: space-between; user-select: none;
+}
+details.meta-drop > summary::-webkit-details-marker { display: none; }
+details.meta-drop[open] > summary { border-bottom: 1px solid var(--border); }
+details.meta-drop > summary svg { transition: transform 0.18s var(--ease); }
+details.meta-drop[open] > summary svg { transform: rotate(180deg); }
+.meta-kv { padding: 8px 11px; display: grid; grid-template-columns: 1fr; gap: 5px; font-size: 11px; max-height: 220px; overflow-y: auto; }
+.meta-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+.meta-row span:first-child { color: var(--muted); flex-shrink: 0; }
+.meta-row span:last-child, .meta-row a { color: var(--text-2); font-weight: 600; text-align: right; word-break: break-word; text-decoration: none; }
+.meta-row a { color: var(--brass); }
 
 /* Export Grid */
 .export-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 820px) { .export-grid { grid-template-columns: 1fr; } }
 .export-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left; transition: border-color 0.14s, box-shadow 0.14s; }
 .export-card:hover { border-color: var(--brass-border); box-shadow: var(--shadow-sm); }
-.export-card h4 { margin: 0; font-size: 14.5px; font-weight: 700; }
-.export-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.export-card h4 { margin: 0; font-size: 14.5px; font-weight: 700; } .export-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-/* Dropzone */
 .dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); padding: 14px; background: var(--surface-2); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
 .dropzone:hover, .dropzone.dragover { border-color: var(--brass); background: var(--brass-soft); }
 .dropzone img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #1A1F26; flex-shrink: 0; }
 .dz-text { font-size: 12px; color: var(--muted); } .dz-text strong { display: block; color: var(--text); font-size: 12.5px; margin-bottom: 2px; }
 
-/* Forms */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
@@ -362,50 +335,45 @@ tbody tr:hover { background: var(--surface-2); }
 .field > label { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
 .check-list { max-height: 165px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
 .presets { display: flex; gap: 6px; flex-wrap: wrap; }
-
 .empty { text-align: center; padding: 38px 20px; color: var(--muted); font-size: 13px; }
 .empty strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
 
-/* Modals */
-.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 12, 16, 0.52); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+/* Modals & Lightbox */
+.modal-backdrop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 7, 10, 0.68); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .modal-backdrop.open { display: flex; }
-.modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); width: 100%; max-width: 580px; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); animation: modalPop 0.2s var(--ease); }
+.modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); width: 100%; max-width: 600px; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); animation: modalPop 0.2s var(--ease); }
 @keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
 .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
 .modal-body { padding: 18px 22px; overflow-y: auto; }
 .modal-foot { padding: 14px 22px; border-top: 1px solid var(--border); background: var(--surface-2); display: flex; justify-content: flex-end; gap: 8px; }
+.lb-img { width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 14px; background: #000; display: block; }
 
-.toast { position: fixed; bottom: 20px; right: 20px; z-index: 250; background: var(--accent); color: var(--accent-fg); padding: 11px 18px; border-radius: var(--pill); font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.22s var(--ease); }
+.toast { position: fixed; bottom: 20px; right: 20px; z-index: 280; background: var(--brass-bright); color: #090B0E; padding: 11px 18px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.22s var(--ease); }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-/* Mobile: Full-Screen Drawer + Close Button + Zero Leaked Shadow + Clean Bottom Bar */
+/* Mobile: Full-screen drawer + elevated shadowed bottom bar (NO More button!) */
 .mob-bar { display: none; }
 @media (max-width: 900px) {
-  .sidebar {
-    inset: 0; width: 100%; max-width: 100%; border-right: none; padding: 16px 18px max(18px, env(safe-area-inset-bottom));
-    z-index: 120; transform: translateX(-100%); visibility: hidden; pointer-events: none; box-shadow: none;
-  }
+  .sidebar { inset: 0; width: 100%; max-width: 100%; border-right: none; padding: 16px 18px max(18px, env(safe-area-inset-bottom)); z-index: 120; transform: translateX(-100%); visibility: hidden; pointer-events: none; }
   .sidebar.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-  .sb-close { display: inline-flex; }
-  .menu-toggle { display: inline-flex !important; }
-  .main-col { margin-left: 0; padding-bottom: 66px; }
-  .topbar { padding: 0 14px; height: 58px; }
+  .sb-close, .menu-toggle { display: inline-flex !important; }
+  .main-col { margin-left: 0; padding-bottom: 84px; }
+  .topbar { padding: 0 12px; height: 58px; gap: 8px; }
   .tb-sep, .tb-sub, .live-pill { display: none; }
+  .btn-refresh-txt { display: none; }
+  #btnRefresh { width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 50%; aspect-ratio: 1 / 1; }
+  #primaryCta { padding: 0 13px; height: 34px; font-size: 12px; }
   .content { padding: 14px; }
-  .search-wrap { max-width: none; min-width: 0; }
+  .search-wrap { max-width: none; }
   .mob-bar {
-    position: fixed; left: 10px; right: 10px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 32; height: 56px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--pill); box-shadow: var(--shadow-sm);
-    display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px;
+    position: fixed; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 32; height: 58px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--pill);
+    box-shadow: var(--shadow-bar); display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; gap: 3px;
   }
-  .mob-tab {
-    border: none; background: transparent; color: var(--muted); border-radius: var(--pill);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 10.5px; font-weight: 600; cursor: pointer;
-  }
+  .mob-tab { border: none; background: transparent; color: var(--muted); border-radius: var(--pill); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
   .mob-tab.active { color: var(--brass); background: var(--brass-soft); }
-  .toast { left: 16px; right: 16px; bottom: 72px; text-align: center; }
+  .toast { left: 16px; right: 16px; bottom: 78px; text-align: center; }
 }
 </style>
 </head>
@@ -418,13 +386,13 @@ const WORKER_URL = "";
 <div class="login-shell" id="loginView">
   <form class="login-card" onsubmit="event.preventDefault();doAdminLogin();">
     <div class="login-brand">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><path d="M16,38 L35,51" stroke="#F3D98B" stroke-width="1.8"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><path d="M84,38 L66,51" stroke="#E5D9B5" stroke-width="1.8"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><path d="M38,57 L62,68" stroke="#F3D98B" stroke-width="2.2"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
+      <img id="loginLogoImg" src="/logo.svg" alt="BHOOMI">
       <div><h1>BHOOMI</h1><p>Admin Control Console</p></div>
     </div>
     <div class="field"><label for="admUser">Username</label><input class="input" id="admUser" autocomplete="username" placeholder="Admin username" required></div>
     <div class="field"><label for="admPass">Password</label><input class="input" id="admPass" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
     <div class="login-err" id="admErr"></div>
-    <button type="submit" class="btn btn-primary" id="admLoginBtn" style="width:100%;height:42px;">Sign In</button>
+    <button type="submit" class="btn btn-gold" id="admLoginBtn" style="width:100%;height:42px;">Sign In</button>
   </form>
 </div>
 
@@ -433,10 +401,10 @@ const WORKER_URL = "";
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="sb-brand-left">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11151B" stroke="#D4AF37" stroke-width="3"/><polygon points="50,12 73,25 50,38 27,25" fill="#F4D473"/><polygon points="27,25 50,38 50,45 27,32" fill="#9A6C1D"/><polygon points="73,25 50,38 50,45 73,32" fill="#724D12"/><polygon points="25,31 47,44 25,57 5,44" fill="#4E5764"/><polygon points="47,44 25,57 25,64 47,51" fill="#E3BE5C"/><polygon points="75,31 95,44 75,57 53,44" fill="#4E5764"/><polygon points="53,44 75,57 75,64 53,51" fill="#E3BE5C"/><polygon points="50,49 73,62 50,75 27,62" fill="#414956"/><polygon points="27,62 50,75 50,83 27,70" fill="#8C723C"/><polygon points="73,62 50,75 50,83 73,70" fill="#E3BE5C"/></svg>
+        <img id="sbLogoImg" src="/logo.svg" alt="BHOOMI">
         <div><div class="sb-brand-name">BHOOMI</div><div class="sb-brand-tag">Admin Console</div></div>
       </div>
-      <!-- Prominent Close button inside full-screen mobile menu -->
+      <!-- Strictly hidden on desktop via !important; visible only in full-screen mobile menu -->
       <button type="button" class="btn btn-icon sb-close" onclick="toggleSidebar(false)" aria-label="Close menu">
         <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -444,14 +412,15 @@ const WORKER_URL = "";
 
     <nav class="nav-list">
       <div class="sb-group-lbl">Workspace</div>
-      <button class="nav-btn active" data-tab="overview"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Overview</span></span></button>
-      <button class="nav-btn" data-tab="users"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Users &amp; Keys</span></span><span class="nav-count" id="ncUsers">0</span></button>
-      <button class="nav-btn" data-tab="tiles"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg><span>Tiles Vault</span></span><span class="nav-count" id="ncTiles">0</span></button>
+      <button class="nav-btn active" data-tab="overview"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Overview</span></span></button>
+      <button class="nav-btn" data-tab="users"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Users &amp; Keys</span></span><span class="nav-count" id="ncUsers">0</span></button>
+      <button class="nav-btn" data-tab="tiles"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg><span>Tiles Vault</span></span><span class="nav-count" id="ncTiles">0</span></button>
+      <button class="nav-btn" data-tab="photos"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Room Photos</span></span><span class="nav-count" id="ncPhotos">0</span></button>
       <button class="nav-btn" data-tab="demos"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Demo Rooms</span></span><span class="nav-count" id="ncDemos">0</span></button>
 
       <div class="sb-group-lbl">System</div>
       <button class="nav-btn" data-tab="defaults"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Global Defaults</span></span></button>
-      <button class="nav-btn" data-tab="cache"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Global Cache</span></span><span class="nav-count" id="ncCache">0</span></button>
+      <button class="nav-btn" data-tab="cache"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Global Cache</span></span><span class="nav-count" id="ncCache">0</span></button>
       <button class="nav-btn" data-tab="export"><span class="nav-btn-left"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg><span>Reports &amp; Logs</span></span></button>
     </nav>
 
@@ -460,8 +429,8 @@ const WORKER_URL = "";
         <div class="sb-avatar" id="sbAvatar">A</div>
         <div class="sb-user-meta"><div class="sb-user-name" id="sbAdminName">Admin</div><div class="sb-user-role">Workspace Owner</div></div>
       </div>
-      <button class="nav-btn" onclick="toggleTheme()"><span class="nav-btn-left"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span id="themeTxt">Dark mode</span></span></button>
-      <button class="nav-btn" onclick="logoutAdmin()" style="color:var(--danger);"><span class="nav-btn-left"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></span></button>
+      <button class="nav-btn" onclick="toggleTheme()"><span class="nav-btn-left"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg><span id="themeTxt">Light mode</span></span></button>
+      <button class="nav-btn" onclick="logoutAdmin()" style="color:var(--danger);"><span class="nav-btn-left"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></span></button>
     </div>
   </aside>
 
@@ -469,7 +438,7 @@ const WORKER_URL = "";
     <header class="topbar">
       <div class="tb-left">
         <button type="button" class="btn btn-icon menu-toggle" onclick="toggleSidebar(true)" aria-label="Open menu">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <h1 class="tb-title" id="pageTitle">Overview</h1>
         <span class="tb-sep">/</span>
@@ -477,9 +446,9 @@ const WORKER_URL = "";
       </div>
       <div class="tb-right">
         <span class="live-pill"><span class="live-dot"></span><span>Realtime</span></span>
-        <button type="button" class="btn btn-sm" id="btnRefresh" onclick="refreshAll()">
-          <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span>Refresh</span>
+        <button type="button" class="btn btn-sm" id="btnRefresh" onclick="refreshAll()" title="Refresh">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span class="btn-refresh-txt">Refresh</span>
         </button>
         <button type="button" class="btn btn-gold btn-sm" id="primaryCta" onclick="openUserModal()">+ New User</button>
       </div>
@@ -491,17 +460,11 @@ const WORKER_URL = "";
         <div class="kpi-grid" id="kpiGrid"></div>
         <div class="two-col">
           <div class="card">
-            <div class="card-head card-head-inline">
-              <div><h3 class="card-title">Quota Utilization</h3><div class="card-sub">Top showroom accounts</div></div>
-              <button type="button" class="btn btn-sm" onclick="switchTab('users')">View all</button>
-            </div>
-            <div class="table-wrap"><table><thead><tr><th>Account</th><th>Floor Scans</th><th>AI Refines</th><th>Status</th></tr></thead><tbody id="ovUsers"></tbody></table></div>
+            <div class="card-head card-head-inline"><div><h3 class="card-title">Quota Utilization</h3><div class="card-sub">Top showroom accounts</div></div><button type="button" class="btn btn-sm" onclick="switchTab('users')">View all</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Account</th><th>Floor Scans</th><th>Refines</th><th>Status</th></tr></thead><tbody id="ovUsers"></tbody></table></div>
           </div>
           <div class="card">
-            <div class="card-head card-head-inline">
-              <div><h3 class="card-title">Recent Activity</h3><div class="card-sub">Live API &amp; admin events</div></div>
-              <button type="button" class="btn btn-sm" onclick="switchTab('export')">Audit logs</button>
-            </div>
+            <div class="card-head card-head-inline"><div><h3 class="card-title">Recent Activity</h3><div class="card-sub">Live API &amp; admin events</div></div><button type="button" class="btn btn-sm" onclick="switchTab('export')">Audit logs</button></div>
             <div class="card-body" id="ovLogs" style="padding:4px 20px;"></div>
           </div>
         </div>
@@ -512,25 +475,12 @@ const WORKER_URL = "";
         <div class="card">
           <div class="card-head">
             <div class="card-head-row">
-              <div class="search-wrap">
-                <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input class="input" id="userSearch" placeholder="Search showroom, phone..." oninput="renderUsers()">
-              </div>
+              <div class="search-wrap"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" id="userSearch" placeholder="Search showroom, phone..." oninput="renderUsers()"></div>
               <button type="button" class="btn btn-primary btn-sm" onclick="openUserModal()">+ Create User</button>
             </div>
-            <div class="seg" id="userFilters">
-              <button type="button" class="active" data-uf="all">All</button>
-              <button type="button" data-uf="active">Active</button>
-              <button type="button" data-uf="paused">Paused</button>
-              <button type="button" data-uf="customkey">Custom Key</button>
-            </div>
+            <div class="seg" id="userFilters"><button type="button" class="active" data-uf="all">All</button><button type="button" data-uf="active">Active</button><button type="button" data-uf="paused">Paused</button><button type="button" data-uf="customkey">Custom Key</button></div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Account</th><th>Phone</th><th>Photo Quota</th><th>AI Refines</th><th>API Key</th><th>Catalog</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
-              <tbody id="usersBody"></tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Account</th><th>Phone</th><th>Photo Quota</th><th>Refines</th><th>API Key</th><th>Catalog</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div>
         </div>
       </section>
 
@@ -539,32 +489,43 @@ const WORKER_URL = "";
         <div class="card">
           <div class="card-head">
             <div class="card-head-row">
-              <div class="search-wrap">
-                <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input class="input" id="tileSearch" placeholder="Search tile name or finish..." oninput="renderTiles()">
-              </div>
+              <div class="search-wrap"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" id="tileSearch" placeholder="Search tile name or finish..." oninput="renderTiles()"></div>
               <button type="button" class="btn btn-primary btn-sm" onclick="openTileModal()">+ Add Tile</button>
             </div>
-            <div class="seg" id="tileFilters">
-              <button type="button" class="active" data-tf="">All</button>
-              <button type="button" data-tf="Marble">Marble</button>
-              <button type="button" data-tf="Wood">Wood</button>
-              <button type="button" data-tf="Terrazzo">Terrazzo</button>
-              <button type="button" data-tf="Stone">Stone</button>
-              <button type="button" data-tf="Vitrified">Vitrified</button>
-            </div>
+            <div class="seg" id="tileFilters"><button type="button" class="active" data-tf="">All</button><button type="button" data-tf="Marble">Marble</button><button type="button" data-tf="Wood">Wood</button><button type="button" data-tf="Terrazzo">Terrazzo</button><button type="button" data-tf="Stone">Stone</button><button type="button" data-tf="Vitrified">Vitrified</button></div>
           </div>
           <div class="card-body"><div class="media-grid" id="tilesGrid"></div></div>
+        </div>
+      </section>
+
+      <!-- PRE-RENDERED CUSTOMER ROOM PHOTOS VAULT (EXIF + DEVICE + ZIP) -->
+      <section class="section" id="tab-photos">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-row">
+              <div class="search-wrap"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" id="photoSearch" placeholder="Search user, filename, device..." oninput="renderPhotos()"></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-sm" onclick="toggleSelectAllPhotos()" id="btnSelAllPhotos">Select All</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="downloadPhotosZip()" id="btnZipPhotos">
+                  <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span id="zipBtnLbl">Download ZIP</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSelectedPhotos()" id="btnDelSelPhotos" style="display:none;">Delete Selected</button>
+              </div>
+            </div>
+            <div class="card-head-row" style="align-items:center;">
+              <div class="seg" id="photoFilters"><button type="button" class="active" data-pf="">All</button><button type="button" data-pf="camera">Live Camera</button><button type="button" data-pf="upload">Uploads</button><button type="button" data-pf="native_camera">Native Cam</button></div>
+              <span class="card-sub tnum" id="photoSummary">0 photos · 0.00 MB</span>
+            </div>
+          </div>
+          <div class="card-body"><div class="media-grid" id="photosGrid"></div></div>
         </div>
       </section>
 
       <!-- DEMOS -->
       <section class="section" id="tab-demos">
         <div class="card">
-          <div class="card-head card-head-inline">
-            <div><h3 class="card-title">Demo Room Library</h3><div class="card-sub">Synced live inside the visualizer</div></div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openDemoModal()">+ Upload Demo</button>
-          </div>
+          <div class="card-head card-head-inline"><div><h3 class="card-title">Demo Room Library</h3><div class="card-sub">Synced live inside the visualizer</div></div><button type="button" class="btn btn-primary btn-sm" onclick="openDemoModal()">+ Upload Demo</button></div>
           <div class="card-body"><div class="media-grid" id="demosGrid"></div></div>
         </div>
       </section>
@@ -577,27 +538,14 @@ const WORKER_URL = "";
             <div class="card-body">
               <div class="field"><label for="defPhotoLimit">Floor Scan Limit</label><input type="number" class="input tnum" id="defPhotoLimit" min="0"></div>
               <div class="presets" style="margin-bottom:16px;">
-                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=25">25</button>
-                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=50">50</button>
-                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=100">100</button>
-                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=1000">1000</button>
-                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=0">Unlimited</button>
+                <button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=25">25</button><button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=50">50</button><button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=100">100</button><button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=1000">1000</button><button class="btn btn-sm" type="button" onclick="$('defPhotoLimit').value=0">Unlimited</button>
               </div>
-              <div class="field"><label for="defRefineLimit">AI Refine Limit</label><input type="number" class="input tnum" id="defRefineLimit" min="0"></div>
-              <div class="presets">
-                <button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=10">10</button>
-                <button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=25">25</button>
-                <button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=100">100</button>
-                <button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=0">Unlimited</button>
-              </div>
+              <div class="field"><label for="defRefineLimit">Refine Limit</label><input type="number" class="input tnum" id="defRefineLimit" min="0"></div>
+              <div class="presets"><button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=10">10</button><button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=25">25</button><button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=100">100</button><button class="btn btn-sm" type="button" onclick="$('defRefineLimit').value=0">Unlimited</button></div>
             </div>
           </div>
-
           <div class="card">
-            <div class="card-head card-head-inline">
-              <div><h3 class="card-title">Visual Rendering Defaults</h3><div class="card-sub">Changes push live to open visualizers</div></div>
-              <button type="button" class="btn btn-gold btn-sm" onclick="saveGlobalDefaults()">Save Changes</button>
-            </div>
+            <div class="card-head card-head-inline"><div><h3 class="card-title">Visual Rendering Defaults</h3><div class="card-sub">Changes push live to open visualizers</div></div><button type="button" class="btn btn-gold btn-sm" onclick="saveGlobalDefaults()">Save Changes</button></div>
             <div class="card-body">
               <div class="form-grid">
                 <div class="field"><label for="defBrightness">Brightness (-30 to 30)</label><input type="number" class="input tnum" id="defBrightness" min="-30" max="30"></div>
@@ -607,13 +555,7 @@ const WORKER_URL = "";
                 <div class="field"><label for="defShadow">Shadow Strength (%)</label><input type="number" class="input tnum" id="defShadow" min="0" max="100"></div>
                 <div class="field"><label for="defGloss">Gloss Reflection (%)</label><input type="number" class="input tnum" id="defGloss" min="0" max="100"></div>
               </div>
-              <div class="field" style="margin-top:8px;">
-                <label for="defAiMode">Default Floor Scan Mode</label>
-                <select id="defAiMode" data-custom-select>
-                  <option value="with_ai">With AI (Clean shadow plate + floor mask)</option>
-                  <option value="without_ai">Fast Mode (Local shadows only)</option>
-                </select>
-              </div>
+              <div class="field" style="margin-top:8px;"><label for="defAiMode">Default Floor Scan Mode</label><select id="defAiMode" data-custom-select><option value="with_ai">With AI (Clean shadow plate + floor mask)</option><option value="without_ai">Fast Mode (Local shadows only)</option></select></div>
             </div>
           </div>
         </div>
@@ -625,17 +567,11 @@ const WORKER_URL = "";
           <div class="card-head card-head-inline">
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
               <div><h3 class="card-title">Room Scan Cache</h3><div class="card-sub tnum" id="cacheSummary">0 items · 0.00 MB · 0 hits</div></div>
-              <div class="seg" id="cacheFilters">
-                <button type="button" class="active" data-cf="">All</button>
-                <button type="button" data-cf="mask">Masks</button>
-                <button type="button" data-cf="cleanplate">Shadow Plates</button>
-              </div>
+              <div class="seg" id="cacheFilters"><button type="button" class="active" data-cf="">All</button><button type="button" data-cf="mask">Masks</button><button type="button" data-cf="cleanplate">Shadow Plates</button></div>
             </div>
             <button type="button" class="btn btn-danger btn-sm" onclick="askPurgeCache()">Purge All</button>
           </div>
-          <div class="table-wrap">
-            <table><thead><tr><th>Room SHA-256</th><th>Asset Type</th><th>Size</th><th>Reuse Hits</th><th>Last Used</th><th style="text-align:right;">Action</th></tr></thead><tbody id="cacheBody"></tbody></table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Room SHA-256</th><th>Asset Type</th><th>Size</th><th>Reuse Hits</th><th>Last Used</th><th style="text-align:right;">Action</th></tr></thead><tbody id="cacheBody"></tbody></table></div>
         </div>
       </section>
 
@@ -646,38 +582,27 @@ const WORKER_URL = "";
           <button type="button" class="export-card" onclick="exportData('xlsx')"><span class="badge badge-ok" style="width:max-content;">XLSX</span><h4>Full Excel Workbook</h4><p>Multi-sheet workbook containing Users, Tiles, Demos, Cache, and Audit Logs.</p></button>
           <button type="button" class="export-card" onclick="exportData('html')"><span class="badge badge-neutral" style="width:max-content;">HTML</span><h4>Executive Report</h4><p>Clean printable standalone summary designed for archiving or sharing.</p></button>
         </div>
-
         <div class="card">
           <div class="card-head">
             <div class="card-head-row">
-              <div class="search-wrap">
-                <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input class="input" id="logSearch" placeholder="Filter by actor, action, IP..." oninput="renderLogs()">
-              </div>
+              <div class="search-wrap"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" id="logSearch" placeholder="Filter by actor, action, IP..." oninput="renderLogs()"></div>
               <span class="badge badge-neutral tnum" id="logCountBadge">0 events</span>
             </div>
-            <div class="seg" id="logFilters">
-              <button type="button" class="active" data-lf="">All</button>
-              <button type="button" data-lf="error">Errors</button>
-              <button type="button" data-lf="login">Logins</button>
-              <button type="button" data-lf="ai">AI Calls</button>
-            </div>
+            <div class="seg" id="logFilters"><button type="button" class="active" data-lf="">All</button><button type="button" data-lf="error">Errors</button><button type="button" data-lf="login">Logins</button><button type="button" data-lf="ai">AI Calls</button></div>
           </div>
-          <div class="table-wrap">
-            <table><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="logsBody"></tbody></table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="logsBody"></tbody></table></div>
         </div>
       </section>
     </main>
   </div>
 </div>
 
-<!-- Mobile Bottom Nav -->
+<!-- Floating Shadowed Mobile Bottom Bar (NO Menu/More button — hamburger is in top bar!) -->
 <nav class="mob-bar" id="mobBar" style="display:none;">
   <button type="button" class="mob-tab active" data-mtab="overview" onclick="switchTab('overview')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Home</span></button>
   <button type="button" class="mob-tab" data-mtab="users" onclick="switchTab('users')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Users</span></button>
   <button type="button" class="mob-tab" data-mtab="tiles" onclick="switchTab('tiles')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg><span>Tiles</span></button>
-  <button type="button" class="mob-tab" onclick="toggleSidebar(true)"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>More</span></button>
+  <button type="button" class="mob-tab" data-mtab="photos" onclick="switchTab('photos')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Photos</span></button>
 </nav>
 
 <!-- USER MODAL -->
@@ -690,21 +615,11 @@ const WORKER_URL = "";
         <div class="field"><label for="uName">Showroom / Name *</label><input class="input" id="uName" placeholder="e.g. Sharma Marble"></div>
         <div class="field"><label for="uPhone">Phone Number</label><input class="input" id="uPhone" placeholder="e.g. 9876543210"></div>
         <div class="field"><label for="uPhotoLim">Photo Limit (blank = global, 0 = ∞)</label><input type="number" class="input tnum" id="uPhotoLim" min="0" placeholder="Inherit global"></div>
-        <div class="field"><label for="uRefineLim">AI Refine Limit (blank = global, 0 = ∞)</label><input type="number" class="input tnum" id="uRefineLim" min="0" placeholder="Inherit global"></div>
+        <div class="field"><label for="uRefineLim">Refine Limit (blank = global, 0 = ∞)</label><input type="number" class="input tnum" id="uRefineLim" min="0" placeholder="Inherit global"></div>
       </div>
-      <div class="presets" style="margin:-4px 0 14px;">
-        <button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=25">25 photos</button>
-        <button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=50">50</button>
-        <button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=100">100</button>
-        <button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=1000">1000</button>
-        <button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=0">Unlimited</button>
-      </div>
+      <div class="presets" style="margin:-4px 0 14px;"><button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=25">25 photos</button><button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=50">50</button><button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=100">100</button><button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=1000">1000</button><button type="button" class="btn btn-sm" onclick="$('uPhotoLim').value=0">Unlimited</button></div>
       <div class="field"><label for="uNotes">Internal Notes</label><input class="input" id="uNotes" placeholder="City, plan, dealer tier..."></div>
-      <div class="field">
-        <label for="uWsKey">Personal WaveSpeed API Key (Encrypted Vault)</label>
-        <div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div>
-        <div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div>
-      </div>
+      <div class="field"><label for="uWsKey">Personal WaveSpeed API Key (Encrypted Vault)</label><div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div><div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div></div>
       <details style="margin:10px 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2);">Per-User Studio Defaults Override</summary>
         <div class="form-grid" style="margin-top:12px;">
@@ -720,11 +635,11 @@ const WORKER_URL = "";
       <div class="field"><label>Assigned Specific Tiles</label><div class="check-list" id="uTilesList"></div></div>
       <div class="field"><label class="cbox-wrap"><input type="checkbox" id="uActive" checked><span>Account Active</span></label></div>
     </div>
-    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('userModal')">Cancel</button><button type="button" class="btn btn-primary" onclick="saveUser()">Save User</button></div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('userModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="saveUser()">Save User</button></div>
   </div>
 </div>
 
-<!-- TILE MODAL -->
+<!-- TILE MODAL (With Per-Tile Finish Type + Exact Manual Reflection Slider!) -->
 <div class="modal-backdrop" id="tileModal" onclick="if(event.target===this)closeModal('tileModal')">
   <div class="modal">
     <div class="modal-head"><h3 id="tileModalTitle">Add Tile</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('tileModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
@@ -736,31 +651,39 @@ const WORKER_URL = "";
         <input type="file" id="tFile" accept="image/*" hidden onchange="handleDzFile(this.files[0],'tPreview','tFileMeta')">
       </label>
       <div class="form-grid">
-        <div class="field"><label for="tName">Tile Name *</label><input class="input" id="tName" placeholder="e.g. Statuario Gold F1"></div>
-        <div class="field"><label for="tCat">Category</label>
-          <select id="tCat" data-custom-select>
-            <option value="Marble">Marble</option>
-            <option value="Wood">Wood</option>
-            <option value="Terrazzo">Terrazzo</option>
-            <option value="Stone">Stone</option>
-            <option value="Vitrified">Vitrified</option>
+        <div class="field"><label for="tName">Tile Name *</label><input class="input" id="tName" placeholder="e.g. Tunis Black Marble"></div>
+        <div class="field"><label for="tCat">Category</label><select id="tCat" data-custom-select><option value="Marble">Marble</option><option value="Wood">Wood</option><option value="Terrazzo">Terrazzo</option><option value="Stone">Stone</option><option value="Vitrified">Vitrified</option></select></div>
+        <div class="field"><label for="tFinishType">Surface Finish (Controls Reflections)</label>
+          <select id="tFinishType" data-custom-select onchange="onTileFinishTypeChange()">
+            <option value="matte">Matte (0% — No Reflection)</option>
+            <option value="textured">Textured / Carving (0% — No Reflection)</option>
+            <option value="satin">Satin / Semi-Gloss (Soft Sheen)</option>
+            <option value="glossy">Glossy (Active Reflections)</option>
+            <option value="high_gloss">High Gloss / Mirror (Strong Reflections)</option>
           </select>
         </div>
-        <div class="field"><label for="tFinish">Finish</label><input class="input" id="tFinish" value="Polished"></div>
-        <div class="field"><label for="tGrout">Default Grout Color</label>
-          <label class="color-pill"><span class="color-dot" id="tGroutDot" style="background:#c9c6be;"><input type="color" id="tGrout" value="#c9c6be" oninput="$('tGroutDot').style.background=this.value;$('tGroutHex').textContent=this.value"></span><span id="tGroutHex" class="mono" style="color:var(--muted);">#c9c6be</span></label>
-        </div>
+        <div class="field"><label for="tFinishLabel">Display Label</label><input class="input" id="tFinishLabel" placeholder="e.g. High Gloss, Matte, Carving"></div>
         <div class="field"><label for="tW">Width (mm)</label><input type="number" class="input tnum" id="tW" value="1200"></div>
         <div class="field"><label for="tH">Height (mm)</label><input type="number" class="input tnum" id="tH" value="1800"></div>
-        <div class="field"><label for="tGloss">Gloss (0–100%)</label><input type="number" class="input tnum" id="tGloss" value="54" min="0" max="100"></div>
-        <div class="field" style="justify-content:center;gap:10px;padding-top:18px;">
-          <label class="cbox-wrap"><input type="checkbox" id="tGlobal" checked><span>Global (visible to all)</span></label>
-          <label class="cbox-wrap"><input type="checkbox" id="tActive" checked><span>Active</span></label>
+      </div>
+      <div class="field" style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <label for="tGloss" style="margin:0;">Manual Reflection / Gloss Strength</label>
+          <span class="badge badge-gold tnum" id="tGlossBadge">58%</span>
         </div>
+        <input type="range" id="tGlossRange" min="0" max="100" step="1" value="58" oninput="$('tGloss').value=this.value;$('tGlossBadge').textContent=this.value+'%'">
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+          <input type="number" class="input tnum" id="tGloss" value="58" min="0" max="100" style="width:92px;height:34px;" oninput="$('tGlossRange').value=this.value;$('tGlossBadge').textContent=this.value+'%'">
+          <span id="tGlossHint" style="font-size:11.5px;color:var(--muted);">Matte &amp; Textured strictly lock reflections to 0%.</span>
+        </div>
+      </div>
+      <div class="form-grid" style="align-items:center;">
+        <div class="field"><label for="tGrout">Default Grout Color</label><label class="color-pill"><span class="color-dot" id="tGroutDot" style="background:#c9c6be;"><input type="color" id="tGrout" value="#c9c6be" oninput="$('tGroutDot').style.background=this.value;$('tGroutHex').textContent=this.value"></span><span id="tGroutHex" class="mono" style="color:var(--muted);">#c9c6be</span></label></div>
+        <div class="field" style="gap:10px;padding-top:16px;"><label class="cbox-wrap"><input type="checkbox" id="tGlobal" checked><span>Global (visible to all)</span></label><label class="cbox-wrap"><input type="checkbox" id="tActive" checked><span>Active</span></label></div>
       </div>
       <div class="field"><label>Assign to Specific Users</label><div class="check-list" id="tUsersList"></div></div>
     </div>
-    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('tileModal')">Cancel</button><button type="button" class="btn btn-primary" onclick="saveTile()">Save Tile</button></div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('tileModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="saveTile()">Save Tile</button></div>
   </div>
 </div>
 
@@ -770,25 +693,25 @@ const WORKER_URL = "";
     <div class="modal-head"><h3 id="demoModalTitle">Upload Demo Room</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('demoModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="modal-body">
       <input type="hidden" id="dId">
-      <label class="dropzone" id="dDrop" style="margin-bottom:14px;">
-        <img id="dPreview" src="" alt="">
-        <div class="dz-text"><strong>Click or drop room photo</strong><span id="dFileMeta">Optimized to WebP before upload</span></div>
-        <input type="file" id="dFile" accept="image/*" hidden onchange="handleDzFile(this.files[0],'dPreview','dFileMeta')">
-      </label>
+      <label class="dropzone" id="dDrop" style="margin-bottom:14px;"><img id="dPreview" src="" alt=""><div class="dz-text"><strong>Click or drop room photo</strong><span id="dFileMeta">Optimized to WebP before upload</span></div><input type="file" id="dFile" accept="image/*" hidden onchange="handleDzFile(this.files[0],'dPreview','dFileMeta')"></label>
       <div class="field"><label for="dName">Demo Room Title *</label><input class="input" id="dName" placeholder="e.g. Modern Living Room"></div>
       <div class="form-grid">
         <div class="field"><label for="dType">Subtitle</label><input class="input" id="dType" value="Floor Demo"></div>
-        <div class="field"><label for="dActive">Visibility</label>
-          <select id="dActive" data-custom-select>
-            <option value="1">Active (Visible)</option>
-            <option value="0">Hidden</option>
-          </select>
-        </div>
+        <div class="field"><label for="dActive">Visibility</label><select id="dActive" data-custom-select><option value="1">Active (Visible)</option><option value="0">Hidden</option></select></div>
         <div class="field"><label for="dSW">Floor Patch W (ft)</label><input type="number" class="input tnum" id="dSW" value="8"></div>
         <div class="field"><label for="dSH">Floor Patch D (ft)</label><input type="number" class="input tnum" id="dSH" value="8"></div>
       </div>
     </div>
-    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('demoModal')">Cancel</button><button type="button" class="btn btn-primary" onclick="saveDemo()">Save Demo</button></div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('demoModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="saveDemo()">Save Demo</button></div>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="photoLbModal" onclick="if(event.target===this)closeModal('photoLbModal')">
+  <div class="modal" style="max-width:780px;">
+    <div class="modal-head"><h3 id="lbTitle">Room Photo</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('photoLbModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body" id="lbBody"></div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('photoLbModal')">Close</button><a class="btn btn-gold" id="lbDownloadBtn" href="#" download>Download Photo</a></div>
   </div>
 </div>
 
@@ -808,113 +731,72 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API = (WORKER_URL || '').replace(/\/+$/, '');
 const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%231C212B'/%3E%3C/svg%3E";
+const DEFAULT_LOGO_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E";
 const RT_CH = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bhoomi_realtime') : null;
+
+// Load /logo.svg for favicon & logos with seamless fallback
+(function initLogoAsset() {
+  ['loginLogoImg', 'sbLogoImg'].forEach(id => { const im = $(id); if (im) im.onerror = () => { im.onerror = null; im.src = DEFAULT_LOGO_URI; }; });
+  fetch('/logo.svg', { method: 'HEAD' }).then(r => { if (r.ok && (r.headers.get('Content-Type') || '').includes('svg')) $('appFavicon').href = '/logo.svg'; }).catch(() => {});
+})();
 
 let TOKEN = sessionStorage.getItem('bhoomi_admin_token') || '';
 let ADMIN_NAME = sessionStorage.getItem('bhoomi_admin_user') || 'Admin';
-let DATA = { overview:{}, users:[], tiles:[], demos:[], cache:[], logs:[], settings:{} };
-let uFilter = 'all', tFilter = '', cFilter = '', lFilter = '', uClearKey = false, confirmCb = null;
-let syncVersion = 0, syncTimer = null;
+let DATA = { overview:{}, users:[], tiles:[], demos:[], photos:[], cache:[], logs:[], settings:{} };
+let uFilter = 'all', tFilter = '', pFilter = '', cFilter = '', lFilter = '', uClearKey = false, confirmCb = null;
+let selectedPhotoKeys = new Set(), syncVersion = 0, syncTimer = null;
 
-// =============================================================================
-// CUSTOM ROUNDED DROPDOWN ENGINE (Zero raw OS <select> menus!)
-// =============================================================================
+// Custom Select Dropdowns
 let openSelectPortal = null, openSelectTrigger = null;
-function closeCustomSelect() {
-  if (openSelectPortal) { openSelectPortal.remove(); openSelectPortal = null; }
-  if (openSelectTrigger) { openSelectTrigger.setAttribute('aria-expanded', 'false'); openSelectTrigger = null; }
-}
-function syncCustomSelect(sel) {
-  if (!sel || !sel._cselText) return;
-  const opt = sel.options[sel.selectedIndex] || sel.options[0];
-  sel._cselText.textContent = opt ? opt.textContent : '';
-}
+function closeCustomSelect() { if (openSelectPortal) { openSelectPortal.remove(); openSelectPortal = null; } if (openSelectTrigger) { openSelectTrigger.setAttribute('aria-expanded', 'false'); openSelectTrigger = null; } }
+function syncCustomSelect(sel) { if (!sel || !sel._cselText) return; const opt = sel.options[sel.selectedIndex] || sel.options[0]; sel._cselText.textContent = opt ? opt.textContent : ''; }
 function initCustomSelects() {
   document.querySelectorAll('select[data-custom-select]').forEach(sel => {
-    if (sel.dataset.enhanced) return;
-    sel.dataset.enhanced = '1';
-    sel.classList.add('native-enhanced');
+    if (sel.dataset.enhanced) return; sel.dataset.enhanced = '1'; sel.classList.add('native-enhanced');
     const wrap = document.createElement('div'); wrap.className = 'csel';
     const trig = document.createElement('button'); trig.type = 'button'; trig.className = 'csel-trigger'; trig.setAttribute('aria-expanded', 'false');
     const txt = document.createElement('span');
     const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.setAttribute('stroke-linecap', 'round'); chev.setAttribute('stroke-linejoin', 'round');
-    chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
-    trig.append(txt, chev);
-    sel.parentNode.insertBefore(wrap, sel);
-    wrap.append(trig, sel);
-    sel._cselText = txt;
-    syncCustomSelect(sel);
-
+    chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.setAttribute('stroke-linecap', 'round'); chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
+    trig.append(txt, chev); sel.parentNode.insertBefore(wrap, sel); wrap.append(trig, sel); sel._cselText = txt; syncCustomSelect(sel);
     trig.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const wasSame = openSelectTrigger === trig;
-      closeCustomSelect();
-      if (wasSame) return;
-      const rect = trig.getBoundingClientRect();
-      const portal = document.createElement('div'); portal.className = 'csel-portal';
-      portal.style.width = `${rect.width}px`;
-      portal.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`;
-      const spaceBelow = window.innerHeight - rect.bottom - 12;
-      if (spaceBelow < 180 && rect.top > 180) { portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; }
-      else { portal.style.top = `${rect.bottom + 6}px`; }
+      e.stopPropagation(); const same = openSelectTrigger === trig; closeCustomSelect(); if (same) return;
+      const rect = trig.getBoundingClientRect(), portal = document.createElement('div'); portal.className = 'csel-portal';
+      portal.style.width = `${rect.width}px`; portal.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`;
+      if (window.innerHeight - rect.bottom - 12 < 180 && rect.top > 180) portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; else portal.style.top = `${rect.bottom + 6}px`;
       Array.from(sel.options).forEach((o, idx) => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'csel-opt' + (idx === sel.selectedIndex ? ' selected' : '');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'csel-opt' + (idx === sel.selectedIndex ? ' selected' : '');
         const lbl = document.createElement('span'); lbl.textContent = o.textContent; b.appendChild(lbl);
-        if (idx === sel.selectedIndex) {
-          b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
-        }
-        b.onclick = (ev) => { ev.stopPropagation(); sel.value = o.value; syncCustomSelect(sel); sel.dispatchEvent(new Event('change')); closeCustomSelect(); };
+        if (idx === sel.selectedIndex) b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>');
+        b.onclick = ev => { ev.stopPropagation(); sel.value = o.value; syncCustomSelect(sel); sel.dispatchEvent(new Event('change')); closeCustomSelect(); };
         portal.appendChild(b);
       });
-      document.body.appendChild(portal);
-      trig.setAttribute('aria-expanded', 'true');
-      openSelectPortal = portal; openSelectTrigger = trig;
+      document.body.appendChild(portal); trig.setAttribute('aria-expanded', 'true'); openSelectPortal = portal; openSelectTrigger = trig;
     });
   });
 }
-window.addEventListener('click', closeCustomSelect);
-window.addEventListener('resize', closeCustomSelect);
-window.addEventListener('scroll', closeCustomSelect, true);
-window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCustomSelect(); resolveConfirm(false); } });
+window.addEventListener('click', closeCustomSelect); window.addEventListener('resize', closeCustomSelect); window.addEventListener('scroll', closeCustomSelect, true);
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCustomSelect(); resolveConfirm(false); closeModal('photoLbModal'); } });
 
-// =============================================================================
-// REALTIME SYNC BROADCAST + POLLING
-// =============================================================================
-function broadcastSync(version) {
-  if (version) syncVersion = version;
-  if (RT_CH) RT_CH.postMessage({ type: 'sync', version: syncVersion, ts: Date.now() });
-}
-async function pollAdminSync() {
-  if (!TOKEN || document.visibilityState !== 'visible') return;
-  try {
-    const d = await api(`/api/admin/sync?v=${syncVersion}`);
-    if (d.changed) await refreshAll(true);
-  } catch (_) {}
-}
-function startAdminSync() {
-  if (syncTimer) clearInterval(syncTimer);
-  syncTimer = setInterval(pollAdminSync, 5000);
-}
+function broadcastSync(version) { if (version) syncVersion = version; if (RT_CH) RT_CH.postMessage({ type: 'sync', version: syncVersion, ts: Date.now() }); }
+async function pollAdminSync() { if (!TOKEN || document.visibilityState !== 'visible') return; try { const d = await api(`/api/admin/sync?v=${syncVersion}`); if (d.changed) await refreshAll(true); } catch (_) {} }
+function startAdminSync() { if (syncTimer) clearInterval(syncTimer); syncTimer = setInterval(pollAdminSync, 5000); }
 function stopAdminSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = null; } }
 
-// =============================================================================
-// CORE UI
-// =============================================================================
 const PAGE_META = {
   overview: ['Overview', 'Realtime showroom control & media vault', '+ New User', () => openUserModal()],
   users: ['Users & Keys', 'Accounts, quotas, per-user defaults & vault keys', '+ Create User', () => openUserModal()],
-  tiles: ['Tiles Vault', 'Upload WebP tile slabs and control access', '+ Add Tile', () => openTileModal()],
+  tiles: ['Tiles Vault', 'Per-tile finish, reflection lock & access control', '+ Add Tile', () => openTileModal()],
+  photos: ['Room Photos', 'Pre-rendered customer uploads with EXIF & device data', 'ZIP All', () => downloadPhotosZip()],
   demos: ['Demo Rooms', 'Synced live inside the visualizer', '+ Upload Demo', () => openDemoModal()],
-  defaults: ['Global Defaults', 'Baseline quotas and live visual parameters', 'Save Changes', () => saveGlobalDefaults()],
+  defaults: ['Global Defaults', 'Baseline quotas and live visual parameters', 'Save', () => saveGlobalDefaults()],
   cache: ['Global Cache', 'Deduplicated masks and lighting plates', 'Purge All', () => askPurgeCache()],
   export: ['Reports & Logs', 'Export spreadsheets and audit activity', 'Export CSV', () => exportData('csv')],
 };
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); }
-function syncTheme() { $('themeTxt').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode'; }
-function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('bhoomi_theme', n); } catch (_) {} syncTheme(); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2900); }
+function syncTheme() { $('themeTxt').textContent = document.documentElement.getAttribute('data-theme') === 'light' ? 'Dark mode' : 'Light mode'; }
+function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('bhoomi_admin_theme', n); } catch (_) {} syncTheme(); }
 function toggleSidebar(open) { $('sidebar').classList.toggle('open', open); document.body.style.overflow = open && window.innerWidth <= 900 ? 'hidden' : ''; }
 function openModal(id) { $(id).classList.add('open'); }
 function closeModal(id) { closeCustomSelect(); $(id).classList.remove('open'); }
@@ -938,18 +820,13 @@ document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.addEventListener(
 function bindSeg(id, setter, renderFn) { $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(x => x.classList.remove('active')); b.classList.add('active'); setter(b); renderFn(); }); }
 bindSeg('userFilters', b => uFilter = b.dataset.uf, renderUsers);
 bindSeg('tileFilters', b => tFilter = b.dataset.tf, renderTiles);
+bindSeg('photoFilters', b => pFilter = b.dataset.pf, renderPhotos);
 bindSeg('cacheFilters', b => cFilter = b.dataset.cf, renderCache);
 bindSeg('logFilters', b => lFilter = b.dataset.lf, renderLogs);
 
 function handleDzFile(file, imgId, metaId) { if (!file) return; $(imgId).src = URL.createObjectURL(file); $(metaId).textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB -> saves as WebP)`; }
-function bindDropzone(dzId, inputId, imgId, metaId) {
-  const dz = $(dzId), inp = $(inputId);
-  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (!f || !f.type.startsWith('image/')) return; const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; handleDzFile(f, imgId, metaId); });
-}
-bindDropzone('tDrop', 'tFile', 'tPreview', 'tFileMeta');
-bindDropzone('dDrop', 'dFile', 'dPreview', 'dFileMeta');
+function bindDropzone(dzId, inputId, imgId, metaId) { const dz = $(dzId), inp = $(inputId); dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); }); dz.addEventListener('dragleave', () => dz.classList.remove('dragover')); dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (!f || !f.type.startsWith('image/')) return; const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; handleDzFile(f, imgId, metaId); }); }
+bindDropzone('tDrop', 'tFile', 'tPreview', 'tFileMeta'); bindDropzone('dDrop', 'dFile', 'dPreview', 'dFileMeta');
 
 function fileToWebpDataUrl(file, maxDim = 1600, q = 0.87) {
   return new Promise((res, rej) => {
@@ -972,36 +849,24 @@ async function api(path, opts = {}) {
 
 async function doAdminLogin() {
   const err = $('admErr'), btn = $('admLoginBtn'); err.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in...';
-  try {
-    const res = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('admUser').value.trim(), password: $('admPass').value }) });
-    TOKEN = res.token; ADMIN_NAME = res.username || 'Admin';
-    sessionStorage.setItem('bhoomi_admin_token', TOKEN); sessionStorage.setItem('bhoomi_admin_user', ADMIN_NAME);
-    enterApp(); await refreshAll();
-  } catch (e) { err.textContent = e.message; }
-  finally { btn.disabled = false; btn.textContent = 'Sign In'; }
+  try { const res = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('admUser').value.trim(), password: $('admPass').value }) }); TOKEN = res.token; ADMIN_NAME = res.username || 'Admin'; sessionStorage.setItem('bhoomi_admin_token', TOKEN); sessionStorage.setItem('bhoomi_admin_user', ADMIN_NAME); enterApp(); await refreshAll(); } catch (e) { err.textContent = e.message; } finally { btn.disabled = false; btn.textContent = 'Sign In'; }
 }
-function enterApp() {
-  $('loginView').style.display = 'none'; $('appShell').classList.add('visible'); $('mobBar').style.display = '';
-  $('sbAdminName').textContent = ADMIN_NAME; $('sbAvatar').textContent = (ADMIN_NAME[0] || 'A').toUpperCase();
-  startAdminSync();
-}
-function logoutAdmin() {
-  stopAdminSync(); TOKEN = ''; sessionStorage.removeItem('bhoomi_admin_token');
-  $('appShell').classList.remove('visible'); $('mobBar').style.display = 'none'; $('loginView').style.display = 'flex';
-}
+function enterApp() { $('loginView').style.display = 'none'; $('appShell').classList.add('visible'); $('mobBar').style.display = ''; $('sbAdminName').textContent = ADMIN_NAME; $('sbAvatar').textContent = (ADMIN_NAME[0] || 'A').toUpperCase(); startAdminSync(); }
+function logoutAdmin() { stopAdminSync(); TOKEN = ''; sessionStorage.removeItem('bhoomi_admin_token'); $('appShell').classList.remove('visible'); $('mobBar').style.display = 'none'; $('loginView').style.display = 'flex'; }
 
 async function refreshAll(silent = false) {
   const btn = $('btnRefresh'); if (!silent) btn.disabled = true;
   try {
-    const [ov, u, t, d, s, c, l] = await Promise.all([
+    const [ov, u, t, d, s, c, l, ph] = await Promise.all([
       api('/api/admin/overview'), api('/api/admin/users'), api('/api/admin/tiles'),
-      api('/api/admin/demos'), api('/api/admin/settings'), api('/api/admin/cache'), api('/api/admin/logs'),
+      api('/api/admin/demos'), api('/api/admin/settings'), api('/api/admin/cache'),
+      api('/api/admin/logs'), api('/api/admin/photos'),
     ]);
     syncVersion = ov.version || syncVersion;
-    DATA = { overview: ov, users: u.users || [], tiles: t.tiles || [], demos: d.demos || [], settings: s.settings || {}, cache: c.items || [], logs: l.logs || [] };
+    DATA = { overview: ov, users: u.users || [], tiles: t.tiles || [], demos: d.demos || [], settings: s.settings || {}, cache: c.items || [], logs: l.logs || [], photos: ph.photos || [] };
     $('ncUsers').textContent = DATA.users.length; $('ncTiles').textContent = DATA.tiles.length;
-    $('ncDemos').textContent = DATA.demos.length; $('ncCache').textContent = DATA.cache.length;
-    renderOverview(); renderUsers(); renderTiles(); renderDemos();
+    $('ncDemos').textContent = DATA.demos.length; $('ncCache').textContent = DATA.cache.length; $('ncPhotos').textContent = DATA.photos.length;
+    renderOverview(); renderUsers(); renderTiles(); renderPhotos(); renderDemos();
     if (!silent) renderDefaults();
     renderCache(); renderLogs();
   } catch (e) { if (!silent) toast(e.message); }
@@ -1012,45 +877,22 @@ function renderOverview() {
   const o = DATA.overview, mb = ((o.cache_bytes || 0) / (1024 * 1024)).toFixed(2);
   const kpis = [
     ['Active Users', o.active_users ?? o.users ?? 0, `${o.users || 0} total accounts`, '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>'],
-    ['AI Activity', o.photos_used || 0, `${o.refines_used || 0} refines · ${o.has_global_ws_key ? 'Key live' : 'Key missing'}`, '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
-    ['Media Vault', o.tiles || 0, `${o.demos || 0} demo rooms stored`, '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>'],
+    ['Room Photos', o.uploaded_photos ?? DATA.photos.length, `${o.photos_used || 0} AI scans · ${o.refines_used || 0} refines`, '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
+    ['Tiles Vault', o.tiles || 0, `${o.demos || 0} demo rooms stored`, '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>'],
     ['Cache Savings', `${o.cache_hits || 0}`, `hits · ${o.cache_items || 0} files (${mb} MB)`, '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>'],
   ];
   $('kpiGrid').innerHTML = kpis.map(([lbl, val, sub, path]) => `<div class="kpi"><div class="kpi-top"><span>${esc(lbl)}</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg></div><div class="kpi-val tnum">${esc(val)}</div><div class="kpi-foot">${esc(sub)}</div></div>`).join('');
-
   const top = [...DATA.users].sort((a, b) => (b.photos_used + b.refines_used) - (a.photos_used + a.refines_used)).slice(0, 6);
-  $('ovUsers').innerHTML = top.length ? top.map(u => {
-    const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50);
-    const rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25);
-    const pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0;
-    const cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : '');
-    return `<tr><td><strong>${esc(u.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.phone || 'No phone')}</div></td><td class="tnum">${u.photos_used} / ${pLim === 0 ? '∞' : pLim}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${u.refines_used} / ${rLim === 0 ? '∞' : rLim}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td></tr>`;
-  }).join('') : '<tr><td colspan="4"><div class="empty"><strong>No users yet</strong>Create your first showroom account.</div></td></tr>';
-
-  $('ovLogs').innerHTML = DATA.logs.length ? DATA.logs.slice(0, 7).map(l => {
-    const isErr = /fail|error/i.test(l.action);
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(l.user_name || 'system')}</strong> <span style="color:${isErr ? 'var(--danger)' : 'var(--muted)'};margin-left:4px;">${esc(l.action)}</span></div><span class="tnum" style="color:var(--muted);font-size:11px;white-space:nowrap;">${fmtDate(l.created_at)}</span></div>`;
-  }).join('') : '<div class="empty">No activity yet.</div>';
+  $('ovUsers').innerHTML = top.length ? top.map(u => { const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : ''); return `<tr><td><strong>${esc(u.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.phone || 'No phone')}</div></td><td class="tnum">${u.photos_used} / ${pLim === 0 ? '∞' : pLim}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${u.refines_used} / ${rLim === 0 ? '∞' : rLim}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td></tr>`; }).join('') : '<tr><td colspan="4"><div class="empty"><strong>No users yet</strong>Create your first showroom account.</div></td></tr>';
+  $('ovLogs').innerHTML = DATA.logs.length ? DATA.logs.slice(0, 7).map(l => { const isErr = /fail|error/i.test(l.action); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(l.user_name || 'system')}</strong> <span style="color:${isErr ? 'var(--danger)' : 'var(--muted)'};margin-left:4px;">${esc(l.action)}</span></div><span class="tnum" style="color:var(--muted);font-size:11px;white-space:nowrap;">${fmtDate(l.created_at)}</span></div>`; }).join('') : '<div class="empty">No activity yet.</div>';
 }
 
 function renderUsers() {
   const q = $('userSearch').value.trim().toLowerCase();
   const list = DATA.users.filter(u => (!q || u.name.toLowerCase().includes(q) || (u.phone || '').includes(q) || (u.notes || '').toLowerCase().includes(q)) && (uFilter !== 'active' || u.active) && (uFilter !== 'paused' || !u.active) && (uFilter !== 'customkey' || u.has_custom_key));
   $('usersBody').innerHTML = list.length ? list.map(u => {
-    const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50);
-    const rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25);
-    const pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0;
-    const cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : '');
-    return `<tr>
-      <td><strong>${esc(u.name)}</strong>${u.notes ? `<div style="font-size:11px;color:var(--muted);">${esc(u.notes)}</div>` : ''}</td>
-      <td class="tnum">${u.phone ? `<button type="button" class="btn btn-ghost btn-sm" style="height:26px;padding:0 6px;" onclick="copyText('${esc(u.phone)}','Phone copied')">${esc(u.phone)}</button>` : '<span style="color:var(--muted);">—</span>'}</td>
-      <td class="tnum">${u.photos_used} / ${pLim === 0 ? '∞' : pLim}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td>
-      <td class="tnum">${u.refines_used} / ${rLim === 0 ? '∞' : rLim}</td>
-      <td>${u.has_custom_key ? `<span class="badge badge-gold mono">••${esc(u.key_last4)}</span>` : '<span class="badge badge-neutral">Global</span>'}</td>
-      <td>${u.all_tiles ? `<span class="badge badge-neutral">All + ${u.tile_ids.length}</span>` : `<span class="badge badge-gold">${u.tile_ids.length} assigned</span>`}</td>
-      <td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td>
-      <td><div class="row-actions"><button type="button" class="btn btn-sm" onclick="openUserModal('${esc(u.id)}')">Edit</button><button type="button" class="btn btn-sm" onclick="resetQuota('${esc(u.id)}','${esc(u.name)}')">Reset</button><button type="button" class="btn btn-danger btn-sm" onclick="delUser('${esc(u.id)}','${esc(u.name)}')">Delete</button></div></td>
-    </tr>`;
+    const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : '');
+    return `<tr><td><strong>${esc(u.name)}</strong>${u.notes ? `<div style="font-size:11px;color:var(--muted);">${esc(u.notes)}</div>` : ''}</td><td class="tnum">${u.phone ? `<button type="button" class="btn btn-ghost btn-sm" style="height:26px;padding:0 6px;" onclick="copyText('${esc(u.phone)}','Phone copied')">${esc(u.phone)}</button>` : '<span style="color:var(--muted);">—</span>'}</td><td class="tnum">${u.photos_used} / ${pLim === 0 ? '∞' : pLim}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${u.refines_used} / ${rLim === 0 ? '∞' : rLim}</td><td>${u.has_custom_key ? `<span class="badge badge-gold mono">••${esc(u.key_last4)}</span>` : '<span class="badge badge-neutral">Global</span>'}</td><td>${u.all_tiles ? `<span class="badge badge-neutral">All + ${u.tile_ids.length}</span>` : `<span class="badge badge-gold">${u.tile_ids.length} assigned</span>`}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td><td><div class="row-actions"><button type="button" class="btn btn-sm" onclick="openUserModal('${esc(u.id)}')">Edit</button><button type="button" class="btn btn-sm" onclick="resetQuota('${esc(u.id)}','${esc(u.name)}')">Reset</button><button type="button" class="btn btn-danger btn-sm" onclick="delUser('${esc(u.id)}','${esc(u.name)}')">Delete</button></div></td></tr>`;
   }).join('') : '<tr><td colspan="8"><div class="empty"><strong>No matching users</strong>Adjust your search or create a new user.</div></td></tr>';
 }
 function openUserModal(id = '') {
@@ -1058,51 +900,69 @@ function openUserModal(id = '') {
   $('userModalTitle').textContent = u ? `Edit User · ${u.name}` : 'Create Showroom User';
   $('uId').value = u?.id || ''; $('uName').value = u?.name || ''; $('uPhone').value = u?.phone || '';
   $('uPhotoLim').value = u?.photo_limit ?? ''; $('uRefineLim').value = u?.refine_limit ?? ''; $('uNotes').value = u?.notes || ''; $('uWsKey').value = '';
-  $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted personal key stored (ending in ${u.key_last4}). Leave blank to keep.` : 'Leave blank to use the global server API key.';
+  $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted personal key stored (ending in ${u.key_last4}). Leave blank to keep.` : 'Leave blank to use global server API key.';
   $('uDefBright').value = u?.defaults?.brightness ?? ''; $('uDefClean').value = u?.defaults?.clean ?? '';
   $('uDefFeather').value = u?.defaults?.feather ?? ''; $('uDefGrout').value = u?.defaults?.grout_mm ?? '';
   $('uDefShadow').value = u?.defaults?.shadow ?? ''; $('uDefGloss').value = u?.defaults?.gloss ?? '';
   $('uAllTiles').checked = u ? u.all_tiles : true; $('uActive').checked = u ? u.active : true;
   const set = new Set(u?.tile_ids || []);
-  $('uTilesList').innerHTML = DATA.tiles.length ? DATA.tiles.map(t => `<label class="cbox-wrap"><input type="checkbox" value="${esc(t.id)}" ${set.has(t.id) ? 'checked' : ''}><span>${esc(t.name)}</span><span style="color:var(--muted);margin-left:auto;font-size:11.5px;" class="tnum">${t.w_mm}×${t.h_mm}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">Upload tiles in the Vault to assign specific slabs.</span>';
+  $('uTilesList').innerHTML = DATA.tiles.length ? DATA.tiles.map(t => `<label class="cbox-wrap"><input type="checkbox" value="${esc(t.id)}" ${set.has(t.id) ? 'checked' : ''}><span>${esc(t.name)}</span><span style="color:var(--muted);margin-left:auto;font-size:11.5px;" class="tnum">${t.w_mm}×${t.h_mm}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">Upload tiles in the Vault first.</span>';
   openModal('userModal');
 }
 async function saveUser() {
   const id = $('uId').value, name = $('uName').value.trim(); if (!name) return toast('Showroom name is required.');
   const defaults = {};
-  if ($('uDefBright').value !== '') defaults.brightness = Number($('uDefBright').value);
-  if ($('uDefClean').value !== '') defaults.clean = Number($('uDefClean').value);
-  if ($('uDefFeather').value !== '') defaults.feather = Number($('uDefFeather').value);
-  if ($('uDefGrout').value !== '') defaults.grout_mm = Number($('uDefGrout').value);
-  if ($('uDefShadow').value !== '') defaults.shadow = Number($('uDefShadow').value);
-  if ($('uDefGloss').value !== '') defaults.gloss = Number($('uDefGloss').value);
+  if ($('uDefBright').value !== '') defaults.brightness = Number($('uDefBright').value); if ($('uDefClean').value !== '') defaults.clean = Number($('uDefClean').value);
+  if ($('uDefFeather').value !== '') defaults.feather = Number($('uDefFeather').value); if ($('uDefGrout').value !== '') defaults.grout_mm = Number($('uDefGrout').value);
+  if ($('uDefShadow').value !== '') defaults.shadow = Number($('uDefShadow').value); if ($('uDefGloss').value !== '') defaults.gloss = Number($('uDefGloss').value);
   const body = { name, phone: $('uPhone').value.trim(), notes: $('uNotes').value.trim(), photo_limit: $('uPhotoLim').value, refine_limit: $('uRefineLim').value, wavespeed_api_key: $('uWsKey').value.trim(), clear_api_key: uClearKey, defaults, all_tiles: $('uAllTiles').checked, active: $('uActive').checked, tile_ids: [...document.querySelectorAll('#uTilesList input:checked')].map(i => i.value) };
-  try {
-    const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Synced live' : 'User created'); await refreshAll();
-  } catch (e) { toast(e.message); }
+  try { const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Live' : 'User created'); await refreshAll(); } catch (e) { toast(e.message); }
 }
-async function resetQuota(id, name) {
-  if (!(await askConfirm('Reset Usage Counters', `Reset photo scans and AI refines to 0 for "${name}"?`, 'Reset'))) return;
-  try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}/reset`, { method: 'POST' }); broadcastSync(res.version); toast('Counters reset · Synced live'); await refreshAll(); } catch (e) { toast(e.message); }
-}
-async function delUser(id, name) {
-  if (!(await askConfirm('Delete User', `Permanently delete "${name}" and revoke access?`, 'Delete'))) return;
-  try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('User deleted'); await refreshAll(); } catch (e) { toast(e.message); }
-}
+async function resetQuota(id, name) { if (!(await askConfirm('Reset Usage Counters', `Reset photo scans and refines to 0 for "${name}"?`, 'Reset'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}/reset`, { method: 'POST' }); broadcastSync(res.version); toast('Counters reset'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function delUser(id, name) { if (!(await askConfirm('Delete User', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('User deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
 
+// Per-Tile Finish Type & Exact Manual Reflection Control
+function onTileFinishTypeChange() {
+  const ft = $('tFinishType').value;
+  const gInp = $('tGloss'), gRng = $('tGlossRange'), badge = $('tGlossBadge'), hint = $('tGlossHint'), lbl = $('tFinishLabel');
+  if (ft === 'matte' || ft === 'textured') {
+    gInp.value = 0; gRng.value = 0; gInp.disabled = true; gRng.disabled = true;
+    badge.textContent = '0% Locked'; hint.textContent = 'Zero reflection strictly enforced in Visualizer.';
+    if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = ft === 'matte' ? 'Matte' : 'Textured';
+  } else if (ft === 'satin') {
+    gInp.disabled = false; gRng.disabled = false; const v = Math.min(40, Math.max(8, Number(gInp.value) || 20));
+    gInp.value = v; gRng.value = v; badge.textContent = `${v}%`; hint.textContent = 'Soft satin sheen (8–40%).';
+    if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Satin';
+  } else if (ft === 'high_gloss') {
+    gInp.disabled = false; gRng.disabled = false; const v = Math.max(65, Number(gInp.value) || 82);
+    gInp.value = v; gRng.value = v; badge.textContent = `${v}%`; hint.textContent = 'Strong mirror-like reflections (65–100%).';
+    if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'High Gloss';
+  } else {
+    gInp.disabled = false; gRng.disabled = false; const v = Math.max(32, Math.min(75, Number(gInp.value) || 58));
+    gInp.value = v; gRng.value = v; badge.textContent = `${v}%`; hint.textContent = 'Active glossy reflections (32–75%).';
+    if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Glossy';
+  }
+}
 function renderTiles() {
   const q = $('tileSearch').value.trim().toLowerCase();
   const list = DATA.tiles.filter(t => (!tFilter || t.cat === tFilter) && (!q || t.name.toLowerCase().includes(q) || (t.finish || '').toLowerCase().includes(q)));
-  $('tilesGrid').innerHTML = list.length ? list.map(t => `<div class="m-card"><div class="m-img-box"><img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}" loading="lazy"><span class="m-img-tag ${t.active ? '' : 'off'}">${t.active ? (t.is_global ? 'Global' : `${t.user_ids.length} assigned`) : 'Hidden'}</span></div><div class="m-body"><div class="m-title"><span>${esc(t.name)}</span><span class="grout-dot" style="background:${esc(t.grout_color)}"></span></div><div class="m-meta">${esc(t.cat)} · ${esc(t.finish)}</div><div class="m-meta tnum">${t.w_mm}×${t.h_mm} mm · Gloss ${Math.round(t.gloss * 100)}%</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" onclick="openTileModal('${esc(t.id)}')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="delTile('${esc(t.id)}','${esc(t.name)}')">Delete</button></div></div></div>`).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No tiles found</strong>Upload your first stone slab to populate the vault.</div>';
+  $('tilesGrid').innerHTML = list.length ? list.map(t => {
+    const noRefl = t.finish_type === 'matte' || t.finish_type === 'textured';
+    return `<div class="m-card"><div class="m-img-box" onclick="openTileModal('${esc(t.id)}')"><img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}" loading="lazy"><span class="m-img-tag ${t.active ? '' : 'off'}">${t.active ? (t.is_global ? 'Global' : `${t.user_ids.length} assigned`) : 'Hidden'}</span></div><div class="m-body"><div class="m-title"><span>${esc(t.name)}</span><span class="grout-dot" style="background:${esc(t.grout_color)}"></span></div><div class="m-meta">${esc(t.cat)} · <strong>${esc(t.finish)}</strong></div><div class="m-meta tnum">${t.w_mm}×${t.h_mm} mm · ${noRefl ? 'No reflection (0%)' : `Reflection ${Math.round(t.gloss * 100)}%`}</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" onclick="openTileModal('${esc(t.id)}')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="delTile('${esc(t.id)}','${esc(t.name)}')">Delete</button></div></div></div>`;
+  }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No tiles found</strong>Upload your first stone slab.</div>';
 }
 function openTileModal(id = '') {
   const t = DATA.tiles.find(x => x.id === id);
   $('tileModalTitle').textContent = t ? `Edit Tile · ${t.name}` : 'Add Tile Slab';
-  $('tId').value = t?.id || ''; $('tName').value = t?.name || ''; $('tCat').value = t?.cat || 'Marble'; syncCustomSelect($('tCat'));
-  $('tFinish').value = t?.finish || 'Polished'; const gc = t?.grout_color || '#c9c6be';
-  $('tGrout').value = gc; $('tGroutDot').style.background = gc; $('tGroutHex').textContent = gc;
-  $('tW').value = t?.w_mm || 1200; $('tH').value = t?.h_mm || 1800; $('tGloss').value = Math.round((t?.gloss ?? 0.54) * 100);
+  $('tId').value = t?.id || ''; $('tName').value = t?.name || '';
+  $('tCat').value = t?.cat || 'Marble'; syncCustomSelect($('tCat'));
+  $('tFinishType').value = t?.finish_type || 'glossy'; syncCustomSelect($('tFinishType'));
+  $('tFinishLabel').value = t?.finish || 'Glossy';
+  const gv = Math.round((t?.gloss ?? 0.58) * 100);
+  $('tGloss').value = gv; $('tGlossRange').value = gv; $('tGlossBadge').textContent = `${gv}%`;
+  onTileFinishTypeChange();
+  const gc = t?.grout_color || '#c9c6be'; $('tGrout').value = gc; $('tGroutDot').style.background = gc; $('tGroutHex').textContent = gc;
+  $('tW').value = t?.w_mm || 1200; $('tH').value = t?.h_mm || 1800;
   $('tGlobal').checked = t ? t.is_global : true; $('tActive').checked = t ? t.active !== false : true;
   $('tFile').value = ''; $('tFileMeta').textContent = t ? 'Leave empty to keep existing image' : 'Converted once to WebP in private storage';
   $('tPreview').src = t ? `${API}/media/${t.media_key}` : BLANK_IMG;
@@ -1113,123 +973,160 @@ function openTileModal(id = '') {
 async function saveTile() {
   const id = $('tId').value, name = $('tName').value.trim(), f = $('tFile').files[0];
   if (!name) return toast('Tile name is required.'); if (!id && !f) return toast('Please upload a tile image.');
-  const body = { name, cat: $('tCat').value, finish: $('tFinish').value.trim(), grout_color: $('tGrout').value, w_mm: Number($('tW').value) || 600, h_mm: Number($('tH').value) || 1200, gloss: Number($('tGloss').value) / 100, is_global: $('tGlobal').checked, active: $('tActive').checked, user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i => i.value) };
-  try {
-    if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88);
-    const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Synced live' : 'Tile uploaded · Synced live'); await refreshAll();
-  } catch (e) { toast(e.message); }
+  const ft = $('tFinishType').value;
+  const glossPct = (ft === 'matte' || ft === 'textured') ? 0 : Math.min(100, Math.max(0, Number($('tGloss').value) || 0));
+  const body = { name, cat: $('tCat').value, finish_type: ft, finish: $('tFinishLabel').value.trim() || ft, grout_color: $('tGrout').value, w_mm: Number($('tW').value) || 600, h_mm: Number($('tH').value) || 1200, gloss: glossPct / 100, is_global: $('tGlobal').checked, active: $('tActive').checked, user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i => i.value) };
+  try { if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88); const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Live' : 'Tile uploaded · Live'); await refreshAll(); } catch (e) { toast(e.message); }
 }
-async function delTile(id, name) {
-  if (!(await askConfirm('Delete Tile', `Remove "${name}" permanently?`, 'Delete'))) return;
-  try { const res = await api(`/api/admin/tiles/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Tile deleted'); await refreshAll(); } catch (e) { toast(e.message); }
-}
+async function delTile(id, name) { if (!(await askConfirm('Delete Tile', `Remove "${name}" permanently?`, 'Delete'))) return; try { const res = await api(`/api/admin/tiles/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Tile deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
 
-function renderDemos() {
-  $('demosGrid').innerHTML = DATA.demos.length ? DATA.demos.map(d => `<div class="m-card"><div class="m-img-box"><img src="${esc(API)}/media/${esc(d.media_key)}" alt="${esc(d.name)}" loading="lazy"><span class="m-img-tag ${d.active ? '' : 'off'}">${d.active ? 'Active' : 'Hidden'}</span></div><div class="m-body"><div class="m-title">${esc(d.name)}</div><div class="m-meta tnum">${esc(d.type_label)} · ${d.span_w_ft}×${d.span_h_ft} ft</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" onclick="openDemoModal('${esc(d.id)}')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="delDemo('${esc(d.id)}','${esc(d.name)}')">Delete</button></div></div></div>`).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No demo rooms</strong>Upload a room photo for instant demos.</div>';
-}
-function openDemoModal(id = '') {
-  const d = DATA.demos.find(x => x.id === id);
-  $('demoModalTitle').textContent = d ? `Edit Demo · ${d.name}` : 'Upload Demo Room';
-  $('dId').value = d?.id || ''; $('dName').value = d?.name || ''; $('dType').value = d?.type_label || 'Floor Demo';
-  $('dSW').value = d?.span_w_ft || 8; $('dSH').value = d?.span_h_ft || 8;
-  $('dActive').value = d ? (d.active ? '1' : '0') : '1'; syncCustomSelect($('dActive'));
-  $('dFile').value = ''; $('dFileMeta').textContent = d ? 'Leave empty to keep existing photo' : 'Optimized to WebP before upload';
-  $('dPreview').src = d ? `${API}/media/${d.media_key}` : BLANK_IMG;
-  openModal('demoModal');
-}
-async function saveDemo() {
-  const id = $('dId').value, name = $('dName').value.trim(), f = $('dFile').files[0];
-  if (!name) return toast('Demo title is required.'); if (!id && !f) return toast('Please upload a room photo.');
-  const body = { name, type_label: $('dType').value.trim(), span_w_ft: Number($('dSW').value) || 8, span_h_ft: Number($('dSH').value) || 8, active: $('dActive').value === '1' };
-  try {
-    if (f) body.image = await fileToWebpDataUrl(f, 1600, 0.86);
-    const res = await api(id ? `/api/admin/demos/${encodeURIComponent(id)}` : '/api/admin/demos', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModal('demoModal'); broadcastSync(res.version); toast(id ? 'Demo updated · Synced live' : 'Demo uploaded · Synced live'); await refreshAll();
-  } catch (e) { toast(e.message); }
-}
-async function delDemo(id, name) {
-  if (!(await askConfirm('Delete Demo Room', `Remove "${name}" permanently?`, 'Delete'))) return;
-  try { const res = await api(`/api/admin/demos/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Demo deleted'); await refreshAll(); } catch (e) { toast(e.message); }
-}
-
-function renderDefaults() {
-  const s = DATA.settings;
-  $('defPhotoLimit').value = s.photo_limit ?? 50; $('defRefineLimit').value = s.refine_limit ?? 25;
-  $('defBrightness').value = s.brightness ?? -10; $('defClean').value = s.clean ?? 80;
-  $('defFeather').value = s.feather ?? 4; $('defGrout').value = s.grout_mm ?? 6;
-  $('defShadow').value = s.shadow ?? 95; $('defGloss').value = s.gloss ?? 54;
-  $('defAiMode').value = s.ai_mode === 'without_ai' ? 'without_ai' : 'with_ai';
-  syncCustomSelect($('defAiMode'));
-}
-async function saveGlobalDefaults() {
-  try {
-    const res = await api('/api/admin/settings', {
-      method: 'PUT',
-      body: JSON.stringify({
-        photo_limit: Number($('defPhotoLimit').value) || 0, refine_limit: Number($('defRefineLimit').value) || 0,
-        brightness: Number($('defBrightness').value), clean: Number($('defClean').value),
-        feather: Number($('defFeather').value), grout_mm: Number($('defGrout').value),
-        shadow: Number($('defShadow').value), gloss: Number($('defGloss').value), ai_mode: $('defAiMode').value,
-      }),
-    });
-    broadcastSync(res.version); toast('Defaults saved · Pushed live!'); await refreshAll();
-  } catch (e) { toast(e.message); }
-}
-
-function renderCache() {
-  const mb = (DATA.cache.reduce((a, c) => a + (c.size_bytes || 0), 0) / (1024 * 1024)).toFixed(2);
-  const hits = DATA.cache.reduce((a, c) => a + (c.hits || 0), 0);
-  $('cacheSummary').textContent = `${DATA.cache.length} files · ${mb} MB · ${hits} reuse hits`;
-  const list = DATA.cache.filter(c => !cFilter || c.kind === cFilter);
-  $('cacheBody').innerHTML = list.length ? list.map(c => `<tr><td><button type="button" class="btn btn-ghost btn-sm mono" style="height:26px;padding:0 6px;" onclick="copyText('${esc(c.sha)}','SHA copied')">${esc(c.sha.slice(0, 16))}…</button></td><td><span class="badge ${c.kind === 'cleanplate' ? 'badge-gold' : 'badge-neutral'}">${c.kind === 'cleanplate' ? 'Shadow Plate' : 'Floor Mask'}</span></td><td class="tnum">${(c.size_bytes / 1024).toFixed(1)} KB</td><td class="tnum"><span class="badge badge-ok">${c.hits} hits</span></td><td class="tnum" style="color:var(--muted);">${fmtDate(c.last_hit_at)}</td><td style="text-align:right;"><button type="button" class="btn btn-danger btn-sm" onclick="delCacheItem('${esc(c.cache_key)}')">Delete</button></td></tr>`).join('') : '<tr><td colspan="6"><div class="empty">Cache is empty.</div></td></tr>';
-}
-async function delCacheItem(k) {
-  try { const res = await api(`/api/admin/cache?key=${encodeURIComponent(k)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Cache item removed'); await refreshAll(); } catch (e) { toast(e.message); }
-}
-async function askPurgeCache() {
-  if (!DATA.cache.length) return toast('Cache is already empty');
-  if (!(await askConfirm('Purge All Cached Scans', `Delete all ${DATA.cache.length} cached masks and shadow plates? Connected visualizers will clear local browser caches too.`, 'Purge All'))) return;
-  try { const res = await api('/api/admin/cache', { method: 'DELETE' }); broadcastSync(res.version); toast('Cache purged · Synced live'); await refreshAll(); } catch (e) { toast(e.message); }
-}
-
-function renderLogs() {
-  const q = $('logSearch').value.trim().toLowerCase();
-  const list = DATA.logs.filter(l => {
-    const a = String(l.action || '').toLowerCase();
-    if (lFilter === 'error' && !/fail|error/.test(a)) return false;
-    if (lFilter === 'login' && !a.includes('login')) return false;
-    if (lFilter === 'ai' && !/(floor_detect|clean_plate|ai_refine|sam3|prep|refine)/.test(a)) return false;
-    if (q && !a.includes(q) && !(l.user_name || '').toLowerCase().includes(q) && !(l.detail || '').toLowerCase().includes(q) && !(l.ip || '').includes(q)) return false;
-    return true;
+// =============================================================================
+// PRE-RENDERED CUSTOMER ROOM PHOTOS VAULT (EXIF DROPDOWN + ZIP + DELETE)
+// =============================================================================
+function filteredPhotos() {
+  const q = ($('photoSearch')?.value || '').trim().toLowerCase();
+  return DATA.photos.filter(p => {
+    if (pFilter && p.source !== pFilter) return false;
+    if (!q) return true;
+    const hay = `${p.user_name} ${p.user_phone} ${p.filename} ${p.device?.platform} ${p.exif?.make} ${p.exif?.model} ${p.ip}`.toLowerCase();
+    return hay.includes(q);
   });
-  $('logCountBadge').textContent = `${list.length} events`;
-  $('logsBody').innerHTML = list.length ? list.map(l => { const isErr = /fail|error/i.test(l.action); return `<tr><td class="tnum" style="white-space:nowrap;color:var(--muted);">${fmtDate(l.created_at)}</td><td><strong>${esc(l.user_name || 'system')}</strong></td><td><span class="badge ${isErr ? 'badge-off' : 'badge-gold'}">${esc(l.action)}</span></td><td style="color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(l.detail || '')}">${esc(l.detail || '—')}</td><td class="mono" style="color:var(--muted);">${esc(l.ip || '—')}</td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty">No matching log events.</div></td></tr>';
 }
+function buildMetaRowsHtml(p) {
+  const d = p.device || {}, x = p.exif || {}, rows = [];
+  const add = (k, v, href) => { if (v !== undefined && v !== null && v !== '') rows.push(`<div class="meta-row"><span>${esc(k)}</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div>`); };
+  add('User', p.user_name + (p.user_phone ? ` (${p.user_phone})` : ''));
+  add('Source', p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Camera' : 'File Upload'));
+  add('Filename', p.filename);
+  add('Captured', p.captured_at ? new Date(p.captured_at).toLocaleString() : '');
+  add('Uploaded', fmtDate(p.uploaded_at));
+  add('Original Size', `${p.orig_w}×${p.orig_h} · ${(p.orig_size_bytes / 1024).toFixed(0)} KB`);
+  add('Stored WebP', `${p.saved_w}×${p.saved_h} · ${(p.saved_size_bytes / 1024).toFixed(0)} KB`);
+  add('IP / Country', [p.ip, p.country].filter(Boolean).join(' · '));
+  add('Device / OS', `${d.mobile ? 'Mobile' : 'Desktop'} · ${d.platform || 'Unknown'}`);
+  add('Screen', d.screen);
+  add('Network', d.network);
+  add('Memory / CPU', [d.memory_gb ? `${d.memory_gb} GB` : '', d.cpu_cores ? `${d.cpu_cores} cores` : ''].filter(Boolean).join(' · '));
+  add('Language / TZ', [d.language, d.timezone].filter(Boolean).join(' · '));
+  if (x.make || x.model) add('Camera', [x.make, x.model].filter(Boolean).join(' '));
+  add('Date Taken (EXIF)', x.date_taken);
+  add('Exposure / Aperture', [x.exposure, x.aperture].filter(Boolean).join(' · '));
+  add('ISO / Focal', [x.iso ? `ISO ${x.iso}` : '', x.focal_length].filter(Boolean).join(' · '));
+  add('Flash (EXIF)', x.flash);
+  add('Software', x.software);
+  add('Orientation', x.orientation);
+  if (x.gps_lat && x.gps_lon) add('GPS Coords', `${x.gps_lat}, ${x.gps_lon} ↗`, `https://maps.google.com/?q=${x.gps_lat},${x.gps_lon}`);
+  if (p.sha) add('SHA-256', `${p.sha.slice(0, 16)}…`);
+  return rows.join('');
+}
+function renderPhotos() {
+  const list = filteredPhotos();
+  const totalBytes = list.reduce((a, p) => a + (p.saved_size_bytes || 0), 0);
+  $('photoSummary').textContent = `${list.length} photos · ${(totalBytes / (1024 * 1024)).toFixed(2)} MB`;
+  const selCnt = [...selectedPhotoKeys].filter(k => list.some(p => p.image_key === k)).length;
+  $('btnDelSelPhotos').style.display = selCnt > 0 ? 'inline-flex' : 'none';
+  $('btnDelSelPhotos').textContent = `Delete (${selCnt})`;
+  $('zipBtnLbl').textContent = selCnt > 0 ? `ZIP (${selCnt})` : 'Download ZIP';
+  $('btnSelAllPhotos').textContent = (list.length > 0 && selCnt === list.length) ? 'Unselect All' : 'Select All';
+
+  $('photosGrid').innerHTML = list.length ? list.map(p => {
+    const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`;
+    const srcLbl = p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Cam' : 'Upload');
+    const checked = selectedPhotoKeys.has(p.image_key);
+    return `<div class="m-card">
+      <div class="m-img-box" onclick="openPhotoLightbox('${esc(p.id)}')">
+        <img src="${esc(absUrl)}" alt="${esc(p.filename)}" loading="lazy">
+        <span class="m-img-tag">${srcLbl}</span>
+        <label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePhotoSelect('${esc(p.image_key)}', this.checked)"></label>
+      </div>
+      <div class="m-body">
+        <div class="m-title"><span>${esc(p.user_name)}</span><span class="tnum" style="font-size:10.5px;color:var(--muted);">${(p.saved_size_bytes / 1024).toFixed(0)} KB</span></div>
+        <div class="m-meta tnum">${fmtDate(p.uploaded_at)} · ${p.orig_w}×${p.orig_h}</div>
+        <details class="meta-drop">
+          <summary><span>Device &amp; EXIF Details</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <div class="meta-kv">${buildMetaRowsHtml(p)}</div>
+        </details>
+        <div class="m-foot">
+          <a class="btn btn-sm" style="flex:1;text-decoration:none;" href="${esc(dlUrl)}" download>Download</a>
+          <button type="button" class="btn btn-danger btn-sm" onclick="delSinglePhoto('${esc(p.image_key)}','${esc(p.filename)}')">Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No room photos yet</strong>Photos uploaded or captured in the visualizer appear here automatically with full EXIF &amp; device info.</div>';
+}
+function togglePhotoSelect(key, on) { if (on) selectedPhotoKeys.add(key); else selectedPhotoKeys.delete(key); renderPhotos(); }
+function toggleSelectAllPhotos() {
+  const list = filteredPhotos(), allSel = list.length > 0 && list.every(p => selectedPhotoKeys.has(p.image_key));
+  if (allSel) list.forEach(p => selectedPhotoKeys.delete(p.image_key)); else list.forEach(p => selectedPhotoKeys.add(p.image_key));
+  renderPhotos();
+}
+function openPhotoLightbox(id) {
+  const p = DATA.photos.find(x => x.id === id); if (!p) return;
+  const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`;
+  $('lbTitle').textContent = `${p.user_name} · ${p.filename}`;
+  $('lbDownloadBtn').href = dlUrl;
+  $('lbBody').innerHTML = `<img class="lb-img" src="${esc(absUrl)}" alt="${esc(p.filename)}"><details class="meta-drop" open style="margin-top:14px;"><summary><span>Full Device &amp; EXIF Metadata</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meta-kv" style="max-height:none;">${buildMetaRowsHtml(p)}</div></details>`;
+  openModal('photoLbModal');
+}
+async function delSinglePhoto(key, name) {
+  if (!(await askConfirm('Delete Room Photo', `Permanently delete "${name}" and its metadata?`, 'Delete'))) return;
+  try { const res = await api(`/api/admin/photos?key=${encodeURIComponent(key)}`, { method: 'DELETE' }); selectedPhotoKeys.delete(key); broadcastSync(res.version); toast('Photo deleted'); await refreshAll(); } catch (e) { toast(e.message); }
+}
+async function deleteSelectedPhotos() {
+  const keys = Array.from(selectedPhotoKeys); if (!keys.length) return;
+  if (!(await askConfirm('Delete Selected Photos', `Permanently delete ${keys.length} selected room photos and their metadata?`, 'Delete All'))) return;
+  try { const res = await api('/api/admin/photos', { method: 'DELETE', body: JSON.stringify({ keys }) }); selectedPhotoKeys.clear(); broadcastSync(res.version); toast(`Deleted ${keys.length} photos`); await refreshAll(); } catch (e) { toast(e.message); }
+}
+async function downloadPhotosZip() {
+  const list = filteredPhotos();
+  const targets = selectedPhotoKeys.size ? list.filter(p => selectedPhotoKeys.has(p.image_key)) : list;
+  if (!targets.length) return toast('No photos to download.');
+  if (!window.JSZip) return toast('ZIP library still loading — try again in a second.');
+  toast(`Packing ${targets.length} photo(s) into ZIP...`);
+  try {
+    const zip = new JSZip();
+    const manifest = [];
+    for (let i = 0; i < targets.length; i++) {
+      const p = targets[i];
+      const r = await fetch(`${API}${p.url}`); if (!r.ok) continue;
+      const blob = await r.blob();
+      const safeUser = String(p.user_name || 'user').replace(/[^A-Za-z0-9_-]/g, '_');
+      const ext = (p.saved_mime || '').includes('jpeg') ? 'jpg' : 'webp';
+      const zipName = `${String(i + 1).padStart(3, '0')}_${safeUser}_${p.source}.${ext}`;
+      zip.file(zipName, blob);
+      manifest.push({ file: zipName, ...p, url: undefined });
+    }
+    zip.file('metadata.json', JSON.stringify(manifest, null, 2));
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    dlBlob(zipBlob, `bhoomi-room-photos-${new Date().toISOString().slice(0, 10)}.zip`, 'application/zip');
+    toast(`Downloaded ZIP (${manifest.length} photos)!`);
+  } catch (e) { toast(e.message || 'ZIP failed.'); }
+}
+
+// =============================================================================
+// DEMOS, DEFAULTS, CACHE, LOGS & EXPORTS
+// =============================================================================
+function renderDemos() { $('demosGrid').innerHTML = DATA.demos.length ? DATA.demos.map(d => `<div class="m-card"><div class="m-img-box"><img src="${esc(API)}/media/${esc(d.media_key)}" alt="${esc(d.name)}" loading="lazy"><span class="m-img-tag ${d.active ? '' : 'off'}">${d.active ? 'Active' : 'Hidden'}</span></div><div class="m-body"><div class="m-title">${esc(d.name)}</div><div class="m-meta tnum">${esc(d.type_label)} · ${d.span_w_ft}×${d.span_h_ft} ft</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" onclick="openDemoModal('${esc(d.id)}')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="delDemo('${esc(d.id)}','${esc(d.name)}')">Delete</button></div></div></div>`).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No demo rooms</strong>Upload a room photo for instant demos.</div>'; }
+function openDemoModal(id = '') { const d = DATA.demos.find(x => x.id === id); $('demoModalTitle').textContent = d ? `Edit Demo · ${d.name}` : 'Upload Demo Room'; $('dId').value = d?.id || ''; $('dName').value = d?.name || ''; $('dType').value = d?.type_label || 'Floor Demo'; $('dSW').value = d?.span_w_ft || 8; $('dSH').value = d?.span_h_ft || 8; $('dActive').value = d ? (d.active ? '1' : '0') : '1'; syncCustomSelect($('dActive')); $('dFile').value = ''; $('dFileMeta').textContent = d ? 'Leave empty to keep existing photo' : 'Optimized to WebP before upload'; $('dPreview').src = d ? `${API}/media/${d.media_key}` : BLANK_IMG; openModal('demoModal'); }
+async function saveDemo() { const id = $('dId').value, name = $('dName').value.trim(), f = $('dFile').files[0]; if (!name) return toast('Demo title is required.'); if (!id && !f) return toast('Please upload a room photo.'); const body = { name, type_label: $('dType').value.trim(), span_w_ft: Number($('dSW').value) || 8, span_h_ft: Number($('dSH').value) || 8, active: $('dActive').value === '1' }; try { if (f) body.image = await fileToWebpDataUrl(f, 1600, 0.86); const res = await api(id ? `/api/admin/demos/${encodeURIComponent(id)}` : '/api/admin/demos', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('demoModal'); broadcastSync(res.version); toast(id ? 'Demo updated · Live' : 'Demo uploaded · Live'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function delDemo(id, name) { if (!(await askConfirm('Delete Demo Room', `Remove "${name}" permanently?`, 'Delete'))) return; try { const res = await api(`/api/admin/demos/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Demo deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
+
+function renderDefaults() { const s = DATA.settings; $('defPhotoLimit').value = s.photo_limit ?? 50; $('defRefineLimit').value = s.refine_limit ?? 25; $('defBrightness').value = s.brightness ?? -10; $('defClean').value = s.clean ?? 80; $('defFeather').value = s.feather ?? 4; $('defGrout').value = s.grout_mm ?? 6; $('defShadow').value = s.shadow ?? 95; $('defGloss').value = s.gloss ?? 54; $('defAiMode').value = s.ai_mode === 'without_ai' ? 'without_ai' : 'with_ai'; syncCustomSelect($('defAiMode')); }
+async function saveGlobalDefaults() { try { const res = await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify({ photo_limit: Number($('defPhotoLimit').value) || 0, refine_limit: Number($('defRefineLimit').value) || 0, brightness: Number($('defBrightness').value), clean: Number($('defClean').value), feather: Number($('defFeather').value), grout_mm: Number($('defGrout').value), shadow: Number($('defShadow').value), gloss: Number($('defGloss').value), ai_mode: $('defAiMode').value }) }); broadcastSync(res.version); toast('Defaults saved · Pushed live!'); await refreshAll(); } catch (e) { toast(e.message); } }
+
+function renderCache() { const mb = (DATA.cache.reduce((a, c) => a + (c.size_bytes || 0), 0) / (1024 * 1024)).toFixed(2), hits = DATA.cache.reduce((a, c) => a + (c.hits || 0), 0); $('cacheSummary').textContent = `${DATA.cache.length} files · ${mb} MB · ${hits} reuse hits`; const list = DATA.cache.filter(c => !cFilter || c.kind === cFilter); $('cacheBody').innerHTML = list.length ? list.map(c => `<tr><td><button type="button" class="btn btn-ghost btn-sm mono" style="height:26px;padding:0 6px;" onclick="copyText('${esc(c.sha)}','SHA copied')">${esc(c.sha.slice(0, 16))}…</button></td><td><span class="badge ${c.kind === 'cleanplate' ? 'badge-gold' : 'badge-neutral'}">${c.kind === 'cleanplate' ? 'Shadow Plate' : 'Floor Mask'}</span></td><td class="tnum">${(c.size_bytes / 1024).toFixed(1)} KB</td><td class="tnum"><span class="badge badge-ok">${c.hits} hits</span></td><td class="tnum" style="color:var(--muted);">${fmtDate(c.last_hit_at)}</td><td style="text-align:right;"><button type="button" class="btn btn-danger btn-sm" onclick="delCacheItem('${esc(c.cache_key)}')">Delete</button></td></tr>`).join('') : '<tr><td colspan="6"><div class="empty">Cache is empty.</div></td></tr>'; }
+async function delCacheItem(k) { try { const res = await api(`/api/admin/cache?key=${encodeURIComponent(k)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Cache item removed'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function askPurgeCache() { if (!DATA.cache.length) return toast('Cache is already empty'); if (!(await askConfirm('Purge All Cached Scans', `Delete all ${DATA.cache.length} cached masks and shadow plates? Connected visualizers clear local caches too.`, 'Purge All'))) return; try { const res = await api('/api/admin/cache', { method: 'DELETE' }); broadcastSync(res.version); toast('Cache purged · Live'); await refreshAll(); } catch (e) { toast(e.message); } }
+
+function renderLogs() { const q = $('logSearch').value.trim().toLowerCase(); const list = DATA.logs.filter(l => { const a = String(l.action || '').toLowerCase(); if (lFilter === 'error' && !/fail|error/.test(a)) return false; if (lFilter === 'login' && !a.includes('login')) return false; if (lFilter === 'ai' && !/(floor_detect|clean_plate|ai_refine|sam3|prep|refine)/.test(a)) return false; if (q && !a.includes(q) && !(l.user_name || '').toLowerCase().includes(q) && !(l.detail || '').toLowerCase().includes(q) && !(l.ip || '').includes(q)) return false; return true; }); $('logCountBadge').textContent = `${list.length} events`; $('logsBody').innerHTML = list.length ? list.map(l => { const isErr = /fail|error/i.test(l.action); return `<tr><td class="tnum" style="white-space:nowrap;color:var(--muted);">${fmtDate(l.created_at)}</td><td><strong>${esc(l.user_name || 'system')}</strong></td><td><span class="badge ${isErr ? 'badge-off' : 'badge-gold'}">${esc(l.action)}</span></td><td style="color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(l.detail || '')}">${esc(l.detail || '—')}</td><td class="mono" style="color:var(--muted);">${esc(l.ip || '—')}</td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty">No matching log events.</div></td></tr>'; }
 
 function dlBlob(content, name, mime) { const b = content instanceof Blob ? content : new Blob([content], { type: mime }); const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
 async function exportData(fmt) {
   try {
     const dump = await api('/api/admin/export'), stamp = new Date().toISOString().slice(0, 10);
-    if (fmt === 'csv') {
-      const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')];
-      dump.users.forEach(u => lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(',')));
-      dlBlob('\uFEFF' + lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;');
-    } else if (fmt === 'xlsx') {
-      if (!window.XLSX) { toast('Excel library unavailable — exporting CSV instead.'); return exportData('csv'); }
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs');
-      XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`);
-    } else {
-      const rows = (arr, cols) => arr.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('');
-      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Inter,Segoe UI,sans-serif;background:#F4F5F7;color:#0F172A;padding:32px;max-width:1100px;margin:auto}h1{border-bottom:2px solid #D4AF37;padding-bottom:10px}h2{margin-top:28px;font-size:15px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E6E8EC;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #E6E8EC;font-size:12px;text-align:left}th{background:#0F172A;color:#E5C760}</style></head><body><h1>BHOOMI Executive Report</h1><p style="color:#64748B;font-size:12px">Generated ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles Vault (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>Width mm</th><th>Height mm</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Room Cache (${dump.cache.length})</h2><table><thead><tr><th>SHA</th><th>Kind</th><th>Bytes</th><th>Hits</th></tr></thead><tbody>${rows(dump.cache,['sha','kind','size_bytes','hits'])}</tbody></table></body></html>`;
-      dlBlob(html, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;');
-    }
+    if (fmt === 'csv') { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`; const lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')]; dump.users.forEach(u => lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(','))); dlBlob('\uFEFF' + lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;'); }
+    else if (fmt === 'xlsx') { if (!window.XLSX) { toast('Excel library unavailable — exporting CSV.'); return exportData('csv'); } const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs'); XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`); }
+    else { const rows = (arr, cols) => arr.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join(''); dlBlob(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Inter,Segoe UI,sans-serif;background:#EAE7E0;color:#1F242B;padding:32px;max-width:1100px;margin:auto}h1{border-bottom:2px solid #D4AF37;padding-bottom:10px}h2{margin-top:28px;font-size:15px}table{width:100%;border-collapse:collapse;background:#F6F4EF;border:1px solid #DDD;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #DDD;font-size:12px;text-align:left}th{background:#11141B;color:#E5C760}</style></head><body><h1>BHOOMI Executive Report</h1><p style="color:#646D7A;font-size:12px">Generated ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W</th><th>H</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Cache (${dump.cache.length})</h2><table><thead><tr><th>SHA</th><th>Kind</th><th>Bytes</th><th>Hits</th></tr></thead><tbody>${rows(dump.cache,['sha','kind','size_bytes','hits'])}</tbody></table></body></html>`, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;'); }
     toast(`Exported .${fmt.toUpperCase()}`);
   } catch (e) { toast(e.message); }
 }
