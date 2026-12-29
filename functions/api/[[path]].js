@@ -1,9 +1,7 @@
 // =============================================================================
-// BHOOMI — Cloudflare Pages Functions Unified API (Supabase + WaveSpeed)
-// Secrets required:
-//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_USER, ADMIN_PASS, WAVESPEED_API_KEY
-// Optional:
-//   SESSION_SECRET
+// BHOOMI — Cloudflare Pages Functions Unified API (Supabase + WaveSpeed + Realtime Sync)
+// Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_USER, ADMIN_PASS, WAVESPEED_API_KEY
+// Optional: SESSION_SECRET
 // =============================================================================
 
 const BUCKET = "bhoomi-media";
@@ -67,9 +65,10 @@ export async function onRequest({ request, env }) {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (path === "/api/health") return json({ ok: true, backend: "pages+supabase", ts: Date.now() }, 200, cors);
 
-    // User Auth & Bootstrap
+    // User Auth, Bootstrap & Realtime Sync
     if (path === "/api/auth/login" && request.method === "POST") return handleUserLogin(request, env, cors);
     if (path === "/api/bootstrap" && request.method === "GET") return handleUserBootstrap(request, env, cors);
+    if (path === "/api/sync" && request.method === "GET") return handleUserSync(request, env, cors);
 
     // User AI Endpoints
     if (path === "/api/sam3" && request.method === "POST") return handleSam3Submit(request, env, cors);
@@ -85,6 +84,7 @@ export async function onRequest({ request, env }) {
       if (!(await requireAdmin(request, env))) return json({ error: "Admin authentication required." }, 401, cors);
       const p = path.slice("/api/admin/".length);
 
+      if (p === "sync" && request.method === "GET") return handleAdminSync(url, env, cors);
       if (p === "overview" && request.method === "GET") return handleAdminOverview(env, cors);
       if (p === "settings" && request.method === "GET") return json({ settings: await getGlobalSettings(env) }, 200, cors);
       if (p === "settings" && request.method === "PUT") return handleAdminSaveSettings(request, env, cors);
@@ -134,7 +134,7 @@ export async function onRequest({ request, env }) {
 }
 
 // =============================================================================
-// SUPABASE REST & STORAGE
+// SUPABASE REST, STORAGE & REALTIME SYNC META
 // =============================================================================
 function sbBase(env) { return env.SUPABASE_URL.replace(/\/+$/, ""); }
 function sbHeaders(env, extra = {}) {
@@ -197,6 +197,28 @@ async function stDel(env, keys) {
     headers: sbHeaders(env),
     body: JSON.stringify({ prefixes: clean }),
   }).catch(() => {});
+}
+
+// Store realtime sync markers right inside bhoomi_settings (zero schema migration!)
+async function bumpSyncVersion(env, alsoBumpCacheEpoch = false) {
+  const now = Date.now();
+  const rows = [{ key: "sync_version", value: now, updated_at: now }];
+  if (alsoBumpCacheEpoch) rows.push({ key: "cache_epoch", value: now, updated_at: now });
+  await sbRest(env, "bhoomi_settings?on_conflict=key", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify(rows),
+  }).catch(() => {});
+  return now;
+}
+async function getSyncMeta(env) {
+  const rows = await sbRest(env, "bhoomi_settings?key=in.(sync_version,cache_epoch)&select=key,value");
+  const out = { version: 0, cache_epoch: 0 };
+  for (const r of rows || []) {
+    if (r.key === "sync_version") out.version = Number(r.value) || 0;
+    if (r.key === "cache_epoch") out.cache_epoch = Number(r.value) || 0;
+  }
+  return out;
 }
 
 // =============================================================================
@@ -264,11 +286,18 @@ async function requireAdmin(req, env) {
   const p = await verifyToken(bearer(req), env);
   return p?.role === "admin" ? p : null;
 }
-async function requireUser(req, env) {
+async function requireUserRow(req, env) {
   const p = await verifyToken(bearer(req), env);
-  if (p?.role !== "user" || !p.uid) return null;
+  if (p?.role !== "user" || !p.uid) return { status: 401, user: null, msg: "Session expired." };
   const rows = await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(p.uid)}&limit=1`);
-  return rows?.[0]?.active ? rows[0] : null;
+  const u = rows?.[0] || null;
+  if (!u) return { status: 401, user: null, msg: "Account removed by admin." };
+  if (!u.active) return { status: 403, user: null, msg: "Account paused by admin." };
+  return { status: 200, user: u, msg: "" };
+}
+async function requireUser(req, env) {
+  const res = await requireUserRow(req, env);
+  return res.user;
 }
 async function encryptVault(plain, env) {
   const key = await crypto.subtle.importKey("raw", await getDerivedKeyBytes(env), "AES-GCM", false, ["encrypt"]);
@@ -351,7 +380,9 @@ function clampNum(v, lo, hi, fb) {
 async function getGlobalSettings(env) {
   const rows = await sbRest(env, "bhoomi_settings?select=key,value");
   const out = { ...DEFAULT_SETTINGS };
-  for (const r of rows || []) out[r.key] = r.value;
+  for (const r of rows || []) {
+    if (Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, r.key)) out[r.key] = r.value;
+  }
   return out;
 }
 function mergeDefaults(g, u) {
@@ -387,15 +418,11 @@ async function putCachedAsset(env, cacheKey, sha, kind, bytes, mime) {
     method: "POST",
     headers: { Prefer: "resolution=merge-duplicates" },
     body: JSON.stringify({
-      cache_key: cacheKey,
-      sha,
-      kind,
-      size_bytes: bytes.byteLength,
-      hits: 0,
-      created_at: Date.now(),
-      last_hit_at: Date.now(),
+      cache_key: cacheKey, sha, kind, size_bytes: bytes.byteLength,
+      hits: 0, created_at: Date.now(), last_hit_at: Date.now(),
     }),
   });
+  await bumpSyncVersion(env, false);
 }
 async function getUserTiles(user, env) {
   const [tiles, assigns] = await Promise.all([
@@ -425,15 +452,20 @@ function safeUserDto(u, eff) {
     photo_limit: eff.photo_limit, refine_limit: eff.refine_limit,
   };
 }
+async function buildUserPayload(user, env) {
+  const [g, tiles, demos, meta] = await Promise.all([
+    getGlobalSettings(env), getUserTiles(user, env), getActiveDemos(env), getSyncMeta(env),
+  ]);
+  const eff = mergeDefaults(g, user);
+  return { version: meta.version, cache_epoch: meta.cache_epoch, user: safeUserDto(user, eff), defaults: eff, tiles, demos };
+}
 
 // =============================================================================
-// USER AUTH & BOOTSTRAP
+// USER AUTH, BOOTSTRAP & REALTIME SYNC
 // =============================================================================
 async function handleUserLogin(req, env, cors) {
   const ip = clientIp(req);
-  if (!(await rateLimit(env, `ul:${ip}`, 12, 600))) {
-    return json({ error: "Too many attempts. Wait a few minutes." }, 429, cors);
-  }
+  if (!(await rateLimit(env, `ul:${ip}`, 12, 600))) return json({ error: "Too many attempts. Wait a few minutes." }, 429, cors);
   const body = await req.json().catch(() => ({}));
   const raw = String(body.identifier || "").trim();
   if (raw.length < 2) return json({ error: "Enter your registered phone number or name." }, 400, cors);
@@ -453,31 +485,38 @@ async function handleUserLogin(req, env, cors) {
   if (!user.active) return json({ error: "Your account is paused." }, 403, cors);
 
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, {
-    method: "PATCH",
-    body: JSON.stringify({ last_seen_at: Date.now() }),
+    method: "PATCH", body: JSON.stringify({ last_seen_at: Date.now() }),
   });
   const token = await signToken({ role: "user", uid: user.id }, env, 60 * 60 * 24 * 30);
-  const eff = mergeDefaults(await getGlobalSettings(env), user);
   await logEvent(env, user, "login", "Signed in", ip);
-  return json({
-    token,
-    user: safeUserDto(user, eff),
-    defaults: eff,
-    tiles: await getUserTiles(user, env),
-    demos: await getActiveDemos(env),
-  }, 200, cors);
+  return json({ token, ...(await buildUserPayload(user, env)) }, 200, cors);
 }
 
 async function handleUserBootstrap(req, env, cors) {
-  const user = await requireUser(req, env);
-  if (!user) return json({ error: "Session expired." }, 401, cors);
-  const eff = mergeDefaults(await getGlobalSettings(env), user);
-  return json({
-    user: safeUserDto(user, eff),
-    defaults: eff,
-    tiles: await getUserTiles(user, env),
-    demos: await getActiveDemos(env),
-  }, 200, cors);
+  const { status, user, msg } = await requireUserRow(req, env);
+  if (!user) return json({ error: msg }, status, cors);
+  return json(await buildUserPayload(user, env), 200, cors);
+}
+
+async function handleUserSync(req, env, cors) {
+  const { status, user, msg } = await requireUserRow(req, env);
+  if (!user) return json({ revoked: true, error: msg }, status, cors);
+
+  const u = new URL(req.url);
+  const clientV = Number(u.searchParams.get("v") || 0);
+  const clientCE = Number(u.searchParams.get("ce") || 0);
+  const meta = await getSyncMeta(env);
+
+  if (clientV === meta.version && clientCE === meta.cache_epoch && clientV > 0) {
+    return json({ changed: false, version: meta.version, cache_epoch: meta.cache_epoch }, 200, cors);
+  }
+  return json({ changed: true, ...(await buildUserPayload(user, env)) }, 200, cors);
+}
+
+async function handleAdminSync(url, env, cors) {
+  const clientV = Number(url.searchParams.get("v") || 0);
+  const meta = await getSyncMeta(env);
+  return json({ changed: clientV !== meta.version, version: meta.version, cache_epoch: meta.cache_epoch }, 200, cors);
 }
 
 // =============================================================================
@@ -487,15 +526,12 @@ async function uploadWs(bytes, mime, ext, apiKey) {
   const form = new FormData();
   form.append("file", new Blob([bytes], { type: mime }), `bhoomi.${ext}`);
   const r = await fetch("https://api.wavespeed.ai/api/v3/media/upload/binary", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}` },
-    body: form,
+    method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: form,
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d?.data?.download_url) throw new Error(d?.message || "Media upload failed.");
   return d.data.download_url;
 }
-
 async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
   if (typeof item === "string" && (item.startsWith("http://") || item.startsWith("https://"))) {
     const r = await fetch(item);
@@ -511,7 +547,6 @@ async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
   }
   return uri;
 }
-
 async function handleSam3Submit(req, env, cors) {
   const user = await requireUser(req, env);
   if (!user) return json({ error: "Please sign in first." }, 401, cors);
@@ -520,12 +555,13 @@ async function handleSam3Submit(req, env, cors) {
 
   const body = await req.json().catch(() => ({}));
   const sha = /^[a-f0-9]{64}$/.test(body.sha || "") ? body.sha : "";
-  dataUriToBytes(body.image); // Validate payload before consuming quota
+  dataUriToBytes(body.image);
 
   if (sha) {
     const hit = await getCachedAny(env, [`cache/${sha}_floor.png`, `cache/${sha}_floor.webp`]);
     if (hit) {
       await logEvent(env, user, "floor_cache_hit", sha.slice(0, 12), ip);
+      await bumpSyncVersion(env, false);
       return json({ status: "completed", cached: true, mask: hit }, 200, cors);
     }
   }
@@ -543,15 +579,10 @@ async function handleSam3Submit(req, env, cors) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      image: body.image,
-      prompt: "floor",
-      apply_mask: false,
-      output_format: "png",
-      enable_sync_mode: false,
-      enable_base64_output: true,
+      image: body.image, prompt: "floor", apply_mask: false,
+      output_format: "png", enable_sync_mode: false, enable_base64_output: true,
     }),
   });
-
   const wsData = await wsRes.json().catch(() => ({}));
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await refundQuota(env, user.id, "photos_used");
@@ -560,13 +591,10 @@ async function handleSam3Submit(req, env, cors) {
   }
 
   await logEvent(env, user, "floor_detect", sha.slice(0, 12) || "photo", ip);
+  await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) {
-    return json({
-      status: "completed",
-      cached: false,
-      mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "mask", "image/png"),
-    }, 200, cors);
+    return json({ status: "completed", cached: false, mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "mask", "image/png") }, 200, cors);
   }
   return json({ status: d.status || "processing", id: d.id }, 202, cors);
 }
@@ -592,19 +620,11 @@ async function handlePrepFloorSubmit(req, env, cors) {
   const pubUrl = await uploadWs(bytes, mime, ext, apiKey);
   const cacheKey = sha ? `cache/${sha}_cleanplate.jpg` : "";
 
-  // NOTE: FLUX 3.1 Image Edit accepts output_format: "jpeg" | "png" ONLY (NOT "webp"!)
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      images: [pubUrl],
-      mode: "fast",
-      output_format: "jpeg",
-      prompt: CLEAN_FLOOR_PROMPT,
-      resolution: "1k",
-    }),
+    body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt: CLEAN_FLOOR_PROMPT, resolution: "1k" }),
   });
-
   const wsData = await wsRes.json().catch(() => ({}));
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await logEvent(env, user, "prep_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
@@ -612,13 +632,10 @@ async function handlePrepFloorSubmit(req, env, cors) {
   }
 
   await logEvent(env, user, "clean_plate", sha.slice(0, 12) || "photo", ip);
+  await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) {
-    return json({
-      status: "completed",
-      cached: false,
-      image: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "cleanplate", "image/jpeg"),
-    }, 200, cors);
+    return json({ status: "completed", cached: false, image: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "cleanplate", "image/jpeg") }, 200, cors);
   }
   return json({ status: d.status || "processing", id: d.id }, 202, cors);
 }
@@ -642,17 +659,10 @@ async function handleRefineSubmit(req, env, cors) {
   let wsRes, wsData;
   try {
     const pubUrl = await uploadWs(bytes, mime, ext, apiKey);
-    // NOTE: FLUX 3.1 Image Edit accepts output_format: "jpeg" | "png" ONLY (NOT "webp"!)
     wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        images: [pubUrl],
-        mode: "fast",
-        output_format: "jpeg",
-        prompt: REFINE_PROMPT,
-        resolution: "1k",
-      }),
+      body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt: REFINE_PROMPT, resolution: "1k" }),
     });
     wsData = await wsRes.json().catch(() => ({}));
   } catch (err) {
@@ -668,12 +678,10 @@ async function handleRefineSubmit(req, env, cors) {
   }
 
   await logEvent(env, user, "ai_refine", "Refined tile floor", ip);
+  await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) {
-    return json({
-      status: "completed",
-      image: await fetchAndCache(d.outputs[0], env, "", "", "refine", "image/jpeg"),
-    }, 200, cors);
+    return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "refine", "image/jpeg") }, 200, cors);
   }
   return json({ status: d.status || "processing", id: d.id }, 202, cors);
 }
@@ -693,9 +701,7 @@ async function handleTaskPoll(req, env, cors) {
     headers: { Authorization: `Bearer ${apiKey}` },
   });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
-    return json({ error: wsData?.message || "Poll failed." }, 502, cors);
-  }
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) return json({ error: wsData?.message || "Poll failed." }, 502, cors);
 
   const d = wsData.data;
   const status = String(d.status || "").toLowerCase();
@@ -703,26 +709,19 @@ async function handleTaskPoll(req, env, cors) {
     const ext = kind === "mask" ? "png" : "jpg";
     const fallbackMime = kind === "mask" ? "image/png" : "image/jpeg";
     const cacheKey = sha && kind !== "refine" ? `cache/${sha}_${kind === "cleanplate" ? "cleanplate" : "floor"}.${ext}` : "";
-    return json({
-      status: "completed",
-      mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, kind, fallbackMime),
-    }, 200, cors);
+    return json({ status: "completed", mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, kind, fallbackMime) }, 200, cors);
   }
   return json({ status, error: d.error || null }, 200, cors);
 }
 
 // =============================================================================
-// ADMIN ENDPOINTS
+// ADMIN ENDPOINTS (All mutations automatically call bumpSyncVersion!)
 // =============================================================================
 async function handleAdminLogin(req, env, cors) {
   const ip = clientIp(req);
-  if (!(await rateLimit(env, `al:${ip}`, 8, 600))) {
-    return json({ error: "Too many failed attempts. Locked 10 min." }, 429, cors);
-  }
+  if (!(await rateLimit(env, `al:${ip}`, 8, 600))) return json({ error: "Too many failed attempts. Locked 10 min." }, 429, cors);
   const b = await req.json().catch(() => ({}));
-  if (!env.ADMIN_USER || !env.ADMIN_PASS) {
-    return json({ error: "Set ADMIN_USER and ADMIN_PASS in Pages Secrets." }, 500, cors);
-  }
+  if (!env.ADMIN_USER || !env.ADMIN_PASS) return json({ error: "Set ADMIN_USER and ADMIN_PASS in Pages Secrets." }, 500, cors);
   const okU = await safeEqual(String(b.username || "").trim(), env.ADMIN_USER);
   const okP = await safeEqual(String(b.password || ""), env.ADMIN_PASS);
   if (!okU || !okP) {
@@ -735,59 +734,49 @@ async function handleAdminLogin(req, env, cors) {
 }
 
 async function handleAdminOverview(env, cors) {
-  const [users, tiles, demos, cache, logs] = await Promise.all([
+  const [users, tiles, demos, cache, logs, meta] = await Promise.all([
     sbRest(env, "bhoomi_users?select=photos_used,refines_used,active"),
     sbRest(env, "bhoomi_tiles?select=id,active"),
     sbRest(env, "bhoomi_demos?select=id,active"),
     sbRest(env, "bhoomi_room_cache?select=size_bytes,hits"),
     sbRest(env, "bhoomi_usage_logs?select=id&limit=1000"),
+    getSyncMeta(env),
   ]);
   return json({
-    users: users.length,
-    active_users: users.filter(u => u.active).length,
+    version: meta.version,
+    users: users.length, active_users: users.filter(u => u.active).length,
     photos_used: users.reduce((a, u) => a + (u.photos_used || 0), 0),
     refines_used: users.reduce((a, u) => a + (u.refines_used || 0), 0),
-    tiles: tiles.length,
-    active_tiles: tiles.filter(t => t.active).length,
-    demos: demos.length,
-    active_demos: demos.filter(d => d.active).length,
+    tiles: tiles.length, active_tiles: tiles.filter(t => t.active).length,
+    demos: demos.length, active_demos: demos.filter(d => d.active).length,
     cache_items: cache.length,
     cache_bytes: cache.reduce((a, c) => a + (c.size_bytes || 0), 0),
     cache_hits: cache.reduce((a, c) => a + (c.hits || 0), 0),
-    logs: logs.length,
-    has_global_ws_key: !!(env.WAVESPEED_API_KEY || "").trim(),
+    logs: logs.length, has_global_ws_key: !!(env.WAVESPEED_API_KEY || "").trim(),
   }, 200, cors);
 }
 
 async function handleAdminSaveSettings(req, env, cors) {
   const b = await req.json().catch(() => ({}));
   const bounds = {
-    photo_limit: [0, 100000, 50],
-    refine_limit: [0, 100000, 25],
-    brightness: [-30, 30, -10],
-    clean: [0, 100, 80],
-    feather: [0, 6, 4.0],
-    grout_mm: [1, 16, 6.0],
-    shadow: [0, 100, 95],
-    gloss: [0, 100, 54],
+    photo_limit: [0, 100000, 50], refine_limit: [0, 100000, 25],
+    brightness: [-30, 30, -10], clean: [0, 100, 80], feather: [0, 6, 4.0],
+    grout_mm: [1, 16, 6.0], shadow: [0, 100, 95], gloss: [0, 100, 54],
   };
   const rows = [];
   for (const k of Object.keys(DEFAULT_SETTINGS)) {
     if (b[k] === undefined) continue;
-    const val = k === "ai_mode"
-      ? (b[k] === "without_ai" ? "without_ai" : "with_ai")
-      : clampNum(b[k], ...bounds[k]);
+    const val = k === "ai_mode" ? (b[k] === "without_ai" ? "without_ai" : "with_ai") : clampNum(b[k], ...bounds[k]);
     rows.push({ key: k, value: val, updated_at: Date.now() });
   }
   if (rows.length) {
     await sbRest(env, "bhoomi_settings?on_conflict=key", {
-      method: "POST",
-      headers: { Prefer: "resolution=merge-duplicates" },
-      body: JSON.stringify(rows),
+      method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify(rows),
     });
   }
   await logEvent(env, null, "settings_updated", "Global defaults saved");
-  return json({ settings: await getGlobalSettings(env) }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ settings: await getGlobalSettings(env), version }, 200, cors);
 }
 
 async function handleAdminListUsers(env, cors) {
@@ -816,35 +805,26 @@ async function handleAdminCreateUser(req, env, cors) {
   if (!name) return json({ error: "Name is required." }, 400, cors);
   const id = genId("usr");
   let enc = null, last4 = null;
-  if (b.wavespeed_api_key?.trim()) {
-    const k = b.wavespeed_api_key.trim();
-    enc = await encryptVault(k, env);
-    last4 = k.slice(-4);
-  }
+  if (b.wavespeed_api_key?.trim()) { const k = b.wavespeed_api_key.trim(); enc = await encryptVault(k, env); last4 = k.slice(-4); }
   await sbRest(env, "bhoomi_users", {
     method: "POST",
     body: JSON.stringify({
-      id, name,
-      phone: normalizePhone(b.phone) || null,
-      active: b.active !== false,
+      id, name, phone: normalizePhone(b.phone) || null, active: b.active !== false,
       photo_limit: b.photo_limit === "" || b.photo_limit == null ? null : Math.max(0, Number(b.photo_limit) || 0),
       refine_limit: b.refine_limit === "" || b.refine_limit == null ? null : Math.max(0, Number(b.refine_limit) || 0),
-      ws_key_enc: enc, ws_key_last4: last4,
-      defaults_json: b.defaults || {},
-      all_tiles: b.all_tiles !== false,
-      notes: String(b.notes || "").slice(0, 300),
-      created_at: Date.now(),
+      ws_key_enc: enc, ws_key_last4: last4, defaults_json: b.defaults || {},
+      all_tiles: b.all_tiles !== false, notes: String(b.notes || "").slice(0, 300), created_at: Date.now(),
     }),
   });
   if (Array.isArray(b.tile_ids) && b.tile_ids.length) {
     await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
+      method: "POST", headers: { Prefer: "resolution=ignore-duplicates" },
       body: JSON.stringify(b.tile_ids.map(tid => ({ user_id: id, tile_id: tid }))),
     });
   }
   await logEvent(env, { id, name }, "user_created", name);
-  return json({ id }, 201, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ id, version }, 201, cors);
 }
 
 async function handleAdminUpdateUser(id, req, env, cors) {
@@ -853,11 +833,7 @@ async function handleAdminUpdateUser(id, req, env, cors) {
   const b = await req.json().catch(() => ({}));
   let enc = cur.ws_key_enc, last4 = cur.ws_key_last4;
   if (b.clear_api_key) { enc = null; last4 = null; }
-  else if (b.wavespeed_api_key?.trim()) {
-    const k = b.wavespeed_api_key.trim();
-    enc = await encryptVault(k, env);
-    last4 = k.slice(-4);
-  }
+  else if (b.wavespeed_api_key?.trim()) { const k = b.wavespeed_api_key.trim(); enc = await encryptVault(k, env); last4 = k.slice(-4); }
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",
     body: JSON.stringify({
@@ -876,29 +852,30 @@ async function handleAdminUpdateUser(id, req, env, cors) {
     await sbRest(env, `bhoomi_user_tiles?user_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
     if (b.tile_ids.length) {
       await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", {
-        method: "POST",
-        headers: { Prefer: "resolution=ignore-duplicates" },
+        method: "POST", headers: { Prefer: "resolution=ignore-duplicates" },
         body: JSON.stringify(b.tile_ids.map(tid => ({ user_id: id, tile_id: tid }))),
       });
     }
   }
   await logEvent(env, { id, name: b.name || cur.name }, "user_updated", b.name || cur.name);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminResetUserQuota(id, env, cors) {
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, {
-    method: "PATCH",
-    body: JSON.stringify({ photos_used: 0, refines_used: 0 }),
+    method: "PATCH", body: JSON.stringify({ photos_used: 0, refines_used: 0 }),
   });
   await logEvent(env, null, "quota_reset", id);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminDeleteUser(id, env, cors) {
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
   await logEvent(env, null, "user_deleted", id);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminListTiles(env, cors) {
@@ -916,8 +893,7 @@ async function handleAdminCreateTile(req, env, cors) {
   const name = String(b.name || "").trim();
   if (!name || !b.image) return json({ error: "Tile name and image required." }, 400, cors);
   const { bytes, mime, ext } = dataUriToBytes(b.image);
-  const id = genId("tile");
-  const key = `tiles/${id}.${ext}`;
+  const id = genId("tile"), key = `tiles/${id}.${ext}`;
   await stPut(env, key, bytes, mime);
   await sbRest(env, "bhoomi_tiles", {
     method: "POST",
@@ -930,13 +906,13 @@ async function handleAdminCreateTile(req, env, cors) {
   });
   if (Array.isArray(b.user_ids) && b.user_ids.length) {
     await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
+      method: "POST", headers: { Prefer: "resolution=ignore-duplicates" },
       body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))),
     });
   }
   await logEvent(env, null, "tile_added", name);
-  return json({ id, url: `/media/${key}` }, 201, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ id, url: `/media/${key}`, version }, 201, cors);
 }
 
 async function handleAdminUpdateTile(id, req, env, cors) {
@@ -965,14 +941,14 @@ async function handleAdminUpdateTile(id, req, env, cors) {
     await sbRest(env, `bhoomi_user_tiles?tile_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
     if (b.user_ids.length) {
       await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", {
-        method: "POST",
-        headers: { Prefer: "resolution=ignore-duplicates" },
+        method: "POST", headers: { Prefer: "resolution=ignore-duplicates" },
         body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))),
       });
     }
   }
   await logEvent(env, null, "tile_updated", b.name || cur.name);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminDeleteTile(id, env, cors) {
@@ -980,7 +956,8 @@ async function handleAdminDeleteTile(id, env, cors) {
   if (cur?.media_key) await stDel(env, cur.media_key);
   await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
   await logEvent(env, null, "tile_deleted", cur?.name || id);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminListDemos(env, cors) {
@@ -992,8 +969,7 @@ async function handleAdminCreateDemo(req, env, cors) {
   const name = String(b.name || "").trim();
   if (!name || !b.image) return json({ error: "Demo name & image required." }, 400, cors);
   const { bytes, mime, ext } = dataUriToBytes(b.image);
-  const id = genId("demo");
-  const key = `demos/${id}.${ext}`;
+  const id = genId("demo"), key = `demos/${id}.${ext}`;
   await stPut(env, key, bytes, mime);
   await sbRest(env, "bhoomi_demos", {
     method: "POST",
@@ -1004,7 +980,8 @@ async function handleAdminCreateDemo(req, env, cors) {
     }),
   });
   await logEvent(env, null, "demo_added", name);
-  return json({ id, url: `/media/${key}` }, 201, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ id, url: `/media/${key}`, version }, 201, cors);
 }
 
 async function handleAdminUpdateDemo(id, req, env, cors) {
@@ -1026,7 +1003,8 @@ async function handleAdminUpdateDemo(id, req, env, cors) {
       active: b.active !== undefined ? !!b.active : cur.active,
     }),
   });
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminDeleteDemo(id, env, cors) {
@@ -1034,7 +1012,8 @@ async function handleAdminDeleteDemo(id, env, cors) {
   if (cur?.media_key) await stDel(env, cur.media_key);
   await sbRest(env, `bhoomi_demos?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
   await logEvent(env, null, "demo_deleted", cur?.name || id);
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, false);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminListCache(env, cors) {
@@ -1044,7 +1023,8 @@ async function handleAdminListCache(env, cors) {
 async function handleAdminDeleteCacheItem(key, env, cors) {
   await stDel(env, key);
   await sbRest(env, `bhoomi_room_cache?cache_key=eq.${encodeURIComponent(key)}`, { method: "DELETE" });
-  return json({ ok: true }, 200, cors);
+  const version = await bumpSyncVersion(env, true);
+  return json({ ok: true, version }, 200, cors);
 }
 
 async function handleAdminPurgeCache(env, cors) {
@@ -1052,7 +1032,8 @@ async function handleAdminPurgeCache(env, cors) {
   await stDel(env, rows.map(r => r.cache_key));
   await sbRest(env, "bhoomi_room_cache?cache_key=neq.__none__", { method: "DELETE" });
   await logEvent(env, null, "cache_purged", `${rows.length} items`);
-  return json({ deleted: rows.length }, 200, cors);
+  const version = await bumpSyncVersion(env, true);
+  return json({ deleted: rows.length, version }, 200, cors);
 }
 
 async function handleAdminListLogs(env, cors) {
