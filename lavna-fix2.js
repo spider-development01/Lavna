@@ -46,43 +46,54 @@ function lavnaFix2() {
   const cross = (a, b) => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
   const unit = v => { const l = Math.hypot(...v); return v.map(q => q / l); };
 
-  function solve(s) {
+  // Two upright edges give the camera tilt; one wall-floor line gives tile direction
+  function solve(s, taps) {
     const W = STATE.imgW, H = STATE.imgH, cx = W / 2, cy = H / 2;
-    const p = pts.map(q => [q[0] * W, q[1] * H, 1]);
+    const f = 0.75 * Math.max(W, H); // typical phone main camera
+    const p = taps.map(q => [q[0] * W - cx, q[1] * H - cy, 1]);
     const v = cross(cross(p[0], p[1]), cross(p[2], p[3]));
-    const vx = v[0] / v[2], vy = v[1] / v[2];
-    if (!isFinite(vx + vy) || vy >= Math.min(...p.map(q => q[1]))) return false;
-    const fov = s.persp_meta?.fov_deg || 60;
-    const f = cx / Math.tan(fov * Math.PI / 360);
-    const n = unit([0, f, cy - vy]);        // floor normal (down)
-    const D = unit([vx - cx, vy - cy, f]);  // along the two lines
+    let n = unit([v[0], v[1], f * v[2]]);
+    if (n[1] < 0) n = n.map(q => -q);
+    const ray3 = q => [q[0], q[1], f];
+    let D = unit(cross(n, cross(ray3(p[4]), ray3(p[5]))));
+    if (D[2] < 0) D = D.map(q => -q);
     let S = unit(cross(n, D));
     if (S[0] < 0) S = S.map(q => -q);
     const cam = s.cam_height_ft || DEFAULT_CAM_H_FT;
     const ray = [0, H * 0.82 - cy, f];
     const den = n[1] * ray[1] + n[2] * ray[2];
-    if (den <= 0) return false;
+    if (!(den > 0) || n[1] < 0.5) return false;
     const P = ray.map(q => q * cam / den), half = cam * 0.4;
     const quad = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => {
       const Q = P.map((q, i) => q + half * (a * S[i] + b * D[i]));
       return [(f * Q[0] / Q[2] + cx) / W, (f * Q[1] / Q[2] + cy) / H];
     });
-    s.quad = quad;
+    if (!quad.flat().every(isFinite)) return false;
+    s.quad = quad; s.match = taps;
     s.span_w_ft = s.span_h_ft = +(half * 2).toFixed(2);
     s.rotation = 0;
-    s.persp_meta = { mode: 'Matched', fov_deg: fov, roll_deg: 0,
-      pitch_deg: +(Math.atan((cy - vy) / f) * 180 / Math.PI).toFixed(1),
-      yaw_deg: +(Math.atan((vx - cx) / f) * 180 / Math.PI).toFixed(1),
-      horizon_y: vy / H };
+    const deg = r => +(r * 180 / Math.PI).toFixed(1);
+    s.persp_meta = { mode: 'Matched', fov_deg: deg(2 * Math.atan(cx / f)),
+      pitch_deg: deg(Math.asin(n[2])), roll_deg: deg(Math.atan2(n[0], n[1])),
+      yaw_deg: deg(Math.atan2(D[0], D[2])), horizon_y: (cy - f * n[2] / n[1]) / H };
     return true;
   }
 
+  // Changing camera height must keep the matched perspective
+  const resolve = resolvePerspective3D;
+  resolvePerspective3D = () => {
+    const s = activeSurface();
+    if (s?.persp_meta?.mode === 'Matched' && solve(s, s.match)) {
+      syncControlsFromSurface(); drawOverlay(); scheduleWebGL();
+    } else resolve();
+  };
+
   const addBtn = host => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn btn-sm'; b.dataset.mode = 'vp'; b.textContent = 'Match Walls';
+    b.type = 'button'; b.className = 'btn btn-sm'; b.dataset.mode = 'vp'; b.textContent = 'Fix Perspective';
     b.onclick = () => {
       pts = []; setMode('vp');
-      hint('Tap 2 points on the left wall-floor line, then 2 on the right.');
+      hint('Tap top and bottom of an upright edge, then of another, then 2 points on a wall-floor line.');
     };
     host.appendChild(b);
   };
@@ -96,12 +107,33 @@ function lavnaFix2() {
     const q = getNormCoords(e);
     pts.push(q);
     svg.appendChild(svgEl('circle', { cx: q[0] * 1000, cy: q[1] * 1000, r: 8, fill: '#06b6d4', stroke: '#fff', 'stroke-width': 2 }));
-    if (pts.length < 4) return;
-    const ok = solve(s);
+    if (pts.length < 6) return;
+    const ok = solve(s, pts);
     pts = [];
     syncControlsFromSurface(); setMode('view'); scheduleWebGL();
-    showToast(ok ? 'Perspective matched' : 'Those lines did not work. Tap points farther apart.', 4000);
+    showToast(ok ? 'Perspective matched' : 'That did not work. Tap points farther apart.', 4000);
   });
+
+  // Auto 3D: blur the old floor so stains don't vote on the perspective
+  const auto = solvePerspective3DJS;
+  solvePerspective3DJS = (m, w, h, cam) => {
+    const real = STATE.origCanvas, W = real.width, H = real.height;
+    const mk = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; };
+    let core = m; for (let k = 0; k < 6; k++) core = erodeBin(core, w, h);
+    const mask = mk(w, h), md = mask.getContext('2d').createImageData(w, h);
+    core.forEach((v, k) => md.data[k * 4 + 3] = v * 255);
+    mask.getContext('2d').putImageData(md, 0, 0);
+    const tiny = mk(48, Math.round(48 * H / W)); tiny.getContext('2d').drawImage(real, 0, 0, tiny.width, tiny.height);
+    const soft = mk(W, H), sx = soft.getContext('2d'); sx.drawImage(tiny, 0, 0, W, H);
+    sx.globalCompositeOperation = 'destination-in'; sx.drawImage(mask, 0, 0, W, H);
+    const clean = mk(W, H), cx = clean.getContext('2d'); cx.drawImage(real, 0, 0); cx.drawImage(soft, 0, 0);
+    STATE.origCanvas = clean;
+    try { return auto(m, w, h, cam); } finally { STATE.origCanvas = real; }
+  };
+
+  // No floating "Floor" / "Wall" labels on the picture
+  document.getElementById('ctrlShowBadges').checked = false;
+  renderFloatingBadges();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lavnaFix2);
 else lavnaFix2();
