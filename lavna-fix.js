@@ -1,57 +1,91 @@
 /* Lavna add-on: include with a script tag in index.html */
-function lavnaFix() {
-// ---------- 1. Lighting without stains ----------
+function lavnaShade(g, bin, w, h, userClean) {
+  const min = Math.min(w, h), n = w * h;
+  const core = Float32Array.from(erodeBin(erodeBin(bin, w, h), w, h));
+  // Masked closing: removes old grout lines, veins and speckle, keeps real shadow shapes
+  const r = Math.max(2, Math.round(min * 0.006));
+  const pass = (src, pick, skip) => {
+    let cur = src;
+    for (const [dx, dy] of [[1, 0], [0, 1]]) {
+      const out = new Float32Array(n);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let v = skip;
+        for (let k = -r; k <= r; k++) {
+          const i = clamp(y + k * dy, 0, h - 1) * w + clamp(x + k * dx, 0, w - 1);
+          if (bin[i]) v = pick(v, cur[i]);
+        }
+        out[y * w + x] = v;
+      }
+      cur = out;
+    }
+    return cur;
+  };
+  const soft = maskedBoxBlur(pass(pass(g, Math.max, 0), Math.min, 255), core, w, h, r);
+  const fine = maskedBoxBlur(g, core, w, h, 1);
+  const R = Math.round(min * 0.14), v = new Float32Array(n), wt = new Float32Array(n);
+  let F = maskedBoxBlur(soft, core, w, h, R);
+  for (let k = 0; k < 4; k++) {
+    for (let i = 0; i < n; i++) { wt[i] = core[i] * (soft[i] < F[i] * 0.88 ? 0.04 : 1); v[i] = Math.min(soft[i], F[i] * 1.15); }
+    F = maskedBoxBlur(v, wt, w, h, R);
+  }
+  const near = boxBlur2D(Float32Array.from(bin, b => 1 - b), w, h, Math.max(4, Math.round(min * 0.025)), 2);
+  // How patchy is the open floor? Clean floors keep their real shadows and reflections
+  let open = 0, patchy = 0;
+  for (let i = 0; i < n; i++) if (core[i] && near[i] < 0.03) { open++; if (Math.abs(soft[i] / F[i] - 1) > 0.12) patchy++; }
+  const rough = open ? patchy / open : 0.5;
+  const autoClean = clamp((rough - 0.18) / 0.16, 0, 1), keep = 1 - (userClean ?? autoClean);
+  const pct = (arr, q, m) => { const a = []; for (let i = 0; i < n; i += 5) if (!m || m[i]) a.push(arr[i]); a.sort((x, y) => x - y); return a[Math.floor(a.length * q)] || 180; };
+  const yd = clamp(pct(soft, 0.8, core), 65, 250), yc = clamp(pct(F, 0.75, core), 65, 250);
+  const expo = clamp(pct(g, 0.95) / 232, 0.72, 1);
+  // Grounding shadow just below objects
+  const ao = new Float32Array(n).fill(1);
+  for (let x = 0; x < w; x++) {
+    let run = 0, d = 1e9;
+    for (let y = 0; y < h; y++) {
+      const i = y * w + x;
+      if (!bin[i]) { if (++run >= 5) d = 0; }
+      else { run = 0; ao[i] = 1 - 0.3 * Math.exp(-(d++) / (min * 0.022)); }
+    }
+  }
+  const aoS = boxBlur2D(ao, w, h, 4, 2), shade = new Float32Array(n), spec = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const contact = clamp(near[i] * 2.5, 0, 1);
+    const flat = clamp(Math.sqrt(F[i] / yc), 0.72, 1.05) * (1 - contact * (1 - clamp(soft[i] / F[i], 0.6, 1)));
+    const real = clamp(soft[i] / yd, 0.3, 1.05);
+    shade[i] = (flat + (real - flat) * keep) * (1 - (1 - aoS[i]) * (1 - 0.7 * keep)) * expo;
+    spec[i] = keep * clamp((fine[i] - Math.max(F[i] * 1.05, 170)) / 90, 0, 0.45)
+      + (1 - keep) * clamp((fine[i] - Math.max(F[i] * 1.15, 205)) / 110, 0, 0.3);
+  }
+  return { shade, spec, autoClean, rough };
+}
 function relight(s) {
-  const w = STATE.workW, h = STATE.workH, n = w * h, min = Math.min(w, h), px = STATE.workRGBA;
+  const w = STATE.workW, h = STATE.workH, n = w * h, px = STATE.workRGBA;
   const mk = (W, H) => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const ctxOf = c => c.getContext('2d', { willReadFrequently: true });
   const mc = mk(w, h); ctxOf(mc).drawImage(s.maskCanvas, 0, 0, w, h);
   const md = ctxOf(mc).getImageData(0, 0, w, h).data;
   const g = new Float32Array(n), bin = new Uint8Array(n);
+  let count = 0;
   for (let i = 0; i < n; i++) {
     g[i] = 0.299 * px[i*4] + 0.587 * px[i*4+1] + 0.114 * px[i*4+2];
-    bin[i] = md[i*4+3] > 110 ? 1 : 0;
+    count += bin[i] = md[i*4+3] > 110 ? 1 : 0;
   }
-  const core = Float32Array.from(erodeBin(erodeBin(bin, w, h), w, h));
-  if (core.reduce((a, b) => a + b, 0) < 50) return;
-  // Smooth light field that ignores dark stains, cracks and patches
-  const R = Math.round(min * 0.14), v = new Float32Array(n), wt = new Float32Array(n);
-  let F = maskedBoxBlur(g, core, w, h, R);
-  for (let k = 0; k < 4; k++) {
-    for (let i = 0; i < n; i++) {
-      wt[i] = core[i] * (g[i] < F[i] * 0.88 ? 0.04 : 1);
-      v[i] = Math.min(g[i], F[i] * 1.15);
-    }
-    F = maskedBoxBlur(v, wt, w, h, R);
-  }
-  const fine = maskedBoxBlur(g, core, w, h, 3);
-  const near = boxBlur2D(Float32Array.from(bin, b => 1 - b), w, h, Math.max(4, Math.round(min * 0.025)), 2);
-  const samples = []; for (let i = 0; i < n; i += 5) if (core[i]) samples.push(F[i]);
-  samples.sort((a, b) => a - b);
-  const yRef = clamp(samples[Math.floor(samples.length * 0.75)] || 180, 65, 250);
-  const all = []; for (let i = 0; i < n; i += 7) all.push(g[i]);
-  all.sort((a, b) => a - b);
-  const expo = clamp(all[Math.floor(all.length * 0.95)] / 240, 0.68, 1);
+  if (count < 200) return;
+  const L = lavnaShade(g, bin, w, h, s.clean);
+  s.autoClean = L.autoClean;
   const lc = mk(w, h), img = ctxOf(lc).createImageData(w, h);
-  for (let i = 0; i < n; i++) {
-    // Fine dark detail is kept only next to objects (real contact shadows)
-    const contact = clamp(near[i] * 2.5, 0, 1), c = clamp(fine[i] / Math.max(1, F[i]), 0.55, 1);
-    const shade = clamp(Math.sqrt(F[i] / yRef), 0.7, 1.06) * (1 - contact * (1 - c)) * expo;
-    const spec = clamp((fine[i] - Math.max(F[i] * 1.1, 195)) / 110, 0, 0.4);
-    img.data[i*4] = shade / 1.25 * 255; img.data[i*4+1] = spec * 255; img.data[i*4+3] = 255;
-  }
+  for (let i = 0; i < n; i++) { img.data[i*4] = L.shade[i] / 1.25 * 255; img.data[i*4+1] = L.spec[i] * 255; img.data[i*4+3] = 255; }
   ctxOf(lc).putImageData(img, 0, 0);
   const W = STATE.imgW, H = STATE.imgH, up = mk(W, H);
   ctxOf(up).drawImage(lc, 0, 0, W, H);
   const a = ctxOf(up).getImageData(0, 0, W, H).data;
-  const mx = ctxOf(s.mapCanvas), out = mx.getImageData(0, 0, W, H), t = s.clean ?? 1;
-  for (let i = 0; i < out.data.length; i += 4) {
-    out.data[i] += (a[i] - out.data[i]) * t;
-    out.data[i+1] = Math.max(a[i+1], out.data[i+1] * (1 - t));
-  }
+  const mx = ctxOf(s.mapCanvas), out = mx.getImageData(0, 0, W, H);
+  for (let i = 0; i < out.data.length; i += 4) { out.data[i] = a[i]; out.data[i+1] = a[i+1]; }
   mx.putImageData(out, 0, 0);
 }
 
+function lavnaFix() {
+// ---------- 1. Lighting without stains ----------
 // ---------- 2. Remove vertical streaks from reflections ----------
 function smoothRefl(c) {
   const x = c.getContext('2d', { willReadFrequently: true }), w = c.width, h = c.height;
@@ -84,10 +118,11 @@ function patchShader() {
   float cy=clamp((min(dy+fw.y*0.5,hG)-max(dy-fw.y*0.5,-hG))/fw.y,0.0,1.0);
   float groutA=pow(max(cx,cy),0.85);`)
     .replace('*(u_gloss*0.52)*mg);', `*(u_gloss*0.3)*mg);
-      litLin+=pow(max(rc,vec3(0.0)),vec3(2.2))*smoothstep(0.72,0.97,dot(rc,vec3(0.299,0.587,0.114)))*rm.b*u_gloss*0.35*mg;`)
+      litLin+=pow(max(rc,vec3(0.0)),vec3(2.2))*smoothstep(0.93,0.995,dot(rc,vec3(0.299,0.587,0.114)))*rm.b*u_gloss*0.35*mg;`)
     .replace('litLin+=vec3(sMap.g*(u_gloss*0.45)*mg);', 'litLin+=(vec3(1.0)-min(litLin,vec3(1.0)))*sMap.g*u_gloss*1.3*mg;')
     .replace('vec3(bevel*(u_gloss*0.024))', 'vec3(bevel*(u_gloss*0.024))*tileCol');
-  const gl = GL.gl, p = linkProgram(gl, VS_SRC, src);
+  const gl = GL.gl, p = linkProgram(gl, VS_SRC, src.replace(/vec3 softShoulder[^\n]*/,
+    'vec3 softShoulder(vec3 x){vec3 e=max(x-0.92,0.0);return min(x,vec3(0.92))+0.08*e/(e+0.08);}'));
   if (!p) return console.warn('Lavna fix: shader did not compile');
   GL.progSurf = p;
   for (const k in GL.uSurf) GL.uSurf[k] = gl.getUniformLocation(p, k);
@@ -164,7 +199,7 @@ clean.oninput = () => {
 };
 const sync0 = syncControlsFromSurface;
 syncControlsFromSurface = () => {
-  clean.value = Math.round((activeSurface()?.clean ?? 1) * 100); label.textContent = clean.value + '%';
+  clean.value = Math.round((activeSurface()?.clean ?? activeSurface()?.autoClean ?? 1) * 100); label.textContent = clean.value + '%';
   sync0();
 };
 syncSliderTrack(clean);
@@ -174,11 +209,11 @@ const export0 = exportComparison;
 exportComparison = () => {
   const P = CanvasRenderingContext2D.prototype, fill = P.fillText;
   P.fillText = function (t, x, y) {
-    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v3', x, y, x - 190) : fill.call(this, t, x, y);
+    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v4', x, y, x - 190) : fill.call(this, t, x, y);
   };
   try { export0(); } finally { P.fillText = fill; }
 };
-showToast('Lavna fix v3 loaded', 5000);
+showToast('Lavna fix v4 loaded', 5000);
 }
 if (typeof buildSurfaceMapAndRefl === 'function') lavnaFix();
 else document.addEventListener('DOMContentLoaded', lavnaFix);
