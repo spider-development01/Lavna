@@ -22,6 +22,7 @@ export async function onRequestGet({ request, env }) {
   const headers = new Headers();
   headers.set("Content-Type", r.headers.get("Content-Type") || "image/webp");
   headers.set("Cache-Control", "public, max-age=31536000, immutable");
-  headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  headers.set("Access-Control-Allow-Origin", "*");
+  headers.set("Cross-Origin-Resource-Policy", "cross-origin");
   return new Response(r.body, { headers });
 }
