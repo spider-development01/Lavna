@@ -1,5 +1,5 @@
-/* Lavna add-on: load AFTER the main <script> in index.html */
-(() => {
+/* Lavna add-on: include with a script tag in index.html */
+function lavnaFix() {
 // ---------- 1. Lighting without stains ----------
 function relight(s) {
   const w = STATE.workW, h = STATE.workH, n = w * h, min = Math.min(w, h), px = STATE.workRGBA;
@@ -35,8 +35,8 @@ function relight(s) {
   const lc = mk(w, h), img = ctxOf(lc).createImageData(w, h);
   for (let i = 0; i < n; i++) {
     // Fine dark detail is kept only next to objects (real contact shadows)
-    const contact = clamp(near[i] * 2.5, 0, 1), c = clamp(fine[i] / Math.max(1, F[i]), 0.4, 1);
-    const shade = clamp(F[i] / yRef, 0.5, 1.06) * (1 - contact * (1 - c)) * expo;
+    const contact = clamp(near[i] * 2.5, 0, 1), c = clamp(fine[i] / Math.max(1, F[i]), 0.55, 1);
+    const shade = clamp(Math.sqrt(F[i] / yRef), 0.7, 1.06) * (1 - contact * (1 - c)) * expo;
     const spec = clamp((fine[i] - Math.max(F[i] * 1.1, 195)) / 110, 0, 0.4);
     img.data[i*4] = shade / 1.25 * 255; img.data[i*4+1] = spec * 255; img.data[i*4+3] = 255;
   }
@@ -174,9 +174,11 @@ const export0 = exportComparison;
 exportComparison = () => {
   const P = CanvasRenderingContext2D.prototype, fill = P.fillText;
   P.fillText = function (t, x, y) {
-    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v2', x, y, x - 190) : fill.call(this, t, x, y);
+    return this.textAlign === 'right' ? fill.call(this, t + '   ·   v3', x, y, x - 190) : fill.call(this, t, x, y);
   };
   try { export0(); } finally { P.fillText = fill; }
 };
-showToast('Lavna fix v2 loaded', 5000);
-})();
+showToast('Lavna fix v3 loaded', 5000);
+}
+if (typeof buildSurfaceMapAndRefl === 'function') lavnaFix();
+else document.addEventListener('DOMContentLoaded', lavnaFix);
