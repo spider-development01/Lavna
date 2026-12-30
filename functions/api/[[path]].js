@@ -1,7 +1,7 @@
 // =============================================================================
 // BHOOMI — Cloudflare Pages Functions Unified Production API
-// Zero SQL migrations required · Chunked Storage Reads · User Tile AI Extractor
-// Dynamic Global & User Categories · Wall Paints · Cloud Projects
+// Zero SQL migrations required · Strict Ownership · User Tiles Edit/Delete
+// User Private Wall Paints · Dynamic Categories · Cloud Projects · Chunked I/O
 // =============================================================================
 
 const BUCKET = "bhoomi-media";
@@ -112,7 +112,6 @@ function cleanCatName(v) {
   return String(v || "").replace(/[<>"]/g, "").trim().slice(0, 28);
 }
 
-// Run async mapper with max concurrency (prevents Cloudflare Worker socket throttling!)
 async function mapChunked(items, limit, fn) {
   const out = new Array(items.length);
   for (let i = 0; i < items.length; i += limit) {
@@ -149,15 +148,23 @@ export async function onRequest({ request, env }) {
     if (path === "/api/bootstrap" && request.method === "GET") return handleUserBootstrap(request, env, cors);
     if (path === "/api/sync" && request.method === "GET") return handleUserSync(request, env, cors);
 
-    // User Private Tiles + BHOOMI AI Slab Extractor
+    // User Private Tiles (Add, EDIT, Delete — strict ownership!)
     if (path === "/api/my-tiles" && request.method === "POST") return handleUserCreateMyTile(request, env, cors);
-    if (path.startsWith("/api/my-tiles/") && request.method === "DELETE") return handleUserDeleteMyTile(decodeURIComponent(path.slice(14)), request, env, cors);
+    if (path.startsWith("/api/my-tiles/")) {
+      const tid = decodeURIComponent(path.slice(14));
+      if (request.method === "PUT") return handleUserUpdateMyTile(tid, request, env, cors);
+      if (request.method === "DELETE") return handleUserDeleteMyTile(tid, request, env, cors);
+    }
     if (path === "/api/tiles/extract-ai" && request.method === "POST") return handleUserTileExtractAI(request, env, cors);
     if (path === "/api/tiles/extract-result" && request.method === "GET") return handleUserTileExtractPoll(request, url, env, cors);
 
-    // User Private Categories (stored in bhoomi_users.defaults_json.custom_categories)
+    // User Private Categories
     if (path === "/api/my-categories" && request.method === "POST") return handleUserAddCategory(request, env, cors);
     if (path.startsWith("/api/my-categories/") && request.method === "DELETE") return handleUserDeleteCategory(decodeURIComponent(path.slice(19)), request, env, cors);
+
+    // User Private Wall Paints (stored inside defaults_json.custom_paints — zero SQL migrations!)
+    if (path === "/api/my-paints" && request.method === "POST") return handleUserAddPaint(request, env, cors);
+    if (path.startsWith("/api/my-paints/") && request.method === "DELETE") return handleUserDeletePaint(decodeURIComponent(path.slice(15)), request, env, cors);
 
     // User Saved Cloud Projects
     if (path === "/api/projects" && request.method === "GET") return handleUserListProjects(request, env, cors);
@@ -172,7 +179,7 @@ export async function onRequest({ request, env }) {
     if (path === "/api/photos" && request.method === "POST") return handleUserPhotoUpload(request, env, cors);
     if (path === "/api/my-photos" && request.method === "DELETE") return handleUserDeleteOwnPhotos(request, env, cors);
 
-    // User BHOOMI AI Surface Endpoints (supports floor & wall)
+    // User BHOOMI AI Surface Endpoints (floor & wall)
     if (path === "/api/sam3" && request.method === "POST") return handleSurfaceDetectSubmit(request, env, cors);
     if (path === "/api/prep-floor" && request.method === "POST") return handlePrepSurfaceSubmit(request, env, cors);
     if (path === "/api/refine" && request.method === "POST") return handleRefineSubmit(request, env, cors);
@@ -194,11 +201,9 @@ export async function onRequest({ request, env }) {
       if (p === "settings" && request.method === "GET") return json({ settings: await getGlobalSettings(env) }, 200, cors);
       if (p === "settings" && request.method === "PUT") return handleAdminSaveSettings(request, env, cors);
 
-      // Admin Categories Vault
       if (p === "categories" && request.method === "GET") return json({ categories: await getGlobalCategories(env) }, 200, cors);
       if (p === "categories" && request.method === "PUT") return handleAdminSaveCategories(request, env, cors);
 
-      // Admin Wall Paints Vault
       if (p === "paints" && request.method === "GET") return json({ paints: await getWallPaints(env) }, 200, cors);
       if (p === "paints" && request.method === "PUT") return handleAdminSavePaints(request, env, cors);
 
@@ -464,9 +469,7 @@ async function handleUserAddCategory(req, env, cors) {
   const name = cleanCatName(b.name);
   if (name.length < 2) return json({ error: "Category name must be at least 2 characters." }, 400, cors);
   const globalCats = await getGlobalCategories(env);
-  if (globalCats.some(x => x.toLowerCase() === name.toLowerCase())) {
-    return json({ error: `"${name}" already exists.` }, 409, cors);
-  }
+  if (globalCats.some(x => x.toLowerCase() === name.toLowerCase())) return json({ error: `"${name}" already exists.` }, 409, cors);
   const defs = { ...(user.defaults_json || {}) };
   const mine = Array.isArray(defs.custom_categories) ? defs.custom_categories.map(cleanCatName).filter(Boolean) : [];
   if (mine.length >= 30) return json({ error: "Maximum 30 custom categories allowed." }, 403, cors);
@@ -489,6 +492,47 @@ async function handleUserDeleteCategory(rawName, req, env, cors) {
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
   await logEvent(env, user, "user_category_deleted", rawName, clientIp(req));
   return json({ ok: true, custom_categories: next, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
+
+// User Private Custom Wall Paints (stored inside defaults_json.custom_paints!)
+async function handleUserAddPaint(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const b = await req.json().catch(() => ({}));
+  const name = String(b.name || "").replace(/[<>"]/g, "").trim().slice(0, 48);
+  const hex = String(b.hex || "").trim().toUpperCase();
+  if (name.length < 2) return json({ error: "Paint name must be at least 2 characters." }, 400, cors);
+  if (!/^#[0-9A-F]{6}$/.test(hex)) return json({ error: "Enter a valid 6-digit hex color." }, 400, cors);
+  const defs = { ...(user.defaults_json || {}) };
+  const mine = Array.isArray(defs.custom_paints) ? defs.custom_paints.slice() : [];
+  if (mine.length >= 40) return json({ error: "Maximum 40 custom paints allowed. Delete one first." }, 403, cors);
+  const paint = {
+    id: genId("up"),
+    name,
+    code: String(b.code || "").trim().slice(0, 16),
+    brand: String(b.brand || "My Custom Paint").trim().slice(0, 36),
+    hex,
+    sheen: ["matte", "eggshell", "silk", "velvet"].includes(b.sheen) ? b.sheen : "eggshell",
+    luxury: true, active: true, is_mine: true,
+  };
+  mine.unshift(paint);
+  defs.custom_paints = mine;
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_paint_added", `${name} (${hex})`, clientIp(req));
+  return json({ ok: true, paint, custom_paints: mine, version: await bumpSyncVersion(env, false) }, 201, cors);
+}
+
+async function handleUserDeletePaint(pid, req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const defs = { ...(user.defaults_json || {}) };
+  const mine = Array.isArray(defs.custom_paints) ? defs.custom_paints.slice() : [];
+  const next = mine.filter(p => String(p.id) !== String(pid));
+  if (next.length === mine.length) return json({ error: "You can only delete paints you created." }, 403, cors);
+  defs.custom_paints = next;
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_paint_deleted", pid, clientIp(req));
+  return json({ ok: true, custom_paints: next, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
 
 async function getWallPaints(env) {
@@ -599,16 +643,19 @@ async function buildUserPayload(user, env) {
   const eff = mergeDefaults(g, user);
   const customTilesUsed = tiles.filter(t => t.is_mine).length;
   const customCats = Array.isArray(user.defaults_json?.custom_categories) ? user.defaults_json.custom_categories.map(cleanCatName).filter(Boolean) : [];
+  const customPaints = Array.isArray(user.defaults_json?.custom_paints) ? user.defaults_json.custom_paints.map(p => ({ ...p, is_mine: true })) : [];
   return {
     version: meta.version, cache_epoch: meta.cache_epoch,
     user: safeUserDto(user, eff, customTilesUsed), defaults: eff,
     global_categories: globalCats, custom_categories: customCats,
-    tiles, demos, wall_paints: (paints || []).filter(p => p.active !== false),
+    tiles, demos,
+    wall_paints: (paints || []).filter(p => p.active !== false).map(p => ({ ...p, is_mine: false })),
+    custom_paints: customPaints,
   };
 }
 
 // =============================================================================
-// USER PRIVATE TILES
+// USER PRIVATE TILES (CREATE, EDIT, DELETE — STRICT OWNERSHIP!)
 // =============================================================================
 async function handleUserCreateMyTile(req, env, cors) {
   const user = await requireUser(req, env);
@@ -664,6 +711,46 @@ async function handleUserCreateMyTile(req, env, cors) {
   }, 201, cors);
 }
 
+async function handleUserUpdateMyTile(id, req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const cur = (await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}&limit=1`))?.[0];
+  if (!cur) return json({ error: "Tile not found." }, 404, cors);
+  const ownPrefix = `tiles/u_${user.id}_`;
+  if (!String(cur.media_key || "").startsWith(ownPrefix)) {
+    return json({ error: "You can only edit tiles you added." }, 403, cors);
+  }
+  const b = await req.json().catch(() => ({}));
+  let key = cur.media_key;
+  if (b.image?.startsWith("data:image/")) {
+    const { bytes, mime, ext } = dataUriToBytes(b.image);
+    key = `tiles/u_${user.id}_${id}_${Date.now()}.${ext}`;
+    await stPut(env, key, bytes, mime);
+    await stDel(env, cur.media_key);
+  }
+  const name = b.name !== undefined ? String(b.name).trim().slice(0, 48) : cur.name;
+  if (name.length < 2) return json({ error: "Tile name must be at least 2 characters." }, 400, cors);
+  const finishType = b.finish_type || classifyFinish(b.finish ?? cur.finish, b.gloss ?? cur.gloss);
+  const fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" };
+  const finishLabel = String(b.finish !== undefined ? b.finish : (fMap[finishType] || cur.finish)).trim().slice(0, 24);
+  const cat = b.cat !== undefined ? (cleanCatName(b.cat) || cur.cat) : cur.cat;
+  const w_mm = clampNum(b.w_mm ?? cur.w_mm, 50, 3000, cur.w_mm);
+  const h_mm = clampNum(b.h_mm ?? cur.h_mm, 50, 3000, cur.h_mm);
+  const gloss = normalizeGlossForFinish(finishType, b.gloss ?? cur.gloss);
+  const grout_color = /^#[0-9a-f]{6}$/i.test(b.grout_color || "") ? b.grout_color : cur.grout_color;
+
+  await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ name, cat, finish: finishLabel, w_mm, h_mm, gloss, grout_color, media_key: key }),
+  });
+  await logEvent(env, user, "user_tile_updated", `${name} (${finishLabel})`, clientIp(req));
+  const version = await bumpSyncVersion(env, false);
+  return json({
+    ok: true, version,
+    tile: { id, name, cat, finish: finishLabel, finish_type: finishType, w_mm, h_mm, gloss, autoGrout: grout_color, url: `/media/${key}`, thumb: `/media/${key}`, is_mine: true },
+  }, 200, cors);
+}
+
 async function handleUserDeleteMyTile(id, req, env, cors) {
   const user = await requireUser(req, env);
   if (!user) return json({ error: "Please sign in first." }, 401, cors);
@@ -678,7 +765,7 @@ async function handleUserDeleteMyTile(id, req, env, cors) {
 }
 
 // =============================================================================
-// USER SAVED CLOUD PROJECTS (Chunked reads!)
+// USER SAVED CLOUD PROJECTS
 // =============================================================================
 async function handleUserListProjects(req, env, cors) {
   const user = await requireUser(req, env);
@@ -743,7 +830,7 @@ async function handleUserDeleteProject(pid, req, env, cors) {
 }
 
 // =============================================================================
-// PRIVATE CUSTOMER ROOM PHOTO VAULT (Paginated + Chunked!)
+// PRIVATE CUSTOMER ROOM PHOTO VAULT
 // =============================================================================
 async function handleUserPhotoUpload(req, env, cors) {
   const user = await requireUser(req, env);
@@ -805,12 +892,7 @@ async function handleAdminListPhotos(url, env, cors) {
     } catch (_) { return null; }
   });
   const photos = metas.filter(Boolean).sort((a, b) => (b.uploaded_at || 0) - (a.uploaded_at || 0));
-  return json({
-    photos,
-    total_count: jsonFiles.length,
-    has_more: offset + limit < jsonFiles.length,
-    total_bytes: photos.reduce((a, p) => a + (p.saved_size_bytes || 0), 0),
-  }, 200, cors);
+  return json({ photos, total_count: jsonFiles.length, has_more: offset + limit < jsonFiles.length, total_bytes: photos.reduce((a, p) => a + (p.saved_size_bytes || 0), 0) }, 200, cors);
 }
 async function handleAdminPhotoFile(req, url, env) {
   const key = decodeURIComponent(url.searchParams.get("key") || "");
@@ -865,7 +947,7 @@ async function handleUserSync(req, env, cors) {
 async function handleAdminSync(url, env, cors) { const clientV = Number(url.searchParams.get("v") || 0), meta = await getSyncMeta(env); return json({ changed: clientV !== meta.version, version: meta.version, cache_epoch: meta.cache_epoch }, 200, cors); }
 
 // =============================================================================
-// BHOOMI AI ENGINE PROXY (Internal only — zero vendor leaks to frontend!)
+// BHOOMI AI ENGINE PROXY
 // =============================================================================
 async function uploadMedia(bytes, mime, ext, apiKey) {
   const form = new FormData(); form.append("file", new Blob([bytes], { type: mime }), `bhoomi.${ext}`);
@@ -1039,7 +1121,7 @@ async function handleTaskPoll(req, env, cors) {
 }
 
 // =============================================================================
-// ADMIN ENDPOINTS (Fast overview — zero storage-sidecar stall!)
+// ADMIN ENDPOINTS
 // =============================================================================
 async function handleAdminLogin(req, env, cors) {
   const ip = clientIp(req); if (!(await rateLimit(env, `al:${ip}`, 8, 600))) return json({ error: "Too many failed attempts. Locked 10 min." }, 429, cors);
@@ -1083,7 +1165,7 @@ async function handleAdminSaveSettings(req, env, cors) {
   return json({ settings: await getGlobalSettings(env), version: await bumpSyncVersion(env, false) }, 200, cors);
 }
 
-// Users CRUD + Bulk (Preserves custom_categories on updates!)
+// Users CRUD + Bulk (Preserves custom_categories & custom_paints!)
 async function handleAdminListUsers(env, cors) {
   const [users, maps, tiles] = await Promise.all([
     sbRest(env, "bhoomi_users?order=created_at.desc"),
@@ -1092,21 +1174,16 @@ async function handleAdminListUsers(env, cors) {
   ]);
   const tm = {}; for (const m of maps) (tm[m.user_id] = tm[m.user_id] || []).push(m.tile_id);
   const ownCounts = {};
-  for (const t of tiles || []) {
-    const m = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(t.media_key || "");
-    if (m) ownCounts[m[1]] = (ownCounts[m[1]] || 0) + 1;
-  }
+  for (const t of tiles || []) { const m = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(t.media_key || ""); if (m) ownCounts[m[1]] = (ownCounts[m[1]] || 0) + 1; }
   return json({
     users: users.map(u => ({
       id: u.id, name: u.name, phone: u.phone || "", active: !!u.active,
       photo_limit: u.photo_limit, refine_limit: u.refine_limit,
-      tile_limit: u.defaults_json?.tile_limit ?? null,
-      custom_tiles_used: ownCounts[u.id] || 0,
+      tile_limit: u.defaults_json?.tile_limit ?? null, custom_tiles_used: ownCounts[u.id] || 0,
       photos_used: u.photos_used, refines_used: u.refines_used,
       has_custom_key: !!u.ws_key_enc, key_last4: u.ws_key_last4 || "",
       defaults: u.defaults_json || {}, all_tiles: !!u.all_tiles,
-      tile_ids: tm[u.id] || [], notes: u.notes || "",
-      created_at: u.created_at, last_seen_at: u.last_seen_at,
+      tile_ids: tm[u.id] || [], notes: u.notes || "", created_at: u.created_at, last_seen_at: u.last_seen_at,
     })),
   }, 200, cors);
 }
@@ -1127,11 +1204,11 @@ async function handleAdminUpdateUser(id, req, env, cors) {
   const b = await req.json().catch(() => ({})); let enc = cur.ws_key_enc, last4 = cur.ws_key_last4;
   if (b.clear_api_key) { enc = null; last4 = null; } else if (b.wavespeed_api_key?.trim()) { const k = b.wavespeed_api_key.trim(); enc = await encryptVault(k, env); last4 = k.slice(-4); }
   const curDefs = cur.defaults_json || {};
-  const defs = b.defaults !== undefined ? { ...(curDefs.custom_categories ? { custom_categories: curDefs.custom_categories } : {}), ...(b.defaults || {}) } : { ...curDefs };
-  if (b.tile_limit !== undefined) {
-    if (b.tile_limit === "" || b.tile_limit == null) delete defs.tile_limit;
-    else defs.tile_limit = Math.max(0, Number(b.tile_limit) || 0);
-  }
+  const preserved = {};
+  if (Array.isArray(curDefs.custom_categories)) preserved.custom_categories = curDefs.custom_categories;
+  if (Array.isArray(curDefs.custom_paints)) preserved.custom_paints = curDefs.custom_paints;
+  const defs = b.defaults !== undefined ? { ...preserved, ...(b.defaults || {}) } : { ...curDefs };
+  if (b.tile_limit !== undefined) { if (b.tile_limit === "" || b.tile_limit == null) delete defs.tile_limit; else defs.tile_limit = Math.max(0, Number(b.tile_limit) || 0); }
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name !== undefined ? String(b.name).trim() : cur.name, phone: b.phone !== undefined ? (normalizePhone(b.phone) || null) : cur.phone, active: b.active !== undefined ? !!b.active : cur.active, photo_limit: b.photo_limit === undefined ? cur.photo_limit : (b.photo_limit === "" || b.photo_limit == null ? null : Math.max(0, Number(b.photo_limit) || 0)), refine_limit: b.refine_limit === undefined ? cur.refine_limit : (b.refine_limit === "" || b.refine_limit == null ? null : Math.max(0, Number(b.refine_limit) || 0)), ws_key_enc: enc, ws_key_last4: last4, defaults_json: defs, all_tiles: b.all_tiles !== undefined ? !!b.all_tiles : cur.all_tiles, notes: b.notes !== undefined ? String(b.notes || "").slice(0, 300) : cur.notes }) });
   if (Array.isArray(b.tile_ids)) {
     await sbRest(env, `bhoomi_user_tiles?user_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
@@ -1146,33 +1223,9 @@ async function handleAdminBulkDeleteUsers(req, env, cors) { const b = await req.
 async function handleAdminBulkUserStatus(req, env, cors) { const b = await req.json().catch(() => ({})), ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim()); if (!ids.length) return json({ error: "No users selected." }, 400, cors); await sbRest(env, `bhoomi_users?id=in.${encodeURIComponent(encIn(ids))}`, { method: "PATCH", body: JSON.stringify(b.reset_quota ? { photos_used: 0, refines_used: 0 } : { active: !!b.active }) }); await logEvent(env, null, b.reset_quota ? "quotas_bulk_reset" : "users_bulk_status", `${ids.length} account(s)`); return json({ ok: true, updated: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors); }
 
 // Tiles CRUD + Bulk
-async function handleAdminListTiles(env, cors) {
-  const [tiles, maps] = await Promise.all([sbRest(env, "bhoomi_tiles?order=created_at.desc"), sbRest(env, "bhoomi_user_tiles?select=user_id,tile_id")]);
-  const um = {}; for (const m of maps) (um[m.tile_id] = um[m.tile_id] || []).push(m.user_id);
-  return json({ tiles: tiles.map(t => { const ft = classifyFinish(t.finish, t.gloss); const om = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(t.media_key || ""); return { ...t, finish_type: ft, gloss: normalizeGlossForFinish(ft, t.gloss), owner_uid: om ? om[1] : null, user_ids: um[t.id] || [] }; }) }, 200, cors);
-}
-async function handleAdminCreateTile(req, env, cors) {
-  const b = await req.json().catch(() => ({})), name = String(b.name || "").trim(); if (!name || !b.image) return json({ error: "Tile name and image required." }, 400, cors);
-  const { bytes, mime, ext } = dataUriToBytes(b.image), id = genId("tile"), key = `tiles/${id}.${ext}`;
-  const finishType = b.finish_type || classifyFinish(b.finish, b.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish || fMap[finishType] || "Glossy").trim();
-  const cat = cleanCatName(b.cat || "Marble") || "Marble";
-  await stPut(env, key, bytes, mime);
-  await sbRest(env, "bhoomi_tiles", { method: "POST", body: JSON.stringify({ id, name, cat, finish: finishLabel, w_mm: Math.max(50, Number(b.w_mm) || 600), h_mm: Math.max(50, Number(b.h_mm) || 1200), gloss: normalizeGlossForFinish(finishType, b.gloss), grout_color: b.grout_color || "#c9c6be", media_key: key, is_global: b.is_global !== false, active: b.active !== false, created_at: Date.now() }) });
-  if (Array.isArray(b.user_ids) && b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) });
-  await logEvent(env, null, "tile_added", `${name} (${finishLabel})`);
-  return json({ id, url: `/media/${key}`, version: await bumpSyncVersion(env, false) }, 201, cors);
-}
-async function handleAdminUpdateTile(id, req, env, cors) {
-  const cur = (await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}&limit=1`))?.[0]; if (!cur) return json({ error: "Tile not found." }, 404, cors);
-  const b = await req.json().catch(() => ({})); let key = cur.media_key;
-  if (b.image?.startsWith("data:image/")) { const { bytes, mime, ext } = dataUriToBytes(b.image); const om = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(cur.media_key || ""); key = om ? `tiles/u_${om[1]}_${id}_${Date.now()}.${ext}` : `tiles/${id}_${Date.now()}.${ext}`; await stPut(env, key, bytes, mime); await stDel(env, cur.media_key); }
-  const finishType = b.finish_type || classifyFinish(b.finish ?? cur.finish, b.gloss ?? cur.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish !== undefined ? b.finish : (fMap[finishType] || cur.finish)).trim();
-  const cat = b.cat !== undefined ? (cleanCatName(b.cat) || cur.cat) : cur.cat;
-  await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name ?? cur.name, cat, finish: finishLabel, w_mm: Number(b.w_mm ?? cur.w_mm), h_mm: Number(b.h_mm ?? cur.h_mm), gloss: normalizeGlossForFinish(finishType, b.gloss ?? cur.gloss), grout_color: b.grout_color ?? cur.grout_color, media_key: key, is_global: b.is_global !== undefined ? !!b.is_global : cur.is_global, active: b.active !== undefined ? !!b.active : cur.active }) });
-  if (Array.isArray(b.user_ids)) { await sbRest(env, `bhoomi_user_tiles?tile_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); if (b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) }); }
-  await logEvent(env, null, "tile_updated", `${b.name || cur.name} (${finishLabel})`);
-  return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
-}
+async function handleAdminListTiles(env, cors) { const [tiles, maps] = await Promise.all([sbRest(env, "bhoomi_tiles?order=created_at.desc"), sbRest(env, "bhoomi_user_tiles?select=user_id,tile_id")]); const um = {}; for (const m of maps) (um[m.tile_id] = um[m.tile_id] || []).push(m.user_id); return json({ tiles: tiles.map(t => { const ft = classifyFinish(t.finish, t.gloss); const om = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(t.media_key || ""); return { ...t, finish_type: ft, gloss: normalizeGlossForFinish(ft, t.gloss), owner_uid: om ? om[1] : null, user_ids: um[t.id] || [] }; }) }, 200, cors); }
+async function handleAdminCreateTile(req, env, cors) { const b = await req.json().catch(() => ({})), name = String(b.name || "").trim(); if (!name || !b.image) return json({ error: "Tile name and image required." }, 400, cors); const { bytes, mime, ext } = dataUriToBytes(b.image), id = genId("tile"), key = `tiles/${id}.${ext}`, finishType = b.finish_type || classifyFinish(b.finish, b.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish || fMap[finishType] || "Glossy").trim(), cat = cleanCatName(b.cat || "Marble") || "Marble"; await stPut(env, key, bytes, mime); await sbRest(env, "bhoomi_tiles", { method: "POST", body: JSON.stringify({ id, name, cat, finish: finishLabel, w_mm: Math.max(50, Number(b.w_mm) || 600), h_mm: Math.max(50, Number(b.h_mm) || 1200), gloss: normalizeGlossForFinish(finishType, b.gloss), grout_color: b.grout_color || "#c9c6be", media_key: key, is_global: b.is_global !== false, active: b.active !== false, created_at: Date.now() }) }); if (Array.isArray(b.user_ids) && b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) }); await logEvent(env, null, "tile_added", `${name} (${finishLabel})`); return json({ id, url: `/media/${key}`, version: await bumpSyncVersion(env, false) }, 201, cors); }
+async function handleAdminUpdateTile(id, req, env, cors) { const cur = (await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}&limit=1`))?.[0]; if (!cur) return json({ error: "Tile not found." }, 404, cors); const b = await req.json().catch(() => ({})); let key = cur.media_key; if (b.image?.startsWith("data:image/")) { const { bytes, mime, ext } = dataUriToBytes(b.image); const om = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(cur.media_key || ""); key = om ? `tiles/u_${om[1]}_${id}_${Date.now()}.${ext}` : `tiles/${id}_${Date.now()}.${ext}`; await stPut(env, key, bytes, mime); await stDel(env, cur.media_key); } const finishType = b.finish_type || classifyFinish(b.finish ?? cur.finish, b.gloss ?? cur.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish !== undefined ? b.finish : (fMap[finishType] || cur.finish)).trim(), cat = b.cat !== undefined ? (cleanCatName(b.cat) || cur.cat) : cur.cat; await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name ?? cur.name, cat, finish: finishLabel, w_mm: Number(b.w_mm ?? cur.w_mm), h_mm: Number(b.h_mm ?? cur.h_mm), gloss: normalizeGlossForFinish(finishType, b.gloss ?? cur.gloss), grout_color: b.grout_color ?? cur.grout_color, media_key: key, is_global: b.is_global !== undefined ? !!b.is_global : cur.is_global, active: b.active !== undefined ? !!b.active : cur.active }) }); if (Array.isArray(b.user_ids)) { await sbRest(env, `bhoomi_user_tiles?tile_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); if (b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) }); } await logEvent(env, null, "tile_updated", `${b.name || cur.name} (${finishLabel})`); return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors); }
 async function handleAdminDeleteTile(id, env, cors) { const cur = (await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}&select=media_key,name&limit=1`))?.[0]; if (cur?.media_key) await stDel(env, cur.media_key); await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); await logEvent(env, null, "tile_deleted", cur?.name || id); return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors); }
 async function handleAdminBulkDeleteTiles(req, env, cors) { const b = await req.json().catch(() => ({})), ids = (Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === "string" && x.trim()); if (!ids.length) return json({ error: "No tiles selected." }, 400, cors); const rows = await sbRest(env, `bhoomi_tiles?id=in.${encodeURIComponent(encIn(ids))}&select=media_key`); await stDel(env, (rows || []).map(r => r.media_key).filter(Boolean)); await sbRest(env, `bhoomi_tiles?id=in.${encodeURIComponent(encIn(ids))}`, { method: "DELETE" }); await logEvent(env, null, "tiles_bulk_deleted", `${ids.length} tile(s)`); return json({ ok: true, deleted: ids.length, version: await bumpSyncVersion(env, false) }, 200, cors); }
 
