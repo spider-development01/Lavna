@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>BHOOMI Studio — Floor &amp; Wall Visualizer</title>
+<title>EZ Tiles Studio — Floor &amp; Wall Visualizer</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
 <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23E3BE5C'/%3E%3C/svg%3E">
@@ -532,8 +532,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 <div class="app-shell">
 <header class="topbar">
   <div class="brand">
-    <img class="brand-mark" id="brandLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
-    <div>BHOOMI <small>Studio</small></div>
+    <img class="brand-mark" id="brandLogoImg" alt="EZ Tiles" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
+    <div>EZ Tiles <small>Studio</small></div>
   </div>
   <div class="top-actions">
     <input type="file" id="roomFileInput" accept="image/*" hidden>
@@ -628,7 +628,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
         <div class="tool-group">
           <button type="button" class="btn btn-sm btn-refine" id="refineBtnDesk" onclick="refineWithAI()" disabled>
             <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/></svg>
-            <span>BHOOMI Enhance</span>
+            <span>EZ Tiles Enhance</span>
           </button>
           <button type="button" class="btn btn-sm" id="autoFloorBtn" onclick="autoDetectActive()" disabled>Detect Surface</button>
           <button type="button" class="btn btn-sm" id="autoPerspBtn" onclick="resolvePerspective3D()" disabled>Auto 3D</button>
@@ -682,7 +682,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
           <canvas id="pixelAnimCanvas"></canvas>
           <div class="veil-card">
             <span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span>
-            <span class="veil-title" id="uploadVeilText">BHOOMI AI Processing...</span>
+            <span class="veil-title" id="uploadVeilText">EZ Tiles AI Processing...</span>
             <span class="veil-sub" id="uploadVeilSub">Preparing your room preview</span>
             <div class="veil-bar"><i id="veilProgBar"></i></div>
             <span class="veil-timer" id="veilTimer">0.0s</span>
@@ -691,16 +691,16 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
       </div>
 
       <div class="empty-state" id="emptyState">
-        <div class="empty-logo-hero"><img id="emptyLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E"></div>
-        <h2>BHOOMI Studio</h2>
-        <p>Visualize floor tiles, wall paints, and wall tiles with real millimeter grout, true lighting, and vanishing-point perspective — powered by BHOOMI AI.</p>
+        <div class="empty-logo-hero"><img id="emptyLogoImg" alt="EZ Tiles" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E"></div>
+        <h2>EZ Tiles Studio</h2>
+        <p>Visualize floor tiles, wall paints, and wall tiles with real millimeter grout, true lighting, and vanishing-point perspective — powered by EZ Tiles AI.</p>
         <div class="empty-actions">
           <button type="button" class="btn btn-primary" onclick="document.getElementById('roomFileInput').click()">Upload Room Photo</button>
           <button type="button" class="btn btn-copper-outline" onclick="openCameraModal()">Open Camera</button>
           <button type="button" class="btn" onclick="openSavedProjectsModal()">Saved Projects</button>
         </div>
         <div class="empty-legal-row">
-          Processed securely by BHOOMI AI. <button type="button" class="link-btn" onclick="openPrivacyModal()">Privacy &amp; Data Controls</button>
+          Processed securely by EZ Tiles AI. <button type="button" class="link-btn" onclick="openPrivacyModal()">Privacy &amp; Data Controls</button>
         </div>
       </div>
 
@@ -971,13 +971,17 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
       </div>
       <div id="libTilesPanel" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:11.5px;color:var(--muted);">Only tiles you uploaded appear here.</span>
-          <button type="button" class="btn btn-sm btn-primary" onclick="closeModal('myLibraryModal');openAddMyTileModal();">+ Add Tile</button>
+          <span style="font-size:11.5px;color:var(--muted);">Changes apply only to your account.</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnRestoreDefTiles" style="display:none;" onclick="restoreDefaultTilesForUser()">Restore Defaults</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btnDeleteAllTiles" onclick="deleteAllTilesForUser()">Delete All Tiles</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="closeModal('myLibraryModal');openAddMyTileModal();">+ Add Tile</button>
+          </div>
         </div>
         <div id="libMyTilesList"></div>
       </div>
     </div>
-    <div class="modal-foot"><span style="font-size:11px;color:var(--muted);">Admin default tiles cannot be modified here.</span><button type="button" class="btn btn-primary" onclick="closeModal('myLibraryModal')">Done</button></div>
+    <div class="modal-foot"><span style="font-size:11px;color:var(--muted);">Deleting all tiles clears only your account — Admin &amp; others stay untouched.</span><button type="button" class="btn btn-primary" onclick="closeModal('myLibraryModal')">Done</button></div>
   </div>
 </div>
 
@@ -1007,7 +1011,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 <!-- MOBILE TOOLS SHEET -->
 <div class="mobile-tools-sheet" id="mobileToolsSheet">
   <div class="mt-head"><span>Tools</span><button type="button" class="btn btn-sm" onclick="closeAllOverlays()">Done</button></div>
-  <div class="mt-sec">Zones &amp; BHOOMI AI</div>
+  <div class="mt-sec">Zones &amp; EZ Tiles AI</div>
   <div class="mt-grid">
     <button type="button" class="btn btn-sm" onclick="addFloorZone(); closeAllOverlays();">+ Floor Zone</button>
     <button type="button" class="btn btn-sm btn-wall-add" id="mtAddWallBtn" onclick="openWallChoiceModal(); closeAllOverlays();">+ Wall Zone</button>
@@ -1050,23 +1054,36 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
         </button>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm btn-refine" id="btnMtEdit" onclick="openTileImageEditor(false)" disabled>Crop / Adjust / Edit</button>
-          <button type="button" class="btn btn-sm" id="btnMtAi" onclick="openTileImageEditor(true)" disabled>Refine with BHOOMI AI</button>
+          <button type="button" class="btn btn-sm" id="btnMtAi" onclick="openTileImageEditor(true)" disabled>Refine with EZ Tiles AI</button>
         </div>
       </div>
       <div class="row-2" style="margin-bottom:10px;">
         <div class="field"><label class="field-label"><span>Tile Name *</span></label><input class="input" id="mtName" placeholder="e.g. Royal Statuario" maxlength="48" oninput="validateMyTileForm()"><div class="val-msg" id="mtNameErr"></div></div>
         <div class="field"><label class="field-label"><span>Category</span></label><div style="display:flex;gap:5px;"><select id="mtCat" data-custom-select></select><button type="button" class="btn btn-icon" style="width:38px;height:38px;min-width:38px;border-radius:12px;" title="Manage categories" onclick="openMyLibraryModal('categories')">+</button></div></div>
       </div>
-      <div class="size-chips" style="margin-bottom:8px;">
-        <button type="button" class="sz-chip" onclick="$('mtW').value=600;$('mtH').value=600;validateMyTileForm()">2×2 ft</button>
-        <button type="button" class="sz-chip" onclick="$('mtW').value=600;$('mtH').value=1200;validateMyTileForm()">2×4 ft</button>
-        <button type="button" class="sz-chip" onclick="$('mtW').value=1200;$('mtH').value=1200;validateMyTileForm()">4×4 ft</button>
-        <button type="button" class="sz-chip" onclick="$('mtW').value=1200;$('mtH').value=1800;validateMyTileForm()">4×6 ft</button>
-        <button type="button" class="sz-chip" onclick="$('mtW').value=300;$('mtH').value=600;validateMyTileForm()">1×2 ft</button>
+      <div class="unit-row" style="margin-bottom:7px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" onclick="swapMyTileDims()">Swap ⇄</button>
+          <div class="unit-seg" id="mtUnitSeg">
+            <button type="button" data-mtu="ft" onclick="setMtSizeUnit('ft')">ft</button>
+            <button type="button" data-mtu="cm" onclick="setMtSizeUnit('cm')">cm</button>
+            <button type="button" class="active" data-mtu="mm" onclick="setMtSizeUnit('mm')">mm</button>
+          </div>
+        </div>
+        <span class="size-badge-live" id="mtSizeSummary">600×1,200 mm · 2×4 ft</span>
+      </div>
+      <div class="size-chips" id="mtSizePresets" style="margin-bottom:8px;">
+        <button type="button" class="sz-chip" data-w="300" data-h="300" onclick="applyMtPreset(300,300)">1×1 ft</button>
+        <button type="button" class="sz-chip" data-w="300" data-h="600" onclick="applyMtPreset(300,600)">1×2 ft</button>
+        <button type="button" class="sz-chip" data-w="600" data-h="600" onclick="applyMtPreset(600,600)">2×2 ft</button>
+        <button type="button" class="sz-chip" data-w="600" data-h="1200" onclick="applyMtPreset(600,1200)">2×4 ft</button>
+        <button type="button" class="sz-chip" data-w="1200" data-h="1200" onclick="applyMtPreset(1200,1200)">4×4 ft</button>
+        <button type="button" class="sz-chip" data-w="1200" data-h="1800" onclick="applyMtPreset(1200,1800)">4×6 ft</button>
+        <button type="button" class="sz-chip" data-w="800" data-h="1600" onclick="applyMtPreset(800,1600)">80×160</button>
       </div>
       <div class="row-2" style="margin-bottom:10px;">
-        <div class="field"><label class="field-label"><span>Width (mm)</span></label><input type="number" class="input" id="mtW" value="600" min="50" max="3000" oninput="validateMyTileForm()"></div>
-        <div class="field"><label class="field-label"><span>Height (mm)</span></label><input type="number" class="input" id="mtH" value="1200" min="50" max="3000" oninput="validateMyTileForm()"></div>
+        <div class="field"><label class="field-label"><span id="mtLblW">Width (mm)</span></label><input type="number" class="input" id="mtW" value="600" step="any" oninput="onMtDimInput()"></div>
+        <div class="field"><label class="field-label"><span id="mtLblH">Height (mm)</span></label><input type="number" class="input" id="mtH" value="1200" step="any" oninput="onMtDimInput()"></div>
       </div>
       <div class="val-msg" id="mtDimErr" style="margin:-6px 0 8px;"></div>
       <div class="row-2">
@@ -1091,13 +1108,13 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
       <button type="button" class="btn btn-icon ie-btn-dark" style="width:32px;height:32px;min-width:32px;min-height:32px;" onclick="closeTileImageEditor()" aria-label="Close"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="ie-stage" id="ieStage">
-      <div class="ie-ai-veil" id="ieAiVeil"><div class="ie-ai-card"><span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span><span>Refining with BHOOMI AI…</span><span style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; creating seamless slab</span></div></div>
+      <div class="ie-ai-veil" id="ieAiVeil"><div class="ie-ai-card"><span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span><span>Refining with EZ Tiles AI…</span><span style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; creating seamless slab</span></div></div>
       <div class="ie-canvas-wrap" id="ieCanvasWrap"><canvas id="ieCanvas"></canvas><div id="ieTilePreview"></div><div class="crop-box" id="ieCropBox"><div class="crop-h nw" data-h="nw"></div><div class="crop-h ne" data-h="ne"></div><div class="crop-h sw" data-h="sw"></div><div class="crop-h se" data-h="se"></div></div></div>
     </div>
     <div class="ie-controls">
       <div class="ie-tabs-row">
         <div class="ie-seg" id="ieTabSeg"><button type="button" class="active" data-ietab="crop" onclick="switchIeTab('crop')">Crop &amp; Rotate</button><button type="button" data-ietab="adjust" onclick="switchIeTab('adjust')">Adjust</button></div>
-        <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm ie-btn-dark" id="ieUndoAiBtn" style="display:none;height:31px;" onclick="undoIeAi()">Undo AI</button><button type="button" class="btn btn-sm btn-refine" id="ieAiBtn" onclick="runUserTileAiExtract()"><span>Refine with BHOOMI AI</span></button></div>
+        <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm ie-btn-dark" id="ieUndoAiBtn" style="display:none;height:31px;" onclick="undoIeAi()">Undo AI</button><button type="button" class="btn btn-sm btn-refine" id="ieAiBtn" onclick="runUserTileAiExtract()"><span>Refine with EZ Tiles AI</span></button></div>
       </div>
       <div class="ie-panel active" id="iePanelCrop">
         <div class="ie-chip-row" id="ieAspectChips">
@@ -1160,7 +1177,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
     <div class="modal-body">
       <div class="cat-mode-seg show" style="margin-bottom:12px;" id="projTabSeg">
         <button type="button" class="active" data-pt="local" onclick="switchProjTab('local')">Local Browser</button>
-        <button type="button" data-pt="cloud" onclick="switchProjTab('cloud')">BHOOMI Cloud</button>
+        <button type="button" data-pt="cloud" onclick="switchProjTab('cloud')">EZ Tiles Cloud</button>
       </div>
       <div class="proj-grid" id="projGrid"></div>
     </div>
@@ -1274,10 +1291,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 </div>
 
 <!-- LOGIN -->
-<div class="modal-backdrop" id="loginModal"><div class="modal" style="max-width:410px;"><form class="modal-body" style="padding:28px 24px 22px;text-align:center;" onsubmit="event.preventDefault();doUserLogin();"><img id="loginLogoImg" alt="BHOOMI" style="width:54px;height:54px;border-radius:15px;margin-bottom:12px;object-fit:cover;background:var(--thumb-bg);border:1px solid var(--thumb-border);" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E"><h3 style="margin:0 0 6px;font-size:20px;">Sign In to BHOOMI Studio</h3><p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Enter your registered <strong>phone number</strong> or <strong>name</strong>.</p><div class="field" style="text-align:left;"><input class="input" id="loginIdentifier" placeholder="98765 43210 or showroom name" autocomplete="username" required oninput="validateLoginInput()" style="border-radius:999px;padding:10px 16px;text-align:center;"><div class="val-msg" id="loginInlineMsg" style="text-align:center;"></div></div><div id="loginErr" style="color:var(--danger);font-size:12px;min-height:16px;margin:4px 0 8px;"></div><button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;padding:11px;">Continue</button><p style="font-size:11px;color:var(--muted);margin:14px 0 0;">By continuing, you acknowledge our <button type="button" class="link-btn" onclick="openPrivacyModal()">Privacy Policy</button>.</p></form></div></div>
+<div class="modal-backdrop" id="loginModal"><div class="modal" style="max-width:410px;"><form class="modal-body" style="padding:28px 24px 22px;text-align:center;" onsubmit="event.preventDefault();doUserLogin();"><img id="loginLogoImg" alt="EZ Tiles" style="width:54px;height:54px;border-radius:15px;margin-bottom:12px;object-fit:cover;background:var(--thumb-bg);border:1px solid var(--thumb-border);" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E"><h3 style="margin:0 0 6px;font-size:20px;">Sign In to EZ Tiles Studio</h3><p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Enter your registered <strong>phone number</strong> or <strong>name</strong>.</p><div class="field" style="text-align:left;"><input class="input" id="loginIdentifier" placeholder="98765 43210 or showroom name" autocomplete="username" required oninput="validateLoginInput()" style="border-radius:999px;padding:10px 16px;text-align:center;"><div class="val-msg" id="loginInlineMsg" style="text-align:center;"></div></div><div id="loginErr" style="color:var(--danger);font-size:12px;min-height:16px;margin:4px 0 8px;"></div><button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;padding:11px;">Continue</button><p style="font-size:11px;color:var(--muted);margin:14px 0 0;">By continuing, you acknowledge our <button type="button" class="link-btn" onclick="openPrivacyModal()">Privacy Policy</button>.</p></form></div></div>
 
 <!-- PRIVACY -->
-<div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')"><div class="modal" style="max-width:560px;"><div class="modal-head"><h3>Privacy Policy &amp; Data Controls</h3><button type="button" class="btn btn-icon" onclick="closeModal('privacyModal')" aria-label="Close"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body legal-body"><p style="font-size:11px;">Effective: December 2026</p><h4>1. What We Store</h4><ul><li>Showroom name/phone, private uploaded room photos, private tiles, custom wall paints, and saved projects.</li><li>Local browser storage keeps theme, color swatches, sign-in session, cached masks, and local saved rooms.</li></ul><h4>2. BHOOMI AI &amp; Security</h4><p>Room scans, perspective detection, lighting enhancement, and slab extraction are powered by <strong>BHOOMI AI</strong> and stored in private encrypted cloud storage blocked from public access.</p><h4>3. Retention &amp; Deletion</h4><p>You can clear local caches or permanently delete all of your uploaded room photos immediately below. Colors and renders are visual guides—verify against physical samples before ordering.</p><div class="legal-actions"><button type="button" class="btn btn-sm" onclick="clearLocalCacheOnly()">Clear Local Cache</button><button type="button" class="btn btn-danger btn-sm" id="btnDelMyPhotos" onclick="deleteMyUploadedPhotos()">Delete My Uploaded Photos</button></div></div></div></div>
+<div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')"><div class="modal" style="max-width:560px;"><div class="modal-head"><h3>Privacy Policy &amp; Data Controls</h3><button type="button" class="btn btn-icon" onclick="closeModal('privacyModal')" aria-label="Close"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body legal-body"><p style="font-size:11px;">Effective: December 2026</p><h4>1. What We Store</h4><ul><li>Showroom name/phone, private uploaded room photos, private tiles, custom wall paints, and saved projects.</li><li>Local browser storage keeps theme, color swatches, sign-in session, cached masks, and local saved rooms.</li></ul><h4>2. EZ Tiles AI &amp; Security</h4><p>Room scans, perspective detection, lighting enhancement, and slab extraction are powered by <strong>EZ Tiles AI</strong> and stored in private encrypted cloud storage blocked from public access.</p><h4>3. Retention &amp; Deletion</h4><p>You can clear local caches or permanently delete all of your uploaded room photos immediately below. Colors and renders are visual guides—verify against physical samples before ordering.</p><div class="legal-actions"><button type="button" class="btn btn-sm" onclick="clearLocalCacheOnly()">Clear Local Cache</button><button type="button" class="btn btn-danger btn-sm" id="btnDelMyPhotos" onclick="deleteMyUploadedPhotos()">Delete My Uploaded Photos</button></div></div></div></div>
 
 <!-- DEMO ROOMS -->
 <div class="modal-backdrop" id="templatesModal" onclick="if(event.target===this)closeModal('templatesModal')"><div class="modal"><div class="modal-head"><h3>Demo Rooms</h3><button type="button" class="btn btn-sm" onclick="closeModal('templatesModal')">Close</button></div><div class="modal-body"><div class="tpl-grid" id="demoGrid"></div></div></div></div>
@@ -1395,7 +1412,7 @@ function syncGroutChipsActive(s, val) {
 
 function validateLoginInput() { const el = $('loginIdentifier'), v = el.value.trim(), msg = $('loginInlineMsg'); if (!v) { el.classList.remove('is-invalid','is-valid'); msg.classList.remove('show','ok'); return; } const d = v.replace(/\D/g,''); if (/^\+?\d[\d\s-]*$/.test(v) && d.length < 7) { el.classList.add('is-invalid'); el.classList.remove('is-valid'); msg.textContent = `Enter full phone number (${d.length}/10 digits)`; msg.className = 'val-msg show'; } else if (v.length < 2) { el.classList.add('is-invalid'); el.classList.remove('is-valid'); msg.textContent = 'Enter at least 2 characters.'; msg.className = 'val-msg show'; } else { el.classList.remove('is-invalid'); el.classList.add('is-valid'); msg.textContent = d.length >= 10 ? `Looks good · ${fmtPhone(d)}` : 'Ready to sign in'; msg.className = 'val-msg show ok'; } }
 
-function stampBhoomiWatermark(cv) { if (!cv?.width || !cv?.height) return cv; const ctx = cv.getContext('2d'), minD = Math.min(cv.width, cv.height), fs = Math.round(Math.max(13, Math.min(34, minD * 0.026))), padX = Math.round(fs * 0.72), padY = Math.round(fs * 0.44), iconSz = Math.round(fs * 0.96), gap = Math.round(fs * 0.42), margin = Math.round(Math.max(12, minD * 0.022)); ctx.save(); ctx.font = `800 ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`; const txt = 'BHOOMI', tw = ctx.measureText(txt).width, bw = Math.round(padX * 2 + iconSz + gap + tw), bh = Math.round(iconSz + padY * 2), x = cv.width - margin - bw, y = cv.height - margin - bh; ctx.fillStyle = 'rgba(15, 19, 25, 0.70)'; drawRoundedRect(ctx, x, y, bw, bh, bh / 2); ctx.fill(); ctx.lineWidth = Math.max(1, fs * 0.075); ctx.strokeStyle = 'rgba(212, 175, 55, 0.58)'; drawRoundedRect(ctx, x, y, bw, bh, bh / 2); ctx.stroke(); const ix = x + padX, iy = y + (bh - iconSz) / 2, cx = ix + iconSz / 2, cy = iy + iconSz / 2, r = iconSz * 0.44; ctx.fillStyle = '#F4D473'; ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r * 0.55); ctx.lineTo(cx - r, cy); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#C59B27'; ctx.beginPath(); ctx.moveTo(cx - r * 0.65, cy + r * 0.35); ctx.lineTo(cx, cy + r * 0.85); ctx.lineTo(cx + r * 0.65, cy + r * 0.35); ctx.lineTo(cx + r * 0.65, cy + r * 0.62); ctx.lineTo(cx, cy + r * 1.05); ctx.lineTo(cx - r * 0.65, cy + r * 0.62); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#F7F5F0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, ix + iconSz + gap, y + bh / 2 + 0.5); ctx.restore(); return cv; }
+function stampBhoomiWatermark(cv) { if (!cv?.width || !cv?.height) return cv; const ctx = cv.getContext('2d'), minD = Math.min(cv.width, cv.height), fs = Math.round(Math.max(13, Math.min(34, minD * 0.026))), padX = Math.round(fs * 0.72), padY = Math.round(fs * 0.44), iconSz = Math.round(fs * 0.96), gap = Math.round(fs * 0.42), margin = Math.round(Math.max(12, minD * 0.022)); ctx.save(); ctx.font = `800 ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`; const txt = 'EZ TILES', tw = ctx.measureText(txt).width, bw = Math.round(padX * 2 + iconSz + gap + tw), bh = Math.round(iconSz + padY * 2), x = cv.width - margin - bw, y = cv.height - margin - bh; ctx.fillStyle = 'rgba(15, 19, 25, 0.70)'; drawRoundedRect(ctx, x, y, bw, bh, bh / 2); ctx.fill(); ctx.lineWidth = Math.max(1, fs * 0.075); ctx.strokeStyle = 'rgba(212, 175, 55, 0.58)'; drawRoundedRect(ctx, x, y, bw, bh, bh / 2); ctx.stroke(); const ix = x + padX, iy = y + (bh - iconSz) / 2, cx = ix + iconSz / 2, cy = iy + iconSz / 2, r = iconSz * 0.44; ctx.fillStyle = '#F4D473'; ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r * 0.55); ctx.lineTo(cx - r, cy); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#C59B27'; ctx.beginPath(); ctx.moveTo(cx - r * 0.65, cy + r * 0.35); ctx.lineTo(cx, cy + r * 0.85); ctx.lineTo(cx + r * 0.65, cy + r * 0.35); ctx.lineTo(cx + r * 0.65, cy + r * 0.62); ctx.lineTo(cx, cy + r * 1.05); ctx.lineTo(cx - r * 0.65, cy + r * 0.62); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#F7F5F0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, ix + iconSz + gap, y + bh / 2 + 0.5); ctx.restore(); return cv; }
 
 // =============================================================================
 // FIXED: PIXEL-MOSAIC ANIMATION FITTED PIXEL-EXACTLY TO ROOM IMAGE!
@@ -1551,8 +1568,64 @@ function switchLibTab(t) { document.querySelectorAll('#libTabSeg button').forEac
 function validateLibCatInput() { const el = $('libNewCatInput'), v = el.value.trim(), err = $('libNewCatErr'), btn = $('btnLibAddCat'); if (!v) { el.classList.remove('is-invalid','is-valid'); err.classList.remove('show','ok'); btn.disabled = true; return false; } if (v.length < 2) { el.classList.add('is-invalid'); err.textContent = 'Minimum 2 characters'; err.className = 'val-msg show'; btn.disabled = true; return false; } if (getAllCategories().some(c => c.toLowerCase() === v.toLowerCase())) { el.classList.add('is-invalid'); err.textContent = `"${v}" already exists`; err.className = 'val-msg show'; btn.disabled = true; return false; } el.classList.remove('is-invalid'); el.classList.add('is-valid'); err.textContent = 'Available'; err.className = 'val-msg show ok'; btn.disabled = false; return true; }
 async function addLibCategory() { if (!validateLibCatInput()) return; const name = $('libNewCatInput').value.trim().slice(0, 28); try { if (STATE.backendOnline && STATE.token) { const r = await fetch(`${API_BASE}/api/my-categories`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ name }) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Could not add category.'); STATE.customCategories = d.custom_categories || []; } else STATE.customCategories.push(name); $('libNewCatInput').value = ''; validateLibCatInput(); renderCategoryPills(); if ($('addMyTileModal').classList.contains('open') && $('mtCat')) { const opt = Array.from($('mtCat').options).find(o => o.value.toLowerCase() === name.toLowerCase()); if (opt) { $('mtCat').value = opt.value; syncCustomSelect($('mtCat')); } } renderMyLibraryModal(); showToast(`Added "${name}"`); } catch (e) { showToast(e.message); } }
 async function deleteMyCategory(name) { if (!confirm(`Delete custom category "${name}"?`)) return; try { if (STATE.backendOnline && STATE.token) { const r = await fetch(`${API_BASE}/api/my-categories/${encodeURIComponent(name)}`, { method: 'DELETE', headers: authHeaders() }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Could not delete.'); STATE.customCategories = d.custom_categories || []; } else STATE.customCategories = STATE.customCategories.filter(x => x !== name); if (STATE.activeCat === name) STATE.activeCat = ''; renderCategoryPills(); filterCatalog(); if ($('myLibraryModal').classList.contains('open')) renderMyLibraryModal(); showToast(`Removed "${name}"`); } catch (e) { showToast(e.message); } }
+async function deleteAllTilesForUser() {
+  if (!STATE.tiles.length) return showToast('No tiles left to delete.');
+  const ownCnt = STATE.tiles.filter(t => t.is_mine).length;
+  const defCnt = STATE.tiles.length - ownCnt;
+  const msg = `Remove all ${STATE.tiles.length} visible tile(s) from YOUR account only?\n\n• Your private tiles (${ownCnt}): permanently deleted.\n• Default showroom tiles (${defCnt}): hidden for YOU only — untouched for Admin and other users.`;
+  if (!confirm(msg)) return;
+  const btn = $('btnDeleteAllTiles'); if (btn) btn.disabled = true;
+  try {
+    if (STATE.backendOnline && STATE.token) {
+      const r = await fetch(`${API_BASE}/api/my-tiles/delete-all`, { method: 'POST', headers: authHeaders() });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Could not clear tiles.');
+      if (STATE.user) { STATE.user.hidden_tiles_count = d.hidden_tiles_count || 0; STATE.user.custom_tiles_used = 0; }
+      STATE.catalogSig = '__cleared__';
+    } else {
+      const ids = STATE.tiles.filter(t => !t.is_mine).map(t => String(t.id));
+      setLocalHiddenTileIds([...getLocalHiddenTileIds(), ...ids]);
+    }
+    GL.tileTex.forEach(tex => GL.gl.deleteTexture(tex));
+    GL.tileTex.clear();
+    clearCatalogUI();
+    filterCatalog();
+    renderMobileQuickStrip();
+    updateQuotaUI();
+    renderMyLibraryModal();
+    showToast('All tiles removed from your account only.');
+  } catch (e) {
+    showToast(e.message || 'Failed to delete tiles.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+async function restoreDefaultTilesForUser() {
+  const btn = $('btnRestoreDefTiles'); if (btn) btn.disabled = true;
+  try {
+    if (STATE.backendOnline && STATE.token) {
+      const r = await fetch(`${API_BASE}/api/my-tiles/restore-defaults`, { method: 'POST', headers: authHeaders() });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Could not restore defaults.');
+      STATE.catalogSig = '';
+      await applyBootstrap(d, false);
+    } else {
+      setLocalHiddenTileIds([]);
+      initCatalog();
+    }
+    renderMyLibraryModal();
+    showToast('Default showroom tiles restored for your account!');
+  } catch (e) {
+    showToast(e.message || 'Failed to restore defaults.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
 function renderMyLibraryModal() {
   const myTiles = STATE.tiles.filter(t => t.is_mine); $('libMyTileCnt').textContent = fmtNum(myTiles.length);
+  const hidCnt = STATE.backendOnline && STATE.token ? (STATE.user?.hidden_tiles_count || 0) : getLocalHiddenTileIds().length;
+  if ($('btnRestoreDefTiles')) $('btnRestoreDefTiles').style.display = hidCnt > 0 ? 'inline-flex' : 'none';
+  if ($('btnDeleteAllTiles')) $('btnDeleteAllTiles').disabled = STATE.tiles.length === 0;
   $('libCustomCatsWrap').innerHTML = STATE.customCategories.length ? STATE.customCategories.map(c => `<span class="mgr-cat-chip"><span>${esc(c)}</span><button type="button" class="mgr-cat-del" aria-label="Delete" onclick="deleteMyCategory('${esc(c).replace(/'/g, "\\'")}')">${SVG_X}</button></span>`).join('') : '<span style="font-size:12px;color:var(--muted);">No custom categories added yet.</span>';
   $('libGlobalCatsWrap').innerHTML = STATE.globalCategories.map(c => `<span class="mgr-cat-chip" style="opacity:0.72;"><span>${esc(c)}</span><span style="font-size:9px;color:var(--muted);font-weight:700;">Default</span></span>`).join('');
   $('libMyTilesList').innerHTML = myTiles.length ? myTiles.map(t => `<div class="mgr-row"><img src="${esc(t.thumb)}" alt=""><div class="mgr-row-info"><div class="mgr-row-name">${esc(t.name)}</div><div class="mgr-row-meta">${esc(t.cat)} · ${esc(fmtTileDisplay(t.w_mm, t.h_mm))} · ${esc(t.finish)}</div></div><button type="button" class="btn btn-sm" onclick="closeModal('myLibraryModal');openEditMyTileModal('${esc(t.id)}')">Edit</button><button type="button" class="btn btn-sm btn-danger" onclick="deleteMyTile('${esc(t.id)}')">Delete</button></div>`).join('') : '<div style="text-align:center;color:var(--muted);padding:24px;font-size:12.5px;">You have not added any private tiles yet.<br><button type="button" class="btn btn-sm btn-primary" style="margin-top:10px;" onclick="closeModal(\'myLibraryModal\');openAddMyTileModal();">+ Add Your First Tile</button></div>';
@@ -1630,11 +1703,54 @@ async function confirmAddWall(finishMode = 'paint') { closeModal('wallChoiceModa
 // ADD & EDIT MY PRIVATE TILES
 // =============================================================================
 let myTileDataUrl = null, myTileSrcUrl = '';
-function openAddMyTileModal() { $('mtEditId').value = ''; $('mtModalTitle').textContent = 'Add My Private Tile'; myTileDataUrl = null; myTileSrcUrl = ''; $('myTileFileInput').value = ''; $('mtPrevImg').style.display = 'none'; $('mtFileLbl').textContent = 'Tap to choose tile slab / real tile photo'; $('mtName').value = ''; $('btnMtEdit').disabled = true; $('btnMtAi').disabled = true; $('mtW').value = 600; $('mtH').value = 1200; $('mtFinish').value = 'glossy'; syncCustomSelect($('mtFinish')); renderCategoryPills(); validateMyTileForm(); const u = STATE.user, lim = u?.tile_limit ?? DEFAULTS.tile_limit ?? 20, used = STATE.tiles.filter(t => t.is_mine).length; $('mtModalQuota').textContent = STATE.backendOnline && STATE.token ? `Private to your account · Stored: ${used} / ${lim === 0 ? '∞' : lim}` : 'Local session mode.'; $('mtStorageInfo').value = STATE.backendOnline && STATE.token ? 'Private Cloud' : 'Local Session'; openModal('addMyTileModal'); }
-function openEditMyTileModal(id) { const t = STATE.tileMap[String(id)]; if (!t || !t.is_mine) return showToast('You can only edit your own private tiles.'); $('mtEditId').value = t.id; $('mtModalTitle').textContent = `Edit · ${t.name}`; myTileDataUrl = null; myTileSrcUrl = t.url || t.thumb || ''; $('myTileFileInput').value = ''; $('mtPrevImg').src = t.thumb; $('mtPrevImg').style.display = 'block'; $('mtFileLbl').textContent = 'Keep existing photo, or tap to replace'; $('btnMtEdit').disabled = false; $('btnMtAi').disabled = false; $('mtName').value = t.name; $('mtW').value = t.w_mm; $('mtH').value = t.h_mm; renderCategoryPills(); if ($('mtCat')) { $('mtCat').value = t.cat; syncCustomSelect($('mtCat')); } $('mtFinish').value = t.finish_type || 'glossy'; syncCustomSelect($('mtFinish')); $('mtModalQuota').textContent = 'Editing your private tile.'; $('mtStorageInfo').value = STATE.backendOnline && STATE.token ? 'Private Cloud' : 'Local Session'; validateMyTileForm(); openModal('addMyTileModal'); }
-function validateMyTileForm() { const isEdit = !!$('mtEditId').value, nm = $('mtName'), n = nm.value.trim(), nErr = $('mtNameErr'), w = Number($('mtW').value), h = Number($('mtH').value), dErr = $('mtDimErr'), okName = n.length >= 2, okDims = Number.isFinite(w) && Number.isFinite(h) && w >= 50 && w <= 3000 && h >= 50 && h <= 3000, hasImg = isEdit || !!myTileDataUrl; if (!n) { nm.classList.remove('is-invalid','is-valid'); nErr.classList.remove('show'); } else if (!okName) { nm.classList.add('is-invalid'); nm.classList.remove('is-valid'); nErr.textContent = 'Min 2 characters'; nErr.className = 'val-msg show'; } else { nm.classList.remove('is-invalid'); nm.classList.add('is-valid'); nErr.classList.remove('show'); } $('mtW').classList.toggle('is-invalid', !okDims); $('mtH').classList.toggle('is-invalid', !okDims); dErr.textContent = okDims ? '' : 'Width & height must be between 50 and 3,000 mm'; dErr.classList.toggle('show', !okDims); $('mtSaveBtn').disabled = !(hasImg && okName && okDims); return hasImg && okName && okDims; }
+let mtSizeUnit = 'mm', curMtWmm = 600, curMtHmm = 1200;
+const HIDDEN_LOCAL_TILES_KEY = 'bhoomi_hidden_tiles_local_v1';
+function getLocalHiddenTileIds() { try { return JSON.parse(localStorage.getItem(HIDDEN_LOCAL_TILES_KEY) || '[]').map(String); } catch (_) { return []; } }
+function setLocalHiddenTileIds(arr) { try { localStorage.setItem(HIDDEN_LOCAL_TILES_KEY, JSON.stringify(Array.from(new Set(arr.map(String))))); } catch (_) {} }
+function syncMtSizeSummary() {
+  if ($('mtSizeSummary')) $('mtSizeSummary').textContent = `${fmtNum(curMtWmm)}×${fmtNum(curMtHmm)} mm · ${fmtTileFt(curMtWmm, curMtHmm)}`;
+  document.querySelectorAll('#mtSizePresets .sz-chip').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.w) - curMtWmm) <= 5 && Math.abs(Number(b.dataset.h) - curMtHmm) <= 5));
+}
+function setMtSizeUnit(u) {
+  mtSizeUnit = u;
+  document.querySelectorAll('#mtUnitSeg button').forEach(b => b.classList.toggle('active', b.dataset.mtu === u));
+  if ($('mtLblW')) $('mtLblW').textContent = `Width (${u})`;
+  if ($('mtLblH')) $('mtLblH').textContent = `Height (${u})`;
+  $('mtW').value = mmToUnitVal(curMtWmm, u);
+  $('mtH').value = mmToUnitVal(curMtHmm, u);
+  $('mtW').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
+  $('mtH').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
+  syncMtSizeSummary();
+  validateMyTileForm();
+}
+function applyMtPreset(w, h) {
+  curMtWmm = w; curMtHmm = h;
+  $('mtW').value = mmToUnitVal(w, mtSizeUnit);
+  $('mtH').value = mmToUnitVal(h, mtSizeUnit);
+  syncMtSizeSummary();
+  if ($('mtSizeSummary')) bumpEl($('mtSizeSummary'));
+  validateMyTileForm();
+}
+function swapMyTileDims() {
+  [curMtWmm, curMtHmm] = [curMtHmm, curMtWmm];
+  $('mtW').value = mmToUnitVal(curMtWmm, mtSizeUnit);
+  $('mtH').value = mmToUnitVal(curMtHmm, mtSizeUnit);
+  syncMtSizeSummary();
+  if ($('mtSizeSummary')) bumpEl($('mtSizeSummary'));
+  validateMyTileForm();
+}
+function onMtDimInput() {
+  const w = unitValToMm($('mtW').value, mtSizeUnit), h = unitValToMm($('mtH').value, mtSizeUnit);
+  if (w >= 50 && w <= 3000) curMtWmm = w;
+  if (h >= 50 && h <= 3000) curMtHmm = h;
+  syncMtSizeSummary();
+  validateMyTileForm();
+}
+function openAddMyTileModal() { $('mtEditId').value = ''; $('mtModalTitle').textContent = 'Add My Private Tile'; myTileDataUrl = null; myTileSrcUrl = ''; $('myTileFileInput').value = ''; $('mtPrevImg').style.display = 'none'; $('mtFileLbl').textContent = 'Tap to choose tile slab / real tile photo'; $('mtName').value = ''; $('btnMtEdit').disabled = true; $('btnMtAi').disabled = true; curMtWmm = 600; curMtHmm = 1200; setMtSizeUnit(sizeUnit || 'mm'); $('mtFinish').value = 'glossy'; syncCustomSelect($('mtFinish')); renderCategoryPills(); validateMyTileForm(); const u = STATE.user, lim = u?.tile_limit ?? DEFAULTS.tile_limit ?? 20, used = STATE.tiles.filter(t => t.is_mine).length; $('mtModalQuota').textContent = STATE.backendOnline && STATE.token ? `Private to your account · Stored: ${used} / ${lim === 0 ? '∞' : lim}` : 'Local session mode.'; $('mtStorageInfo').value = STATE.backendOnline && STATE.token ? 'Private Cloud' : 'Local Session'; openModal('addMyTileModal'); }
+function openEditMyTileModal(id) { const t = STATE.tileMap[String(id)]; if (!t || !t.is_mine) return showToast('You can only edit your own private tiles.'); $('mtEditId').value = t.id; $('mtModalTitle').textContent = `Edit · ${t.name}`; myTileDataUrl = null; myTileSrcUrl = t.url || t.thumb || ''; $('myTileFileInput').value = ''; $('mtPrevImg').src = t.thumb; $('mtPrevImg').style.display = 'block'; $('mtFileLbl').textContent = 'Keep existing photo, or tap to replace'; $('btnMtEdit').disabled = false; $('btnMtAi').disabled = false; $('mtName').value = t.name; curMtWmm = t.w_mm || 600; curMtHmm = t.h_mm || 1200; setMtSizeUnit(sizeUnit || 'mm'); renderCategoryPills(); if ($('mtCat')) { $('mtCat').value = t.cat; syncCustomSelect($('mtCat')); } $('mtFinish').value = t.finish_type || 'glossy'; syncCustomSelect($('mtFinish')); $('mtModalQuota').textContent = 'Editing your private tile.'; $('mtStorageInfo').value = STATE.backendOnline && STATE.token ? 'Private Cloud' : 'Local Session'; validateMyTileForm(); openModal('addMyTileModal'); }
+function validateMyTileForm() { const isEdit = !!$('mtEditId').value, nm = $('mtName'), n = nm.value.trim(), nErr = $('mtNameErr'), w = unitValToMm($('mtW').value, mtSizeUnit), h = unitValToMm($('mtH').value, mtSizeUnit), dErr = $('mtDimErr'), okName = n.length >= 2, okDims = Number.isFinite(w) && Number.isFinite(h) && w >= 50 && w <= 3000 && h >= 50 && h <= 3000, hasImg = isEdit || !!myTileDataUrl; if (!n) { nm.classList.remove('is-invalid','is-valid'); nErr.classList.remove('show'); } else if (!okName) { nm.classList.add('is-invalid'); nm.classList.remove('is-valid'); nErr.textContent = 'Min 2 characters'; nErr.className = 'val-msg show'; } else { nm.classList.remove('is-invalid'); nm.classList.add('is-valid'); nErr.classList.remove('show'); } $('mtW').classList.toggle('is-invalid', !okDims); $('mtH').classList.toggle('is-invalid', !okDims); dErr.textContent = okDims ? '' : 'Size must be between 50 and 3,000 mm (0.16–9.84 ft)'; dErr.classList.toggle('show', !okDims); $('mtSaveBtn').disabled = !(hasImg && okName && okDims); return hasImg && okName && okDims; }
 async function onMyTileFilePicked(file) { if (!file) return; try { const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file)), sc = Math.min(1, TILE_MAX_DIM / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(bmp.width * sc)); cv.height = Math.max(16, Math.round(bmp.height * sc)); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); if (bmp.close) bmp.close(); const w = cv.toDataURL('image/webp', 0.88); myTileDataUrl = myTileSrcUrl = w.startsWith('data:image/webp') ? w : cv.toDataURL('image/jpeg', 0.90); $('mtPrevImg').src = myTileDataUrl; $('mtPrevImg').style.display = 'block'; $('mtFileLbl').textContent = `${file.name} (${fmtNum(cv.width)}×${fmtNum(cv.height)})`; $('btnMtEdit').disabled = false; $('btnMtAi').disabled = false; if (!$('mtName').value.trim()) $('mtName').value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 32); validateMyTileForm(); } catch (_) { showToast('Invalid image file.'); } }
-async function saveMyTile() { if (!validateMyTileForm()) return; const editId = $('mtEditId').value, name = $('mtName').value.trim(), w_mm = clamp(Number($('mtW').value)||600, 50, 3000), h_mm = clamp(Number($('mtH').value)||1200, 50, 3000), fType = $('mtFinish').value, fLbl = { matte:'Matte', textured:'Textured', satin:'Satin', glossy:'Glossy', high_gloss:'High Gloss' }[fType] || 'Glossy', gloss = fType === 'matte' || fType === 'textured' ? 0 : (fType === 'high_gloss' ? 0.78 : (fType === 'satin' ? 0.20 : 0.56)), cat = $('mtCat').value || 'Marble', btn = $('mtSaveBtn'); btn.disabled = true; btn.textContent = 'Saving...'; try { let imgCv = null, grout = STATE.tileMap[editId]?.autoGrout || '#c9c6be'; if (myTileDataUrl) { const im = await loadImgElement(myTileDataUrl); imgCv = document.createElement('canvas'); imgCv.width = im.width; imgCv.height = im.height; imgCv.getContext('2d').drawImage(im, 0, 0); grout = autoGroutHexFromCanvas(imgCv); } if (editId) { if (STATE.backendOnline && STATE.token && !String(editId).startsWith('cust_')) { const body = { name, cat, finish_type: fType, finish: fLbl, w_mm, h_mm, gloss, grout_color: grout }; if (myTileDataUrl) body.image = myTileDataUrl; const r = await fetch(`${API_BASE}/api/my-tiles/${encodeURIComponent(editId)}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Update failed.'); const prev = STATE.tileMap[editId], nextTile = { ...prev, ...d.tile, canvas: imgCv || prev?.canvas, thumb: myTileDataUrl || d.tile.thumb }; STATE.tiles = STATE.tiles.map(x => x.id === editId ? nextTile : x); STATE.tileMap[editId] = nextTile; if (imgCv && GL.tileTex.has(editId)) { GL.gl.deleteTexture(GL.tileTex.get(editId)); GL.tileTex.delete(editId); } } else { const prev = STATE.tileMap[editId], nextTile = { ...prev, name, cat, finish: fLbl, finish_type: fType, w_mm, h_mm, gloss, autoGrout: grout, canvas: imgCv || prev?.canvas, thumb: myTileDataUrl || prev?.thumb }; STATE.tiles = STATE.tiles.map(x => x.id === editId ? nextTile : x); STATE.tileMap[editId] = nextTile; } const old = STATE.tiles.slice(); clearCatalogUI(); old.forEach((t, i) => { STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, i); }); filterCatalog(); renderMobileQuickStrip(); closeModal('addMyTileModal'); drawWebGL(); showToast(`Updated "${name}"`); } else { let tileObj = null; if (STATE.backendOnline && STATE.token) { const r = await fetch(`${API_BASE}/api/my-tiles`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ name, cat, finish_type: fType, finish: fLbl, w_mm, h_mm, gloss, grout_color: grout, image: myTileDataUrl }) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Could not save tile.'); tileObj = { ...d.tile, canvas: imgCv, thumb: myTileDataUrl }; if (STATE.user) STATE.user.custom_tiles_used = d.custom_tiles_used; updateQuotaUI(); } else tileObj = { id: 'cust_' + Date.now(), name, cat, finish: fLbl, finish_type: fType, w_mm, h_mm, gloss, canvas: imgCv, thumb: myTileDataUrl, autoGrout: grout, is_mine: true }; STATE.tiles.unshift(tileObj); STATE.tileMap[String(tileObj.id)] = tileObj; appendTileCard(tileObj, true, 0); filterCatalog(); renderMobileQuickStrip(); closeModal('addMyTileModal'); if (activeSurface() && (activeSurface().type === 'floor' || activeSurface().wall_mode === 'tile')) selectTile(tileObj.id); showToast(`Saved "${name}"`); } } catch (e) { showToast(e.message, 4000); } finally { btn.disabled = false; btn.textContent = 'Save Tile'; } }
+async function saveMyTile() { if (!validateMyTileForm()) return; const editId = $('mtEditId').value, name = $('mtName').value.trim(), w_mm = clamp(unitValToMm($('mtW').value, mtSizeUnit) || curMtWmm || 600, 50, 3000), h_mm = clamp(unitValToMm($('mtH').value, mtSizeUnit) || curMtHmm || 1200, 50, 3000), fType = $('mtFinish').value, fLbl = { matte:'Matte', textured:'Textured', satin:'Satin', glossy:'Glossy', high_gloss:'High Gloss' }[fType] || 'Glossy', gloss = fType === 'matte' || fType === 'textured' ? 0 : (fType === 'high_gloss' ? 0.78 : (fType === 'satin' ? 0.20 : 0.56)), cat = $('mtCat').value || 'Marble', btn = $('mtSaveBtn'); btn.disabled = true; btn.textContent = 'Saving...'; try { let imgCv = null, grout = STATE.tileMap[editId]?.autoGrout || '#c9c6be'; if (myTileDataUrl) { const im = await loadImgElement(myTileDataUrl); imgCv = document.createElement('canvas'); imgCv.width = im.width; imgCv.height = im.height; imgCv.getContext('2d').drawImage(im, 0, 0); grout = autoGroutHexFromCanvas(imgCv); } if (editId) { if (STATE.backendOnline && STATE.token && !String(editId).startsWith('cust_')) { const body = { name, cat, finish_type: fType, finish: fLbl, w_mm, h_mm, gloss, grout_color: grout }; if (myTileDataUrl) body.image = myTileDataUrl; const r = await fetch(`${API_BASE}/api/my-tiles/${encodeURIComponent(editId)}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Update failed.'); const prev = STATE.tileMap[editId], nextTile = { ...prev, ...d.tile, canvas: imgCv || prev?.canvas, thumb: myTileDataUrl || d.tile.thumb }; STATE.tiles = STATE.tiles.map(x => x.id === editId ? nextTile : x); STATE.tileMap[editId] = nextTile; if (imgCv && GL.tileTex.has(editId)) { GL.gl.deleteTexture(GL.tileTex.get(editId)); GL.tileTex.delete(editId); } } else { const prev = STATE.tileMap[editId], nextTile = { ...prev, name, cat, finish: fLbl, finish_type: fType, w_mm, h_mm, gloss, autoGrout: grout, canvas: imgCv || prev?.canvas, thumb: myTileDataUrl || prev?.thumb }; STATE.tiles = STATE.tiles.map(x => x.id === editId ? nextTile : x); STATE.tileMap[editId] = nextTile; } const old = STATE.tiles.slice(); clearCatalogUI(); old.forEach((t, i) => { STATE.tiles.push(t); STATE.tileMap[t.id] = t; appendTileCard(t, false, i); }); filterCatalog(); renderMobileQuickStrip(); closeModal('addMyTileModal'); drawWebGL(); showToast(`Updated "${name}"`); } else { let tileObj = null; if (STATE.backendOnline && STATE.token) { const r = await fetch(`${API_BASE}/api/my-tiles`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ name, cat, finish_type: fType, finish: fLbl, w_mm, h_mm, gloss, grout_color: grout, image: myTileDataUrl }) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Could not save tile.'); tileObj = { ...d.tile, canvas: imgCv, thumb: myTileDataUrl }; if (STATE.user) STATE.user.custom_tiles_used = d.custom_tiles_used; updateQuotaUI(); } else tileObj = { id: 'cust_' + Date.now(), name, cat, finish: fLbl, finish_type: fType, w_mm, h_mm, gloss, canvas: imgCv, thumb: myTileDataUrl, autoGrout: grout, is_mine: true }; STATE.tiles.unshift(tileObj); STATE.tileMap[String(tileObj.id)] = tileObj; appendTileCard(tileObj, true, 0); filterCatalog(); renderMobileQuickStrip(); closeModal('addMyTileModal'); if (activeSurface() && (activeSurface().type === 'floor' || activeSurface().wall_mode === 'tile')) selectTile(tileObj.id); showToast(`Saved "${name}"`); } } catch (e) { showToast(e.message, 4000); } finally { btn.disabled = false; btn.textContent = 'Save Tile'; } }
 async function deleteMyTile(id, ev) { ev?.stopPropagation(); const t = STATE.tileMap[String(id)]; if (!t || !confirm(`Delete your private tile "${t.name}"?`)) return; try { if (STATE.backendOnline && STATE.token && !String(id).startsWith('cust_')) { const r = await fetch(`${API_BASE}/api/my-tiles/${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() }); if (!r.ok) throw new Error('Delete failed.'); } STATE.tiles = STATE.tiles.filter(x => String(x.id) !== String(id)); delete STATE.tileMap[String(id)]; if (GL.tileTex.has(String(id))) { GL.gl.deleteTexture(GL.tileTex.get(String(id))); GL.tileTex.delete(String(id)); } document.querySelectorAll(`.tile-card[data-id="${CSS.escape(String(id))}"]`).forEach(el => el.remove()); if (STATE.user) STATE.user.custom_tiles_used = STATE.tiles.filter(x => x.is_mine).length; updateQuotaUI(); filterCatalog(); renderMobileQuickStrip(); if ($('myLibraryModal').classList.contains('open')) renderMyLibraryModal(); showToast('Tile deleted'); } catch (e) { showToast(e.message); } }
 
 // Tile Studio Editor
@@ -1644,7 +1760,7 @@ function makeSeamlessCanvas(srcCv, frac = 0.14) { const tr=autoTrimBorderCanvas(
 async function openTileImageEditor(autoAi = false) { const src = myTileDataUrl || myTileSrcUrl; if (!src) return; const r = await fetch(src, src.startsWith('data:') ? {} : { mode: 'cors' }), blob = await r.blob(), bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(blob)); Object.assign(IE, { origBitmap: bmp, curBitmap: bmp, prevBeforeAi: null, rot90:0, angle:0, flipH:false, flipV:false, bri:0, con:0, sat:0, warm:0, aspect:'free', showOrig:false, showRepeat:false, crop:{x:0,y:0,w:1,h:1} }); ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => { $(id).value = 0; syncSliderTrack($(id)); }); $('ieUndoAiBtn').style.display = 'none'; $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active'); $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = 'block'; switchIeTab('crop'); openModal('imgEditorModal'); await new Promise(x => requestAnimationFrame(x)); renderIeCanvas(); if (autoAi) runUserTileAiExtract(); }
 function closeTileImageEditor() { if (!IE.aiBusy) closeModal('imgEditorModal'); }
 function switchIeTab(n) { document.querySelectorAll('#ieTabSeg button').forEach(b => b.classList.toggle('active', b.dataset.ietab === n)); $('iePanelCrop').classList.toggle('active', n === 'crop'); $('iePanelAdjust').classList.toggle('active', n === 'adjust'); }
-function getIeTargetRatio() { if (IE.aspect === 'free') return null; if (IE.aspect === 'match') return Math.max(50, Number($('mtW').value)||600) / Math.max(50, Number($('mtH').value)||1200); return Number(IE.aspect) || null; }
+function getIeTargetRatio() { if (IE.aspect === 'free') return null; if (IE.aspect === 'match') return Math.max(50, curMtWmm||600) / Math.max(50, curMtHmm||1200); return Number(IE.aspect) || null; }
 function setIeAspect(ar) { IE.aspect = ar; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === ar)); const ratio = getIeTargetRatio(); if (ratio && IE.dispW && IE.dispH) { const imgR = IE.dispW / IE.dispH; let cw = IE.crop.w, ch = IE.crop.h; if (imgR / ratio > 1) cw = clamp((ch * ratio) / imgR, 0.12, 1); else ch = clamp((cw * imgR) / ratio, 0.12, 1); const cx = IE.crop.x + IE.crop.w/2, cy = IE.crop.y + IE.crop.h/2; IE.crop = { x: clamp(cx-cw/2,0,1-cw), y: clamp(cy-ch/2,0,1-ch), w: cw, h: ch }; syncIeCropBox(); } }
 function ieRotate90(deg) { IE.rot90 = (IE.rot90 + deg + 360) % 360; IE.crop = { x:0,y:0,w:1,h:1 }; renderIeCanvas(); }
 function ieToggleFlip(ax) { if (ax === 'h') { IE.flipH = !IE.flipH; $('ieFlipH').classList.toggle('active', IE.flipH); } else { IE.flipV = !IE.flipV; $('ieFlipV').classList.toggle('active', IE.flipV); } renderIeCanvas(); }
@@ -1657,7 +1773,7 @@ function renderIeCanvas() { const bmp=IE.showOrig?IE.origBitmap:IE.curBitmap; if
 function syncIeCropBox() { const b=$('ieCropBox'); b.style.left=`${IE.crop.x*IE.dispW}px`; b.style.top=`${IE.crop.y*IE.dispH}px`; b.style.width=`${IE.crop.w*IE.dispW}px`; b.style.height=`${IE.crop.h*IE.dispH}px`; }
 function buildIeOutputCanvas(maxDim=1440) { const bmp=IE.curBitmap,swap=IE.rot90===90||IE.rot90===270,fw=swap?bmp.height:bmp.width,fh=swap?bmp.width:bmp.height,f=document.createElement('canvas');f.width=fw;f.height=fh;drawTransformedBitmap(f.getContext('2d'),bmp,fw,fh,true);const sx=Math.round(IE.crop.x*fw),sy=Math.round(IE.crop.y*fh),sw=Math.max(16,Math.round(IE.crop.w*fw)),sh=Math.max(16,Math.round(IE.crop.h*fh)),sc=Math.min(1,maxDim/Math.max(sw,sh)),o=document.createElement('canvas');o.width=Math.max(16,Math.round(sw*sc));o.height=Math.max(16,Math.round(sh*sc));o.getContext('2d').drawImage(f,sx,sy,sw,sh,0,0,o.width,o.height);return o; }
 async function makeIeSeamless() { if (!IE.curBitmap) return; IE.prevBeforeAi = IE.curBitmap; IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(buildIeOutputCanvas(1440), 0.14)); IE.rot90=0;IE.angle=0;IE.crop={x:0,y:0,w:1,h:1}; $('ieUndoAiBtn').style.display='inline-flex'; onIeTransformChange(); if (!IE.showRepeat) toggleIeRepeat(); showToast('Borders trimmed & edges blended'); }
-async function runUserTileAiExtract() { if (!IE.curBitmap || IE.aiBusy) return; if (!STATE.backendOnline || !STATE.token) return showToast('Sign in required for BHOOMI AI refinement.'); IE.aiBusy = true; $('ieAiBtn').disabled = true; $('ieAiVeil').classList.add('open'); try { const dataUrl = buildIeOutputCanvas(1280).toDataURL('image/jpeg', 0.90); const r = await fetchWithTimeout(`${API_BASE}/api/tiles/extract-ai`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: dataUrl, hint: $('mtName').value.trim() || $('mtCat').value }) }, 40000); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Refinement failed.'); let url = d.image || null; if (!url && d.id) { const end = Date.now() + 90000; let w = 1800; while (Date.now() < end) { await new Promise(x => setTimeout(x, w)); const pr = await fetchWithTimeout(`${API_BASE}/api/tiles/extract-result?id=${encodeURIComponent(d.id)}`, { headers: authHeaders() }, 20000); const pd = await pr.json().catch(() => ({})); if (pd.status === 'completed' && pd.image) { url = pd.image; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Refinement stopped.'); w = Math.min(3800, w * 1.2); } } if (!url) throw new Error('Refinement timed out.'); IE.prevBeforeAi = IE.curBitmap; const im = await loadImgElement(url), tmp = document.createElement('canvas'); tmp.width = im.width; tmp.height = im.height; tmp.getContext('2d').drawImage(im, 0, 0); IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(tmp, 0.12)); IE.rot90=0;IE.angle=0;IE.crop={x:0,y:0,w:1,h:1}; $('ieUndoAiBtn').style.display='inline-flex'; onIeTransformChange(); showToast('Borderless tile slab ready!'); } catch (e) { showToast(e.name === 'AbortError' ? 'Request timed out.' : (e.message || 'Failed'), 3800); } finally { IE.aiBusy = false; $('ieAiBtn').disabled = false; $('ieAiVeil').classList.remove('open'); } }
+async function runUserTileAiExtract() { if (!IE.curBitmap || IE.aiBusy) return; if (!STATE.backendOnline || !STATE.token) return showToast('Sign in required for EZ Tiles AI refinement.'); IE.aiBusy = true; $('ieAiBtn').disabled = true; $('ieAiVeil').classList.add('open'); try { const dataUrl = buildIeOutputCanvas(1280).toDataURL('image/jpeg', 0.90); const r = await fetchWithTimeout(`${API_BASE}/api/tiles/extract-ai`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ image: dataUrl, hint: $('mtName').value.trim() || $('mtCat').value }) }, 40000); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Refinement failed.'); let url = d.image || null; if (!url && d.id) { const end = Date.now() + 90000; let w = 1800; while (Date.now() < end) { await new Promise(x => setTimeout(x, w)); const pr = await fetchWithTimeout(`${API_BASE}/api/tiles/extract-result?id=${encodeURIComponent(d.id)}`, { headers: authHeaders() }, 20000); const pd = await pr.json().catch(() => ({})); if (pd.status === 'completed' && pd.image) { url = pd.image; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Refinement stopped.'); w = Math.min(3800, w * 1.2); } } if (!url) throw new Error('Refinement timed out.'); IE.prevBeforeAi = IE.curBitmap; const im = await loadImgElement(url), tmp = document.createElement('canvas'); tmp.width = im.width; tmp.height = im.height; tmp.getContext('2d').drawImage(im, 0, 0); IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(tmp, 0.12)); IE.rot90=0;IE.angle=0;IE.crop={x:0,y:0,w:1,h:1}; $('ieUndoAiBtn').style.display='inline-flex'; onIeTransformChange(); showToast('Borderless tile slab ready!'); } catch (e) { showToast(e.name === 'AbortError' ? 'Request timed out.' : (e.message || 'Failed'), 3800); } finally { IE.aiBusy = false; $('ieAiBtn').disabled = false; $('ieAiVeil').classList.remove('open'); } }
 function undoIeAi() { if (!IE.prevBeforeAi) return; IE.curBitmap = IE.prevBeforeAi; IE.prevBeforeAi = null; $('ieUndoAiBtn').style.display = 'none'; IE.crop = { x:0,y:0,w:1,h:1 }; renderIeCanvas(); }
 function applyTileImageEditor() { if (!IE.curBitmap) return; const out = buildIeOutputCanvas(1440), w = out.toDataURL('image/webp', 0.90); myTileDataUrl = w.startsWith('data:image/webp') ? w : out.toDataURL('image/jpeg', 0.92); $('mtPrevImg').src = myTileDataUrl; $('mtFileLbl').textContent = `Edited (${fmtNum(out.width)}×${fmtNum(out.height)} px)`; closeTileImageEditor(); validateMyTileForm(); showToast('Image updated!'); }
 (function bindIeCrop(){ const b=$('ieCropBox'); b.addEventListener('pointerdown',e=>{if(IE.aiBusy||IE.showOrig||IE.showRepeat)return;e.preventDefault();e.stopPropagation();IE.drag={h:e.target.closest('.crop-h')?.dataset.h||'move',sx:e.clientX,sy:e.clientY,start:{...IE.crop}};try{b.setPointerCapture(e.pointerId);}catch(_){}}); window.addEventListener('pointermove',e=>{if(!IE.drag||!IE.dispW)return;const dx=(e.clientX-IE.drag.sx)/IE.dispW,dy=(e.clientY-IE.drag.sy)/IE.dispH,st=IE.drag.start,h=IE.drag.h,m=0.12,r=getIeTargetRatio(),ir=IE.dispW/IE.dispH;if(h==='move'){IE.crop.x=clamp(st.x+dx,0,1-st.w);IE.crop.y=clamp(st.y+dy,0,1-st.h);}else{let x1=st.x,y1=st.y,x2=st.x+st.w,y2=st.y+st.h;if(h.includes('w'))x1=clamp(st.x+dx,0,x2-m);if(h.includes('e'))x2=clamp(st.x+st.w+dx,x1+m,1);if(h.includes('n'))y1=clamp(st.y+dy,0,y2-m);if(h.includes('s'))y2=clamp(st.y+st.h+dy,y1+m,1);let nw=x2-x1,nh=y2-y1;if(r){const wh=(nw*ir)/r;if(wh<=(h.includes('n')?y2:1-y1)){nh=Math.max(m,wh);if(h.includes('n'))y1=y2-nh;else y2=y1+nh;}else{nh=h.includes('n')?y2:1-y1;nw=Math.max(m,(nh*r)/ir);if(h.includes('w'))x1=x2-nw;else x2=x1+nw;}}IE.crop={x:clamp(x1,0,1-m),y:clamp(y1,0,1-m),w:clamp(nw,m,1),h:clamp(nh,m,1)};}syncIeCropBox();}); window.addEventListener('pointerup',()=>{IE.drag=null;}); window.addEventListener('resize',()=>{if($('imgEditorModal').classList.contains('open'))renderIeCanvas();}); })();
@@ -1669,10 +1785,10 @@ let projTab = 'local';
 function serializeProjectSnapshot(nameOverride = '') { if (!STATE.origCanvas) return null; const sc = Math.min(1, 320 / Math.max(STATE.imgW, STATE.imgH)), tCv = document.createElement('canvas'); tCv.width = Math.max(64, Math.round(STATE.imgW * sc)); tCv.height = Math.max(64, Math.round(STATE.imgH * sc)); tCv.getContext('2d').drawImage(captureActiveOutputCanvas(false), 0, 0, tCv.width, tCv.height); const oSc = Math.min(1, 1024 / Math.max(STATE.imgW, STATE.imgH)), oCv = document.createElement('canvas'); oCv.width = Math.round(STATE.imgW * oSc); oCv.height = Math.round(STATE.imgH * oSc); oCv.getContext('2d').drawImage(STATE.origCanvas, 0, 0, oCv.width, oCv.height); const surfs = STATE.surfaces.map(s => { let maskData = null; if (s.maskCanvas) { const mSc = Math.min(1, 640 / Math.max(STATE.imgW, STATE.imgH)), mCv = document.createElement('canvas'); mCv.width = Math.round(STATE.imgW * mSc); mCv.height = Math.round(STATE.imgH * mSc); mCv.getContext('2d').drawImage(s.maskCanvas, 0, 0, mCv.width, mCv.height); maskData = mCv.toDataURL('image/png'); } return { id:s.id,name:s.name,type:s.type,visible:s.visible,wall_mode:s.wall_mode||'paint',wall_plane_mode:s.wall_plane_mode||'auto',wall_height_ft:s.wall_height_ft||9.5,paint_hex:s.paint_hex||'#E6DEC8',paint_name:s.paint_name||'',paint_sheen:s.paint_sheen||'eggshell',quad:s.quad,span_w_ft:s.span_w_ft,span_h_ft:s.span_h_ft,cam_height_ft:s.cam_height_ft,tile_id:s.tile_id,tile_w_mm:s.tile_w_mm,tile_h_mm:s.tile_h_mm,tile_finish_type:s.tile_finish_type,layout:s.layout,rotation:s.rotation,scale:s.scale,offset_x:s.offset_x,offset_y:s.offset_y,grout_mm:s.grout_mm,grout_color:s.grout_color,shadow_strength:s.shadow_strength,gloss_strength:s.gloss_strength,brightness:s.brightness,feather_px:s.feather_px,clean:s.clean,vary_tiles:s.vary_tiles,shadows:s.shadows||[],mask_data:maskData }; }); const summary = STATE.surfaces.filter(s => s.visible).map(s => s.type === 'wall' && s.wall_mode === 'paint' ? `${s.name}: ${s.paint_name || s.paint_hex}` : `${s.name}: ${STATE.tileMap[s.tile_id]?.name || 'Tile'}`).join(' · '); return { id: STATE.curProjId || `prj_${Date.now()}`, name: nameOverride || summary.slice(0, 42) || 'Saved Room', room_sha: STATE.roomSha, saved_at: Date.now(), img_w: STATE.imgW, img_h: STATE.imgH, thumb: tCv.toDataURL('image/jpeg', 0.72), summary, room_image: oCv.toDataURL('image/jpeg', 0.84), clean_plate: STATE.cleanPlates.floor ? STATE.cleanPlates.floor.toDataURL('image/jpeg', 0.78) : null, clean_wall: STATE.cleanPlates.wall ? STATE.cleanPlates.wall.toDataURL('image/jpeg', 0.78) : null, surfaces: surfs }; }
 let autoSaveTimer = null;
 function autoSaveLocalProject() { if (!STATE.origCanvas || !STATE.roomSha || STATE.roomSha.startsWith('demo_')) return; clearTimeout(autoSaveTimer); autoSaveTimer = setTimeout(async () => { const snap = serializeProjectSnapshot(); if (snap) await IDB.set(snap.id, snap, 'projects'); }, 1600); }
-async function saveCurrentProject(toCloud = true) { if (!STATE.origCanvas) return showToast('Load a room first.'); const snap = serializeProjectSnapshot(); if (!snap) return; STATE.curProjId = snap.id; await IDB.set(snap.id, snap, 'projects'); if (toCloud && STATE.backendOnline && STATE.token) { const customName = prompt('Save project name to BHOOMI Cloud (cancel for local only):', snap.name); if (customName === null) return showToast('Saved locally in browser'); snap.name = customName.trim() || snap.name; await IDB.set(snap.id, snap, 'projects'); try { const r = await fetch(`${API_BASE}/api/projects`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(snap) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Cloud save failed.'); showToast('Saved locally & to BHOOMI Cloud!'); } catch (e) { showToast(`Saved locally (${e.message})`, 3600); } } else showToast('Saved locally in browser!'); if ($('projectsModal').classList.contains('open')) renderSavedProjects(); }
+async function saveCurrentProject(toCloud = true) { if (!STATE.origCanvas) return showToast('Load a room first.'); const snap = serializeProjectSnapshot(); if (!snap) return; STATE.curProjId = snap.id; await IDB.set(snap.id, snap, 'projects'); if (toCloud && STATE.backendOnline && STATE.token) { const customName = prompt('Save project name to EZ Tiles Cloud (cancel for local only):', snap.name); if (customName === null) return showToast('Saved locally in browser'); snap.name = customName.trim() || snap.name; await IDB.set(snap.id, snap, 'projects'); try { const r = await fetch(`${API_BASE}/api/projects`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(snap) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Cloud save failed.'); showToast('Saved locally & to EZ Tiles Cloud!'); } catch (e) { showToast(`Saved locally (${e.message})`, 3600); } } else showToast('Saved locally in browser!'); if ($('projectsModal').classList.contains('open')) renderSavedProjects(); }
 function openSavedProjectsModal() { projTab = 'local'; switchProjTab('local'); openModal('projectsModal'); }
 function switchProjTab(t) { projTab = t; document.querySelectorAll('#projTabSeg button').forEach(b => b.classList.toggle('active', b.dataset.pt === t)); $('pmSaveNowBtn').textContent = t === 'cloud' ? 'Save to Cloud' : 'Save Locally'; renderSavedProjects(); }
-async function renderSavedProjects() { const grid = $('projGrid'); grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px;">Loading...</div>'; let list = []; if (projTab === 'local') list = await IDB.all('projects'); else if (STATE.backendOnline && STATE.token) { try { list = (await (await fetch(`${API_BASE}/api/projects`, { headers: authHeaders() })).json()).projects || []; } catch (_) {} } grid.innerHTML = list.length ? list.map(p => `<div class="proj-card"><img src="${esc(p.thumb || '')}" alt="" onclick="loadSavedProject('${esc(p.id)}','${projTab}')"><div class="proj-info"><div class="proj-name">${esc(p.name)}</div><div class="proj-meta">${new Date(p.saved_at).toLocaleDateString()} · ${esc(p.summary || '')}</div></div><div class="proj-btns"><button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="loadSavedProject('${esc(p.id)}','${projTab}')">Open</button><button type="button" class="btn btn-sm btn-danger" aria-label="Delete" onclick="deleteSavedProject('${esc(p.id)}','${projTab}')">${SVG_X}</button></div></div>`).join('') : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:26px;">No ${projTab === 'local' ? 'local browser' : 'BHOOMI Cloud'} saved rooms yet.</div>`; }
+async function renderSavedProjects() { const grid = $('projGrid'); grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px;">Loading...</div>'; let list = []; if (projTab === 'local') list = await IDB.all('projects'); else if (STATE.backendOnline && STATE.token) { try { list = (await (await fetch(`${API_BASE}/api/projects`, { headers: authHeaders() })).json()).projects || []; } catch (_) {} } grid.innerHTML = list.length ? list.map(p => `<div class="proj-card"><img src="${esc(p.thumb || '')}" alt="" onclick="loadSavedProject('${esc(p.id)}','${projTab}')"><div class="proj-info"><div class="proj-name">${esc(p.name)}</div><div class="proj-meta">${new Date(p.saved_at).toLocaleDateString()} · ${esc(p.summary || '')}</div></div><div class="proj-btns"><button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="loadSavedProject('${esc(p.id)}','${projTab}')">Open</button><button type="button" class="btn btn-sm btn-danger" aria-label="Delete" onclick="deleteSavedProject('${esc(p.id)}','${projTab}')">${SVG_X}</button></div></div>`).join('') : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:26px;">No ${projTab === 'local' ? 'local browser' : 'EZ Tiles Cloud'} saved rooms yet.</div>`; }
 async function loadSavedProject(id, src) { try { const p = src === 'local' ? await IDB.get(id, 'projects') : await (await fetch(`${API_BASE}/api/projects/${encodeURIComponent(id)}`, { headers: authHeaders() })).json(); if (!p?.room_image) throw new Error('Project data missing.'); const im = await loadImgElement(p.room_image), cv = document.createElement('canvas'); cv.width = p.img_w || im.width; cv.height = p.img_h || im.height; cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); setupRoomCanvas(cv, p.room_sha || id); setVeil(true, 'Loading saved room...', 'Restoring masks, perspective & finishes', 40, STATE.origDataUrl); STATE.curProjId = p.id; for (const [k, url] of [['floor', p.clean_plate], ['wall', p.clean_wall]]) { if (url) { const ci = await loadImgElement(url), fc = document.createElement('canvas'); fc.width = STATE.imgW; fc.height = STATE.imgH; fc.getContext('2d').drawImage(ci, 0, 0, STATE.imgW, STATE.imgH); const wc = document.createElement('canvas'); wc.width = STATE.workW; wc.height = STATE.workH; const wctx = wc.getContext('2d', { willReadFrequently: true }); wctx.drawImage(ci, 0, 0, STATE.workW, STATE.workH); STATE.cleanPlates[k] = fc; STATE.cleanPlateRGBAs[k] = wctx.getImageData(0, 0, STATE.workW, STATE.workH).data; } } STATE.surfaces = []; for (const raw of p.surfaces || []) { const s = { ...(raw.type === 'wall' ? defaultWall(0, raw.wall_mode || 'paint') : defaultFloor(0)), ...raw, history: [], mapCanvas: null, reflCanvas: null, mapTex: null, reflTex: null, maskCanvas: null }; s.grout_mm = clampGroutForSurface(s, s.grout_mm); if (raw.mask_data) { const mi = await loadImgElement(raw.mask_data), mc = document.createElement('canvas'); mc.width = STATE.imgW; mc.height = STATE.imgH; mc.getContext('2d').drawImage(mi, 0, 0, STATE.imgW, STATE.imgH); s.maskCanvas = mc; } if (s.tile_id && STATE.tileMap[s.tile_id]) await ensureTileCanvas(STATE.tileMap[s.tile_id]).catch(() => {}); buildSurfaceMapAndRefl(s); STATE.surfaces.push(s); } STATE.activeSurfaceIdx = STATE.surfaces.length ? 0 : -1; closeModal('projectsModal'); renderSurfaceTabs(); syncControlsFromSurface(); syncCatalogForActiveSurface(); drawWebGL(); revealCanvasFrame(); showToast('Project restored!'); } catch (e) { showToast(e.message || 'Could not load project.'); } finally { setVeil(false); } }
 async function deleteSavedProject(id, src) { if (!confirm('Delete this saved project?')) return; if (src === 'local') await IDB.del(id, 'projects'); else await fetch(`${API_BASE}/api/projects/${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() }).catch(() => {}); renderSavedProjects(); }
 
@@ -1685,7 +1801,7 @@ function setCalcUnit(u) { calcUnit = u; document.querySelectorAll('#calcUnitSeg 
 function setCalcTile(w, h, perBox) { $('calcTW').value = w; $('calcTH').value = h; $('calcPerBox').value = perBox; updateBoxCalc(true); }
 function syncCalcSizeChips(tw, th) { document.querySelectorAll('#calcSizeChips .sz-chip').forEach(b => { const bw = Number(b.dataset.w), bh = Number(b.dataset.h); b.classList.toggle('active', (Math.abs(bw - tw) <= 5 && Math.abs(bh - th) <= 5) || (Math.abs(bw - th) <= 5 && Math.abs(bh - tw) <= 5)); }); }
 function updateBoxCalc(animate = false) { const err = $('calcErr'), len = Number($('calcLen').value), wid = Number($('calcWid').value), dir = Number($('calcDirectArea').value), rawA = calcMode === 'lw' ? len * wid : dir, tw = Number($('calcTW').value), th = Number($('calcTH').value), pb = Math.round(Number($('calcPerBox').value)), wp = Number($('calcWaste').value), g = Number($('calcGrout').value), pr = Number($('calcPrice').value) || 0; syncCalcSizeChips(tw, th); let msg = ''; if (!(rawA > 0)) msg = 'Enter a room area greater than 0.'; else if (tw < 50 || th < 50 || tw > 3000 || th > 3000) msg = 'Tile size should be 50–3,000 mm.'; else if (pb < 1 || pb > 100) msg = 'Tiles per box must be 1–100.'; else if (wp < 0 || wp > 40) msg = 'Wastage must be 0–40%.'; else if (g < 0 || g > 15) msg = 'Grout gap must be 0–15 mm.'; err.textContent = msg; err.classList.toggle('show', !!msg); if (msg) return; const areaM2 = calcUnit === 'm' ? rawA : rawA * 0.092903, areaFt = areaM2 / 0.092903, eff = ((tw + g) * (th + g)) / 1e6, awM2 = areaM2 * (1 + wp / 100), awFt = areaFt * (1 + wp / 100), boxes = Math.max(0, Math.ceil((awM2 / eff) / pb)), tt = boxes * pb, spare = Math.max(0, Math.round(tt - areaM2 / eff)), gk = ((g * 8 * ((tw + th) / (tw * th))) * awM2 * 1.65); $('ckBoxes').textContent = fmtNum(boxes); $('ckExtra').textContent = `+${fmtNum(spare)} extra tile${spare === 1 ? '' : 's'}`; $('ckTiles').textContent = fmtNum(tt); $('ckTileSz').textContent = fmtTileDisplay(tw, th); $('ckAreaW').textContent = fmtNum(Math.round(awFt)); $('ckAreaSub').textContent = `sq ft (${awM2.toFixed(1)} m²)`; $('ckGroutEst').textContent = `Est. grout needed: ~${gk.toFixed(1)} kg (${g} mm spacer)`; $('ckCostEst').textContent = pr > 0 ? `Est. ₹ ${fmtNum(Math.round(tt * (tw * th / 1e6) / 0.092903 * pr))}` : ''; if (animate) { bumpEl($('ckBoxes')); bumpEl($('ckTiles')); } }
-function copyBoxCalcQuote() { navigator.clipboard?.writeText(`BHOOMI Tile Estimate\nTile: ${$('ckTileSz').textContent}\nArea: ${$('ckAreaW').textContent} ${$('ckAreaSub').textContent}\nBoxes: ${$('ckBoxes').textContent} (${$('ckTiles').textContent} tiles)\n${$('ckGroutEst').textContent}${$('ckCostEst').textContent ? '\n' + $('ckCostEst').textContent : ''}`).then(() => showToast('Quote copied!')).catch(() => {}); }
+function copyBoxCalcQuote() { navigator.clipboard?.writeText(`EZ Tiles Tile Estimate\nTile: ${$('ckTileSz').textContent}\nArea: ${$('ckAreaW').textContent} ${$('ckAreaSub').textContent}\nBoxes: ${$('ckBoxes').textContent} (${$('ckTiles').textContent} tiles)\n${$('ckGroutEst').textContent}${$('ckCostEst').textContent ? '\n' + $('ckCostEst').textContent : ''}`).then(() => showToast('Quote copied!')).catch(() => {}); }
 
 // Privacy & Color Picker
 function openPrivacyModal() { $('btnDelMyPhotos').style.display = (STATE.backendOnline && STATE.token) ? 'inline-flex' : 'none'; openModal('privacyModal'); }
@@ -1770,7 +1886,7 @@ function pdfClearAll() { PDF_ST.selFloorTiles = []; PDF_ST.selWallPaints = []; P
 function openPdfModal() { if (!STATE.origCanvas) return; const { hasFloor, hasWall } = getRoomSurfaceFlags(); document.querySelector('#pdfScopeSeg button[data-sc="floor"]').disabled = !hasFloor; document.querySelector('#pdfScopeSeg button[data-sc="wall"]').disabled = !hasWall; document.querySelector('#pdfScopeSeg button[data-sc="both"]').disabled = !(hasFloor && hasWall); PDF_ST.selFloorTiles = []; PDF_ST.selWallPaints = []; PDF_ST.selWallTiles = []; const fl = STATE.surfaces.find(x => x.type === 'floor' && x.visible), wl = STATE.surfaces.find(x => x.type === 'wall' && x.visible); if (fl?.tile_id && STATE.tileMap[String(fl.tile_id)]) PDF_ST.selFloorTiles.push(String(fl.tile_id)); if (wl) { if (wl.wall_mode === 'paint') { const wp = STATE.wallPaints.find(p => (p.hex || '').toUpperCase() === (wl.paint_hex || '').toUpperCase()); if (wp) PDF_ST.selWallPaints.push(String(wp.id)); } else if (wl.tile_id && STATE.tileMap[String(wl.tile_id)]) PDF_ST.selWallTiles.push(String(wl.tile_id)); } $('pdfSearchInput').value = ''; if (!$('pdfTitleInput').value.trim()) $('pdfTitleInput').value = hasFloor && hasWall ? 'Floor & Wall Design Proposal' : (hasWall ? 'Wall Finish Proposal' : 'Tile Visualization Proposal'); validatePdfTitle(); setPdfScope(hasFloor && hasWall ? 'both' : (hasWall ? 'wall' : 'floor')); openModal('pdfModal'); }
 function closePdfModal() { if (!PDF_ST.busy) closeModal('pdfModal'); }
 function fitPdfRect(iw, ih, bx, by, bw, bh) { const r = iw / Math.max(1, ih), br = bw / Math.max(1, bh); let w = bw, h = bh; if (r > br) h = bw / r; else w = bh * r; return { x: bx + (bw - w) / 2, y: by + (bh - h) / 2, w, h }; }
-async function generatePdfLookbook() { const sum = getPdfSelectedSummary(), incComb = PDF_ST.scope === 'both' && $('pdfIncludeCombined')?.checked; if ((!sum.total && !incComb) || PDF_ST.busy) return; PDF_ST.busy = true; updatePdfCountUI(false); const btn = $('pdfGenerateBtn'), origTxt = btn.textContent; try { const jsPDF = window.jspdf?.jsPDF; if (!jsPDF) throw new Error('PDF library still loading — retry in 1s.'); const orient = STATE.imgW > STATE.imgH * 1.05 ? 'landscape' : 'portrait', doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' }), pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(), title = ($('pdfTitleInput').value || 'BHOOMI Design Proposal').trim(), dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); const drawChrome = lbl => { doc.setFillColor(246,244,239); doc.rect(0,0,pw,ph,'F'); doc.setDrawColor(196,155,43); doc.setLineWidth(0.6); doc.line(12,17,pw-12,17); doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(25,29,36); doc.text('BHOOMI',12,12.5); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(100,108,118); doc.text(title,pw/2,12.5,{align:'center'}); doc.text(dateStr,pw-12,12.5,{align:'right'}); doc.setDrawColor(216,212,204); doc.setLineWidth(0.25); doc.line(12,ph-11,pw-12,ph-11); doc.setFontSize(8); doc.text('BHOOMI Studio',12,ph-6.5); doc.text(lbl,pw-12,ph-6.5,{align:'right'}); }; const items = []; if ($('pdfIncludeOrig').checked) { const oCv = document.createElement('canvas'), sc = Math.min(1, 1400 / Math.max(STATE.imgW, STATE.imgH)); oCv.width = Math.round(STATE.imgW*sc); oCv.height = Math.round(STATE.imgH*sc); oCv.getContext('2d').drawImage(STATE.origCanvas,0,0,oCv.width,oCv.height); items.push({ kind:'orig', dataUrl:oCv.toDataURL('image/jpeg',0.88), w:oCv.width, h:oCv.height }); } if (incComb) { const cCv = captureActiveOutputCanvas(true), sc = Math.min(1, 1400 / Math.max(cCv.width, cCv.height)), out = document.createElement('canvas'); out.width = Math.round(cCv.width*sc); out.height = Math.round(cCv.height*sc); out.getContext('2d').drawImage(cCv,0,0,out.width,out.height); items.push({ kind:'combined', dataUrl:out.toDataURL('image/jpeg',0.90), w:out.width, h:out.height, caption:getCompositeCaption().replace('BHOOMI Studio — ','') }); } const jobs = []; if (PDF_ST.scope === 'floor' || PDF_ST.scope === 'both') PDF_ST.selFloorTiles.forEach(id => jobs.push(['floor_tiles', id])); if (PDF_ST.scope === 'wall' || PDF_ST.scope === 'both') { PDF_ST.selWallPaints.forEach(id => jobs.push(['wall_paints', id])); PDF_ST.selWallTiles.forEach(id => jobs.push(['wall_tiles', id])); } for (let i = 0; i < jobs.length; i++) { btn.textContent = `Rendering ${i+1}/${jobs.length}...`; const r = await renderSurfacePreviewTemp(jobs[i][0], jobs[i][1], 1400, 0.90, true); if (r) items.push({ kind:jobs[i][0], ...r }); } for (let p = 0; p < items.length; p++) { if (p > 0) doc.addPage(); drawChrome(`Page ${p+1} of ${items.length}`); const it = items[p], fr = fitPdfRect(it.w, it.h, 12, 23, pw-24, ph-(it.kind==='orig'?44:62)); doc.setFillColor(32,36,44); doc.roundedRect(fr.x-1,fr.y-1,fr.w+2,fr.h+2,2.5,2.5,'F'); doc.addImage(it.dataUrl,'JPEG',fr.x,fr.y,fr.w,fr.h,undefined,'FAST'); const sy = ph - 34; if (it.kind === 'orig') { doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(31,36,43); doc.text('Original Room Photo',12,ph-17); } else if (it.kind === 'combined') { doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(31,36,43); doc.text('Selected Combined Room Look',12,sy+5); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(it.caption,12,sy+12,{maxWidth:pw-24}); } else if (it.isPaint) { const rgb = hexToRgbNorm(it.paint.hex).map(v => Math.round(v*255)); doc.setFillColor(rgb[0],rgb[1],rgb[2]); doc.roundedRect(12,sy-2,20,20,2,2,'F'); doc.setDrawColor(140,145,152); doc.setLineWidth(0.35); doc.roundedRect(12,sy-2,20,20,2,2,'S'); doc.setFont('helvetica','bold'); doc.setFontSize(13.5); doc.setTextColor(25,29,36); doc.text(`Wall Paint · ${it.paint.name}`,37,sy+4); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(`${it.paint.brand || 'Custom'}${it.paint.code ? ` · Code ${it.paint.code}` : ''}`,37,sy+10.5); doc.text(`Hex: ${it.paint.hex.toUpperCase()} · Sheen: ${String(it.paint.sheen || 'eggshell').toUpperCase()}`,37,sy+16); } else { doc.addImage(it.swatchUrl,'JPEG',12,sy-2,20,20,undefined,'FAST'); doc.setDrawColor(196,155,43); doc.setLineWidth(0.4); doc.rect(12,sy-2,20,20); doc.setFont('helvetica','bold'); doc.setFontSize(13.5); doc.setTextColor(25,29,36); doc.text(`${it.isWall?'Wall Tile · ':'Floor Tile · '}${it.tile.name}`,37,sy+4); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(`${it.tile.cat} · ${it.tile.finish} · ${fmtTileDisplay(it.tile.w_mm,it.tile.h_mm)}`,37,sy+10.5); doc.text(`Grout: ${Number(it.groutMm).toFixed(1)} mm (${it.grout.toUpperCase()}) · Gloss: ${it.glossPct}%`,37,sy+16); } } doc.save(`bhoomi-${title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32)||'proposal'}.pdf`); showToast(`PDF downloaded (${items.length} page${items.length>1?'s':''})!`); closeModal('pdfModal'); } catch (e) { showToast(e.message || 'Could not generate PDF.'); } finally { PDF_ST.busy = false; btn.textContent = origTxt; updatePdfCountUI(false); } }
+async function generatePdfLookbook() { const sum = getPdfSelectedSummary(), incComb = PDF_ST.scope === 'both' && $('pdfIncludeCombined')?.checked; if ((!sum.total && !incComb) || PDF_ST.busy) return; PDF_ST.busy = true; updatePdfCountUI(false); const btn = $('pdfGenerateBtn'), origTxt = btn.textContent; try { const jsPDF = window.jspdf?.jsPDF; if (!jsPDF) throw new Error('PDF library still loading — retry in 1s.'); const orient = STATE.imgW > STATE.imgH * 1.05 ? 'landscape' : 'portrait', doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' }), pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(), title = ($('pdfTitleInput').value || 'EZ Tiles Design Proposal').trim(), dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); const drawChrome = lbl => { doc.setFillColor(246,244,239); doc.rect(0,0,pw,ph,'F'); doc.setDrawColor(196,155,43); doc.setLineWidth(0.6); doc.line(12,17,pw-12,17); doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(25,29,36); doc.text('EZ TILES',12,12.5); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(100,108,118); doc.text(title,pw/2,12.5,{align:'center'}); doc.text(dateStr,pw-12,12.5,{align:'right'}); doc.setDrawColor(216,212,204); doc.setLineWidth(0.25); doc.line(12,ph-11,pw-12,ph-11); doc.setFontSize(8); doc.text('EZ Tiles Studio',12,ph-6.5); doc.text(lbl,pw-12,ph-6.5,{align:'right'}); }; const items = []; if ($('pdfIncludeOrig').checked) { const oCv = document.createElement('canvas'), sc = Math.min(1, 1400 / Math.max(STATE.imgW, STATE.imgH)); oCv.width = Math.round(STATE.imgW*sc); oCv.height = Math.round(STATE.imgH*sc); oCv.getContext('2d').drawImage(STATE.origCanvas,0,0,oCv.width,oCv.height); items.push({ kind:'orig', dataUrl:oCv.toDataURL('image/jpeg',0.88), w:oCv.width, h:oCv.height }); } if (incComb) { const cCv = captureActiveOutputCanvas(true), sc = Math.min(1, 1400 / Math.max(cCv.width, cCv.height)), out = document.createElement('canvas'); out.width = Math.round(cCv.width*sc); out.height = Math.round(cCv.height*sc); out.getContext('2d').drawImage(cCv,0,0,out.width,out.height); items.push({ kind:'combined', dataUrl:out.toDataURL('image/jpeg',0.90), w:out.width, h:out.height, caption:getCompositeCaption().replace('EZ Tiles Studio — ','') }); } const jobs = []; if (PDF_ST.scope === 'floor' || PDF_ST.scope === 'both') PDF_ST.selFloorTiles.forEach(id => jobs.push(['floor_tiles', id])); if (PDF_ST.scope === 'wall' || PDF_ST.scope === 'both') { PDF_ST.selWallPaints.forEach(id => jobs.push(['wall_paints', id])); PDF_ST.selWallTiles.forEach(id => jobs.push(['wall_tiles', id])); } for (let i = 0; i < jobs.length; i++) { btn.textContent = `Rendering ${i+1}/${jobs.length}...`; const r = await renderSurfacePreviewTemp(jobs[i][0], jobs[i][1], 1400, 0.90, true); if (r) items.push({ kind:jobs[i][0], ...r }); } for (let p = 0; p < items.length; p++) { if (p > 0) doc.addPage(); drawChrome(`Page ${p+1} of ${items.length}`); const it = items[p], fr = fitPdfRect(it.w, it.h, 12, 23, pw-24, ph-(it.kind==='orig'?44:62)); doc.setFillColor(32,36,44); doc.roundedRect(fr.x-1,fr.y-1,fr.w+2,fr.h+2,2.5,2.5,'F'); doc.addImage(it.dataUrl,'JPEG',fr.x,fr.y,fr.w,fr.h,undefined,'FAST'); const sy = ph - 34; if (it.kind === 'orig') { doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(31,36,43); doc.text('Original Room Photo',12,ph-17); } else if (it.kind === 'combined') { doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(31,36,43); doc.text('Selected Combined Room Look',12,sy+5); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(it.caption,12,sy+12,{maxWidth:pw-24}); } else if (it.isPaint) { const rgb = hexToRgbNorm(it.paint.hex).map(v => Math.round(v*255)); doc.setFillColor(rgb[0],rgb[1],rgb[2]); doc.roundedRect(12,sy-2,20,20,2,2,'F'); doc.setDrawColor(140,145,152); doc.setLineWidth(0.35); doc.roundedRect(12,sy-2,20,20,2,2,'S'); doc.setFont('helvetica','bold'); doc.setFontSize(13.5); doc.setTextColor(25,29,36); doc.text(`Wall Paint · ${it.paint.name}`,37,sy+4); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(`${it.paint.brand || 'Custom'}${it.paint.code ? ` · Code ${it.paint.code}` : ''}`,37,sy+10.5); doc.text(`Hex: ${it.paint.hex.toUpperCase()} · Sheen: ${String(it.paint.sheen || 'eggshell').toUpperCase()}`,37,sy+16); } else { doc.addImage(it.swatchUrl,'JPEG',12,sy-2,20,20,undefined,'FAST'); doc.setDrawColor(196,155,43); doc.setLineWidth(0.4); doc.rect(12,sy-2,20,20); doc.setFont('helvetica','bold'); doc.setFontSize(13.5); doc.setTextColor(25,29,36); doc.text(`${it.isWall?'Wall Tile · ':'Floor Tile · '}${it.tile.name}`,37,sy+4); doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(88,96,108); doc.text(`${it.tile.cat} · ${it.tile.finish} · ${fmtTileDisplay(it.tile.w_mm,it.tile.h_mm)}`,37,sy+10.5); doc.text(`Grout: ${Number(it.groutMm).toFixed(1)} mm (${it.grout.toUpperCase()}) · Gloss: ${it.glossPct}%`,37,sy+16); } } doc.save(`ez-tiles-${title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32)||'proposal'}.pdf`); showToast(`PDF downloaded (${items.length} page${items.length>1?'s':''})!`); closeModal('pdfModal'); } catch (e) { showToast(e.message || 'Could not generate PDF.'); } finally { PDF_ST.busy = false; btn.textContent = origTxt; updatePdfCountUI(false); } }
 
 // EXIF, Theme, Auth, Sync
 function collectDeviceMeta() { const nav = navigator || {}, scr = screen || {}, conn = nav.connection || {}; return { user_agent: nav.userAgent || '', platform: nav.userAgentData?.platform || nav.platform || '', mobile: !!(nav.userAgentData?.mobile || /Mobi|Android|iPhone|iPad/i.test(nav.userAgent || '')), screen: `${scr.width||0}×${scr.height||0} (@${window.devicePixelRatio||1}x)`, language: nav.language || '', timezone: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (_) { return ''; } })(), network: conn.effectiveType || '' }; }
@@ -1780,7 +1896,7 @@ async function uploadPreRenderedPhoto(canvas, meta) { if (!STATE.backendOnline |
 function syncThemeUI() { $('themeLabel').textContent = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'Dark Theme' : 'Light Theme'; }
 function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('bhoomi_theme', n); } catch (_) {} syncThemeUI(); }
 function syncAiModeUI() { $('mAiModeLabel').textContent = STATE.aiMode === 'with_ai' ? 'Scan: Enhanced' : 'Scan: Standard'; }
-function toggleAiMode() { STATE.aiMode = STATE.aiMode === 'with_ai' ? 'without_ai' : 'with_ai'; syncAiModeUI(); showToast(STATE.aiMode === 'with_ai' ? 'BHOOMI Enhanced scan enabled' : 'Standard fast scan enabled'); }
+function toggleAiMode() { STATE.aiMode = STATE.aiMode === 'with_ai' ? 'without_ai' : 'with_ai'; syncAiModeUI(); showToast(STATE.aiMode === 'with_ai' ? 'EZ Tiles Enhanced scan enabled' : 'Standard fast scan enabled'); }
 const MODAL_STACK = [];
 let modalZTop = 140;
 function openModal(id) {
@@ -1824,7 +1940,7 @@ async function applyBootstrap(data, fromCache = false) {
   if (Array.isArray(data.custom_paints)) STATE.customPaints = data.custom_paints;
   mergeWallPaints();
   const pSig = JSON.stringify(STATE.wallPaints); if (pSig !== STATE.paintsSig) { STATE.paintsSig = pSig; renderWallPaintCatalog(); }
-  if (Array.isArray(data.tiles) && data.tiles.length) { const sig = data.tiles.map(t => `${t.id}:${t.url}:${t.name}:${t.cat}:${t.finish}:${t.w_mm}:${t.h_mm}:${t.gloss}:${t.is_mine}`).join('|'); if (sig !== STATE.catalogSig) { loadRemoteTiles(data.tiles, STATE.tileMap); STATE.catalogSig = sig; updateQuotaUI(); warmVisibleTileCanvases(); } } else if (!fromCache && !STATE.tiles.length) initCatalog();
+  if (Array.isArray(data.tiles) && (data.tiles.length || data.tiles_cleared || (data.user?.hidden_tiles_count || 0) > 0)) { const sig = data.tiles.map(t => `${t.id}:${t.url}:${t.name}:${t.cat}:${t.finish}:${t.w_mm}:${t.h_mm}:${t.gloss}:${t.is_mine}`).join('|'); if (sig !== STATE.catalogSig || (data.tiles.length === 0 && STATE.tiles.length > 0)) { loadRemoteTiles(data.tiles, STATE.tileMap); STATE.catalogSig = sig; updateQuotaUI(); warmVisibleTileCanvases(); } } else if (!fromCache && !STATE.tiles.length) initCatalog();
   if (Array.isArray(data.demos) && data.demos.length) { const dSig = data.demos.map(d => `${d.id}:${d.url}:${d.name}`).join('|'); if (dSig !== STATE.demosSig) { loadRemoteDemos(data.demos); STATE.demosSig = dSig; } } else if (!fromCache && !STATE.demoRooms.length) buildDemoRooms();
   if (!fromCache) try { localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify({ version: STATE.syncVersion, cache_epoch: STATE.cacheEpoch, user: data.user, defaults: data.defaults, global_categories: STATE.globalCategories, custom_categories: STATE.customCategories, custom_paints: STATE.customPaints, tiles: data.tiles, wall_paints: STATE.globalPaints, demos: data.demos, ts: Date.now() })); } catch (_) {}
 }
@@ -1860,7 +1976,7 @@ const MARBLE_LOOKS={calacatta:[[242,240,235],[152,148,142],[188,154,108]],statua
 function generateProceduralTileCanvas(style,w,h,seed){if(MARBLE_LOOKS[style])return generateNaturalMarble(w,h,seed,...MARBLE_LOOKS[style]);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d'),im=ctx.createImageData(w,h),d=im.data,n1=fbm(w,h,seed,4),n2=fbm(w,h,seed+17,4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x,i=k*4,u=x/w,v=y/h;let r=230,g=228,b=224;if(style==='oak'){const gr=(Math.sin((Math.hypot((u-.5)*2.5,(v-.45)*.55)+n1[k]*.35)*34)*.5+.5)*.55+n2[k]*.45;r=148+gr*62;g=114+gr*56;b=82+gr*46;}else{const st=Math.sin((v+(n1[k]-.5)*.05)*48)*.5+.5;r=144+st*22+(n2[k]-.5)*18;g=143+st*21+(n2[k]-.5)*18;b=140+st*19+(n2[k]-.5)*18;}d[i]=clamp(r,0,255);d[i+1]=clamp(g,0,255);d[i+2]=clamp(b,0,255);d[i+3]=255;}ctx.putImageData(im,0,0);return cv;}
 const DEMO_TILE_DEFS=[{id:'t1',name:'Calacatta Gold',cat:'Marble',finish:'High Gloss',finish_type:'high_gloss',w_mm:1200,h_mm:1800,gloss:0.78,style:'calacatta',cw:384,ch:576,seed:11},{id:'t2',name:'Statuario Venato',cat:'Marble',finish:'Glossy',finish_type:'glossy',w_mm:600,h_mm:1200,gloss:0.58,style:'statuario',cw:288,ch:576,seed:22},{id:'t3',name:'Imperial Ivory',cat:'Wall Tile',finish:'High Gloss',finish_type:'high_gloss',w_mm:600,h_mm:1200,gloss:0.72,style:'ivory',cw:288,ch:576,seed:33},{id:'t4',name:'Nero Marquina',cat:'Marble',finish:'High Gloss',finish_type:'high_gloss',w_mm:600,h_mm:600,gloss:0.72,style:'nero',cw:384,ch:384,seed:44},{id:'t6',name:'Nordic Smoked Oak',cat:'Wood',finish:'Matte',finish_type:'matte',w_mm:200,h_mm:1200,gloss:0.0,style:'oak',cw:192,ch:576,seed:66},{id:'t7',name:'Travertine Grey',cat:'Stone',finish:'Satin',finish_type:'satin',w_mm:600,h_mm:1200,gloss:0.18,style:'travertine',cw:288,ch:576,seed:77}];
 function clearCatalogUI(){$('tileGrid').innerHTML='';STATE.tiles=[];STATE.tileMap={};}
-function initCatalog(){clearCatalogUI();DEMO_TILE_DEFS.forEach((def,idx)=>{const cv=generateProceduralTileCanvas(def.style,def.cw,def.ch,def.seed),t=Object.assign({},def,{canvas:cv,thumb:cv.toDataURL('image/jpeg',0.85),autoGrout:autoGroutHexFromCanvas(cv),is_mine:false});STATE.tiles.push(t);STATE.tileMap[t.id]=t;appendTileCard(t,false,idx);});filterCatalog();renderMobileQuickStrip();}
+function initCatalog(){clearCatalogUI();const hid=new Set(getLocalHiddenTileIds());DEMO_TILE_DEFS.filter(def=>!hid.has(String(def.id))).forEach((def,idx)=>{const cv=generateProceduralTileCanvas(def.style,def.cw,def.ch,def.seed),t=Object.assign({},def,{canvas:cv,thumb:cv.toDataURL('image/jpeg',0.85),autoGrout:autoGroutHexFromCanvas(cv),is_mine:false});STATE.tiles.push(t);STATE.tileMap[t.id]=t;appendTileCard(t,false,idx);});filterCatalog();renderMobileQuickStrip();}
 function loadRemoteTiles(list,oldMap={}){clearCatalogUI();list.forEach((rt,idx)=>{const id=String(rt.id),absUrl=/^https?:|^data:/.test(rt.url)?rt.url:(API_BASE+rt.url),prev=oldMap[id],fType=rt.finish_type||classifyFinish(rt.finish,rt.gloss);const t={id,name:rt.name,cat:rt.cat,finish:rt.finish,finish_type:fType,w_mm:rt.w_mm,h_mm:rt.h_mm,gloss:enforceFinishGloss(fType,rt.gloss),autoGrout:rt.autoGrout||'#c9c6be',thumb:absUrl,url:absUrl,canvas:(prev&&prev.url===absUrl?prev.canvas:null),is_mine:!!rt.is_mine};STATE.tiles.push(t);STATE.tileMap[id]=t;appendTileCard(t,false,idx);});filterCatalog();renderMobileQuickStrip();}
 async function ensureTileCanvas(t){if(t.canvas)return t.canvas;if(!t.url)return null;const img=await loadImgElement(t.url),sc=Math.min(1,TILE_MAX_DIM/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.max(16,Math.round(img.width*sc));cv.height=Math.max(16,Math.round(img.height*sc));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);t.canvas=cv;if(!t.autoGrout)t.autoGrout=autoGroutHexFromCanvas(cv);return cv;}
 function appendTileCard(t,prepend,idx=0){const grid=$('tileGrid'),card=document.createElement('div');card.className='tile-card';card.style.animationDelay=`${Math.min(idx,10)*18}ms`;card.dataset.id=t.id;card.dataset.name=t.name.toLowerCase();card.dataset.cat=t.cat;card.dataset.finish=t.finish.toLowerCase();card.dataset.mine=t.is_mine?'1':'0';card.onclick=()=>selectTile(t.id);const img=document.createElement('img');img.className='tile-thumb';img.loading='lazy';img.crossOrigin='anonymous';img.src=t.thumb;img.alt=t.name;card.appendChild(img);if(t.is_mine){const tag=document.createElement('span');tag.className='tile-mine-tag';tag.textContent='My Tile';card.appendChild(tag);const del=document.createElement('button');del.type='button';del.className='tile-del-btn';del.setAttribute('aria-label','Delete tile');del.innerHTML=SVG_X;del.onclick=ev=>deleteMyTile(t.id,ev);card.appendChild(del);}const meta=document.createElement('div');meta.className='tile-meta';meta.innerHTML=`<div class="tile-name">${esc(t.name)}</div><div class="tile-sub"><span>${esc(fmtTileFt(t.w_mm,t.h_mm))}</span><span>${esc(t.finish)}</span></div>`;card.appendChild(meta);if(prepend){card.classList.add('pulse-new');grid.prepend(card);}else grid.appendChild(card);}
@@ -1906,9 +2022,9 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
   const f = 0.62 * Math.hypot(W, H);
   const cam = clamp(Number(camHeightFt) || DEFAULT_CAM_H_FT, 2.5, 8.0);
   if (maxY <= minY + 12 || maxX <= minX + 12) {
-    return { quad: [[0.18, 0.54], [0.82, 0.54], [0.96, 0.94], [0.04, 0.94]], span_w_ft: 8, span_h_ft: 8, meta: { horizon_y: 0.42, vp_x: 0.5, solved: 'auto' } };
+    return { quad: [[0.20, 0.56], [0.80, 0.56], [0.92, 0.90], [0.08, 0.90]], span_w_ft: 8, span_h_ft: 8, meta: { horizon_y: 0.42, vp_x: 0.5, solved: 'auto' } };
   }
-  const yTop = clamp(minY / mh + 0.02, 0.12, 0.78), yBot = clamp(maxY / mh - 0.01, yTop + 0.14, 0.98);
+  const yTop = clamp(minY / mh + 0.02, 0.14, 0.78), yBot = clamp(maxY / mh - 0.01, yTop + 0.12, 0.95);
   const fL = leftEdge.length >= 4 ? fitRobustLine(leftEdge) : null;
   const fR = rightEdge.length >= 4 ? fitRobustLine(rightEdge) : null;
   let vx = 0.5, vy = clamp(yTop - 0.10, 0.05, Math.min(0.54, yTop - 0.04)), validVP = false;
@@ -1926,9 +2042,8 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
   const unit3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
   const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  // Level-horizon floor normal in pinhole camera coordinates (+Y down, +Z forward)
   const n = unit3([0, f, cy - hyPx]);
-  const vpx = validVP ? clamp(vx, 0.12, 0.88) * W : cx;
+  const vpx = validVP ? clamp(vx, 0.18, 0.82) * W : cx;
   let D = unit3([vpx - cx, hyPx - cy, f]);
   if (D[2] < 0) D = [-D[0], -D[1], -D[2]];
   let S = unit3(cross3(n, D));
@@ -1939,16 +2054,17 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
     const t = cam / den;
     return [r[0] * t, r[1] * t, r[2] * t];
   };
-  const midX = clamp((minX + maxX) * 0.5, 0.25 * mw, 0.75 * mw) / mw * W;
-  const yAnc = yTop * 0.35 + yBot * 0.65;
+  const midX = clamp((minX + maxX) * 0.5, 0.28 * mw, 0.72 * mw) / mw * W;
+  const yAnc = yTop * 0.36 + yBot * 0.64;
   const pNear = hitFloor(midX, yBot * H), pFar = hitFloor(midX, yTop * H), pAnc = hitFloor(midX, yAnc * H);
   const pLeft = hitFloor(minX / mw * W, yAnc * H), pRight = hitFloor(maxX / mw * W, yAnc * H);
+  const inBounds = q => q && q.every(pt => pt && isFinite(pt[0]) && isFinite(pt[1]) && pt[0] >= 0.04 && pt[0] <= 0.96 && pt[1] >= 0.06 && pt[1] <= 0.94);
   let q = null, sideFt = 8.0;
   if (pNear && pFar && pAnc) {
     const depthVec = [pFar[0] - pNear[0], pFar[1] - pNear[1], pFar[2] - pNear[2]];
     const visDepth = Math.abs(dot3(depthVec, D));
     const visWidth = (pLeft && pRight) ? Math.abs(dot3([pRight[0] - pLeft[0], pRight[1] - pLeft[1], pRight[2] - pLeft[2]], S)) : visDepth;
-    sideFt = clamp(Math.min(visDepth * 0.82, visWidth * 0.78), 4.0, 14.0);
+    sideFt = clamp(Math.min(visDepth * 0.78, visWidth * 0.72), 2.5, 12.0);
     const projectSquare = (center, half) => {
       const corners = [[-half, half], [half, half], [half, -half], [-half, -half]].map(([a, b]) => {
         const Q = [center[0] + a * S[0] + b * D[0], center[1] + a * S[1] + b * D[1], center[2] + a * S[2] + b * D[2]];
@@ -1957,25 +2073,28 @@ function solvePerspective3DJS(maskBin, mw, mh, camHeightFt) {
       });
       return corners.every(Boolean) && isConvexQuad(corners) ? corners : null;
     };
-    let half = sideFt * 0.5;
-    let center = pAnc.slice();
-    q = projectSquare(center, half);
+    let half = sideFt * 0.5, center = pAnc.slice();
+    for (let k = 0; k < 12; k++) {
+      const cand = projectSquare(center, half);
+      if (cand && inBounds(cand)) { q = cand; sideFt = half * 2; break; }
+      half *= 0.84;
+      if (half < 0.9) break;
+    }
     if (!q) {
-      // Shift center slightly further into the room or shrink square to stay strictly in front of camera
-      for (let k = 0; k < 4 && !q; k++) {
-        half *= 0.8;
-        center = [pAnc[0] + D[0] * (k * 0.6), pAnc[1] + D[1] * (k * 0.6), pAnc[2] + D[2] * (k * 0.6)];
-        q = projectSquare(center, half);
+      for (let k = 0; k < 8; k++) {
+        const shifted = [pAnc[0] + D[0] * (k * 0.75), pAnc[1] + D[1] * (k * 0.75), pAnc[2] + D[2] * (k * 0.75)];
+        const cand = projectSquare(shifted, Math.max(1.2, half));
+        if (cand && inBounds(cand)) { q = cand; sideFt = Math.max(1.2, half) * 2; break; }
       }
-      sideFt = half * 2;
     }
   }
   if (!q) {
-    const x0 = minX / mw, x1 = maxX / mw, ins = Math.max(0.05, (x1 - x0) * 0.16);
-    q = [[clamp(x0 + ins, 0.03, 0.45), yTop], [clamp(x1 - ins, 0.55, 0.97), yTop], [clamp(x1, 0.55, 0.98), yBot], [clamp(x0, 0.02, 0.45), yBot]];
-    const dNear = Math.max(12, yBot * H - hyPx), dFar = Math.max(12, yTop * H - hyPx);
+    const x0 = clamp(minX / mw, 0.06, 0.35), x1 = clamp(maxX / mw, 0.65, 0.94);
+    const ins = Math.max(0.06, (x1 - x0) * 0.18);
+    q = [[clamp(x0 + ins, 0.08, 0.44), clamp(yTop, 0.18, 0.74)], [clamp(x1 - ins, 0.56, 0.92), clamp(yTop, 0.18, 0.74)], [clamp(x1, 0.58, 0.94), clamp(yBot, 0.40, 0.92)], [clamp(x0, 0.06, 0.42), clamp(yBot, 0.40, 0.92)]];
+    const dNear = Math.max(12, q[2][1] * H - hyPx), dFar = Math.max(12, q[0][1] * H - hyPx);
     const zNear = f * cam / dNear, zFar = f * cam / dFar;
-    sideFt = clamp(Math.min(Math.abs(zFar - zNear), ((q[2][0] - q[3][0]) * W * zNear) / f), 4.0, 14.0);
+    sideFt = clamp(Math.min(Math.abs(zFar - zNear), ((q[2][0] - q[3][0]) * W * zNear) / f), 3.0, 12.0);
   }
   const sRounded = Number(sideFt.toFixed(2));
   return { quad: q, span_w_ft: sRounded, span_h_ft: sRounded, meta: { horizon_y: Number(clamp(vyNorm, 0.02, 0.65).toFixed(4)), vp_x: Number(vx.toFixed(3)), solved: validVP ? 'vp' : 'auto' } };
@@ -2002,7 +2121,7 @@ function solveWallPerspectiveJS(maskBin, mw, mh, wallHeightFt = 9.5, planeMode =
     const rw = clamp(wallHeightFt * ((0.80 * W) / (0.54 * H)), 2.0, 48.0);
     return { quad: [[0.10, 0.08], [0.90, 0.08], [0.90, 0.62], [0.10, 0.62]], span_w_ft: Number(rw.toFixed(1)), span_h_ft: Number(wallHeightFt.toFixed(1)), meta: { plane: 'back', horizon_y: Number(sharedHy.toFixed(4)), shared_horizon: !!floorSurf } };
   }
-  const x0 = clamp(minX / mw, 0.02, 0.85), x1 = clamp(maxX / mw, x0 + 0.12, 0.98);
+  const x0 = clamp(minX / mw, 0.04, 0.84), x1 = clamp(maxX / mw, x0 + 0.12, 0.96);
   const topClip = colTop.filter(p => p[1] <= 0.015).length > colTop.length * 0.55;
   const botClip = colBot.filter(p => p[1] >= 0.985).length > colBot.length * 0.55;
   const cleanBot = [], bStep = Math.max(1, Math.floor(colBot.length / 8));
@@ -2027,8 +2146,8 @@ function solveWallPerspectiveJS(maskBin, mw, mh, wallHeightFt = 9.5, planeMode =
   }
   let yTL, yTR, yBL, yBR, realWft;
   if (res === 'back') {
-    yTL = yTR = clamp(avgT, 0.01, 0.72);
-    yBL = yBR = clamp(avgB, yTL + 0.14, 0.98);
+    yTL = yTR = clamp(avgT, 0.04, 0.70);
+    yBL = yBR = clamp(avgB, yTL + 0.14, 0.94);
     const pxW = Math.max(12, (x1 - x0) * W), pxH = Math.max(12, (yBL - yTL) * H);
     realWft = clamp(wallHeightFt * (pxW / pxH), 2.0, 48.0);
   } else {
@@ -2037,35 +2156,34 @@ function solveWallPerspectiveJS(maskBin, mw, mh, wallHeightFt = 9.5, planeMode =
     else { if (mT > -0.08) mT = -0.16; if (mB < 0.08) mB = 0.14; }
     const bT = topFit && planeMode === 'auto' && !topClip ? topFit.b : (avgT - mT * xm);
     const bB = botFit && planeMode === 'auto' && !botClip ? botFit.b : (avgB - mB * xm);
-    yTL = clamp(mT * x0 + bT, 0.01, 0.78);
-    yTR = clamp(mT * x1 + bT, 0.01, 0.78);
-    yBL = clamp(mB * x0 + bB, yTL + 0.14, 0.98);
-    yBR = clamp(mB * x1 + bB, yTR + 0.14, 0.98);
-    // Align angled wall vanishing point cleanly with the floor's real shared horizon line
+    yTL = clamp(mT * x0 + bT, 0.04, 0.74);
+    yTR = clamp(mT * x1 + bT, 0.04, 0.74);
+    yBL = clamp(mB * x0 + bB, yTL + 0.14, 0.94);
+    yBR = clamp(mB * x1 + bB, yTR + 0.14, 0.94);
     const spanX = Math.max(0.12, x1 - x0);
     if (res === 'left') {
       const hy = clamp(sharedHy, yTL + 0.04, yBL - 0.04);
       const vpEst = x0 + (hy - yTL) / Math.max(0.06, mT);
       const vpX = clamp(vpEst, x1 + spanX * 0.35, 2.6);
       const ratio = (x1 - x0) / Math.max(0.05, vpX - x0);
-      yTR = clamp(yTL + (hy - yTL) * ratio, 0.01, 0.78);
-      yBR = clamp(yBL + (hy - yBL) * ratio, yTR + 0.12, 0.98);
+      yTR = clamp(yTL + (hy - yTL) * ratio, 0.04, 0.74);
+      yBR = clamp(yBL + (hy - yBL) * ratio, yTR + 0.12, 0.94);
     } else {
       const hy = clamp(sharedHy, yTR + 0.04, yBR - 0.04);
       const vpEst = x1 + (hy - yTR) / Math.min(-0.06, mT);
       const vpX = clamp(vpEst, -1.6, x0 - spanX * 0.35);
       const ratio = (x1 - x0) / Math.max(0.05, x1 - vpX);
-      yTL = clamp(yTR + (hy - yTR) * ratio, 0.01, 0.78);
-      yBL = clamp(yBR + (hy - yBR) * ratio, yTL + 0.12, 0.98);
+      yTL = clamp(yTR + (hy - yTR) * ratio, 0.04, 0.74);
+      yBL = clamp(yBR + (hy - yBR) * ratio, yTL + 0.12, 0.94);
     }
     const hL = Math.max(12, (yBL - yTL) * H), hR = Math.max(12, (yBR - yTR) * H);
     const zL = (f * wallHeightFt) / hL, zR = (f * wallHeightFt) / hR;
     realWft = clamp(Math.hypot((x1 * W - cx) * zR / f - (x0 * W - cx) * zL / f, zR - zL), 3.0, 36.0);
   }
   const cand = [[x0, yTL], [x1, yTR], [x1, yBR], [x0, yBL]];
-  return { quad: isConvexQuad(cand) ? cand : [[x0, avgT], [x1, avgT], [x1, avgB], [x0, avgB]], span_w_ft: Number(realWft.toFixed(1)), span_h_ft: Number(wallHeightFt.toFixed(1)), meta: { plane: res, horizon_y: Number(sharedHy.toFixed(4)), shared_horizon: !!floorSurf } };
+  return { quad: isConvexQuad(cand) ? cand : [[x0, clamp(avgT, 0.04, 0.70)], [x1, clamp(avgT, 0.04, 0.70)], [x1, clamp(avgB, 0.25, 0.94)], [x0, clamp(avgB, 0.25, 0.94)]], span_w_ft: Number(realWft.toFixed(1)), span_h_ft: Number(wallHeightFt.toFixed(1)), meta: { plane: res, horizon_y: Number(sharedHy.toFixed(4)), shared_horizon: !!floorSurf } };
 }
-function solveMatchedPerspective(s,taps){const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l);},W=STATE.imgW,H=STATE.imgH,cx=W/2,cy=H/2,f=0.62*Math.hypot(W,H),p=taps.map(q=>[q[0]*W-cx,q[1]*H-cy,1]),v=cr(cr(p[0],p[1]),cr(p[2],p[3]));let n=unit([v[0],v[1],f*v[2]]);if(n[1]<0)n=n.map(q=>-q);let D=unit(cr(n,cr([p[4][0],p[4][1],f],[p[5][0],p[5][1],f])));if(D[2]<0)D=D.map(q=>-q);let S=unit(cr(n,D));if(S[0]<0)S=S.map(q=>-q);const cam=s.cam_height_ft||DEFAULT_CAM_H_FT,ray=[0,H*0.82-cy,f],den=n[1]*ray[1]+n[2]*ray[2];if(!(den>0)||n[1]<0.5)return false;const P=ray.map(q=>q*cam/den),half=cam*0.4,quad=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>{const Q=P.map((q,i)=>q+half*(a*S[i]+b*D[i]));return[(f*Q[0]/Q[2]+cx)/W,(f*Q[1]/Q[2]+cy)/H];});if(!quad.flat().every(isFinite)||!isConvexQuad(quad))return false;s.quad=quad;s.span_w_ft=s.span_h_ft=+(half*2).toFixed(2);s.rotation=0;return true;}
+function solveMatchedPerspective(s,taps){const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l);},W=STATE.imgW,H=STATE.imgH,cx=W/2,cy=H/2,f=0.62*Math.hypot(W,H),p=taps.map(q=>[q[0]*W-cx,q[1]*H-cy,1]),v=cr(cr(p[0],p[1]),cr(p[2],p[3]));let n=unit([v[0],v[1],f*v[2]]);if(n[1]<0)n=n.map(q=>-q);let D=unit(cr(n,cr([p[4][0],p[4][1],f],[p[5][0],p[5][1],f])));if(D[2]<0)D=D.map(q=>-q);let S=unit(cr(n,D));if(S[0]<0)S=S.map(q=>-q);const cam=s.cam_height_ft||DEFAULT_CAM_H_FT,ray=[0,H*0.76-cy,f],den=n[1]*ray[1]+n[2]*ray[2];if(!(den>0)||n[1]<0.45)return false;const P=ray.map(q=>q*cam/den);let half=cam*0.42,quad=null;for(let k=0;k<10;k++){const c=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>{const Q=P.map((q,i)=>q+half*(a*S[i]+b*D[i]));return Q[2]>0.7?[(f*Q[0]/Q[2]+cx)/W,(f*Q[1]/Q[2]+cy)/H]:null;});if(c.every(Boolean)&&c.flat().every(isFinite)&&isConvexQuad(c)&&c.every(pt=>pt[0]>=0.04&&pt[0]<=0.96&&pt[1]>=0.06&&pt[1]<=0.94)){quad=c;break;}half*=0.82;}if(!quad)return false;s.quad=quad;s.span_w_ft=s.span_h_ft=+(half*2).toFixed(2);s.rotation=0;s._hInvKey='';return true;}
 
 // WebGL2 Renderer
 const GL = { gl:null, progBase:null, progSurf:null, uBase:null, uSurf:null, vao:null, dummyTex:null, origTex:null, sceneFBO:null, sceneTex:null, sceneW:0, sceneH:0, tileTex:new Map(), anisoExt:null, maxAniso:1 };
@@ -2125,11 +2243,18 @@ function scheduleWebGL(){if(STATE.rafQueued||!STATE.glReady)return;STATE.rafQueu
 function drawWebGL(){if(!STATE.glReady||!GL.origTex||!STATE.imgW)return;const gl=GL.gl,cv=$('glCanvas');if(cv.width!==STATE.imgW||cv.height!==STATE.imgH){cv.width=STATE.imgW;cv.height=STATE.imgH;}gl.bindVertexArray(GL.vao);if(ensureSceneFBO(cv.width,cv.height)){gl.bindFramebuffer(gl.FRAMEBUFFER,GL.sceneFBO);gl.viewport(0,0,GL.sceneW,GL.sceneH);gl.disable(gl.BLEND);gl.useProgram(GL.progBase);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL.origTex);gl.uniform1i(GL.uBase.u_tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,GL.sceneTex);gl.generateMipmap(gl.TEXTURE_2D);gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.useProgram(GL.progBase);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL.origTex);gl.uniform1i(GL.uBase.u_tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);drawBatch(STATE.surfaces,true);}else{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.useProgram(GL.progBase);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL.origTex);gl.uniform1i(GL.uBase.u_tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);drawBatch(STATE.surfaces,false);}}
 function revealCanvasFrame(){$('canvasFrame').classList.add('ready');}
 
-// BHOOMI AI Pipeline
+// EZ Tiles AI Pipeline
 function setRefineBusy(busy){['refineBtnDesk','refineBtnMob'].forEach(id=>$(id)?.classList.toggle('busy',!!busy));}
 async function fetchCleanPlate(target='floor'){const cacheName=target==='wall'?'cleanwall':'cleanplate';if(STATE.cleanPlates[target]&&STATE.cleanPlateRGBAs[target])return{canvas:STATE.cleanPlates[target],cached:true};const key=`${STATE.roomSha}_${cacheName}`,hydrate=async url=>{const img=await loadImgElement(url),full=document.createElement('canvas');full.width=STATE.imgW;full.height=STATE.imgH;full.getContext('2d').drawImage(img,0,0,STATE.imgW,STATE.imgH);const work=document.createElement('canvas');work.width=STATE.workW;work.height=STATE.workH;const wctx=work.getContext('2d',{willReadFrequently:true});wctx.drawImage(img,0,0,STATE.workW,STATE.workH);STATE.cleanPlates[target]=full;STATE.cleanPlateRGBAs[target]=wctx.getImageData(0,0,STATE.workW,STATE.workH).data;return full;};const cu=await IDB.get(key,'masks');if(cu){try{return{canvas:await hydrate(cu),cached:true};}catch(_){}}try{const sc=Math.min(1,1024/Math.max(STATE.imgW,STATE.imgH)),sCv=document.createElement('canvas');sCv.width=Math.max(320,Math.round(STATE.imgW*sc));sCv.height=Math.max(320,Math.round(STATE.imgH*sc));sCv.getContext('2d').drawImage(STATE.origCanvas,0,0,sCv.width,sCv.height);const r=await fetchWithTimeout(`${API_BASE}/api/prep-floor`,{method:'POST',headers:authHeaders(),body:JSON.stringify({image:sCv.toDataURL('image/jpeg',0.90),sha:STATE.roomSha,target})},30000),d=await r.json().catch(()=>({}));if(!r.ok)return null;let url=d.image||null;if(!url&&d.id){const end=Date.now()+65000;let w=1600;while(Date.now()<end){await new Promise(x=>setTimeout(x,w));const pr=await fetchWithTimeout(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&kind=${cacheName}&sha=${encodeURIComponent(STATE.roomSha)}`,{headers:authHeaders()},20000),pd=await pr.json().catch(()=>({}));if(pd.status==='completed'&&pd.mask){url=pd.mask;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))return null;w=Math.min(3600,w*1.2);}}if(!url)return null;await IDB.set(key,url,'masks');return{canvas:await hydrate(url),cached:!!d.cached};}catch(_){return null;}}
-async function fetchMaskAI(prompt='floor',srcCanvas=null){const key=`${STATE.roomSha}_${prompt}`;if(STATE.rawMasks[prompt])return{img:STATE.rawMasks[prompt],cached:true};const iu=await IDB.get(key,'masks');if(iu){const im=await loadImgElement(iu);STATE.rawMasks[prompt]=im;return{img:im,cached:true};}const src=srcCanvas||STATE.origCanvas,sc=Math.min(1,768/Math.max(src.width,src.height)),sCv=document.createElement('canvas');sCv.width=Math.max(320,Math.round(src.width*sc));sCv.height=Math.max(320,Math.round(src.height*sc));sCv.getContext('2d').drawImage(src,0,0,sCv.width,sCv.height);const r=await fetchWithTimeout(`${API_BASE}/api/sam3`,{method:'POST',headers:authHeaders(),body:JSON.stringify({image:sCv.toDataURL('image/jpeg',0.88),prompt,sha:STATE.roomSha})},30000),d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)openModal('loginModal');throw new Error(d.error||`Could not detect ${prompt}.`);}let url=d.mask||null;if(!url&&d.id){const end=Date.now()+90000;let w=1600;while(Date.now()<end){await new Promise(x=>setTimeout(x,w));const pr=await fetchWithTimeout(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&sha=${encodeURIComponent(STATE.roomSha)}&prompt=${prompt}`,{headers:authHeaders()},20000),pd=await pr.json().catch(()=>({}));if(pd.status==='completed'&&pd.mask){url=pd.mask;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))throw new Error(pd.error||'Surface scan stopped.');w=Math.min(4000,w*1.2);}}if(!url)throw new Error('Surface scan timed out.');await IDB.set(key,url,'masks');const im=await loadImgElement(url);STATE.rawMasks[prompt]=im;runRealtimeSync(true);return{img:im,cached:!!d.cached};}
-async function refineWithAI(){if(!STATE.origCanvas||STATE.aiBusy)return;STATE.aiBusy=true;setRefineBusy(true);setVeil(true,'BHOOMI Enhance...','Refining shadows, edges & realism',35,STATE.origDataUrl);try{drawWebGL();const g=$('glCanvas'),sc=Math.min(1,1280/Math.max(g.width,g.height)),sCv=document.createElement('canvas');sCv.width=Math.max(320,Math.round(g.width*sc));sCv.height=Math.max(320,Math.round(g.height*sc));sCv.getContext('2d').drawImage(g,0,0,sCv.width,sCv.height);const r=await fetchWithTimeout(`${API_BASE}/api/refine`,{method:'POST',headers:authHeaders(),body:JSON.stringify({image:sCv.toDataURL('image/jpeg',0.92)})},40000),d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)openModal('loginModal');throw new Error(d.error||'Enhancement failed.');}let url=d.image||null;if(!url&&d.id){const end=Date.now()+120000;let w=2200;while(Date.now()<end){await new Promise(x=>setTimeout(x,w));const pr=await fetchWithTimeout(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&kind=refine`,{headers:authHeaders()},20000),pd=await pr.json().catch(()=>({}));if(pd.status==='completed'&&pd.mask){url=pd.mask;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))throw new Error(pd.error||'Enhancement stopped.');w=Math.min(4500,w*1.16);}}if(!url)throw new Error('Enhancement timed out.');const im=await loadImgElement(url),refCv=document.createElement('canvas');refCv.width=STATE.imgW;refCv.height=STATE.imgH;refCv.getContext('2d').drawImage(im,0,0,STATE.imgW,STATE.imgH);STATE.aiRefinedCanvas=refCv;$('refinedImg').src=url;$('aiTogglePill').classList.add('open');setAiView(true);triggerAiShimmer();runRealtimeSync(true);showToast('Enhanced with BHOOMI AI');}catch(e){showToast(e.name==='AbortError'?'Enhancement timed out.':e.message,4200);}finally{STATE.aiBusy=false;setRefineBusy(false);setVeil(false);}}
+async function chargeWallQuotaIfNeeded() {
+  if (!STATE.backendOnline || !STATE.token || STATE.roomSha?.startsWith('demo_')) return;
+  const r = await fetchWithTimeout(`${API_BASE}/api/wall-quota`, { method: 'POST', headers: authHeaders() }, 15000);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Scan limit reached.');
+  if (STATE.user && d.photos_used != null) { STATE.user.photos_used = d.photos_used; updateQuotaUI(); }
+}
+async function fetchMaskAI(prompt='floor',srcCanvas=null){const key=`${STATE.roomSha}_${prompt}`;if(STATE.rawMasks[prompt]){if(prompt==='wall')await chargeWallQuotaIfNeeded();return{img:STATE.rawMasks[prompt],cached:true};}const iu=await IDB.get(key,'masks');if(iu){if(prompt==='wall')await chargeWallQuotaIfNeeded();const im=await loadImgElement(iu);STATE.rawMasks[prompt]=im;return{img:im,cached:true};}const src=srcCanvas||STATE.origCanvas,sc=Math.min(1,768/Math.max(src.width,src.height)),sCv=document.createElement('canvas');sCv.width=Math.max(320,Math.round(src.width*sc));sCv.height=Math.max(320,Math.round(src.height*sc));sCv.getContext('2d').drawImage(src,0,0,sCv.width,sCv.height);const r=await fetchWithTimeout(`${API_BASE}/api/sam3`,{method:'POST',headers:authHeaders(),body:JSON.stringify({image:sCv.toDataURL('image/jpeg',0.88),prompt,sha:STATE.roomSha})},30000),d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)openModal('loginModal');throw new Error(d.error||`Could not detect ${prompt}.`);}let url=d.mask||null;if(!url&&d.id){const end=Date.now()+90000;let w=1600;while(Date.now()<end){await new Promise(x=>setTimeout(x,w));const pr=await fetchWithTimeout(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&sha=${encodeURIComponent(STATE.roomSha)}&prompt=${prompt}`,{headers:authHeaders()},20000),pd=await pr.json().catch(()=>({}));if(pd.status==='completed'&&pd.mask){url=pd.mask;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))throw new Error(pd.error||'Surface scan stopped.');w=Math.min(4000,w*1.2);}}if(!url)throw new Error('Surface scan timed out.');await IDB.set(key,url,'masks');const im=await loadImgElement(url);STATE.rawMasks[prompt]=im;runRealtimeSync(true);return{img:im,cached:!!d.cached};}
+async function refineWithAI(){if(!STATE.origCanvas||STATE.aiBusy)return;STATE.aiBusy=true;setRefineBusy(true);setVeil(true,'EZ Tiles Enhance...','Refining shadows, edges & realism',35,STATE.origDataUrl);try{drawWebGL();const g=$('glCanvas'),sc=Math.min(1,1280/Math.max(g.width,g.height)),sCv=document.createElement('canvas');sCv.width=Math.max(320,Math.round(g.width*sc));sCv.height=Math.max(320,Math.round(g.height*sc));sCv.getContext('2d').drawImage(g,0,0,sCv.width,sCv.height);const r=await fetchWithTimeout(`${API_BASE}/api/refine`,{method:'POST',headers:authHeaders(),body:JSON.stringify({image:sCv.toDataURL('image/jpeg',0.92)})},40000),d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)openModal('loginModal');throw new Error(d.error||'Enhancement failed.');}let url=d.image||null;if(!url&&d.id){const end=Date.now()+120000;let w=2200;while(Date.now()<end){await new Promise(x=>setTimeout(x,w));const pr=await fetchWithTimeout(`${API_BASE}/api/sam3-result?id=${encodeURIComponent(d.id)}&kind=refine`,{headers:authHeaders()},20000),pd=await pr.json().catch(()=>({}));if(pd.status==='completed'&&pd.mask){url=pd.mask;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))throw new Error(pd.error||'Enhancement stopped.');w=Math.min(4500,w*1.16);}}if(!url)throw new Error('Enhancement timed out.');const im=await loadImgElement(url),refCv=document.createElement('canvas');refCv.width=STATE.imgW;refCv.height=STATE.imgH;refCv.getContext('2d').drawImage(im,0,0,STATE.imgW,STATE.imgH);STATE.aiRefinedCanvas=refCv;$('refinedImg').src=url;$('aiTogglePill').classList.add('open');setAiView(true);triggerAiShimmer();runRealtimeSync(true);showToast('Enhanced with EZ Tiles AI');}catch(e){showToast(e.name==='AbortError'?'Enhancement timed out.':e.message,4200);}finally{STATE.aiBusy=false;setRefineBusy(false);setVeil(false);}}
 function resetAiRefined(clearCache=false){STATE.aiRefinedActive=false;$('refinedImg').classList.remove('visible');if(clearCache){STATE.aiRefinedCanvas=null;$('refinedImg').src='';$('aiTogglePill').classList.remove('open');}else{$('aiBtnLive')?.classList.add('active');$('aiBtnRefined')?.classList.remove('active');}$('lblAfter').textContent='Preview';applyCompareClip();}
 function setAiView(show){if(show&&!STATE.aiRefinedCanvas)return;STATE.aiRefinedActive=!!show;$('refinedImg').classList.toggle('visible',STATE.aiRefinedActive);$('aiBtnLive').classList.toggle('active',!STATE.aiRefinedActive);$('aiBtnRefined').classList.toggle('active',STATE.aiRefinedActive);$('lblAfter').textContent=STATE.aiRefinedActive?'Enhanced':'Preview';applyCompareClip();}
 
@@ -2142,12 +2267,12 @@ function activeSurface(){return STATE.activeSurfaceIdx>=0?STATE.surfaces[STATE.a
 function clearSurfaces(){for(const s of STATE.surfaces){if(s.mapTex&&STATE.glReady)GL.gl.deleteTexture(s.mapTex);if(s.reflTex&&STATE.glReady)GL.gl.deleteTexture(s.reflTex);}STATE.surfaces=[];STATE.activeSurfaceIdx=-1;}
 function setupRoomCanvas(src,sha){clearSurfaces();resetAiRefined(true);STATE.roomSha=sha;STATE.curProjId=null;STATE.rawMasks={floor:null,wall:null};STATE.cleanPlates={floor:null,wall:null};STATE.cleanPlateRGBAs={floor:null,wall:null};STATE.imgW=src.width;STATE.imgH=src.height;STATE.origCanvas=src;STATE.origDataUrl=src.toDataURL('image/jpeg',0.86);const fr=$('canvasFrame');fr.classList.remove('ready');fr.style.display='block';$('origImg').src=STATE.origDataUrl;const sc=Math.min(1,WORK_MAX_DIM/Math.max(STATE.imgW,STATE.imgH));STATE.workW=Math.max(64,Math.round(STATE.imgW*sc));STATE.workH=Math.max(64,Math.round(STATE.imgH*sc));const wc=document.createElement('canvas');wc.width=STATE.workW;wc.height=STATE.workH;const wctx=wc.getContext('2d',{willReadFrequently:true});wctx.drawImage(src,0,0,STATE.workW,STATE.workH);STATE.workRGBA=wctx.getImageData(0,0,STATE.workW,STATE.workH).data;if(STATE.glReady){if(GL.origTex)GL.gl.deleteTexture(GL.origTex);GL.origTex=makeTex(src,'linear');}$('emptyState').style.display='none';$('zoomDock').classList.add('open');$('fsBtn').classList.add('open');['autoFloorBtn','autoPerspBtn','undoMaskBtn','compareBtn','compExportBtn','pdfBtn','downloadBtn','shareTopBtn','saveProjBtn','mSaveProjBtn','refineBtnDesk','refineBtnMob','mCompareBtn','mCompExportBtn','mPdfBtn','mShareBtn','mDownloadBtn','mtDetectFloor','mtAuto3D','mtPdfBtn','btnResolve3D','mAddWallBtn'].forEach(id=>{const el=$(id);if(el)el.disabled=false;});resetZoom();fitCanvasFrame();fitVeilBox();syncHintBar('','');}
 async function loadDemoRoom(demo){setupRoomCanvas(demo.canvas,'demo_'+demo.id);STATE.surfaces=demo.surfaces.map((raw,i)=>{const s=defaultFloor(i);s.name=raw.name;s.quad=raw.quad.map(p=>p.slice());s.span_w_ft=raw.span_w_ft;s.span_h_ft=raw.span_h_ft;s.maskCanvas=makeMaskCanvasFromPoly(raw.poly,raw.excl);buildSurfaceMapAndRefl(s);return s;});STATE.activeSurfaceIdx=0;if(STATE.tiles[0])await ensureTileCanvas(STATE.tiles[0]);setMode('view');renderSurfaceTabs();syncControlsFromSurface();syncCatalogForActiveSurface();drawWebGL();revealCanvasFrame();}
-async function processRoomBlob(blob,source='upload',fileMeta={}){setVeil(true,'BHOOMI AI Scanning...','Decoding your photo',12);try{const ab=await blob.arrayBuffer(),sha=await sha256Hex(ab),exif=parseExifFromBuffer(ab);let bmp;try{bmp=await createImageBitmap(new Blob([ab],{type:blob.type||'image/jpeg'}),{imageOrientation:'from-image'});}catch(_){bmp=await createImageBitmap(new Blob([ab],{type:blob.type||'image/jpeg'}));}const origW=bmp.width,origH=bmp.height,sc=Math.min(1,PREVIEW_MAX_DIM/Math.max(origW,origH)),cv=document.createElement('canvas');cv.width=Math.max(32,Math.round(origW*sc));cv.height=Math.max(32,Math.round(origH*sc));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);if(bmp.close)bmp.close();setupRoomCanvas(cv,sha);setVeil(true,'BHOOMI AI Scanning...','Analyzing room geometry',22,STATE.origDataUrl);if(source!=='demo')uploadPreRenderedPhoto(cv,{source,sha,filename:fileMeta.name||`${source}.jpg`,orig_mime:blob.type||'image/jpeg',orig_size_bytes:ab.byteLength,orig_w:origW,orig_h:origH,captured_at:fileMeta.captured_at||new Date().toISOString(),device:collectDeviceMeta(),exif});STATE.surfaces=[defaultFloor(0)];STATE.activeSurfaceIdx=0;if(STATE.tiles[0])await ensureTileCanvas(STATE.tiles[0]).catch(()=>{});renderSurfaceTabs();syncControlsFromSurface();syncCatalogForActiveSurface();await autoDetectActive();revealCanvasFrame();}catch(e){showToast(e.message||'Could not load image.',4000);}finally{setVeil(false);}}
+async function processRoomBlob(blob,source='upload',fileMeta={}){setVeil(true,'EZ Tiles AI Scanning...','Decoding your photo',12);try{const ab=await blob.arrayBuffer(),sha=await sha256Hex(ab),exif=parseExifFromBuffer(ab);let bmp;try{bmp=await createImageBitmap(new Blob([ab],{type:blob.type||'image/jpeg'}),{imageOrientation:'from-image'});}catch(_){bmp=await createImageBitmap(new Blob([ab],{type:blob.type||'image/jpeg'}));}const origW=bmp.width,origH=bmp.height,sc=Math.min(1,PREVIEW_MAX_DIM/Math.max(origW,origH)),cv=document.createElement('canvas');cv.width=Math.max(32,Math.round(origW*sc));cv.height=Math.max(32,Math.round(origH*sc));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);if(bmp.close)bmp.close();setupRoomCanvas(cv,sha);setVeil(true,'EZ Tiles AI Scanning...','Analyzing room geometry',22,STATE.origDataUrl);if(source!=='demo')uploadPreRenderedPhoto(cv,{source,sha,filename:fileMeta.name||`${source}.jpg`,orig_mime:blob.type||'image/jpeg',orig_size_bytes:ab.byteLength,orig_w:origW,orig_h:origH,captured_at:fileMeta.captured_at||new Date().toISOString(),device:collectDeviceMeta(),exif});STATE.surfaces=[defaultFloor(0)];STATE.activeSurfaceIdx=0;if(STATE.tiles[0])await ensureTileCanvas(STATE.tiles[0]).catch(()=>{});renderSurfaceTabs();syncControlsFromSurface();syncCatalogForActiveSurface();await autoDetectActive();revealCanvasFrame();}catch(e){showToast(e.message||'Could not load image.',4000);}finally{setVeil(false);}}
 $('roomFileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';await processRoomBlob(f,'upload',{name:f.name});});
 $('camFallbackInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';closeCameraModal();await processRoomBlob(f,'native_camera',{name:f.name});});
 
 async function applyMaskToSurface(s,maskImg){const ww=STATE.workW,wh=STATE.workH,mc=document.createElement('canvas');mc.width=ww;mc.height=wh;mc.getContext('2d').drawImage(maskImg,0,0,ww,wh);const md=mc.getContext('2d',{willReadFrequently:true}).getImageData(0,0,ww,wh).data,raw=new Uint8Array(ww*wh);for(let i=0;i<ww*wh;i++)raw[i]=md[i*4]>127?1:0;const{bin,softF}=snapSurfaceMaskWork(STATE.workRGBA,ww,wh,raw,STATE.aiMode==='without_ai',s.type==='wall');s.maskCanvas=makeMaskCanvasFromAlpha(fastGuidedAlpha(STATE.origCanvas,softF,ww,wh));const p=s.type==='wall'?solveWallPerspectiveJS(bin,ww,wh,s.wall_height_ft||9.5,s.wall_plane_mode||'auto'):solvePerspective3DJS(bin,ww,wh,s.cam_height_ft);s.quad=p.quad;s.span_w_ft=p.span_w_ft;s.span_h_ft=p.span_h_ft;s.rotation=0;s.persp_meta=p.meta;s._hInvKey='';buildSurfaceMapAndRefl(s);}
-async function autoDetectActive(){const s=activeSurface();if(!s||!STATE.origCanvas)return;resetAiRefined(true);const kind=s.type==='wall'?'wall':'floor',usePrep=STATE.aiMode==='with_ai'&&!STATE.roomSha?.startsWith('demo_');try{let prep=null;if(usePrep){setVeil(true,`Analyzing ${kind} lighting...`,'BHOOMI AI clean lighting map',38,STATE.origDataUrl);prep=await fetchCleanPlate(kind);}setVeil(true,`Detecting ${kind}...`,'Mapping edges with BHOOMI Vision',68,STATE.origDataUrl);const{img}=await fetchMaskAI(kind,prep?.canvas||STATE.origCanvas);setVeil(true,'Applying finish...','Solving vanishing-point 3D perspective',92,STATE.origDataUrl);pushHistory(s);await applyMaskToSurface(s,img);syncControlsFromSurface();renderSurfaceTabs();drawOverlay();drawWebGL();revealCanvasFrame();triggerAiShimmer();autoSaveLocalProject();}catch(e){showToast(e.name==='AbortError'?'Scan timed out — use Brush to refine.':(e.message||`${kind} scan failed — try Brush.`),4000);if(!s.maskCanvas){s.maskCanvas=makeMaskCanvasFromPoly(kind==='wall'?[[0.05,0.05],[0.95,0.05],[0.95,0.55],[0.05,0.55]]:[[0.08,0.54],[0.92,0.54],[1,1],[0,1]],[]);buildSurfaceMapAndRefl(s);drawWebGL();revealCanvasFrame();}}finally{setVeil(false);}}
+async function autoDetectActive(){const s=activeSurface();if(!s||!STATE.origCanvas)return;resetAiRefined(true);const kind=s.type==='wall'?'wall':'floor',usePrep=STATE.aiMode==='with_ai'&&!STATE.roomSha?.startsWith('demo_');try{let prep=null;if(usePrep){setVeil(true,`Analyzing ${kind} lighting...`,'EZ Tiles AI clean lighting map',38,STATE.origDataUrl);prep=await fetchCleanPlate(kind);}setVeil(true,`Detecting ${kind}...`,'Mapping edges with EZ Tiles Vision',68,STATE.origDataUrl);const{img}=await fetchMaskAI(kind,prep?.canvas||STATE.origCanvas);setVeil(true,'Applying finish...','Solving vanishing-point 3D perspective',92,STATE.origDataUrl);pushHistory(s);await applyMaskToSurface(s,img);syncControlsFromSurface();renderSurfaceTabs();drawOverlay();drawWebGL();revealCanvasFrame();triggerAiShimmer();autoSaveLocalProject();}catch(e){showToast(e.name==='AbortError'?'Scan timed out — use Brush to refine.':(e.message||`${kind} scan failed — try Brush.`),4000);if(!s.maskCanvas){s.maskCanvas=makeMaskCanvasFromPoly(kind==='wall'?[[0.05,0.05],[0.95,0.05],[0.95,0.55],[0.05,0.55]]:[[0.08,0.54],[0.92,0.54],[1,1],[0,1]],[]);buildSurfaceMapAndRefl(s);drawWebGL();revealCanvasFrame();}}finally{setVeil(false);}}
 function resolvePerspective3D(){const s=activeSurface();if(!s||!s.maskCanvas)return;resetAiRefined(false);const ww=STATE.workW,wh=STATE.workH,mc=document.createElement('canvas');mc.width=ww;mc.height=wh;mc.getContext('2d').drawImage(s.maskCanvas,0,0,ww,wh);const md=mc.getContext('2d',{willReadFrequently:true}).getImageData(0,0,ww,wh).data,bin=new Uint8Array(ww*wh);for(let i=0;i<ww*wh;i++)bin[i]=md[i*4+3]>127?1:0;const r=s.type==='wall'?solveWallPerspectiveJS(bin,ww,wh,s.wall_height_ft||9.5,s.wall_plane_mode||'auto'):solvePerspective3DJS(bin,ww,wh,s.cam_height_ft);s.quad=r.quad;s.span_w_ft=r.span_w_ft;s.span_h_ft=r.span_h_ft;s.rotation=0;s.persp_meta=r.meta;s._hInvKey='';syncControlsFromSurface();drawOverlay();drawWebGL();triggerAiShimmer();showToast(s.type==='wall'?`Wall plane fitted (${r.meta.plane})`:`Floor perspective solved (${r.meta.solved==='vp'?'Vanishing Pt':'Auto'})`);}
 async function selectTile(id){const reqId=++STATE.tileReqSeq;const s=activeSurface(),t=STATE.tileMap[String(id)];if(!s||!t)return;document.querySelectorAll('.tile-card,.mq-item').forEach(c=>c.classList.toggle('selected',c.dataset.id===String(id)));try{let loadTimer=null;if(!t.canvas)loadTimer=setTimeout(()=>syncHintBar('','Loading tile...'),120);await ensureTileCanvas(t);clearTimeout(loadTimer);if(reqId!==STATE.tileReqSeq)return;syncHintBar('','');}catch(_){syncHintBar('','');return showToast('Could not load tile image.');}resetAiRefined(false);if(s.type==='wall'){s.wall_mode='tile';s.grout_mm=clampGroutForSurface(s,s.grout_mm);}s.tile_id=String(id);s.tile_w_mm=t.w_mm;s.tile_h_mm=t.h_mm;s.tile_finish_type=t.finish_type||'glossy';if($('ctrlAutoMatch').checked){s.grout_color=t.autoGrout;s.gloss_strength=enforceFinishGloss(s.tile_finish_type,t.gloss);}else if(s.tile_finish_type==='matte'||s.tile_finish_type==='textured')s.gloss_strength=0;drawWebGL();syncControlsFromSurface();updateSkuSwatch();triggerAiShimmer();autoSaveLocalProject();if(window.innerWidth<=1024&&$('leftSidebar').classList.contains('open'))closeAllOverlays();}
 function matchGroutToTile(){const s=activeSurface(),t=s?STATE.tileMap[s.tile_id]:null;if(t)setGroutColor(t.autoGrout);}
@@ -2213,7 +2338,7 @@ async function createWallZone(finishMode='paint'){if(!STATE.origCanvas)return;re
 function deleteActiveSurface(){if(STATE.surfaces.length<=1)return;resetAiRefined(false);const rem=STATE.surfaces.splice(STATE.activeSurfaceIdx,1)[0];if(rem.mapTex&&STATE.glReady)GL.gl.deleteTexture(rem.mapTex);if(rem.reflTex&&STATE.glReady)GL.gl.deleteTexture(rem.reflTex);STATE.activeSurfaceIdx=Math.max(0,STATE.activeSurfaceIdx-1);renderSurfaceTabs();syncControlsFromSurface();syncCatalogForActiveSurface();drawOverlay();drawWebGL();}
 
 function onModeAuxClick(){const s=activeSurface();if(STATE.mode==='quad')resolvePerspective3D();else if(STATE.mode==='shadow'&&s){s.shadows=[];buildSurfaceMapAndRefl(s);drawWebGL();showToast('Shadows cleared');}else if(STATE.mode==='vp'){STATE.vpPts=[];drawOverlay();}else if(STATE.mode==='align'){STATE.alignPts=[];drawOverlay();}}
-function setMode(m){STATE.mode=m;STATE.alignPts=[];STATE.vpPts=[];STATE.shadowFrom=null;if(STATE.shadowRing){STATE.shadowRing.remove();STATE.shadowRing=null;}if(m!=='view'&&m!=='pan'&&STATE.aiRefinedActive)setAiView(false);if(m!=='view'&&m!=='pan'&&STATE.compareOn)toggleCompare();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('mToolsBtnLabel').textContent={view:'Tools',pan:'Pan',add_brush:'Add',erase_brush:'Erase',shadow:'Shadow',quad:'3D Grid',vp:'Fix 3D',align:'Align'}[m]||'Tools';$('brushBar').classList.toggle('open',m==='add_brush'||m==='erase_brush');$('brushModeTag').textContent=m==='add_brush'?'Add':'Erase';const mab=$('modeActionBar'),mLbl=$('modeActionLabel'),mAux=$('modeAutoBtn');if(m==='quad'||m==='vp'||m==='align'||m==='shadow'){mab.classList.add('open');mLbl.textContent=m==='quad'?'Drag corners':(m==='vp'?'Tap edges (0/6)':(m==='align'?'Tap 2 edge pts':'Drag shadow oval'));mAux.textContent=m==='shadow'?'Clear':'Auto 3D';mAux.style.display='';}else mab.classList.remove('open');applyZoomTransform();drawOverlay();}
+function setMode(m){STATE.mode=m;STATE.alignPts=[];STATE.vpPts=[];STATE.shadowFrom=null;if(STATE.shadowRing){STATE.shadowRing.remove();STATE.shadowRing=null;}if(m!=='view'&&m!=='pan'&&STATE.aiRefinedActive)setAiView(false);if(m!=='view'&&m!=='pan'&&STATE.compareOn)toggleCompare();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('mToolsBtnLabel').textContent={view:'Tools',pan:'Pan',add_brush:'Add',erase_brush:'Erase',shadow:'Shadow',quad:'3D Grid',vp:'Fix 3D',align:'Align'}[m]||'Tools';$('brushBar').classList.toggle('open',m==='add_brush'||m==='erase_brush');$('brushModeTag').textContent=m==='add_brush'?'Add':'Erase';const mab=$('modeActionBar'),mLbl=$('modeActionLabel'),mAux=$('modeAutoBtn');if(m==='quad'||m==='vp'||m==='align'||m==='shadow'){mab.classList.add('open');mLbl.textContent=m==='quad'?'Drag corners or grid':(m==='vp'?'Tap 2 parallel edges + 1 cross (0/6)':(m==='align'?'Tap 2 pts on an edge (0/2)':'Drag shadow oval'));mAux.textContent=m==='shadow'?'Clear':'Auto 3D';mAux.style.display='';}else mab.classList.remove('open');applyZoomTransform();drawOverlay();}
 
 // Camera
 let camStream=null,camFacing='environment',camTorchOn=false,camTorchSupported=false;
@@ -2250,8 +2375,8 @@ function captureActiveOutputCanvas(withWatermark=false,maxDim=0){
   return out;
 }
 function triggerDownload(cv,fn){cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);},'image/jpeg',0.95);}
-function downloadHD(){if(!STATE.origCanvas)return;triggerDownload(captureActiveOutputCanvas(true),`bhoomi-${STATE.aiRefinedActive?'enhanced':'design'}.jpg`);showToast('Saved watermarked HD image');}
-function getCompositeCaption(){const parts=STATE.surfaces.filter(s=>s.visible).map(s=>s.type==='wall'&&s.wall_mode==='paint'?`${s.name}: ${s.paint_name||s.paint_hex} (${s.paint_sheen})`:`${s.name}: ${STATE.tileMap[s.tile_id]?.name||'Tile'} (${fmtTileDisplay(s.tile_w_mm,s.tile_h_mm)})`);return parts.length?`BHOOMI Studio — ${parts.join(' · ')}`:'BHOOMI Studio Preview';}
+function downloadHD(){if(!STATE.origCanvas)return;triggerDownload(captureActiveOutputCanvas(true),`ez-tiles-${STATE.aiRefinedActive?'enhanced':'design'}.jpg`);showToast('Saved watermarked HD image');}
+function getCompositeCaption(){const parts=STATE.surfaces.filter(s=>s.visible).map(s=>s.type==='wall'&&s.wall_mode==='paint'?`${s.name}: ${s.paint_name||s.paint_hex} (${s.paint_sheen})`:`${s.name}: ${STATE.tileMap[s.tile_id]?.name||'Tile'} (${fmtTileDisplay(s.tile_w_mm,s.tile_h_mm)})`);return parts.length?`EZ Tiles Studio — ${parts.join(' · ')}`:'EZ Tiles Studio Preview';}
 
 // FIXED: Shares the ACTUAL IMAGE FILE to WhatsApp on Android & iOS via Web Share API!
 async function shareImageFile(preferWhatsAppTextFallback = false) {
@@ -2260,11 +2385,11 @@ async function shareImageFile(preferWhatsAppTextFallback = false) {
   const cv = captureActiveOutputCanvas(true, 1600);
   const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.92));
   if (!blob) return showToast('Could not prepare image.');
-  const file = new File([blob], 'bhoomi-design.jpg', { type: 'image/jpeg' });
+  const file = new File([blob], 'ez-tiles-design.jpg', { type: 'image/jpeg' });
   // Mobile Android/iOS: native share sheet sends ACTUAL image file directly to WhatsApp!
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'BHOOMI Studio', text: caption });
+      await navigator.share({ files: [file], title: 'EZ Tiles Studio', text: caption });
       return;
     } catch (e) {
       if (e?.name === 'AbortError') return;
@@ -2279,7 +2404,7 @@ async function shareImageFile(preferWhatsAppTextFallback = false) {
     } catch (_) {}
   }
   const u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = 'bhoomi-whatsapp.jpg'; document.body.appendChild(a); a.click(); a.remove();
+  a.href = u; a.download = 'ez-tiles-whatsapp.jpg'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 15000);
   if (preferWhatsAppTextFallback) window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, '_blank', 'noopener,noreferrer');
   showToast(copied ? 'Image copied & downloaded — paste in WhatsApp!' : 'Image downloaded — attach in WhatsApp!', 3600);
@@ -2287,7 +2412,7 @@ async function shareImageFile(preferWhatsAppTextFallback = false) {
 function shareWhatsAppOnly() { shareImageFile(true); }
 function shareAnywhere() { shareImageFile(false); }
 
-function exportComparison(){if(!STATE.origCanvas)return;const orig=STATE.origCanvas,sim=captureActiveOutputCanvas(true),isLight=document.documentElement.getAttribute('data-theme')!=='dark',maxS=IS_LOW_RAM?1100:1500,sc=Math.min(1,maxS/Math.max(orig.width,orig.height)),pw=Math.round(orig.width*sc),ph=Math.round(orig.height*sc),pad=Math.round(Math.max(22,pw*0.025)),gap=Math.round(pad*0.72),fH=Math.round(Math.max(76,pw*0.068)),out=document.createElement('canvas');out.width=pw*2+gap+pad*2;out.height=ph+pad*2+fH;const ctx=out.getContext('2d');ctx.fillStyle=isLight?'#EAE7E0':'#0F1217';ctx.fillRect(0,0,out.width,out.height);const rad=Math.round(Math.max(16,pw*0.018)),panel=(cv,x,y,lbl,fill,tc)=>{ctx.save();drawRoundedRect(ctx,x,y,pw,ph,rad);ctx.clip();ctx.drawImage(cv,x,y,pw,ph);ctx.restore();const fs=Math.round(Math.max(16,pw*0.024));ctx.font=`700 ${fs}px -apple-system,Segoe UI,sans-serif`;const bw=ctx.measureText(lbl).width+fs*1.8,bh=fs*2;ctx.fillStyle=fill;drawRoundedRect(ctx,x+pad*0.6,y+pad*0.6,bw,bh,bh/2);ctx.fill();ctx.fillStyle=tc;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,x+pad*0.6+bw/2,y+pad*0.6+bh/2+1);};panel(orig,pad,pad,'Original','rgba(20,24,31,0.86)','#F8F9FA');panel(sim,pad+pw+gap,pad,STATE.aiRefinedActive?'Enhanced':'Preview','rgba(212,175,55,0.96)','#111418');ctx.font=`800 ${Math.round(fH*0.34)}px -apple-system,Segoe UI,sans-serif`;ctx.fillStyle=isLight?'#1F242B':'#F1F5F9';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('BHOOMI Studio',pad,out.height-fH/2);ctx.font=`600 ${Math.round(fH*0.21)}px -apple-system,Segoe UI,sans-serif`;ctx.fillStyle=isLight?'#606875':'#D4AF37';ctx.textAlign='right';ctx.fillText(getCompositeCaption().replace('BHOOMI Studio — ',''),out.width-pad,out.height-fH/2,out.width*0.65);triggerDownload(out,'bhoomi-comparison.jpg');}
+function exportComparison(){if(!STATE.origCanvas)return;const orig=STATE.origCanvas,sim=captureActiveOutputCanvas(true),isLight=document.documentElement.getAttribute('data-theme')!=='dark',maxS=IS_LOW_RAM?1100:1500,sc=Math.min(1,maxS/Math.max(orig.width,orig.height)),pw=Math.round(orig.width*sc),ph=Math.round(orig.height*sc),pad=Math.round(Math.max(22,pw*0.025)),gap=Math.round(pad*0.72),fH=Math.round(Math.max(76,pw*0.068)),out=document.createElement('canvas');out.width=pw*2+gap+pad*2;out.height=ph+pad*2+fH;const ctx=out.getContext('2d');ctx.fillStyle=isLight?'#EAE7E0':'#0F1217';ctx.fillRect(0,0,out.width,out.height);const rad=Math.round(Math.max(16,pw*0.018)),panel=(cv,x,y,lbl,fill,tc)=>{ctx.save();drawRoundedRect(ctx,x,y,pw,ph,rad);ctx.clip();ctx.drawImage(cv,x,y,pw,ph);ctx.restore();const fs=Math.round(Math.max(16,pw*0.024));ctx.font=`700 ${fs}px -apple-system,Segoe UI,sans-serif`;const bw=ctx.measureText(lbl).width+fs*1.8,bh=fs*2;ctx.fillStyle=fill;drawRoundedRect(ctx,x+pad*0.6,y+pad*0.6,bw,bh,bh/2);ctx.fill();ctx.fillStyle=tc;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,x+pad*0.6+bw/2,y+pad*0.6+bh/2+1);};panel(orig,pad,pad,'Original','rgba(20,24,31,0.86)','#F8F9FA');panel(sim,pad+pw+gap,pad,STATE.aiRefinedActive?'Enhanced':'Preview','rgba(212,175,55,0.96)','#111418');ctx.font=`800 ${Math.round(fH*0.34)}px -apple-system,Segoe UI,sans-serif`;ctx.fillStyle=isLight?'#1F242B':'#F1F5F9';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('EZ Tiles Studio',pad,out.height-fH/2);ctx.font=`600 ${Math.round(fH*0.21)}px -apple-system,Segoe UI,sans-serif`;ctx.fillStyle=isLight?'#606875':'#D4AF37';ctx.textAlign='right';ctx.fillText(getCompositeCaption().replace('EZ Tiles Studio — ',''),out.width-pad,out.height-fH/2,out.width*0.65);triggerDownload(out,'ez-tiles-comparison.jpg');}
 
 // Zoom, Pan, Overlay & Keyboard
 function clampPan(){if(STATE.zoom<=1.01){STATE.panX=STATE.panY=0;return;}const fr=$('canvasFrame'),mx=Math.max(0,fr.offsetWidth*(STATE.zoom-1)*0.52+80),my=Math.max(0,fr.offsetHeight*(STATE.zoom-1)*0.52+80);STATE.panX=clamp(STATE.panX,-mx,mx);STATE.panY=clamp(STATE.panY,-my,my);}
@@ -2297,7 +2422,7 @@ function stepZoom(f){const r=$('canvasStage').getBoundingClientRect();zoomAt(f,r
 function resetZoom(){STATE.zoom=1;STATE.panX=STATE.panY=0;applyZoomTransform();}
 function fitCanvasFrame(){if(!STATE.origCanvas)return;const st=$('canvasStage'),fr=$('canvasFrame'),p=window.innerWidth<=1024?14:24,aw=Math.max(120,st.clientWidth-p),ah=Math.max(120,st.clientHeight-p),rt=STATE.imgW/Math.max(1,STATE.imgH);let w=aw,h=w/rt;if(h>ah){h=ah;w=h*rt;}fr.style.width=Math.floor(w)+'px';fr.style.height=Math.floor(h)+'px';applyZoomTransform();}
 function toggleFullscreen(){const el=$('canvasStage');if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();}
-new ResizeObserver(() => { fitCanvasFrame(); if ($('uploadVeil').classList.contains('open')) fitVeilBox(); }).observe($('canvasStage'));
+new ResizeObserver(() => { fitCanvasFrame(); if ($('uploadVeil').classList.contains('open')) fitVeilBox(); if (STATE.mode !== 'view' && STATE.mode !== 'pan') drawOverlay(); }).observe($('canvasStage'));
 const stageEl=$('canvasStage');
 stageEl.addEventListener('wheel',e=>{if(!STATE.origCanvas)return;e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
 stageEl.addEventListener('pointerdown',e=>{if(!STATE.origCanvas||e.target.closest('#zoomDock,#fsBtn,#skuSwatchOverlay,#compareLine,#compareBar,#modeActionBar,#aiTogglePill'))return;STATE.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(STATE.pointers.size===2){const pts=Array.from(STATE.pointers.values());STATE.pinchStart={dist:Math.max(10,Math.hypot(pts[1].x-pts[0].x,pts[1].y-pts[0].y)),zoom:STATE.zoom,mx:(pts[0].x+pts[1].x)/2,my:(pts[0].y+pts[1].y)/2,panX:STATE.panX,panY:STATE.panY};STATE.dragging=null;return;}if(e.button===1||STATE.spaceDown||STATE.mode==='pan'||(STATE.mode==='view'&&STATE.zoom>1.01)){e.preventDefault();STATE.dragging={type:'pan',sx:e.clientX,sy:e.clientY,px:STATE.panX,py:STATE.panY};stageEl.classList.add('panning');}});
@@ -2305,10 +2430,295 @@ window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCa
 window.addEventListener('keyup',e=>{if(e.code==='Space'){STATE.spaceDown=false;applyZoomTransform();}});
 function getNormCoords(e){const r=$('overlaySvg').getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)];}
 function svgEl(t,a={}){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);return e;}
-function drawOverlay(){const svg=$('overlaySvg');svg.innerHTML='';const s=activeSurface();if(!s)return;const S=1000;if((STATE.mode==='add_brush'||STATE.mode==='erase_brush')&&STATE.brushStroke.length)svg.appendChild(svgEl('polyline',{points:STATE.brushStroke.map(p=>`${p[0]*S},${p[1]*S}`).join(' '),fill:'none',stroke:STATE.mode==='add_brush'?'rgba(212,175,55,.68)':'rgba(220,38,38,.68)','stroke-width':Number($('brushRadius').value)*20,'stroke-linecap':'round','stroke-linejoin':'round'}));if(STATE.mode==='shadow'){for(const sh of s.shadows||[])svg.appendChild(svgEl('ellipse',{cx:sh.cx*S,cy:sh.cy*S,rx:sh.rx*S,ry:sh.ry*S,fill:'rgba(0,0,0,0.22)',stroke:'rgba(212,175,55,0.7)','stroke-width':1.5,'stroke-dasharray':'4 3'}));if(STATE.shadowRing)svg.appendChild(STATE.shadowRing);}if(STATE.mode==='quad'&&s.quad.length===4){const sc=s.type==='wall'?'#2DD4BF':'#C25D34',fc=s.type==='wall'?'rgba(31,94,99,0.14)':'rgba(194,93,52,0.12)',H=computeHomographyFwd(s.quad);if(H)for(let k=0;k<=4;k++){const t=k/4,a1=projectPtH(H,t,0),a2=projectPtH(H,t,1),b1=projectPtH(H,0,t),b2=projectPtH(H,1,t);if(a1&&a2)svg.appendChild(svgEl('line',{x1:a1[0]*S,y1:a1[1]*S,x2:a2[0]*S,y2:a2[1]*S,stroke:'rgba(255,255,255,.88)','stroke-width':1.5,'stroke-dasharray':'5 4'}));if(b1&&b2)svg.appendChild(svgEl('line',{x1:b1[0]*S,y1:b1[1]*S,x2:b2[0]*S,y2:b2[1]*S,stroke:'rgba(255,255,255,.88)','stroke-width':1.5,'stroke-dasharray':'5 4'}));}svg.appendChild(svgEl('polygon',{points:s.quad.map(p=>`${p[0]*S},${p[1]*S}`).join(' '),fill:fc,stroke:sc,'stroke-width':2.5}));['TL','TR','BR','BL'].forEach((lbl,i)=>{const p=s.quad[i],g=svgEl('g',{style:'cursor:grab;'}),r=window.innerWidth<=1024?20:14;g.appendChild(svgEl('circle',{cx:p[0]*S,cy:p[1]*S,r,fill:sc,stroke:'#FFF','stroke-width':2.5}));const tx=svgEl('text',{x:p[0]*S,y:p[1]*S+4,'text-anchor':'middle',fill:'#FFF','font-size':10,'font-weight':700});tx.textContent=lbl;g.appendChild(tx);g.addEventListener('pointerdown',ev=>{ev.stopPropagation();STATE.dragging={type:'quad',ptIdx:i};});svg.appendChild(g);});}}
-$('overlaySvg').addEventListener('pointerdown',e=>{if(!STATE.origCanvas||STATE.spaceDown||STATE.mode==='pan'||STATE.pointers.size>=2)return;const s=activeSurface();if(!s)return;if(STATE.mode==='add_brush'||STATE.mode==='erase_brush'){e.stopPropagation();STATE.dragging={type:'brush'};STATE.brushStroke=[getNormCoords(e)];drawOverlay();}else if(STATE.mode==='shadow'){e.stopPropagation();const p=getNormCoords(e);STATE.shadowFrom=p;STATE.dragging={type:'shadow'};STATE.shadowRing=svgEl('ellipse',{cx:p[0]*1000,cy:p[1]*1000,rx:4,ry:4,fill:'rgba(0,0,0,0.34)',stroke:'#D4AF37','stroke-width':2});drawOverlay();}else if(STATE.mode==='align'){e.stopPropagation();STATE.alignPts.push(getNormCoords(e));if(STATE.alignPts.length===2){const[p1,p2]=STATE.alignPts;STATE.alignPts=[];const H=computeHomographyInv(s.quad,Math.max(300,s.span_w_ft*304.8),Math.max(300,s.span_h_ft*304.8)),mp=p=>{const u=H[0]*p[0]+H[3]*p[1]+H[6],v=H[1]*p[0]+H[4]*p[1]+H[7],w=Math.max(1e-5,H[2]*p[0]+H[5]*p[1]+H[8]);return[u/w,v/w];},a=mp(p1),b=mp(p2);s.rotation=Math.round(((Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+45)%90+90)%90-45);syncControlsFromSurface();setMode('view');drawWebGL();showToast(`Aligned (${s.rotation}°)`);}}else if(STATE.mode==='vp'){e.stopPropagation();STATE.vpPts.push(getNormCoords(e));$('modeActionLabel').textContent=`Tap edges (${STATE.vpPts.length}/6)`;if(STATE.vpPts.length===6){const ok=solveMatchedPerspective(s,STATE.vpPts);STATE.vpPts=[];syncControlsFromSurface();setMode('view');drawWebGL();showToast(ok?'Perspective matched':'Try farther points');}}});
-window.addEventListener('pointermove',e=>{if(STATE.pointers.has(e.pointerId))STATE.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(STATE.pinchStart&&STATE.pointers.size===2){const pts=Array.from(STATE.pointers.values());STATE.zoom=clamp(STATE.pinchStart.zoom*(Math.hypot(pts[1].x-pts[0].x,pts[1].y-pts[0].y)/STATE.pinchStart.dist),1,5);applyZoomTransform();return;}if(!STATE.dragging)return;if(STATE.dragging.type==='compare'){const r=$('canvasFrame').getBoundingClientRect();STATE.comparePct=clamp(((e.clientX-r.left)/Math.max(1,r.width))*100,2,98);applyCompareClip();return;}if(STATE.dragging.type==='pan'){STATE.panX=STATE.dragging.px+(e.clientX-STATE.dragging.sx);STATE.panY=STATE.dragging.py+(e.clientY-STATE.dragging.sy);applyZoomTransform();return;}if(STATE.dragging.type==='brush'){STATE.brushStroke.push(getNormCoords(e));drawOverlay();return;}if(STATE.dragging.type==='shadow'&&STATE.shadowFrom&&STATE.shadowRing){const p=getNormCoords(e),cx=(STATE.shadowFrom[0]+p[0])*0.5,cy=(STATE.shadowFrom[1]+p[1])*0.5,rx=Math.max(0.01,Math.abs(p[0]-STATE.shadowFrom[0])*0.5),ry=Math.max(0.01,Math.abs(p[1]-STATE.shadowFrom[1])*0.5);STATE.shadowRing.setAttribute('cx',cx*1000);STATE.shadowRing.setAttribute('cy',cy*1000);STATE.shadowRing.setAttribute('rx',rx*1000);STATE.shadowRing.setAttribute('ry',ry*1000);return;}const s=activeSurface();if(s&&STATE.dragging.type==='quad'){const next=s.quad.map(p=>p.slice());next[STATE.dragging.ptIdx]=getNormCoords(e);if(isConvexQuad(next)){s.quad=next;s._hInvKey='';drawOverlay();scheduleWebGL();}}});
-window.addEventListener('pointerup',e=>{STATE.pointers.delete(e.pointerId);if(STATE.pointers.size<2)STATE.pinchStart=null;if(!STATE.dragging)return;const d=STATE.dragging;STATE.dragging=null;stageEl.classList.remove('panning');const s=activeSurface();if(d.type==='shadow'&&STATE.shadowFrom&&s){const p=getNormCoords(e),rx=Math.abs(p[0]-STATE.shadowFrom[0])*0.5,ry=Math.abs(p[1]-STATE.shadowFrom[1])*0.5;if(rx>0.012&&ry>0.012){s.shadows=s.shadows||[];s.shadows.push({cx:(STATE.shadowFrom[0]+p[0])*0.5,cy:(STATE.shadowFrom[1]+p[1])*0.5,rx,ry,strength:0.45});buildSurfaceMapAndRefl(s);drawWebGL();autoSaveLocalProject();showToast('Shadow added');}STATE.shadowFrom=null;STATE.shadowRing=null;drawOverlay();return;}if(d.type==='brush'){const pts=STATE.brushStroke.slice();STATE.brushStroke=[];drawOverlay();if(s?.maskCanvas&&pts.length){resetAiRefined(false);pushHistory(s);const ctx=s.maskCanvas.getContext('2d');ctx.save();ctx.globalCompositeOperation=STATE.mode==='add_brush'?'source-over':'destination-out';ctx.strokeStyle=ctx.fillStyle='#fff';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=Math.max(2,(Number($('brushRadius').value)/100)*Math.max(STATE.imgW,STATE.imgH)*2);ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*STATE.imgW,p[1]*STATE.imgH):ctx.moveTo(p[0]*STATE.imgW,p[1]*STATE.imgH));ctx.stroke();ctx.restore();buildSurfaceMapAndRefl(s);drawWebGL();autoSaveLocalProject();}}});
+function ptInPoly(pt, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function ensureOverlayMetrics() {
+  const svg = $('overlaySvg');
+  const W = STATE.imgW || 1000, H = STATE.imgH || 1000;
+  if (svg.getAttribute('viewBox') !== `0 0 ${W} ${H}`) {
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.removeAttribute('preserveAspectRatio');
+  }
+  const rect = svg.getBoundingClientRect();
+  const pxScale = W / Math.max(120, rect.width || W);
+  return { svg, W, H, pxScale };
+}
+function updateQuadOverlayInPlace(s) {
+  const svg = $('overlaySvg');
+  if (!svg || !s || s.quad?.length !== 4) return false;
+  const polyEl = svg.querySelector('#qPoly');
+  if (!polyEl) return false;
+  const { W, H } = ensureOverlayMetrics();
+  const Hfwd = computeHomographyFwd(s.quad);
+  if (Hfwd) {
+    for (let k = 0; k <= 4; k++) {
+      const t = k / 4;
+      const l1 = svg.querySelector(`#qGv${k}`), a1 = projectPtH(Hfwd, t, 0), a2 = projectPtH(Hfwd, t, 1);
+      if (l1 && a1 && a2) { l1.setAttribute('x1', a1[0]*W); l1.setAttribute('y1', a1[1]*H); l1.setAttribute('x2', a2[0]*W); l1.setAttribute('y2', a2[1]*H); }
+      const l2 = svg.querySelector(`#qGh${k}`), b1 = projectPtH(Hfwd, 0, t), b2 = projectPtH(Hfwd, 1, t);
+      if (l2 && b1 && b2) { l2.setAttribute('x1', b1[0]*W); l2.setAttribute('y1', b1[1]*H); l2.setAttribute('x2', b2[0]*W); l2.setAttribute('y2', b2[1]*H); }
+    }
+  }
+  polyEl.setAttribute('points', s.quad.map(p => `${p[0]*W},${p[1]*H}`).join(' '));
+  for (let i = 0; i < 4; i++) {
+    const c = svg.querySelector(`#qHc${i}`), tx = svg.querySelector(`#qHt${i}`), hit = svg.querySelector(`#qHh${i}`);
+    const cx = s.quad[i][0] * W, cy = s.quad[i][1] * H;
+    if (c) { c.setAttribute('cx', cx); c.setAttribute('cy', cy); }
+    if (hit) { hit.setAttribute('cx', cx); hit.setAttribute('cy', cy); }
+    if (tx) { tx.setAttribute('x', cx); tx.setAttribute('y', cy); }
+  }
+  return true;
+}
+function drawOverlay() {
+  const { svg, W, H, pxScale } = ensureOverlayMetrics();
+  svg.innerHTML = '';
+  const s = activeSurface();
+  if (!s) return;
+  const sw = Math.max(1, pxScale);
+  if ((STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') && STATE.brushStroke.length) {
+    svg.appendChild(svgEl('polyline', {
+      points: STATE.brushStroke.map(p => `${p[0]*W},${p[1]*H}`).join(' '),
+      fill: 'none',
+      stroke: STATE.mode === 'add_brush' ? 'rgba(212,175,55,.68)' : 'rgba(220,38,38,.68)',
+      'stroke-width': (Number($('brushRadius').value) / 100) * Math.max(W, H) * 2,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+    }));
+  }
+  if (STATE.mode === 'shadow') {
+    for (const sh of s.shadows || []) {
+      svg.appendChild(svgEl('ellipse', { cx: sh.cx*W, cy: sh.cy*H, rx: sh.rx*W, ry: sh.ry*H, fill: 'rgba(0,0,0,0.22)', stroke: 'rgba(212,175,55,0.75)', 'stroke-width': 1.8*sw, 'stroke-dasharray': `${5*sw} ${3*sw}` }));
+    }
+    if (STATE.shadowRing) svg.appendChild(STATE.shadowRing);
+  }
+  if (STATE.mode === 'align' && STATE.alignPts.length) {
+    STATE.alignPts.forEach((pt, idx) => {
+      svg.appendChild(svgEl('circle', { cx: pt[0]*W, cy: pt[1]*H, r: 9*sw, fill: '#D4AF37', stroke: '#FFF', 'stroke-width': 2*sw }));
+      const tx = svgEl('text', { x: pt[0]*W, y: pt[1]*H, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#111', 'font-size': 10*sw, 'font-weight': 800 });
+      tx.textContent = String(idx + 1);
+      svg.appendChild(tx);
+    });
+  }
+  if (STATE.mode === 'vp' && STATE.vpPts.length) {
+    const pairCols = ['#E06D3C', '#2DD4BF', '#F4D473'];
+    for (let i = 0; i < STATE.vpPts.length; i += 2) {
+      if (STATE.vpPts[i + 1]) {
+        const a = STATE.vpPts[i], b = STATE.vpPts[i + 1];
+        svg.appendChild(svgEl('line', { x1: a[0]*W, y1: a[1]*H, x2: b[0]*W, y2: b[1]*H, stroke: pairCols[i >> 1] || '#FFF', 'stroke-width': 2.6*sw, 'stroke-dasharray': `${6*sw} ${4*sw}` }));
+      }
+    }
+    STATE.vpPts.forEach((pt, idx) => {
+      const col = pairCols[idx >> 1] || '#D4AF37';
+      svg.appendChild(svgEl('circle', { cx: pt[0]*W, cy: pt[1]*H, r: 10*sw, fill: col, stroke: '#FFF', 'stroke-width': 2*sw }));
+      const tx = svgEl('text', { x: pt[0]*W, y: pt[1]*H, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#111', 'font-size': 10*sw, 'font-weight': 800 });
+      tx.textContent = String(idx + 1);
+      svg.appendChild(tx);
+    });
+  }
+  if (STATE.mode === 'quad' && s.quad?.length === 4) {
+    const sc = s.type === 'wall' ? '#2DD4BF' : '#D96B38';
+    const fc = s.type === 'wall' ? 'rgba(31,94,99,0.13)' : 'rgba(217,107,56,0.10)';
+    svg.appendChild(svgEl('polygon', { id: 'qPoly', points: s.quad.map(p => `${p[0]*W},${p[1]*H}`).join(' '), fill: fc, stroke: sc, 'stroke-width': 2.4*sw, style: 'cursor:move;' }));
+    const Hfwd = computeHomographyFwd(s.quad);
+    if (Hfwd) {
+      for (let k = 0; k <= 4; k++) {
+        const t = k / 4, a1 = projectPtH(Hfwd, t, 0), a2 = projectPtH(Hfwd, t, 1), b1 = projectPtH(Hfwd, 0, t), b2 = projectPtH(Hfwd, 1, t);
+        if (a1 && a2) svg.appendChild(svgEl('line', { id: `qGv${k}`, x1: a1[0]*W, y1: a1[1]*H, x2: a2[0]*W, y2: a2[1]*H, stroke: k === 0 || k === 4 ? sc : 'rgba(255,255,255,.88)', 'stroke-width': (k === 0 || k === 4 ? 1.8 : 1.3)*sw, 'stroke-dasharray': `${6*sw} ${4*sw}`, 'pointer-events': 'none' }));
+        if (b1 && b2) svg.appendChild(svgEl('line', { id: `qGh${k}`, x1: b1[0]*W, y1: b1[1]*H, x2: b2[0]*W, y2: b2[1]*H, stroke: k === 0 || k === 4 ? sc : 'rgba(255,255,255,.88)', 'stroke-width': (k === 0 || k === 4 ? 1.8 : 1.3)*sw, 'stroke-dasharray': `${6*sw} ${4*sw}`, 'pointer-events': 'none' }));
+      }
+    }
+    const visR = (window.innerWidth <= 1024 ? 15 : 13) * sw;
+    const hitR = (window.innerWidth <= 1024 ? 28 : 20) * sw;
+    ['TL', 'TR', 'BR', 'BL'].forEach((lbl, i) => {
+      const cx = s.quad[i][0] * W, cy = s.quad[i][1] * H;
+      svg.appendChild(svgEl('circle', { id: `qHh${i}`, cx, cy, r: hitR, fill: 'transparent', 'data-qidx': i, style: 'cursor:grab;touch-action:none;' }));
+      svg.appendChild(svgEl('circle', { id: `qHc${i}`, cx, cy, r: visR, fill: sc, stroke: '#FFF', 'stroke-width': 2.4*sw, 'pointer-events': 'none' }));
+      const tx = svgEl('text', { id: `qHt${i}`, x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#FFF', 'font-size': (window.innerWidth <= 1024 ? 10 : 9.5)*sw, 'font-weight': 800, 'pointer-events': 'none' });
+      tx.textContent = lbl;
+      svg.appendChild(tx);
+    });
+  }
+}
+$('overlaySvg').addEventListener('pointerdown', e => {
+  if (!STATE.origCanvas || STATE.spaceDown || STATE.mode === 'pan' || STATE.pointers.size >= 2) return;
+  const s = activeSurface(); if (!s) return;
+  const svg = $('overlaySvg');
+  if (STATE.mode === 'quad' && s.quad?.length === 4) {
+    const p = getNormCoords(e);
+    const hitIdxAttr = e.target?.getAttribute?.('data-qidx');
+    let bestIdx = hitIdxAttr !== null && hitIdxAttr !== undefined ? Number(hitIdxAttr) : -1;
+    if (bestIdx < 0) {
+      const rect = svg.getBoundingClientRect();
+      const tol = window.innerWidth <= 1024 ? 36 : 26;
+      let bestD = tol;
+      for (let i = 0; i < 4; i++) {
+        const dx = (s.quad[i][0] - p[0]) * rect.width;
+        const dy = (s.quad[i][1] - p[1]) * rect.height;
+        const d = Math.hypot(dx, dy);
+        if (d < bestD) { bestD = d; bestIdx = i; }
+      }
+    }
+    if (bestIdx >= 0) {
+      e.preventDefault(); e.stopPropagation();
+      try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+      STATE.dragging = { type: 'quad', ptIdx: bestIdx, pid: e.pointerId };
+      return;
+    }
+    if (ptInPoly(p, s.quad)) {
+      e.preventDefault(); e.stopPropagation();
+      try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+      STATE.dragging = { type: 'quad_move', startPt: p, startQuad: s.quad.map(q => q.slice()), pid: e.pointerId };
+      return;
+    }
+    return;
+  }
+  if (STATE.mode === 'add_brush' || STATE.mode === 'erase_brush') {
+    e.preventDefault(); e.stopPropagation();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    STATE.dragging = { type: 'brush', pid: e.pointerId };
+    STATE.brushStroke = [getNormCoords(e)];
+    drawOverlay();
+  } else if (STATE.mode === 'shadow') {
+    e.preventDefault(); e.stopPropagation();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    const p = getNormCoords(e), { W, H, pxScale } = ensureOverlayMetrics();
+    STATE.shadowFrom = p; STATE.dragging = { type: 'shadow', pid: e.pointerId };
+    STATE.shadowRing = svgEl('ellipse', { cx: p[0]*W, cy: p[1]*H, rx: 4*pxScale, ry: 4*pxScale, fill: 'rgba(0,0,0,0.34)', stroke: '#D4AF37', 'stroke-width': 2*pxScale });
+    drawOverlay();
+  } else if (STATE.mode === 'align') {
+    e.stopPropagation();
+    STATE.alignPts.push(getNormCoords(e));
+    if (STATE.alignPts.length === 1) {
+      $('modeActionLabel').textContent = 'Tap 2nd point on same edge (1/2)';
+      drawOverlay();
+    } else if (STATE.alignPts.length >= 2) {
+      const [p1, p2] = STATE.alignPts; STATE.alignPts = [];
+      const swMM = Math.max(300, Number(s.span_w_ft || 7.5) * 304.8);
+      const shMM = Math.max(300, Number(s.span_h_ft || 7.5) * 304.8);
+      const Hm = computeHomographyInv(s.quad, swMM, shMM);
+      const mp = pt => {
+        const u = Hm[0]*pt[0] + Hm[3]*pt[1] + Hm[6];
+        const v = Hm[1]*pt[0] + Hm[4]*pt[1] + Hm[7];
+        const w = Hm[2]*pt[0] + Hm[5]*pt[1] + Hm[8];
+        return Math.abs(w) < 1e-5 ? null : [u/w, v/w];
+      };
+      const a = mp(p1), b = mp(p2);
+      if (a && b && Math.hypot(b[0]-a[0], b[1]-a[1]) > 1) {
+        const angDeg = -Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+        s.rotation = Math.round(((angDeg + 45) % 90 + 90) % 90 - 45);
+        syncControlsFromSurface(); setMode('view'); drawWebGL(); triggerAiShimmer(); autoSaveLocalProject();
+        showToast(`Aligned straight (${s.rotation}°)`);
+      } else {
+        drawOverlay(); showToast('Tap two farther points along the edge.');
+      }
+    }
+  } else if (STATE.mode === 'vp') {
+    e.stopPropagation();
+    STATE.vpPts.push(getNormCoords(e));
+    $('modeActionLabel').textContent = `Tap edges (${STATE.vpPts.length}/6)`;
+    drawOverlay();
+    if (STATE.vpPts.length === 6) {
+      const ok = solveMatchedPerspective(s, STATE.vpPts);
+      STATE.vpPts = [];
+      syncControlsFromSurface(); setMode('view'); drawWebGL(); triggerAiShimmer(); autoSaveLocalProject();
+      showToast(ok ? 'Perspective matched & fitted!' : 'Try two clearer parallel edges (farther apart).');
+    }
+  }
+});
+window.addEventListener('pointermove', e => {
+  if (STATE.pointers.has(e.pointerId)) STATE.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (STATE.pinchStart && STATE.pointers.size === 2) {
+    const pts = Array.from(STATE.pointers.values());
+    STATE.zoom = clamp(STATE.pinchStart.zoom * (Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) / STATE.pinchStart.dist), 1, 5);
+    applyZoomTransform(); return;
+  }
+  if (!STATE.dragging) return;
+  if (STATE.dragging.type === 'compare') {
+    const r = $('canvasFrame').getBoundingClientRect();
+    STATE.comparePct = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 100, 2, 98);
+    applyCompareClip(); return;
+  }
+  if (STATE.dragging.type === 'pan') {
+    STATE.panX = STATE.dragging.px + (e.clientX - STATE.dragging.sx);
+    STATE.panY = STATE.dragging.py + (e.clientY - STATE.dragging.sy);
+    applyZoomTransform(); return;
+  }
+  if (STATE.dragging.type === 'brush') {
+    STATE.brushStroke.push(getNormCoords(e));
+    drawOverlay(); return;
+  }
+  if (STATE.dragging.type === 'shadow' && STATE.shadowFrom && STATE.shadowRing) {
+    const p = getNormCoords(e), { W, H } = ensureOverlayMetrics();
+    STATE.shadowRing.setAttribute('cx', ((STATE.shadowFrom[0] + p[0]) * 0.5) * W);
+    STATE.shadowRing.setAttribute('cy', ((STATE.shadowFrom[1] + p[1]) * 0.5) * H);
+    STATE.shadowRing.setAttribute('rx', Math.max(0.01, Math.abs(p[0] - STATE.shadowFrom[0]) * 0.5) * W);
+    STATE.shadowRing.setAttribute('ry', Math.max(0.01, Math.abs(p[1] - STATE.shadowFrom[1]) * 0.5) * H);
+    return;
+  }
+  const s = activeSurface();
+  if (s && STATE.dragging.type === 'quad') {
+    const pt = getNormCoords(e);
+    const next = s.quad.map(p => p.slice());
+    next[STATE.dragging.ptIdx] = [clamp(pt[0], 0.015, 0.985), clamp(pt[1], 0.015, 0.985)];
+    if (isConvexQuad(next)) {
+      s.quad = next; s._hInvKey = '';
+      if (!updateQuadOverlayInPlace(s)) drawOverlay();
+      scheduleWebGL();
+    }
+    return;
+  }
+  if (s && STATE.dragging.type === 'quad_move') {
+    const pt = getNormCoords(e);
+    const st = STATE.dragging.startQuad;
+    let dx = pt[0] - STATE.dragging.startPt[0], dy = pt[1] - STATE.dragging.startPt[1];
+    const minX = Math.min(...st.map(q => q[0])), maxX = Math.max(...st.map(q => q[0]));
+    const minY = Math.min(...st.map(q => q[1])), maxY = Math.max(...st.map(q => q[1]));
+    dx = clamp(dx, 0.015 - minX, 0.985 - maxX);
+    dy = clamp(dy, 0.015 - minY, 0.985 - maxY);
+    s.quad = st.map(q => [q[0] + dx, q[1] + dy]); s._hInvKey = '';
+    if (!updateQuadOverlayInPlace(s)) drawOverlay();
+    scheduleWebGL();
+    return;
+  }
+});
+window.addEventListener('pointerup', e => {
+  STATE.pointers.delete(e.pointerId);
+  if (STATE.pointers.size < 2) STATE.pinchStart = null;
+  if (!STATE.dragging) return;
+  const d = STATE.dragging; STATE.dragging = null;
+  try { if (d.pid != null) $('overlaySvg').releasePointerCapture(d.pid); } catch (_) {}
+  stageEl.classList.remove('panning');
+  const s = activeSurface();
+  if ((d.type === 'quad' || d.type === 'quad_move') && s) {
+    resetAiRefined(false); drawWebGL(); autoSaveLocalProject(); return;
+  }
+  if (d.type === 'shadow' && STATE.shadowFrom && s) {
+    const p = getNormCoords(e), rx = Math.abs(p[0] - STATE.shadowFrom[0]) * 0.5, ry = Math.abs(p[1] - STATE.shadowFrom[1]) * 0.5;
+    if (rx > 0.012 && ry > 0.012) {
+      s.shadows = s.shadows || [];
+      s.shadows.push({ cx: (STATE.shadowFrom[0] + p[0]) * 0.5, cy: (STATE.shadowFrom[1] + p[1]) * 0.5, rx, ry, strength: 0.45 });
+      buildSurfaceMapAndRefl(s); drawWebGL(); autoSaveLocalProject(); showToast('Shadow added');
+    }
+    STATE.shadowFrom = null; STATE.shadowRing = null; drawOverlay(); return;
+  }
+  if (d.type === 'brush') {
+    const pts = STATE.brushStroke.slice(); STATE.brushStroke = []; drawOverlay();
+    if (s?.maskCanvas && pts.length) {
+      resetAiRefined(false); pushHistory(s);
+      const ctx = s.maskCanvas.getContext('2d');
+      ctx.save(); ctx.globalCompositeOperation = STATE.mode === 'add_brush' ? 'source-over' : 'destination-out';
+      ctx.strokeStyle = ctx.fillStyle = '#fff'; ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(2, (Number($('brushRadius').value) / 100) * Math.max(STATE.imgW, STATE.imgH) * 2);
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0] * STATE.imgW, p[1] * STATE.imgH) : ctx.moveTo(p[0] * STATE.imgW, p[1] * STATE.imgH));
+      ctx.stroke(); ctx.restore(); buildSurfaceMapAndRefl(s); drawWebGL(); autoSaveLocalProject();
+    }
+  }
+});
 
 $('pdfIncludeCombined')?.addEventListener('change', () => updatePdfCountUI(true));
 initCustomSelects();

@@ -1,5 +1,5 @@
 // =============================================================================
-// BHOOMI — Cloudflare Pages Functions Unified Production API
+// EZ Tiles — Cloudflare Pages Functions Unified Production API
 // Zero SQL migrations required · Strict Ownership · User Tiles Edit/Delete
 // User Private Wall Paints · Dynamic Categories · Cloud Projects · Chunked I/O
 // =============================================================================
@@ -7,46 +7,46 @@
 const BUCKET = "bhoomi-media";
 
 const CLEAN_FLOOR_PROMPT = [
-  "Replace ONLY the visible floor surface with a completely smooth, uniform, matte off-white (#F0F0F0) poured microcement floor.",
-  "Remove ALL old grout lines, tiles, cracks, peeling paint, damp patches, dirt, debris, and stains completely.",
-  "Keep EVERY non-floor object in EXACT pixel-for-pixel alignment: walls, baseboards/skirting, doors, door frames, cabinets, sofas, chairs, legs, casters, wheels, planters, pipes, cables, rugs, and wall decor.",
-  "Do NOT crop, zoom, shift, straighten, or regenerate the camera angle or background.",
-  "Preserve the room's natural directional window lighting, gentle ambient illumination, and ONLY true soft cast shadows falling onto the floor from real physical objects and walls.",
-  "Eliminate harsh stains and damp circular marks while keeping crisp, subtle contact darkening right underneath furniture legs, casters, pedestals, and baseboards."
+  "Replace ONLY the visible floor surface with a completely smooth, uniform, neutral matte off-white (#F0F0F0) poured microcement floor.",
+  "Remove ALL old grout lines, tiles, marble veins, cracks, peeling paint, damp patches, dirt, debris, reflections, and stains completely.",
+  "Keep EVERY non-floor element in EXACT pixel-for-pixel alignment: walls, baseboards/skirting, doors, door frames, cabinets, sofas, beds, bedsheets, chairs, legs, casters, wheels, planters, pipes, cables, rugs, and decor.",
+  "Do NOT crop, zoom, shift, straighten, or regenerate the camera angle, lens distortion, or room geometry.",
+  "Enforce clean neutral white balance on the floor with ZERO orange, pink, yellow, or green color-cast bleeding.",
+  "Preserve the room's natural directional window lighting and ONLY true soft contact shadows falling onto the floor from real furniture, beds, walls, and skirting."
 ].join(" ");
 
 const CLEAN_WALL_PROMPT = [
-  "Replace ONLY the visible interior painted/tiled wall surfaces with a completely smooth, clean, matte neutral off-white (#ECECEC) freshly plastered wall.",
-  "Remove ALL old stains, peeling paint, damp patches, wallpaper seams, cracks, dirt, and harsh wall-tile grout lines.",
-  "Keep EVERY non-wall element in EXACT pixel-for-pixel alignment: ceiling, floor, baseboards/skirting, doors, door frames, windows, curtains, light switches, power sockets, TVs, artwork, shelves, furniture, cabinets, lamps, and plants.",
-  "Do NOT crop, zoom, shift, straighten, or alter the camera angle or lighting direction.",
-  "Preserve soft natural ambient illumination and subtle contact shading behind furniture edges, curtains, frames, and corners."
+  "Replace ONLY the visible interior wall surfaces with a completely smooth, clean, uniform, neutral matte off-white (#ECECEC) freshly plastered wall.",
+  "Remove ALL old stains, peeling paint, damp patches, wallpaper seams, cracks, dirt, scuffs, and harsh wall-tile grout lines completely.",
+  "Keep EVERY non-wall element in EXACT pixel-for-pixel alignment: ceiling, cornice, floor, baseboards/skirting, doors, door frames, windows, curtains, light switches, power sockets, regulators, AC units, TVs, artwork, shelves, beds, headboards, furniture, cabinets, lamps, and plants.",
+  "Do NOT crop, zoom, shift, straighten, or alter the camera angle or natural lighting direction.",
+  "Enforce clean neutral white balance with ZERO color-cast bleeding while preserving soft ambient illumination and natural contact shading behind curtains, furniture, frames, switches, and wall corners."
 ].join(" ");
 
 const REFINE_PROMPT = [
-  "Enhance the photographic realism of the newly renovated room surfaces (installed floor tiles, wall tiles, and/or freshly painted walls) so the photo looks shot on a full-frame architectural camera.",
-  "CRITICAL — STRICT DESIGN & PATTERN LOCK:",
-  "Keep the EXACT installed tile design, veins, colors, dimensions, layout, perspective, grout spacing, and painted wall colors completely unchanged.",
-  "Do NOT regenerate, invent, remove, thicken, mirror, or reshape any marble vein or tile pattern. Treat installed tiles as fixed real stone artwork.",
-  "LIGHTING & SHADOW REFINEMENT:",
-  "- Soft, diffused natural architectural illumination with clean neutral white balance (no harsh orange, pink, or green color casts).",
-  "- Add realistic, subtle contact shadows underneath furniture legs, sofa edges, cabinets, door bottoms, baseboards, curtains, wall frames, switches, and ceiling coves.",
-  "- Gently clean up any jagged mask edges or faint halos where floor, wall, skirting, doors, or furniture meet.",
+  "Enhance the photographic realism of the newly renovated room surfaces (installed floor tiles, wall tiles, and/or freshly painted walls) so the photo looks captured on a full-frame architectural camera.",
+  "CRITICAL — STRICT DESIGN, PATTERN & GROUT LOCK:",
+  "Keep the EXACT installed tile design, veins, base colors, slab dimensions, layout, perspective grid, grout line width/color, and wall paint shades completely unchanged.",
+  "Do NOT regenerate, invent, remove, thicken, smear, mirror, or reshape any marble vein, wood grain, or tile pattern. Treat installed tiles as locked physical stone artwork.",
+  "LIGHTING, WHITE BALANCE & INDIAN INTERIOR EDGE ALIGNMENT:",
+  "- Clean, diffused natural architectural illumination with neutral white balance (no harsh orange, pink, yellow, or green color casts).",
+  "- Crisp, natural contact darkening strictly underneath beds, sofas, furniture legs, cabinet plinths, door bottoms, baseboards/skirting, curtains, switchboards, and wall frames.",
+  "- Gently refine any jagged mask edges or faint halos where floor, wall, skirting, doors, curtains, switchboards, or furniture meet.",
   "SURFACE FINISH:",
-  "- Match glossy porcelain tiles with restrained soft-edged reflections and keep matte tiles and matte painted walls soft and non-reflective.",
-  "BACKGROUND LOCK:",
-  "- Keep ALL non-renovated objects (doors, windows, switches, decor, fabrics, furniture, camera angle) 100% faithful to the original photograph.",
-  "PRIORITY: 1) Exact tile artwork & paint hue, 2) Exact object preservation, 3) Exact grout/perspective/scale, 4) Soft contact shadows & natural lighting."
+  "- Render glossy/high-gloss porcelain tiles with restrained, soft-edged, grazing-angle reflections; keep matte tiles, textured tiles, and matte painted walls completely non-reflective.",
+  "OBJECT & PERSPECTIVE LOCK:",
+  "- Keep ALL non-renovated objects (beds, bedding, curtains, doors, windows, switchboards, decor, furniture, camera angle, framing) 100% faithful to the original photograph.",
+  "PRIORITY: 1) Exact tile artwork & paint shade, 2) Exact object/edge preservation, 3) Exact grout/perspective/scale, 4) Soft contact shadows & neutral realism."
 ].join("\n");
 
 const TILE_EXTRACT_PROMPT = [
   "Extract the actual tile/stone slab shown in this image and output ONLY a completely flat, top-down, orthorectified, FULL-BLEED, SEAMLESS tileable studio texture covering 100% of the canvas edge to edge.",
   "STRICT NO-BORDER RULE:",
-  "- Absolutely ZERO borders, ZERO frames, ZERO white or light-grey or black margins, ZERO drop shadows, ZERO rounded corners, ZERO outer grout lines, ZERO room walls, ZERO furniture, ZERO hands, ZERO text, ZERO labels, ZERO logos, and ZERO watermarks.",
-  "- Zoom in slightly past any sample-card or photo border so every single pixel from top edge to bottom edge and left edge to right edge is pure continuous tile/stone material.",
-  "- Match brightness, tone, and vein density evenly across opposite edges (left-to-right and top-to-bottom) so the output repeats seamlessly without visible lines or darker corners.",
-  "- Keep the EXACT real-world base color, mineral veins, speckles, and wood grain direction faithful to the source tile.",
-  "- Use completely flat, even, diffused studio lighting with ZERO glare hotspots, window reflections, vignettes, or cast shadows."
+  "- Absolutely ZERO borders, ZERO frames, ZERO white/grey/black margins, ZERO drop shadows, ZERO rounded corners, ZERO outer grout lines, ZERO room walls, ZERO furniture, ZERO hands, ZERO text, ZERO labels, ZERO logos, and ZERO watermarks.",
+  "- Zoom cleanly past any sample-card frame or photo edge so every pixel from top to bottom and left to right is pure continuous tile material.",
+  "- Normalize brightness, white balance, and vein density evenly across opposite edges (left-to-right and top-to-bottom) for seamless tiling with ZERO darker corners or visible repeat seams.",
+  "- Preserve the EXACT real-world stone base hue, mineral veins, speckles, carving texture, and wood grain direction of the source tile.",
+  "- Apply flat, even, neutral diffused studio lighting with ZERO glare hotspots, window reflections, vignettes, or cast shadows."
 ].join("\n");
 
 const DEFAULT_SETTINGS = {
@@ -150,6 +150,9 @@ export async function onRequest({ request, env }) {
 
     // User Private Tiles (Add, EDIT, Delete — strict ownership!)
     if (path === "/api/my-tiles" && request.method === "POST") return handleUserCreateMyTile(request, env, cors);
+    if (path === "/api/my-tiles/delete-all" && request.method === "POST") return handleUserDeleteAllTiles(request, env, cors);
+    if (path === "/api/my-tiles/restore-defaults" && request.method === "POST") return handleUserRestoreDefaultTiles(request, env, cors);
+    if (path === "/api/wall-quota" && request.method === "POST") return handleWallQuotaConsume(request, env, cors);
     if (path.startsWith("/api/my-tiles/")) {
       const tid = decodeURIComponent(path.slice(14));
       if (request.method === "PUT") return handleUserUpdateMyTile(tid, request, env, cors);
@@ -179,7 +182,7 @@ export async function onRequest({ request, env }) {
     if (path === "/api/photos" && request.method === "POST") return handleUserPhotoUpload(request, env, cors);
     if (path === "/api/my-photos" && request.method === "DELETE") return handleUserDeleteOwnPhotos(request, env, cors);
 
-    // User BHOOMI AI Surface Endpoints (floor & wall)
+    // User EZ Tiles AI Surface Endpoints (floor & wall)
     if (path === "/api/sam3" && request.method === "POST") return handleSurfaceDetectSubmit(request, env, cors);
     if (path === "/api/prep-floor" && request.method === "POST") return handlePrepSurfaceSubmit(request, env, cors);
     if (path === "/api/refine" && request.method === "POST") return handleRefineSubmit(request, env, cors);
@@ -601,9 +604,11 @@ async function getUserTiles(user, env) {
     sbRest(env, `bhoomi_user_tiles?user_id=eq.${encodeURIComponent(user.id)}&select=tile_id`),
   ]);
   const allowed = new Set((assigns || []).map(a => a.tile_id));
+  const hiddenSet = new Set((Array.isArray(user.defaults_json?.hidden_tile_ids) ? user.defaults_json.hidden_tile_ids : []).map(String));
   const ownPrefix = `tiles/u_${user.id}_`;
   return (tiles || [])
     .filter(t => {
+      if (hiddenSet.has(String(t.id))) return false;
       const isMine = String(t.media_key || "").startsWith(ownPrefix);
       if (isMine) return true;
       return user.all_tiles ? (t.is_global || allowed.has(t.id)) : allowed.has(t.id);
@@ -628,12 +633,13 @@ async function getActiveDemos(env) {
   const rows = await sbRest(env, "bhoomi_demos?active=eq.true&order=created_at.desc");
   return (rows || []).map(d => ({ id: d.id, name: d.name, type: d.type_label, url: `/media/${d.media_key}`, span_w_ft: d.span_w_ft, span_h_ft: d.span_h_ft }));
 }
-function safeUserDto(u, eff, customTilesUsed = 0) {
+function safeUserDto(u, eff, customTilesUsed = 0, hiddenTilesCount = 0) {
   return {
     id: u.id, name: u.name, phone: u.phone || "",
     photos_used: u.photos_used, refines_used: u.refines_used,
     photo_limit: eff.photo_limit, refine_limit: eff.refine_limit,
     tile_limit: eff.tile_limit, custom_tiles_used: customTilesUsed,
+    hidden_tiles_count: hiddenTilesCount,
   };
 }
 async function buildUserPayload(user, env) {
@@ -642,13 +648,14 @@ async function buildUserPayload(user, env) {
   ]);
   const eff = mergeDefaults(g, user);
   const customTilesUsed = tiles.filter(t => t.is_mine).length;
+  const hiddenTilesCount = Array.isArray(user.defaults_json?.hidden_tile_ids) ? user.defaults_json.hidden_tile_ids.length : 0;
   const customCats = Array.isArray(user.defaults_json?.custom_categories) ? user.defaults_json.custom_categories.map(cleanCatName).filter(Boolean) : [];
   const customPaints = Array.isArray(user.defaults_json?.custom_paints) ? user.defaults_json.custom_paints.map(p => ({ ...p, is_mine: true })) : [];
   return {
     version: meta.version, cache_epoch: meta.cache_epoch,
-    user: safeUserDto(user, eff, customTilesUsed), defaults: eff,
+    user: safeUserDto(user, eff, customTilesUsed, hiddenTilesCount), defaults: eff,
     global_categories: globalCats, custom_categories: customCats,
-    tiles, demos,
+    tiles, tiles_cleared: tiles.length === 0 && hiddenTilesCount > 0, demos,
     wall_paints: (paints || []).filter(p => p.active !== false).map(p => ({ ...p, is_mine: false })),
     custom_paints: customPaints,
   };
@@ -749,6 +756,62 @@ async function handleUserUpdateMyTile(id, req, env, cors) {
     ok: true, version,
     tile: { id, name, cat, finish: finishLabel, finish_type: finishType, w_mm, h_mm, gloss, autoGrout: grout_color, url: `/media/${key}`, thumb: `/media/${key}`, is_mine: true },
   }, 200, cors);
+}
+
+async function handleUserDeleteAllTiles(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  if (!(await rateLimit(env, `delall:${user.id}`, 8, 60))) return json({ error: "Too many requests — wait a moment." }, 429, cors);
+
+  const [tiles, assigns] = await Promise.all([
+    sbRest(env, "bhoomi_tiles?active=eq.true&select=id,media_key,is_global"),
+    sbRest(env, `bhoomi_user_tiles?user_id=eq.${encodeURIComponent(user.id)}&select=tile_id`),
+  ]);
+  const allowed = new Set((assigns || []).map(a => a.tile_id));
+  const ownPrefix = `tiles/u_${user.id}_`;
+  const ownTiles = [];
+  const hideIds = new Set((Array.isArray(user.defaults_json?.hidden_tile_ids) ? user.defaults_json.hidden_tile_ids : []).map(String));
+
+  for (const t of tiles || []) {
+    const isMine = String(t.media_key || "").startsWith(ownPrefix);
+    if (isMine) ownTiles.push(t);
+    else if (user.all_tiles ? (t.is_global || allowed.has(t.id)) : allowed.has(t.id)) hideIds.add(String(t.id));
+  }
+
+  if (ownTiles.length) {
+    await stDel(env, ownTiles.map(t => t.media_key).filter(Boolean));
+    await sbRest(env, `bhoomi_tiles?id=in.${encodeURIComponent(encIn(ownTiles.map(t => t.id)))}`, { method: "DELETE" });
+  }
+
+  const defs = { ...(user.defaults_json || {}), hidden_tile_ids: Array.from(hideIds) };
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_tiles_cleared", `Deleted ${ownTiles.length} own, hid ${hideIds.size} default(s) for user only`, clientIp(req));
+  return json({ ok: true, deleted_own: ownTiles.length, hidden_tiles_count: hideIds.size, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
+
+async function handleUserRestoreDefaultTiles(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const defs = { ...(user.defaults_json || {}), hidden_tile_ids: [] };
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_tiles_restored", "Restored default showroom tiles for user", clientIp(req));
+  await bumpSyncVersion(env, false);
+  const refreshed = { ...user, defaults_json: defs };
+  return json({ ok: true, ...(await buildUserPayload(refreshed, env)) }, 200, cors);
+}
+
+async function handleWallQuotaConsume(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const ip = clientIp(req);
+  if (!(await rateLimit(env, `wq:${user.id}`, 24, 60))) return json({ error: "Too many wall requests — wait a moment." }, 429, cors);
+  const eff = mergeDefaults(await getGlobalSettings(env), user);
+  if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "photos_used", p_limit: eff.photo_limit }))) {
+    return json({ error: `Scan limit reached (${eff.photo_limit}).` }, 403, cors);
+  }
+  await logEvent(env, user, "wall_gen_counted", "Wall surface generation", ip);
+  await bumpSyncVersion(env, false);
+  return json({ ok: true, photos_used: Number(user.photos_used || 0) + 1, photo_limit: eff.photo_limit }, 200, cors);
 }
 
 async function handleUserDeleteMyTile(id, req, env, cors) {
@@ -947,12 +1010,12 @@ async function handleUserSync(req, env, cors) {
 async function handleAdminSync(url, env, cors) { const clientV = Number(url.searchParams.get("v") || 0), meta = await getSyncMeta(env); return json({ changed: clientV !== meta.version, version: meta.version, cache_epoch: meta.cache_epoch }, 200, cors); }
 
 // =============================================================================
-// BHOOMI AI ENGINE PROXY
+// EZ Tiles AI ENGINE PROXY
 // =============================================================================
 async function uploadMedia(bytes, mime, ext, apiKey) {
-  const form = new FormData(); form.append("file", new Blob([bytes], { type: mime }), `bhoomi.${ext}`);
+  const form = new FormData(); form.append("file", new Blob([bytes], { type: mime }), `ez-tiles.${ext}`);
   const r = await fetch("https://api.wavespeed.ai/api/v3/media/upload/binary", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: form });
-  const d = await r.json().catch(() => ({})); if (!r.ok || !d?.data?.download_url) throw new Error("BHOOMI AI media upload failed.");
+  const d = await r.json().catch(() => ({})); if (!r.ok || !d?.data?.download_url) throw new Error("EZ Tiles AI media upload failed.");
   return d.data.download_url;
 }
 async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
@@ -977,7 +1040,7 @@ async function submitTileExtract(body, apiKey, env, actor, ip) {
   const wsData = await wsRes.json().catch(() => ({}));
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await logEvent(env, actor, "tile_extract_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
-    throw Object.assign(new Error("BHOOMI AI slab extraction failed. Please try again."), { status: 502 });
+    throw Object.assign(new Error("EZ Tiles AI slab extraction failed. Please try again."), { status: 502 });
   }
   await logEvent(env, actor, "tile_ai_extract", note || "Slab extracted", ip);
   const d = wsData.data;
@@ -991,7 +1054,7 @@ async function pollTileExtract(id, apiKey, env) {
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) throw Object.assign(new Error("Could not check extraction status."), { status: 502 });
   const d = wsData.data, status = String(d.status || "").toLowerCase();
   if (status === "completed" && d.outputs?.length) return { status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") };
-  return { status, error: d.error ? "BHOOMI AI processing stopped." : null };
+  return { status, error: d.error ? "EZ Tiles AI processing stopped." : null };
 }
 
 async function handleAdminTileExtractAI(req, env, cors) {
@@ -1007,13 +1070,13 @@ async function handleAdminTileExtractPoll(url, env, cors) {
 async function handleUserTileExtractAI(req, env, cors) {
   const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
   const ip = clientIp(req); if (!(await rateLimit(env, `utai:${user.id}`, 10, 60))) return json({ error: "Too many extraction requests — wait a moment." }, 429, cors);
-  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI is not configured yet." }, 401, cors);
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "EZ Tiles AI is not configured yet." }, 401, cors);
   const out = await submitTileExtract(await req.json().catch(() => ({})), apiKey, env, user, ip);
   return json(out, out.status === "completed" ? 200 : 202, cors);
 }
 async function handleUserTileExtractPoll(req, url, env, cors) {
   const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
-  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI is not configured yet." }, 401, cors);
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "EZ Tiles AI is not configured yet." }, 401, cors);
   return json(await pollTileExtract((url.searchParams.get("id") || "").trim(), apiKey, env), 200, cors);
 }
 
@@ -1025,10 +1088,22 @@ async function handleSurfaceDetectSubmit(req, env, cors) {
   dataUriToBytes(body.image);
   if (sha) {
     const hit = await getCachedAny(env, [`cache/${sha}_${prompt}.png`, `cache/${sha}_${prompt}.webp`]);
-    if (hit) { await logEvent(env, user, `${prompt}_cache_hit`, sha.slice(0, 12), ip); await bumpSyncVersion(env, false); return json({ status: "completed", cached: true, mask: hit }, 200, cors); }
+    if (hit) {
+      if (prompt === "wall") {
+        const effW = mergeDefaults(await getGlobalSettings(env), user);
+        if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "photos_used", p_limit: effW.photo_limit }))) {
+          return json({ error: `Scan limit reached (${effW.photo_limit}).` }, 403, cors);
+        }
+        await logEvent(env, user, "wall_cache_gen", sha.slice(0, 12), ip);
+      } else {
+        await logEvent(env, user, `${prompt}_cache_hit`, sha.slice(0, 12), ip);
+      }
+      await bumpSyncVersion(env, false);
+      return json({ status: "completed", cached: true, mask: hit }, 200, cors);
+    }
   }
   const eff = mergeDefaults(await getGlobalSettings(env), user), apiKey = await resolveWsKey(user, env);
-  if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
+  if (!apiKey) return json({ error: "EZ Tiles AI engine is not configured." }, 401, cors);
   if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "photos_used", p_limit: eff.photo_limit }))) return json({ error: `Scan limit reached (${eff.photo_limit}).` }, 403, cors);
   const cacheKey = sha ? `cache/${sha}_${prompt}.png` : "";
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/wavespeed-ai/sam3-image", {
@@ -1039,7 +1114,7 @@ async function handleSurfaceDetectSubmit(req, env, cors) {
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await refundQuota(env, user.id, "photos_used");
     await logEvent(env, user, "detect_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
-    return json({ error: `BHOOMI Vision could not scan the ${prompt}. Try again.` }, 502, cors);
+    return json({ error: `EZ Tiles Vision could not scan the ${prompt}. Try again.` }, 502, cors);
   }
   await logEvent(env, user, `${prompt}_detect`, sha.slice(0, 12) || "photo", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
@@ -1057,7 +1132,7 @@ async function handlePrepSurfaceSubmit(req, env, cors) {
     const hit = await getCachedAny(env, [`cache/${sha}_${cacheName}.jpg`, `cache/${sha}_${cacheName}.webp`]);
     if (hit) return json({ status: "completed", cached: true, image: hit }, 200, cors);
   }
-  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "EZ Tiles AI engine is not configured." }, 401, cors);
   const pubUrl = await uploadMedia(bytes, mime, ext, apiKey), cacheKey = sha ? `cache/${sha}_${cacheName}.jpg` : "";
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
     method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -1066,7 +1141,7 @@ async function handlePrepSurfaceSubmit(req, env, cors) {
   const wsData = await wsRes.json().catch(() => ({}));
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await logEvent(env, user, "prep_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
-    return json({ error: "BHOOMI lighting analysis unavailable." }, 502, cors);
+    return json({ error: "EZ Tiles lighting analysis unavailable." }, 502, cors);
   }
   await logEvent(env, user, target === "wall" ? "clean_wall" : "clean_plate", sha.slice(0, 12) || "photo", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
@@ -1078,7 +1153,7 @@ async function handleRefineSubmit(req, env, cors) {
   const ip = clientIp(req); if (!(await rateLimit(env, `ref:${user.id}`, 8, 60))) return json({ error: "Rate limit reached." }, 429, cors);
   const body = await req.json().catch(() => ({})), { bytes, mime, ext } = dataUriToBytes(body.image);
   const eff = mergeDefaults(await getGlobalSettings(env), user), apiKey = await resolveWsKey(user, env);
-  if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
+  if (!apiKey) return json({ error: "EZ Tiles AI engine is not configured." }, 401, cors);
   if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "refines_used", p_limit: eff.refine_limit }))) return json({ error: `Refine limit reached (${eff.refine_limit}).` }, 403, cors);
   let wsRes, wsData;
   try {
@@ -1092,7 +1167,7 @@ async function handleRefineSubmit(req, env, cors) {
   if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
     await refundQuota(env, user.id, "refines_used");
     await logEvent(env, user, "refine_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
-    return json({ error: "BHOOMI Enhance could not finish this render." }, 502, cors);
+    return json({ error: "EZ Tiles Enhance could not finish this render." }, 502, cors);
   }
   await logEvent(env, user, "ai_refine", "Refined room preview", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
@@ -1117,7 +1192,7 @@ async function handleTaskPoll(req, env, cors) {
     const cacheKey = sha && kind !== "refine" ? `cache/${sha}_${suffix}.${ext}` : "";
     return json({ status: "completed", mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, kind, fallbackMime) }, 200, cors);
   }
-  return json({ status, error: d.error ? "BHOOMI AI processing stopped." : null }, 200, cors);
+  return json({ status, error: d.error ? "EZ Tiles AI processing stopped." : null }, 200, cors);
 }
 
 // =============================================================================
@@ -1207,6 +1282,7 @@ async function handleAdminUpdateUser(id, req, env, cors) {
   const preserved = {};
   if (Array.isArray(curDefs.custom_categories)) preserved.custom_categories = curDefs.custom_categories;
   if (Array.isArray(curDefs.custom_paints)) preserved.custom_paints = curDefs.custom_paints;
+  if (Array.isArray(curDefs.hidden_tile_ids)) preserved.hidden_tile_ids = curDefs.hidden_tile_ids;
   const defs = b.defaults !== undefined ? { ...preserved, ...(b.defaults || {}) } : { ...curDefs };
   if (b.tile_limit !== undefined) { if (b.tile_limit === "" || b.tile_limit == null) delete defs.tile_limit; else defs.tile_limit = Math.max(0, Number(b.tile_limit) || 0); }
   await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name !== undefined ? String(b.name).trim() : cur.name, phone: b.phone !== undefined ? (normalizePhone(b.phone) || null) : cur.phone, active: b.active !== undefined ? !!b.active : cur.active, photo_limit: b.photo_limit === undefined ? cur.photo_limit : (b.photo_limit === "" || b.photo_limit == null ? null : Math.max(0, Number(b.photo_limit) || 0)), refine_limit: b.refine_limit === undefined ? cur.refine_limit : (b.refine_limit === "" || b.refine_limit == null ? null : Math.max(0, Number(b.refine_limit) || 0)), ws_key_enc: enc, ws_key_last4: last4, defaults_json: defs, all_tiles: b.all_tiles !== undefined ? !!b.all_tiles : cur.all_tiles, notes: b.notes !== undefined ? String(b.notes || "").slice(0, 300) : cur.notes }) });
