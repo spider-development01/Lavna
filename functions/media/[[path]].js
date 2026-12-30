@@ -1,6 +1,6 @@
 const BUCKET = "bhoomi-media";
 // Only catalog assets (tiles & demo rooms) may be served via /media/.
-// Private customer uploads (uploads/*) and AI cache (cache/*) are strictly blocked.
+// Private customer uploads (uploads/*), AI cache (cache/*), and saved projects (projects/*) are blocked.
 const PUBLIC_PREFIXES = ["tiles/", "demos/"];
 
 export async function onRequestGet({ request, env }) {
