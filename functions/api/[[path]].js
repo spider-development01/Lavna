@@ -1,8 +1,7 @@
 // =============================================================================
-// BHOOMI — Cloudflare Pages Functions Unified API
-// Floor + Wall SAM3/Flux Pipeline · User Private Tiles w/ Limit · Wall Paints
-// Saved Cloud Projects (Supabase Storage) · Admin Tile Studio AI Extractor
-// Zero SQL migrations required!
+// BHOOMI — Cloudflare Pages Functions Unified Production API
+// Zero SQL migrations required · Chunked Storage Reads · User Tile AI Extractor
+// Dynamic Global & User Categories · Wall Paints · Cloud Projects
 // =============================================================================
 
 const BUCKET = "bhoomi-media";
@@ -43,8 +42,8 @@ const REFINE_PROMPT = [
 const TILE_EXTRACT_PROMPT = [
   "Extract the actual tile/stone slab shown in this image and output ONLY a completely flat, top-down, orthorectified, FULL-BLEED, SEAMLESS tileable studio texture covering 100% of the canvas edge to edge.",
   "STRICT NO-BORDER RULE:",
-  "- Absolutely ZERO borders, ZERO frames, ZERO white or black margins, ZERO drop shadows, ZERO rounded corners, ZERO grout lines around the edges, ZERO room walls, ZERO furniture, ZERO hands, ZERO text, ZERO logos, and ZERO watermarks.",
-  "- Every single pixel from top edge to bottom edge and left edge to right edge MUST be pure continuous tile/stone material.",
+  "- Absolutely ZERO borders, ZERO frames, ZERO white or light-grey or black margins, ZERO drop shadows, ZERO rounded corners, ZERO outer grout lines, ZERO room walls, ZERO furniture, ZERO hands, ZERO text, ZERO labels, ZERO logos, and ZERO watermarks.",
+  "- Zoom in slightly past any sample-card or photo border so every single pixel from top edge to bottom edge and left edge to right edge is pure continuous tile/stone material.",
   "- Match brightness, tone, and vein density evenly across opposite edges (left-to-right and top-to-bottom) so the output repeats seamlessly without visible lines or darker corners.",
   "- Keep the EXACT real-world base color, mineral veins, speckles, and wood grain direction faithful to the source tile.",
   "- Use completely flat, even, diffused studio lighting with ZERO glare hotspots, window reflections, vignettes, or cast shadows."
@@ -62,6 +61,8 @@ const DEFAULT_SETTINGS = {
   gloss: 54,
   ai_mode: "with_ai",
 };
+
+const DEFAULT_CATEGORIES = ["Marble", "Wall Tile", "Wood", "Terrazzo", "Stone", "Vitrified"];
 
 const DEFAULT_WALL_PAINTS = [
   { id: "ap_morning_glory", name: "Morning Glory", code: "0765", brand: "Asian Paints Royale", hex: "#F2ECE1", sheen: "silk", luxury: true, active: true },
@@ -107,6 +108,21 @@ function normalizeGlossForFinish(finishType, rawGloss) {
   return g;
 }
 
+function cleanCatName(v) {
+  return String(v || "").replace(/[<>"]/g, "").trim().slice(0, 28);
+}
+
+// Run async mapper with max concurrency (prevents Cloudflare Worker socket throttling!)
+async function mapChunked(items, limit, fn) {
+  const out = new Array(items.length);
+  for (let i = 0; i < items.length; i += limit) {
+    const slice = items.slice(i, i + limit);
+    const res = await Promise.all(slice.map((item, j) => fn(item, i + j)));
+    for (let j = 0; j < res.length; j++) out[i + j] = res[j];
+  }
+  return out;
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const origin = request.headers.get("Origin");
@@ -122,22 +138,28 @@ export async function onRequest({ request, env }) {
 
   try {
     if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-      return json({ error: "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Pages Secrets." }, 500, cors);
+      return json({ error: "Server configuration incomplete." }, 500, cors);
     }
 
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    if (path === "/api/health") return json({ ok: true, backend: "pages+supabase", ts: Date.now() }, 200, cors);
+    if (path === "/api/health") return json({ ok: true, backend: "bhoomi-cloud", ts: Date.now() }, 200, cors);
 
     // User Auth, Bootstrap & Realtime Sync
     if (path === "/api/auth/login" && request.method === "POST") return handleUserLogin(request, env, cors);
     if (path === "/api/bootstrap" && request.method === "GET") return handleUserBootstrap(request, env, cors);
     if (path === "/api/sync" && request.method === "GET") return handleUserSync(request, env, cors);
 
-    // User Private Tiles (owned strictly by user.id, respects tile_limit!)
+    // User Private Tiles + BHOOMI AI Slab Extractor
     if (path === "/api/my-tiles" && request.method === "POST") return handleUserCreateMyTile(request, env, cors);
     if (path.startsWith("/api/my-tiles/") && request.method === "DELETE") return handleUserDeleteMyTile(decodeURIComponent(path.slice(14)), request, env, cors);
+    if (path === "/api/tiles/extract-ai" && request.method === "POST") return handleUserTileExtractAI(request, env, cors);
+    if (path === "/api/tiles/extract-result" && request.method === "GET") return handleUserTileExtractPoll(request, url, env, cors);
 
-    // User Saved Cloud Projects (Supabase Storage private sidecars!)
+    // User Private Categories (stored in bhoomi_users.defaults_json.custom_categories)
+    if (path === "/api/my-categories" && request.method === "POST") return handleUserAddCategory(request, env, cors);
+    if (path.startsWith("/api/my-categories/") && request.method === "DELETE") return handleUserDeleteCategory(decodeURIComponent(path.slice(19)), request, env, cors);
+
+    // User Saved Cloud Projects
     if (path === "/api/projects" && request.method === "GET") return handleUserListProjects(request, env, cors);
     if (path === "/api/projects" && request.method === "POST") return handleUserSaveProject(request, env, cors);
     if (path.startsWith("/api/projects/")) {
@@ -150,13 +172,13 @@ export async function onRequest({ request, env }) {
     if (path === "/api/photos" && request.method === "POST") return handleUserPhotoUpload(request, env, cors);
     if (path === "/api/my-photos" && request.method === "DELETE") return handleUserDeleteOwnPhotos(request, env, cors);
 
-    // User AI Endpoints (supports both floor & wall!)
-    if (path === "/api/sam3" && request.method === "POST") return handleSam3Submit(request, env, cors);
+    // User BHOOMI AI Surface Endpoints (supports floor & wall)
+    if (path === "/api/sam3" && request.method === "POST") return handleSurfaceDetectSubmit(request, env, cors);
     if (path === "/api/prep-floor" && request.method === "POST") return handlePrepSurfaceSubmit(request, env, cors);
     if (path === "/api/refine" && request.method === "POST") return handleRefineSubmit(request, env, cors);
     if (path === "/api/sam3-result" && request.method === "GET") return handleTaskPoll(request, env, cors);
 
-    // Private Admin Photo File Stream (validates Bearer OR signed ?t= query token)
+    // Private Admin Photo File Stream
     if (path === "/api/admin/photos/file" && request.method === "GET") return handleAdminPhotoFile(request, url, env);
 
     // Admin Auth
@@ -172,11 +194,15 @@ export async function onRequest({ request, env }) {
       if (p === "settings" && request.method === "GET") return json({ settings: await getGlobalSettings(env) }, 200, cors);
       if (p === "settings" && request.method === "PUT") return handleAdminSaveSettings(request, env, cors);
 
-      // Admin Wall Paints Vault (stored in bhoomi_settings key 'wall_paints')
+      // Admin Categories Vault
+      if (p === "categories" && request.method === "GET") return json({ categories: await getGlobalCategories(env) }, 200, cors);
+      if (p === "categories" && request.method === "PUT") return handleAdminSaveCategories(request, env, cors);
+
+      // Admin Wall Paints Vault
       if (p === "paints" && request.method === "GET") return json({ paints: await getWallPaints(env) }, 200, cors);
       if (p === "paints" && request.method === "PUT") return handleAdminSavePaints(request, env, cors);
 
-      if (p === "photos" && request.method === "GET") return handleAdminListPhotos(env, cors);
+      if (p === "photos" && request.method === "GET") return handleAdminListPhotos(url, env, cors);
       if (p === "photos" && request.method === "DELETE") return handleAdminDeletePhotos(request, url, env, cors);
       if (p === "photos/purge" && request.method === "POST") return handleAdminPurgeOldPhotos(request, env, cors);
 
@@ -267,7 +293,7 @@ async function stGet(env, key) {
   });
   return res.ok ? res : null;
 }
-async function stList(env, prefix, limit = 250) {
+async function stList(env, prefix, limit = 500) {
   const res = await fetch(`${sbBase(env)}/storage/v1/object/list/${BUCKET}`, {
     method: "POST",
     headers: sbHeaders(env),
@@ -383,7 +409,7 @@ async function logEvent(env, user, action, detail, ip = "") {
 function encIn(ids) { return `(${ids.map(x => `"${String(x).replace(/"/g, "")}"`).join(",")})`; }
 
 // =============================================================================
-// SETTINGS, WALL PAINTS & MEDIA HELPERS
+// SETTINGS, CATEGORIES, WALL PAINTS & MEDIA HELPERS
 // =============================================================================
 function dataUriToBytes(dataUri) {
   if (!dataUri?.startsWith("data:image/")) throw new Error("Invalid image payload.");
@@ -404,6 +430,67 @@ async function getGlobalSettings(env) {
   for (const r of rows || []) if (Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, r.key)) out[r.key] = r.value;
   return out;
 }
+async function getGlobalCategories(env) {
+  const rows = await sbRest(env, "bhoomi_settings?key=eq.categories&select=value&limit=1");
+  const val = rows?.[0]?.value;
+  if (Array.isArray(val) && val.length) {
+    const clean = [];
+    for (const c of val) { const n = cleanCatName(c); if (n && !clean.some(x => x.toLowerCase() === n.toLowerCase())) clean.push(n); }
+    if (clean.length) return clean;
+  }
+  return DEFAULT_CATEGORIES.slice();
+}
+async function handleAdminSaveCategories(req, env, cors) {
+  const b = await req.json().catch(() => ({}));
+  if (!Array.isArray(b.categories)) return json({ error: "Invalid categories array." }, 400, cors);
+  const clean = [];
+  for (const raw of b.categories.slice(0, 60)) {
+    const n = cleanCatName(raw);
+    if (n && !clean.some(x => x.toLowerCase() === n.toLowerCase())) clean.push(n);
+  }
+  if (!clean.length) return json({ error: "Keep at least one category." }, 400, cors);
+  await sbRest(env, "bhoomi_settings?on_conflict=key", {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([{ key: "categories", value: clean, updated_at: Date.now() }]),
+  });
+  await logEvent(env, null, "categories_updated", `${clean.length} categories`);
+  return json({ categories: clean, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
+
+async function handleUserAddCategory(req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const b = await req.json().catch(() => ({}));
+  const name = cleanCatName(b.name);
+  if (name.length < 2) return json({ error: "Category name must be at least 2 characters." }, 400, cors);
+  const globalCats = await getGlobalCategories(env);
+  if (globalCats.some(x => x.toLowerCase() === name.toLowerCase())) {
+    return json({ error: `"${name}" already exists.` }, 409, cors);
+  }
+  const defs = { ...(user.defaults_json || {}) };
+  const mine = Array.isArray(defs.custom_categories) ? defs.custom_categories.map(cleanCatName).filter(Boolean) : [];
+  if (mine.length >= 30) return json({ error: "Maximum 30 custom categories allowed." }, 403, cors);
+  if (!mine.some(x => x.toLowerCase() === name.toLowerCase())) mine.push(name);
+  defs.custom_categories = mine;
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_category_added", name, clientIp(req));
+  return json({ ok: true, custom_categories: mine, global_categories: globalCats, version: await bumpSyncVersion(env, false) }, 201, cors);
+}
+
+async function handleUserDeleteCategory(rawName, req, env, cors) {
+  const user = await requireUser(req, env);
+  if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const target = cleanCatName(rawName).toLowerCase();
+  const defs = { ...(user.defaults_json || {}) };
+  const mine = Array.isArray(defs.custom_categories) ? defs.custom_categories.map(cleanCatName).filter(Boolean) : [];
+  const next = mine.filter(x => x.toLowerCase() !== target);
+  if (next.length === mine.length) return json({ error: "You can only delete categories you created." }, 403, cors);
+  defs.custom_categories = next;
+  await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(user.id)}`, { method: "PATCH", body: JSON.stringify({ defaults_json: defs }) });
+  await logEvent(env, user, "user_category_deleted", rawName, clientIp(req));
+  return json({ ok: true, custom_categories: next, version: await bumpSyncVersion(env, false) }, 200, cors);
+}
+
 async function getWallPaints(env) {
   const rows = await sbRest(env, "bhoomi_settings?key=eq.wall_paints&select=value&limit=1");
   const val = rows?.[0]?.value;
@@ -506,20 +593,22 @@ function safeUserDto(u, eff, customTilesUsed = 0) {
   };
 }
 async function buildUserPayload(user, env) {
-  const [g, tiles, demos, paints, meta] = await Promise.all([
-    getGlobalSettings(env), getUserTiles(user, env), getActiveDemos(env), getWallPaints(env), getSyncMeta(env),
+  const [g, globalCats, tiles, demos, paints, meta] = await Promise.all([
+    getGlobalSettings(env), getGlobalCategories(env), getUserTiles(user, env), getActiveDemos(env), getWallPaints(env), getSyncMeta(env),
   ]);
   const eff = mergeDefaults(g, user);
   const customTilesUsed = tiles.filter(t => t.is_mine).length;
+  const customCats = Array.isArray(user.defaults_json?.custom_categories) ? user.defaults_json.custom_categories.map(cleanCatName).filter(Boolean) : [];
   return {
     version: meta.version, cache_epoch: meta.cache_epoch,
     user: safeUserDto(user, eff, customTilesUsed), defaults: eff,
+    global_categories: globalCats, custom_categories: customCats,
     tiles, demos, wall_paints: (paints || []).filter(p => p.active !== false),
   };
 }
 
 // =============================================================================
-// USER PRIVATE TILES (Strict ownership + per-user tile_limit!)
+// USER PRIVATE TILES
 // =============================================================================
 async function handleUserCreateMyTile(req, env, cors) {
   const user = await requireUser(req, env);
@@ -544,21 +633,18 @@ async function handleUserCreateMyTile(req, env, cors) {
   const fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" };
   const finishLabel = String(b.finish || fMap[finishType] || "Glossy").trim().slice(0, 24);
   const safeGloss = normalizeGlossForFinish(finishType, b.gloss);
+  const cat = cleanCatName(b.cat || "Marble") || "Marble";
 
   await stPut(env, key, bytes, mime);
   await sbRest(env, "bhoomi_tiles", {
     method: "POST",
     body: JSON.stringify({
-      id, name, cat: String(b.cat || "Custom").slice(0, 24),
-      finish: finishLabel,
+      id, name, cat, finish: finishLabel,
       w_mm: clampNum(b.w_mm, 50, 3000, 600),
       h_mm: clampNum(b.h_mm, 50, 3000, 1200),
       gloss: safeGloss,
       grout_color: /^#[0-9a-f]{6}$/i.test(b.grout_color || "") ? b.grout_color : "#c9c6be",
-      media_key: key,
-      is_global: false,
-      active: true,
-      created_at: Date.now(),
+      media_key: key, is_global: false, active: true, created_at: Date.now(),
     }),
   });
   await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", {
@@ -570,7 +656,7 @@ async function handleUserCreateMyTile(req, env, cors) {
   return json({
     ok: true, version, custom_tiles_used: curCount + 1,
     tile: {
-      id, name, cat: String(b.cat || "Custom").slice(0, 24), finish: finishLabel, finish_type: finishType,
+      id, name, cat, finish: finishLabel, finish_type: finishType,
       w_mm: clampNum(b.w_mm, 50, 3000, 600), h_mm: clampNum(b.h_mm, 50, 3000, 1200),
       gloss: safeGloss, autoGrout: /^#[0-9a-f]{6}$/i.test(b.grout_color || "") ? b.grout_color : "#c9c6be",
       url: `/media/${key}`, thumb: `/media/${key}`, is_mine: true,
@@ -584,31 +670,25 @@ async function handleUserDeleteMyTile(id, req, env, cors) {
   const cur = (await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}&limit=1`))?.[0];
   if (!cur) return json({ error: "Tile not found." }, 404, cors);
   const ownPrefix = `tiles/u_${user.id}_`;
-  if (!String(cur.media_key || "").startsWith(ownPrefix)) {
-    return json({ error: "You can only delete tiles you added." }, 403, cors);
-  }
+  if (!String(cur.media_key || "").startsWith(ownPrefix)) return json({ error: "You can only delete tiles you added." }, 403, cors);
   await stDel(env, cur.media_key);
   await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
   await logEvent(env, user, "user_tile_deleted", cur.name || id, clientIp(req));
-  const version = await bumpSyncVersion(env, false);
-  return json({ ok: true, version }, 200, cors);
+  return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
 
 // =============================================================================
-// USER SAVED CLOUD PROJECTS (Private Supabase Storage under projects/<uid>/)
+// USER SAVED CLOUD PROJECTS (Chunked reads!)
 // =============================================================================
 async function handleUserListProjects(req, env, cors) {
   const user = await requireUser(req, env);
   if (!user) return json({ error: "Please sign in first." }, 401, cors);
   const prefix = `projects/${user.id}`;
-  const files = await stList(env, prefix, 60);
-  const metaFiles = files.filter(f => f?.name?.endsWith(".meta.json"));
-  const items = await Promise.all(metaFiles.map(async f => {
-    try {
-      const r = await stGet(env, `${prefix}/${f.name}`); if (!r) return null;
-      return await r.json();
-    } catch (_) { return null; }
-  }));
+  const files = await stList(env, prefix, 80);
+  const metaFiles = files.filter(f => f?.name?.endsWith(".meta.json")).slice(0, 40);
+  const items = await mapChunked(metaFiles, 6, async f => {
+    try { const r = await stGet(env, `${prefix}/${f.name}`); return r ? await r.json() : null; } catch (_) { return null; }
+  });
   return json({ projects: items.filter(Boolean).sort((a, b) => (b.saved_at || 0) - (a.saved_at || 0)) }, 200, cors);
 }
 
@@ -627,9 +707,7 @@ async function handleUserSaveProject(req, env, cors) {
     id: pid, name: String(b.name || "Saved Room").trim().slice(0, 64),
     room_sha: String(b.room_sha || ""), saved_at: savedAt,
     img_w: Number(b.img_w || 0), img_h: Number(b.img_h || 0),
-    room_image: b.room_image,
-    clean_plate: b.clean_plate || null,
-    clean_wall: b.clean_wall || null,
+    room_image: b.room_image, clean_plate: b.clean_plate || null, clean_wall: b.clean_wall || null,
     surfaces: b.surfaces,
   };
   const meta = {
@@ -665,7 +743,7 @@ async function handleUserDeleteProject(pid, req, env, cors) {
 }
 
 // =============================================================================
-// PRIVATE CUSTOMER ROOM PHOTO VAULT
+// PRIVATE CUSTOMER ROOM PHOTO VAULT (Paginated + Chunked!)
 // =============================================================================
 async function handleUserPhotoUpload(req, env, cors) {
   const user = await requireUser(req, env);
@@ -702,25 +780,37 @@ async function handleUserPhotoUpload(req, env, cors) {
 async function handleUserDeleteOwnPhotos(req, env, cors) {
   const user = await requireUser(req, env);
   if (!user) return json({ error: "Please sign in first." }, 401, cors);
-  const files = await stList(env, "uploads", 250);
+  const files = await stList(env, "uploads", 400);
   const jsonFiles = files.filter(f => f?.name?.endsWith(".json"));
   const delKeys = []; let count = 0;
-  await Promise.all(jsonFiles.map(async f => {
+  await mapChunked(jsonFiles, 6, async f => {
     try { const r = await stGet(env, `uploads/${f.name}`); if (!r) return; const m = await r.json(); if (m?.user_id === user.id) { if (m.image_key) delKeys.push(m.image_key); if (m.meta_key) delKeys.push(m.meta_key); count++; } } catch (_) {}
-  }));
+  });
   if (delKeys.length) { await stDel(env, delKeys); await logEvent(env, user, "user_photos_self_deleted", `${count} photo(s)`, clientIp(req)); }
   return json({ ok: true, deleted: count, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
 
-async function handleAdminListPhotos(env, cors) {
-  const files = await stList(env, "uploads", 250);
+async function handleAdminListPhotos(url, env, cors) {
+  const limit = Math.min(120, Math.max(12, Number(url.searchParams.get("limit") || 36)));
+  const offset = Math.max(0, Number(url.searchParams.get("offset") || 0));
+  const files = await stList(env, "uploads", 500);
   const jsonFiles = files.filter(f => f?.name?.endsWith(".json"));
+  const pageFiles = jsonFiles.slice(offset, offset + limit);
   const mediaToken = await signToken({ role: "admin_media" }, env, 60 * 60 * 12);
-  const metas = await Promise.all(jsonFiles.map(async f => {
-    try { const r = await stGet(env, `uploads/${f.name}`); if (!r) return null; const m = await r.json(); return { ...m, url: `/api/admin/photos/file?key=${encodeURIComponent(m.image_key)}&t=${encodeURIComponent(mediaToken)}` }; } catch (_) { return null; }
-  }));
+  const metas = await mapChunked(pageFiles, 6, async f => {
+    try {
+      const r = await stGet(env, `uploads/${f.name}`); if (!r) return null;
+      const m = await r.json();
+      return { ...m, url: `/api/admin/photos/file?key=${encodeURIComponent(m.image_key)}&t=${encodeURIComponent(mediaToken)}` };
+    } catch (_) { return null; }
+  });
   const photos = metas.filter(Boolean).sort((a, b) => (b.uploaded_at || 0) - (a.uploaded_at || 0));
-  return json({ photos, total_bytes: photos.reduce((a, p) => a + (p.saved_size_bytes || 0), 0) }, 200, cors);
+  return json({
+    photos,
+    total_count: jsonFiles.length,
+    has_more: offset + limit < jsonFiles.length,
+    total_bytes: photos.reduce((a, p) => a + (p.saved_size_bytes || 0), 0),
+  }, 200, cors);
 }
 async function handleAdminPhotoFile(req, url, env) {
   const key = decodeURIComponent(url.searchParams.get("key") || "");
@@ -742,8 +832,8 @@ async function handleAdminDeletePhotos(req, url, env, cors) {
 }
 async function handleAdminPurgeOldPhotos(req, env, cors) {
   const b = await req.json().catch(() => ({})), days = Math.max(0, Number(b.older_than_days ?? 30)), cutoff = days === 0 ? Infinity : (Date.now() - days * 86400 * 1000);
-  const files = await stList(env, "uploads", 250), jsonFiles = files.filter(f => f?.name?.endsWith(".json")), delKeys = []; let count = 0;
-  await Promise.all(jsonFiles.map(async f => { try { const r = await stGet(env, `uploads/${f.name}`); if (!r) return; const m = await r.json(); if ((m?.uploaded_at || 0) <= cutoff) { if (m.image_key) delKeys.push(m.image_key); if (m.meta_key) delKeys.push(m.meta_key); count++; } } catch (_) {} }));
+  const files = await stList(env, "uploads", 500), jsonFiles = files.filter(f => f?.name?.endsWith(".json")), delKeys = []; let count = 0;
+  await mapChunked(jsonFiles, 6, async f => { try { const r = await stGet(env, `uploads/${f.name}`); if (!r) return; const m = await r.json(); if ((m?.uploaded_at || 0) <= cutoff) { if (m.image_key) delKeys.push(m.image_key); if (m.meta_key) delKeys.push(m.meta_key); count++; } } catch (_) {} });
   if (delKeys.length) { await stDel(env, delKeys); await logEvent(env, null, "photos_purged", days === 0 ? `All (${count})` : `>${days}d (${count})`); }
   return json({ ok: true, deleted: count, version: await bumpSyncVersion(env, false) }, 200, cors);
 }
@@ -775,12 +865,12 @@ async function handleUserSync(req, env, cors) {
 async function handleAdminSync(url, env, cors) { const clientV = Number(url.searchParams.get("v") || 0), meta = await getSyncMeta(env); return json({ changed: clientV !== meta.version, version: meta.version, cache_epoch: meta.cache_epoch }, 200, cors); }
 
 // =============================================================================
-// WAVESPEED AI PROXY (Floor + Wall SAM3 & Flux + Seamless Tile Extractor)
+// BHOOMI AI ENGINE PROXY (Internal only — zero vendor leaks to frontend!)
 // =============================================================================
-async function uploadWs(bytes, mime, ext, apiKey) {
+async function uploadMedia(bytes, mime, ext, apiKey) {
   const form = new FormData(); form.append("file", new Blob([bytes], { type: mime }), `bhoomi.${ext}`);
   const r = await fetch("https://api.wavespeed.ai/api/v3/media/upload/binary", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: form });
-  const d = await r.json().catch(() => ({})); if (!r.ok || !d?.data?.download_url) throw new Error(d?.message || "Media upload failed.");
+  const d = await r.json().catch(() => ({})); if (!r.ok || !d?.data?.download_url) throw new Error("BHOOMI AI media upload failed.");
   return d.data.download_url;
 }
 async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
@@ -793,35 +883,59 @@ async function fetchAndCache(item, env, cacheKey, sha, kind, fallbackMime) {
   if (cacheKey && sha) { const { bytes, mime } = dataUriToBytes(uri); await putCachedAsset(env, cacheKey, sha, kind, bytes, mime); }
   return uri;
 }
-async function handleAdminTileExtractAI(req, env, cors) {
-  const ip = clientIp(req); if (!(await rateLimit(env, "adm_tile_ai", 20, 60))) return json({ error: "Too many AI requests — wait a moment." }, 429, cors);
-  const apiKey = (env.WAVESPEED_API_KEY || "").trim(); if (!apiKey) return json({ error: "Set WAVESPEED_API_KEY in Pages Secrets." }, 401, cors);
-  const body = await req.json().catch(() => ({})), { bytes, mime, ext } = dataUriToBytes(body.image);
+async function submitTileExtract(body, apiKey, env, actor, ip) {
+  const { bytes, mime, ext } = dataUriToBytes(body.image);
   const note = String(body.hint || "").trim().slice(0, 120);
   const prompt = note ? `${TILE_EXTRACT_PROMPT}\nMaterial context: ${note}` : TILE_EXTRACT_PROMPT;
-  const pubUrl = await uploadWs(bytes, mime, ext, apiKey);
+  const pubUrl = await uploadMedia(bytes, mime, ext, apiKey);
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
     method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt, resolution: "1k" }),
   });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) { await logEvent(env, { name: env.ADMIN_USER || "admin" }, "tile_extract_error", wsData?.message || `HTTP ${wsRes.status}`, ip); return json({ error: wsData?.message || "Tile AI extraction failed." }, 502, cors); }
-  await logEvent(env, { name: env.ADMIN_USER || "admin" }, "tile_ai_extract", note || "Seamless slab extracted", ip);
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
+    await logEvent(env, actor, "tile_extract_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
+    throw Object.assign(new Error("BHOOMI AI slab extraction failed. Please try again."), { status: 502 });
+  }
+  await logEvent(env, actor, "tile_ai_extract", note || "Slab extracted", ip);
   const d = wsData.data;
-  if (d.status === "completed" && d.outputs?.length) return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") }, 200, cors);
-  return json({ status: d.status || "processing", id: d.id }, 202, cors);
+  if (d.status === "completed" && d.outputs?.length) return { status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") };
+  return { status: d.status || "processing", id: d.id };
 }
-async function handleAdminTileExtractPoll(url, env, cors) {
-  const id = (url.searchParams.get("id") || "").trim(); if (!id || !/^[A-Za-z0-9_-]{6,80}$/.test(id)) return json({ error: "Invalid task ID." }, 400, cors);
-  const apiKey = (env.WAVESPEED_API_KEY || "").trim(); if (!apiKey) return json({ error: "Missing WAVESPEED_API_KEY." }, 401, cors);
+async function pollTileExtract(id, apiKey, env) {
+  if (!id || !/^[A-Za-z0-9_-]{6,80}$/.test(id)) throw Object.assign(new Error("Invalid task ID."), { status: 400 });
   const wsRes = await fetch(`https://api.wavespeed.ai/api/v3/predictions/${encodeURIComponent(id)}/result`, { headers: { Authorization: `Bearer ${apiKey}` } });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) return json({ error: wsData?.message || "Poll failed." }, 502, cors);
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) throw Object.assign(new Error("Could not check extraction status."), { status: 502 });
   const d = wsData.data, status = String(d.status || "").toLowerCase();
-  if (status === "completed" && d.outputs?.length) return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") }, 200, cors);
-  return json({ status, error: d.error || null }, 200, cors);
+  if (status === "completed" && d.outputs?.length) return { status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "tile_extract", "image/jpeg") };
+  return { status, error: d.error ? "BHOOMI AI processing stopped." : null };
 }
-async function handleSam3Submit(req, env, cors) {
+
+async function handleAdminTileExtractAI(req, env, cors) {
+  const ip = clientIp(req); if (!(await rateLimit(env, "adm_tile_ai", 20, 60))) return json({ error: "Too many AI requests — wait a moment." }, 429, cors);
+  const apiKey = (env.WAVESPEED_API_KEY || "").trim(); if (!apiKey) return json({ error: "AI engine key not configured." }, 401, cors);
+  const out = await submitTileExtract(await req.json().catch(() => ({})), apiKey, env, { name: env.ADMIN_USER || "admin" }, ip);
+  return json(out, out.status === "completed" ? 200 : 202, cors);
+}
+async function handleAdminTileExtractPoll(url, env, cors) {
+  const apiKey = (env.WAVESPEED_API_KEY || "").trim(); if (!apiKey) return json({ error: "AI engine key missing." }, 401, cors);
+  return json(await pollTileExtract((url.searchParams.get("id") || "").trim(), apiKey, env), 200, cors);
+}
+async function handleUserTileExtractAI(req, env, cors) {
+  const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const ip = clientIp(req); if (!(await rateLimit(env, `utai:${user.id}`, 10, 60))) return json({ error: "Too many extraction requests — wait a moment." }, 429, cors);
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI is not configured yet." }, 401, cors);
+  const out = await submitTileExtract(await req.json().catch(() => ({})), apiKey, env, user, ip);
+  return json(out, out.status === "completed" ? 200 : 202, cors);
+}
+async function handleUserTileExtractPoll(req, url, env, cors) {
+  const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI is not configured yet." }, 401, cors);
+  return json(await pollTileExtract((url.searchParams.get("id") || "").trim(), apiKey, env), 200, cors);
+}
+
+async function handleSurfaceDetectSubmit(req, env, cors) {
   const user = await requireUser(req, env); if (!user) return json({ error: "Please sign in first." }, 401, cors);
   const ip = clientIp(req); if (!(await rateLimit(env, `ai:${user.id}`, 18, 60))) return json({ error: "Too many requests — slow down a moment." }, 429, cors);
   const body = await req.json().catch(() => ({})), sha = /^[a-f0-9]{64}$/.test(body.sha || "") ? body.sha : "";
@@ -832,15 +946,19 @@ async function handleSam3Submit(req, env, cors) {
     if (hit) { await logEvent(env, user, `${prompt}_cache_hit`, sha.slice(0, 12), ip); await bumpSyncVersion(env, false); return json({ status: "completed", cached: true, mask: hit }, 200, cors); }
   }
   const eff = mergeDefaults(await getGlobalSettings(env), user), apiKey = await resolveWsKey(user, env);
-  if (!apiKey) return json({ error: "AI key not configured." }, 401, cors);
-  if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "photos_used", p_limit: eff.photo_limit }))) return json({ error: `Photo limit reached (${eff.photo_limit}).` }, 403, cors);
+  if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
+  if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "photos_used", p_limit: eff.photo_limit }))) return json({ error: `Scan limit reached (${eff.photo_limit}).` }, 403, cors);
   const cacheKey = sha ? `cache/${sha}_${prompt}.png` : "";
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/wavespeed-ai/sam3-image", {
     method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ image: body.image, prompt, apply_mask: false, output_format: "png", enable_sync_mode: false, enable_base64_output: true }),
   });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) { await refundQuota(env, user.id, "photos_used"); await logEvent(env, user, "sam3_error", wsData?.message || `HTTP ${wsRes.status}`, ip); return json({ error: wsData?.message || `${prompt} detection failed.` }, 502, cors); }
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
+    await refundQuota(env, user.id, "photos_used");
+    await logEvent(env, user, "detect_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
+    return json({ error: `BHOOMI Vision could not scan the ${prompt}. Try again.` }, 502, cors);
+  }
   await logEvent(env, user, `${prompt}_detect`, sha.slice(0, 12) || "photo", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) return json({ status: "completed", cached: false, mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "mask", "image/png") }, 200, cors);
@@ -857,14 +975,17 @@ async function handlePrepSurfaceSubmit(req, env, cors) {
     const hit = await getCachedAny(env, [`cache/${sha}_${cacheName}.jpg`, `cache/${sha}_${cacheName}.webp`]);
     if (hit) return json({ status: "completed", cached: true, image: hit }, 200, cors);
   }
-  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "AI key not configured." }, 401, cors);
-  const pubUrl = await uploadWs(bytes, mime, ext, apiKey), cacheKey = sha ? `cache/${sha}_${cacheName}.jpg` : "";
+  const apiKey = await resolveWsKey(user, env); if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
+  const pubUrl = await uploadMedia(bytes, mime, ext, apiKey), cacheKey = sha ? `cache/${sha}_${cacheName}.jpg` : "";
   const wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
     method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt: target === "wall" ? CLEAN_WALL_PROMPT : CLEAN_FLOOR_PROMPT, resolution: "1k" }),
   });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) { await logEvent(env, user, "prep_error", wsData?.message || `HTTP ${wsRes.status}`, ip); return json({ error: wsData?.message || "Surface lighting scan failed." }, 502, cors); }
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
+    await logEvent(env, user, "prep_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
+    return json({ error: "BHOOMI lighting analysis unavailable." }, 502, cors);
+  }
   await logEvent(env, user, target === "wall" ? "clean_wall" : "clean_plate", sha.slice(0, 12) || "photo", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) return json({ status: "completed", cached: false, image: await fetchAndCache(d.outputs[0], env, cacheKey, sha, "cleanplate", "image/jpeg") }, 200, cors);
@@ -875,18 +996,22 @@ async function handleRefineSubmit(req, env, cors) {
   const ip = clientIp(req); if (!(await rateLimit(env, `ref:${user.id}`, 8, 60))) return json({ error: "Rate limit reached." }, 429, cors);
   const body = await req.json().catch(() => ({})), { bytes, mime, ext } = dataUriToBytes(body.image);
   const eff = mergeDefaults(await getGlobalSettings(env), user), apiKey = await resolveWsKey(user, env);
-  if (!apiKey) return json({ error: "AI key not configured." }, 401, cors);
+  if (!apiKey) return json({ error: "BHOOMI AI engine is not configured." }, 401, cors);
   if (!(await sbRpc(env, "bhoomi_consume_quota", { p_user_id: user.id, p_field: "refines_used", p_limit: eff.refine_limit }))) return json({ error: `Refine limit reached (${eff.refine_limit}).` }, 403, cors);
   let wsRes, wsData;
   try {
-    const pubUrl = await uploadWs(bytes, mime, ext, apiKey);
+    const pubUrl = await uploadMedia(bytes, mime, ext, apiKey);
     wsRes = await fetch("https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/edit", {
       method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ images: [pubUrl], mode: "fast", output_format: "jpeg", prompt: REFINE_PROMPT, resolution: "1k" }),
     });
     wsData = await wsRes.json().catch(() => ({}));
   } catch (err) { await refundQuota(env, user.id, "refines_used"); await logEvent(env, user, "refine_error", err.message, ip); throw err; }
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) { await refundQuota(env, user.id, "refines_used"); await logEvent(env, user, "refine_error", wsData?.message || `HTTP ${wsRes.status}`, ip); return json({ error: wsData?.message || "Refine failed." }, 502, cors); }
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) {
+    await refundQuota(env, user.id, "refines_used");
+    await logEvent(env, user, "refine_error", wsData?.message || `HTTP ${wsRes.status}`, ip);
+    return json({ error: "BHOOMI Enhance could not finish this render." }, 502, cors);
+  }
   await logEvent(env, user, "ai_refine", "Refined room preview", ip); await bumpSyncVersion(env, false);
   const d = wsData.data;
   if (d.status === "completed" && d.outputs?.length) return json({ status: "completed", image: await fetchAndCache(d.outputs[0], env, "", "", "refine", "image/jpeg") }, 200, cors);
@@ -903,23 +1028,23 @@ async function handleTaskPoll(req, env, cors) {
   const apiKey = await resolveWsKey(user, env);
   const wsRes = await fetch(`https://api.wavespeed.ai/api/v3/predictions/${encodeURIComponent(id)}/result`, { headers: { Authorization: `Bearer ${apiKey}` } });
   const wsData = await wsRes.json().catch(() => ({}));
-  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) return json({ error: wsData?.message || "Poll failed." }, 502, cors);
+  if (!wsRes.ok || wsData.code !== 200 || !wsData.data) return json({ error: "Could not check task status." }, 502, cors);
   const d = wsData.data, status = String(d.status || "").toLowerCase();
   if (status === "completed" && d.outputs?.length) {
     const ext = kind === "mask" ? "png" : "jpg", fallbackMime = kind === "mask" ? "image/png" : "image/jpeg";
     const cacheKey = sha && kind !== "refine" ? `cache/${sha}_${suffix}.${ext}` : "";
     return json({ status: "completed", mask: await fetchAndCache(d.outputs[0], env, cacheKey, sha, kind, fallbackMime) }, 200, cors);
   }
-  return json({ status, error: d.error || null }, 200, cors);
+  return json({ status, error: d.error ? "BHOOMI AI processing stopped." : null }, 200, cors);
 }
 
 // =============================================================================
-// ADMIN ENDPOINTS
+// ADMIN ENDPOINTS (Fast overview — zero storage-sidecar stall!)
 // =============================================================================
 async function handleAdminLogin(req, env, cors) {
   const ip = clientIp(req); if (!(await rateLimit(env, `al:${ip}`, 8, 600))) return json({ error: "Too many failed attempts. Locked 10 min." }, 429, cors);
   const b = await req.json().catch(() => ({}));
-  if (!env.ADMIN_USER || !env.ADMIN_PASS) return json({ error: "Set ADMIN_USER and ADMIN_PASS in Pages Secrets." }, 500, cors);
+  if (!env.ADMIN_USER || !env.ADMIN_PASS) return json({ error: "Set ADMIN_USER and ADMIN_PASS in server secrets." }, 500, cors);
   const okU = await safeEqual(String(b.username || "").trim(), env.ADMIN_USER), okP = await safeEqual(String(b.password || ""), env.ADMIN_PASS);
   if (!okU || !okP) { await logEvent(env, null, "admin_login_fail", String(b.username || ""), ip); return json({ error: "Invalid username or password." }, 401, cors); }
   const token = await signToken({ role: "admin", user: env.ADMIN_USER }, env, 60 * 60 * 12);
@@ -927,18 +1052,18 @@ async function handleAdminLogin(req, env, cors) {
   return json({ token, username: env.ADMIN_USER }, 200, cors);
 }
 async function handleAdminOverview(env, cors) {
-  const [users, tiles, demos, cache, logs, paints, meta, photoFiles] = await Promise.all([
+  const [users, tiles, demos, cache, logs, paints, categories, meta, photoFiles] = await Promise.all([
     sbRest(env, "bhoomi_users?select=photos_used,refines_used,active"),
     sbRest(env, "bhoomi_tiles?select=id,active"), sbRest(env, "bhoomi_demos?select=id,active"),
     sbRest(env, "bhoomi_room_cache?select=size_bytes,hits"), sbRest(env, "bhoomi_usage_logs?select=id&limit=1000"),
-    getWallPaints(env), getSyncMeta(env), stList(env, "uploads", 250),
+    getWallPaints(env), getGlobalCategories(env), getSyncMeta(env), stList(env, "uploads", 500),
   ]);
   return json({
     version: meta.version, users: users.length, active_users: users.filter(u => u.active).length,
     photos_used: users.reduce((a, u) => a + (u.photos_used || 0), 0),
     refines_used: users.reduce((a, u) => a + (u.refines_used || 0), 0),
     tiles: tiles.length, active_tiles: tiles.filter(t => t.active).length,
-    paints: paints.length, demos: demos.length, active_demos: demos.filter(d => d.active).length,
+    categories: categories.length, paints: paints.length, demos: demos.length, active_demos: demos.filter(d => d.active).length,
     uploaded_photos: photoFiles.filter(f => f?.name?.endsWith(".json")).length, cache_items: cache.length,
     cache_bytes: cache.reduce((a, c) => a + (c.size_bytes || 0), 0),
     cache_hits: cache.reduce((a, c) => a + (c.hits || 0), 0),
@@ -958,7 +1083,7 @@ async function handleAdminSaveSettings(req, env, cors) {
   return json({ settings: await getGlobalSettings(env), version: await bumpSyncVersion(env, false) }, 200, cors);
 }
 
-// Users CRUD + Bulk (includes tile_limit & custom_tiles_used)
+// Users CRUD + Bulk (Preserves custom_categories on updates!)
 async function handleAdminListUsers(env, cors) {
   const [users, maps, tiles] = await Promise.all([
     sbRest(env, "bhoomi_users?order=created_at.desc"),
@@ -1001,7 +1126,8 @@ async function handleAdminUpdateUser(id, req, env, cors) {
   const cur = (await sbRest(env, `bhoomi_users?id=eq.${encodeURIComponent(id)}&limit=1`))?.[0]; if (!cur) return json({ error: "User not found." }, 404, cors);
   const b = await req.json().catch(() => ({})); let enc = cur.ws_key_enc, last4 = cur.ws_key_last4;
   if (b.clear_api_key) { enc = null; last4 = null; } else if (b.wavespeed_api_key?.trim()) { const k = b.wavespeed_api_key.trim(); enc = await encryptVault(k, env); last4 = k.slice(-4); }
-  const defs = b.defaults !== undefined ? { ...(b.defaults || {}) } : { ...(cur.defaults_json || {}) };
+  const curDefs = cur.defaults_json || {};
+  const defs = b.defaults !== undefined ? { ...(curDefs.custom_categories ? { custom_categories: curDefs.custom_categories } : {}), ...(b.defaults || {}) } : { ...curDefs };
   if (b.tile_limit !== undefined) {
     if (b.tile_limit === "" || b.tile_limit == null) delete defs.tile_limit;
     else defs.tile_limit = Math.max(0, Number(b.tile_limit) || 0);
@@ -1029,8 +1155,9 @@ async function handleAdminCreateTile(req, env, cors) {
   const b = await req.json().catch(() => ({})), name = String(b.name || "").trim(); if (!name || !b.image) return json({ error: "Tile name and image required." }, 400, cors);
   const { bytes, mime, ext } = dataUriToBytes(b.image), id = genId("tile"), key = `tiles/${id}.${ext}`;
   const finishType = b.finish_type || classifyFinish(b.finish, b.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish || fMap[finishType] || "Glossy").trim();
+  const cat = cleanCatName(b.cat || "Marble") || "Marble";
   await stPut(env, key, bytes, mime);
-  await sbRest(env, "bhoomi_tiles", { method: "POST", body: JSON.stringify({ id, name, cat: b.cat || "Marble", finish: finishLabel, w_mm: Math.max(50, Number(b.w_mm) || 600), h_mm: Math.max(50, Number(b.h_mm) || 1200), gloss: normalizeGlossForFinish(finishType, b.gloss), grout_color: b.grout_color || "#c9c6be", media_key: key, is_global: b.is_global !== false, active: b.active !== false, created_at: Date.now() }) });
+  await sbRest(env, "bhoomi_tiles", { method: "POST", body: JSON.stringify({ id, name, cat, finish: finishLabel, w_mm: Math.max(50, Number(b.w_mm) || 600), h_mm: Math.max(50, Number(b.h_mm) || 1200), gloss: normalizeGlossForFinish(finishType, b.gloss), grout_color: b.grout_color || "#c9c6be", media_key: key, is_global: b.is_global !== false, active: b.active !== false, created_at: Date.now() }) });
   if (Array.isArray(b.user_ids) && b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) });
   await logEvent(env, null, "tile_added", `${name} (${finishLabel})`);
   return json({ id, url: `/media/${key}`, version: await bumpSyncVersion(env, false) }, 201, cors);
@@ -1040,7 +1167,8 @@ async function handleAdminUpdateTile(id, req, env, cors) {
   const b = await req.json().catch(() => ({})); let key = cur.media_key;
   if (b.image?.startsWith("data:image/")) { const { bytes, mime, ext } = dataUriToBytes(b.image); const om = /^tiles\/u_(usr_[a-f0-9]+)_/.exec(cur.media_key || ""); key = om ? `tiles/u_${om[1]}_${id}_${Date.now()}.${ext}` : `tiles/${id}_${Date.now()}.${ext}`; await stPut(env, key, bytes, mime); await stDel(env, cur.media_key); }
   const finishType = b.finish_type || classifyFinish(b.finish ?? cur.finish, b.gloss ?? cur.gloss), fMap = { matte: "Matte", textured: "Textured", satin: "Satin", glossy: "Glossy", high_gloss: "High Gloss" }, finishLabel = String(b.finish !== undefined ? b.finish : (fMap[finishType] || cur.finish)).trim();
-  await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name ?? cur.name, cat: b.cat ?? cur.cat, finish: finishLabel, w_mm: Number(b.w_mm ?? cur.w_mm), h_mm: Number(b.h_mm ?? cur.h_mm), gloss: normalizeGlossForFinish(finishType, b.gloss ?? cur.gloss), grout_color: b.grout_color ?? cur.grout_color, media_key: key, is_global: b.is_global !== undefined ? !!b.is_global : cur.is_global, active: b.active !== undefined ? !!b.active : cur.active }) });
+  const cat = b.cat !== undefined ? (cleanCatName(b.cat) || cur.cat) : cur.cat;
+  await sbRest(env, `bhoomi_tiles?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name: b.name ?? cur.name, cat, finish: finishLabel, w_mm: Number(b.w_mm ?? cur.w_mm), h_mm: Number(b.h_mm ?? cur.h_mm), gloss: normalizeGlossForFinish(finishType, b.gloss ?? cur.gloss), grout_color: b.grout_color ?? cur.grout_color, media_key: key, is_global: b.is_global !== undefined ? !!b.is_global : cur.is_global, active: b.active !== undefined ? !!b.active : cur.active }) });
   if (Array.isArray(b.user_ids)) { await sbRest(env, `bhoomi_user_tiles?tile_id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }); if (b.user_ids.length) await sbRest(env, "bhoomi_user_tiles?on_conflict=user_id,tile_id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify(b.user_ids.map(uid => ({ user_id: uid, tile_id: id }))) }); }
   await logEvent(env, null, "tile_updated", `${b.name || cur.name} (${finishLabel})`);
   return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors);
@@ -1060,4 +1188,4 @@ async function handleAdminBulkDeleteCache(keys, env, cors) { const clean = keys.
 async function handleAdminPurgeCache(env, cors) { const rows = await sbRest(env, "bhoomi_room_cache?select=cache_key"); await stDel(env, rows.map(r => r.cache_key)); await sbRest(env, "bhoomi_room_cache?cache_key=neq.__none__", { method: "DELETE" }); await logEvent(env, null, "cache_purged", `${rows.length} items`); return json({ deleted: rows.length, version: await bumpSyncVersion(env, true) }, 200, cors); }
 async function handleAdminListLogs(env, cors) { return json({ logs: await sbRest(env, "bhoomi_usage_logs?order=id.desc&limit=200") }, 200, cors); }
 async function handleAdminClearLogs(env, cors) { await sbRest(env, "bhoomi_usage_logs?id=gt.0", { method: "DELETE" }); await logEvent(env, null, "logs_cleared", "Audit logs cleared"); return json({ ok: true, version: await bumpSyncVersion(env, false) }, 200, cors); }
-async function handleAdminExport(env, cors) { const [users, tiles, demos, cache, logs, settings, paints] = await Promise.all([sbRest(env, "bhoomi_users?select=id,name,phone,active,photo_limit,refine_limit,photos_used,refines_used,ws_key_last4,all_tiles,notes,created_at,last_seen_at&order=created_at.desc"), sbRest(env, "bhoomi_tiles?select=id,name,cat,finish,w_mm,h_mm,gloss,grout_color,is_global,active,created_at&order=created_at.desc"), sbRest(env, "bhoomi_demos?select=id,name,type_label,span_w_ft,span_h_ft,active,created_at&order=created_at.desc"), sbRest(env, "bhoomi_room_cache?order=last_hit_at.desc"), sbRest(env, "bhoomi_usage_logs?order=id.desc&limit=500"), getGlobalSettings(env), getWallPaints(env)]); return json({ exported_at: new Date().toISOString(), settings, wall_paints: paints, users, tiles, demos, cache, logs }, 200, cors); }
+async function handleAdminExport(env, cors) { const [users, tiles, demos, cache, logs, settings, paints, categories] = await Promise.all([sbRest(env, "bhoomi_users?select=id,name,phone,active,photo_limit,refine_limit,photos_used,refines_used,ws_key_last4,all_tiles,notes,created_at,last_seen_at&order=created_at.desc"), sbRest(env, "bhoomi_tiles?select=id,name,cat,finish,w_mm,h_mm,gloss,grout_color,is_global,active,created_at&order=created_at.desc"), sbRest(env, "bhoomi_demos?select=id,name,type_label,span_w_ft,span_h_ft,active,created_at&order=created_at.desc"), sbRest(env, "bhoomi_room_cache?order=last_hit_at.desc"), sbRest(env, "bhoomi_usage_logs?order=id.desc&limit=500"), getGlobalSettings(env), getWallPaints(env), getGlobalCategories(env)]); return json({ exported_at: new Date().toISOString(), settings, categories, wall_paints: paints, users, tiles, demos, cache, logs }, 200, cors); }
