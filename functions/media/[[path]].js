@@ -19,7 +19,7 @@ export async function onRequestGet({ request, env }) {
     return new Response("Forbidden", { status: 403 });
   }
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-    return new Response("Missing Supabase secrets", { status: 500 });
+    return new Response("Missing server configuration", { status: 500 });
   }
 
   const base = env.SUPABASE_URL.replace(/\/+$/, "");
