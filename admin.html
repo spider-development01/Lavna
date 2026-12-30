@@ -19,82 +19,36 @@ try {
 <style>
 :root {
   color-scheme: dark;
-  --bg: #090B0E;
-  --surface: #11141B;
-  --surface-2: #171B24;
-  --hover: #242B3A;
-  --active-bg: #2B3447;
-  --border: #232A36;
-  --border-strong: #374155;
-  --text: #F2F4F8;
-  --text-2: #CBD5E1;
-  --muted: #8C98AA;
-  --accent: #F2F4F8;
-  --accent-fg: #090B0E;
-  --brass: #E6C761;
-  --brass-bright: #D4AF37;
-  --brass-soft: rgba(212, 175, 55, 0.16);
-  --brass-border: rgba(212, 175, 55, 0.42);
-  --ok: #4ADE80;
-  --ok-soft: rgba(34, 197, 94, 0.13);
-  --ok-border: rgba(34, 197, 94, 0.30);
-  --warn: #FBBF24;
-  --danger: #F87171;
-  --danger-soft: rgba(239, 68, 68, 0.14);
-  --danger-border: rgba(239, 68, 68, 0.34);
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.44);
-  --shadow-bar: 0 16px 40px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.72);
+  --bg: #0D1015; --surface: #141820; --surface-2: #1B202B; --hover: #262D3B; --active-bg: #2E3748;
+  --border: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.16);
+  --thumb-bg: #262C36; --thumb-border: rgba(255, 255, 255, 0.14);
+  --text: #F2F4F8; --text-2: #CBD5E1; --muted: #8C98AA;
+  --brass: #E6C761; --brass-bright: #D4AF37; --brass-soft: rgba(212, 175, 55, 0.16); --brass-border: rgba(212, 175, 55, 0.42);
+  --ok: #4ADE80; --ok-soft: rgba(34, 197, 94, 0.13); --ok-border: rgba(34, 197, 94, 0.30);
+  --warn: #FBBF24; --danger: #F87171; --danger-soft: rgba(239, 68, 68, 0.14); --danger-border: rgba(239, 68, 68, 0.34);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.30); --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.40); --shadow-bar: 0 16px 40px rgba(0, 0, 0, 0.60); --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.68);
   --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --pill: 999px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #EAE7E0;
-  --surface: #F6F4EF;
-  --surface-2: #ECE9E2;
-  --hover: #E0DCD2;
-  --active-bg: #D5D0C4;
-  --border: rgba(30, 34, 42, 0.10);
-  --border-strong: rgba(30, 34, 42, 0.18);
-  --text: #1F242B;
-  --text-2: #434B57;
-  --muted: #646D7A;
-  --accent: #1F242B;
-  --accent-fg: #F6F4EF;
-  --brass: #8B670B;
-  --brass-bright: #D4AF37;
-  --brass-soft: rgba(202, 163, 47, 0.16);
-  --brass-border: rgba(154, 116, 17, 0.38);
-  --ok: #15803D;
-  --ok-soft: rgba(21, 128, 61, 0.11);
-  --ok-border: rgba(21, 128, 61, 0.28);
-  --warn: #B45309;
-  --danger: #C92A2A;
-  --danger-soft: rgba(201, 42, 42, 0.10);
-  --danger-border: rgba(201, 42, 42, 0.28);
-  --shadow-xs: 0 1px 2px rgba(20, 20, 18, 0.05);
-  --shadow-sm: 0 6px 18px rgba(20, 20, 18, 0.08);
-  --shadow-bar: 0 14px 34px rgba(20, 20, 18, 0.16), 0 2px 6px rgba(20, 20, 18, 0.08);
-  --shadow-lg: 0 26px 64px rgba(20, 20, 18, 0.22);
+  --bg: #EAE7E0; --surface: #F6F4EF; --surface-2: #ECE9E2; --hover: #E0DCD2; --active-bg: #D5D0C4;
+  --border: rgba(30, 34, 42, 0.10); --border-strong: rgba(30, 34, 42, 0.18);
+  --thumb-bg: #E2DFD8; --thumb-border: rgba(95, 103, 116, 0.24);
+  --text: #1F242B; --text-2: #434B57; --muted: #646D7A;
+  --brass: #8B670B; --brass-bright: #D4AF37; --brass-soft: rgba(202, 163, 47, 0.16); --brass-border: rgba(154, 116, 17, 0.38);
+  --ok: #15803D; --ok-soft: rgba(21, 128, 61, 0.11); --ok-border: rgba(21, 128, 61, 0.28);
+  --warn: #B45309; --danger: #C92A2A; --danger-soft: rgba(201, 42, 42, 0.10); --danger-border: rgba(201, 42, 42, 0.28);
+  --shadow-xs: 0 1px 2px rgba(20, 20, 18, 0.05); --shadow-sm: 0 6px 18px rgba(20, 20, 18, 0.08); --shadow-bar: 0 14px 34px rgba(20, 20, 18, 0.16); --shadow-lg: 0 26px 64px rgba(20, 20, 18, 0.22);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0; padding: 0; min-height: 100dvh;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif;
-  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
-  font-size: 13.5px; line-height: 1.45;
-}
+html, body { margin: 0; padding: 0; min-height: 100dvh; font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-size: 13.5px; line-height: 1.45; }
 button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
 button { -webkit-appearance: none; appearance: none; }
 input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { -moz-appearance: textfield; }
-*::-webkit-scrollbar { width: 6px; height: 6px; }
-*::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.30); border-radius: 999px; }
+*::-webkit-scrollbar { width: 6px; height: 6px; } *::-webkit-scrollbar-track { background: transparent; } *::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.30); border-radius: 999px; }
 svg.ico { display: block; flex-shrink: 0; }
 .tnum { font-variant-numeric: tabular-nums; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; }
@@ -105,74 +59,58 @@ svg.ico { display: block; flex-shrink: 0; }
 @keyframes popDrop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes rowFlash { 0% { background: rgba(212, 175, 55, 0.24); } 100% { background: transparent; } }
 .bump { animation: badgeBump 0.26s var(--bounce); }
+.flash-row { animation: rowFlash 0.9s ease; }
 .spin { width: 14px; height: 14px; border: 2px solid rgba(212, 175, 55, 0.28); border-top-color: var(--brass-bright); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
 .skel { background: linear-gradient(90deg, rgba(148,163,184,0.10) 25%, rgba(148,163,184,0.20) 50%, rgba(148,163,184,0.10) 75%); background-size: 200% 100%; animation: shimmer 1.25s infinite linear; border-radius: 12px; }
 
+/* Shortcut chip (Law 4) */
+kbd.kchip { display: inline-flex; align-items: center; justify-content: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); }
+
+/* Live Inline Validation (Law 2) */
 .input.is-invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 3px var(--danger-soft) !important; }
+.input.is-valid { border-color: var(--ok) !important; box-shadow: 0 0 0 3px var(--ok-soft) !important; }
 .val-msg { font-size: 11px; font-weight: 600; color: var(--danger); display: none; margin-top: 2px; }
 .val-msg.show { display: block; }
+.val-msg.ok { color: var(--ok); }
 
 .cbox-wrap { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; user-select: none; color: var(--text); }
-.cbox-wrap input[type="checkbox"] {
-  -webkit-appearance: none; appearance: none; margin: 0; flex-shrink: 0;
-  width: 20px; height: 20px; border-radius: 7px; border: 1.5px solid var(--border-strong);
-  background: var(--surface); cursor: pointer; display: grid; place-content: center;
-  transition: background 0.16s, border-color 0.16s, box-shadow 0.14s;
-}
+.cbox-wrap input[type="checkbox"] { -webkit-appearance: none; appearance: none; margin: 0; flex-shrink: 0; width: 20px; height: 20px; border-radius: 7px; border: 1.5px solid var(--border-strong); background: var(--surface); cursor: pointer; display: grid; place-content: center; transition: background 0.16s, border-color 0.16s; }
 .cbox-wrap input[type="checkbox"]:hover { border-color: var(--brass); }
-.cbox-wrap input[type="checkbox"]::before {
-  content: ""; width: 11px; height: 11px; transform: scale(0); transition: transform 0.14s var(--bounce);
-  background-color: #090B0E;
-  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-}
+.cbox-wrap input[type="checkbox"]::before { content: ""; width: 11px; height: 11px; transform: scale(0); transition: transform 0.14s var(--bounce); background-color: #090B0E; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
 .cbox-wrap input[type="checkbox"]:checked { background: var(--brass-bright); border-color: var(--brass-bright); }
 .cbox-wrap input[type="checkbox"]:checked::before { transform: scale(1); }
 
 /* Custom Glass Select */
 select.native-enhanced { display: none !important; }
 .csel { position: relative; width: 100%; }
-.csel-trigger {
-  width: 100%; height: 40px; padding: 0 14px; border-radius: var(--r-md);
-  border: 1px solid var(--border-strong); background-color: var(--surface-2); color: var(--text);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  cursor: pointer; font-size: 13px; font-weight: 500; text-align: left;
-  transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
-}
+.csel-trigger { width: 100%; height: 40px; padding: 0 14px; border-radius: var(--r-md); border: 1px solid var(--border-strong); background-color: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500; text-align: left; }
 .csel-trigger:hover:not(:disabled) { border-color: var(--brass); background-color: var(--hover); }
 .csel-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 .csel-trigger[aria-expanded="true"] { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
 .csel-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csel-chev { transition: transform 0.18s var(--ease); color: var(--muted); flex-shrink: 0; }
 .csel-trigger[aria-expanded="true"] .csel-chev { transform: rotate(180deg); color: var(--brass); }
-.csel-portal {
-  position: fixed; z-index: 320; background: var(--surface); border: 1px solid var(--border-strong);
-  border-radius: 16px; padding: 6px; box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  display: flex; flex-direction: column; gap: 2px; max-height: 270px; overflow-y: auto;
-  animation: popDrop 0.15s var(--ease);
-}
+.csel-portal { position: fixed; z-index: 320; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 6px; box-shadow: var(--shadow-lg); backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 2px; max-height: 270px; overflow-y: auto; animation: popDrop 0.15s var(--ease); }
 .csel-opt { width: 100%; border: none; background-color: transparent; color: var(--text); padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-.csel-opt:hover { background-color: var(--hover); color: var(--text); }
+.csel-opt:hover { background-color: var(--hover); }
 .csel-opt.selected { background-color: var(--brass-soft); color: var(--brass); font-weight: 700; }
 
 .color-pill { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 8px; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; }
-.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.75); box-shadow: 0 1px 4px rgba(0,0,0,0.3); position: relative; overflow: hidden; flex-shrink: 0; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--thumb-border); box-shadow: 0 1px 3px rgba(0,0,0,0.20); position: relative; overflow: hidden; flex-shrink: 0; }
 .color-dot input[type="color"] { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; border: none; }
 
-input[type="range"] {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; outline: none; cursor: pointer;
-  background: linear-gradient(90deg, var(--brass-bright) var(--pct, 50%), var(--border-strong) var(--pct, 50%));
-}
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; outline: none; cursor: pointer; background: linear-gradient(90deg, var(--brass-bright) var(--pct, 50%), var(--border-strong) var(--pct, 50%)); }
 input[type="range"]:disabled { opacity: 0.38; cursor: not-allowed; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brass-bright); border: 2.5px solid var(--surface); box-shadow: 0 2px 6px rgba(0,0,0,0.40); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brass-bright); border: 2.5px solid var(--surface); box-shadow: 0 2px 6px rgba(0,0,0,0.34); }
 input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--brass-bright); border: 2.5px solid var(--surface); }
 
 /* Login */
 .login-shell { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; background-color: var(--bg); background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 46px 46px; }
 .login-card { width: 100%; max-width: 396px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 34px 28px; box-shadow: var(--shadow-lg); }
 .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.login-brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.login-brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--thumb-border); background: var(--thumb-bg); }
 .login-brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.05em; }
 .login-brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .login-err { min-height: 18px; font-size: 12px; color: var(--danger); margin: 4px 0 10px; }
@@ -183,21 +121,13 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .sidebar { position: fixed; inset: 0 auto 0 0; width: 248px; z-index: 40; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 14px; transition: transform 0.25s var(--ease), visibility 0.25s; }
 .sb-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
 .sb-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.sb-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.sb-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--thumb-border); background: var(--thumb-bg); }
 .sb-brand-name { font-weight: 800; font-size: 14.5px; letter-spacing: 0.08em; line-height: 1.1; }
 .sb-brand-tag { font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
-/* Buttons (Guaranteed visible in both Dark & Light!) */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 36px; padding: 0 15px; border-radius: var(--pill);
-  border: 1px solid var(--border-strong); background-color: var(--surface-2); color: var(--text);
-  font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  box-shadow: var(--shadow-xs);
-  transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s var(--bounce), filter 0.14s;
-}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 15px; border-radius: var(--pill); border: 1px solid var(--border-strong); background-color: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: var(--shadow-xs); transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s var(--bounce); }
 .btn:hover:not(:disabled) { background-color: var(--hover); border-color: var(--brass-border); color: var(--text); }
-.btn:active:not(:disabled) { background-color: var(--active-bg); transform: scale(0.96); color: var(--text); }
+.btn:active:not(:disabled) { background-color: var(--active-bg); transform: scale(0.96); }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brass-soft); }
 .btn:disabled { opacity: 0.44; cursor: not-allowed; }
 .btn-gold { background-color: #D4AF37; background-image: linear-gradient(135deg, #EDD074, #C89E28); border-color: rgba(255, 255, 255, 0.28); color: #0B0D11; font-weight: 700; }
@@ -209,13 +139,13 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .btn-danger { background-color: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); box-shadow: none; }
 .btn-danger:hover:not(:disabled) { background-color: #DC2626; border-color: #DC2626; color: #FFFFFF; }
 .btn-ghost { border-color: transparent; background-color: transparent; color: var(--text-2); box-shadow: none; }
-.btn-ghost:hover:not(:disabled) { background-color: var(--hover); color: var(--text); border-color: transparent; }
+.btn-ghost:hover:not(:disabled) { background-color: var(--hover); color: var(--text); }
 .btn-sm { height: 31px; padding: 0 12px; font-size: 12px; }
-.btn-icon { width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; flex-shrink: 0; aspect-ratio: 1 / 1; }
+.btn-icon { width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; flex-shrink: 0; }
 .btn.active, .btn.active:hover:not(:disabled) { background-color: var(--brass-soft); border-color: var(--brass-bright); color: var(--brass); }
 .sb-close, .menu-toggle { display: none !important; }
-.ie-btn-dark { background-color: #1F2633; border-color: rgba(255,255,255,0.20); color: #E2E8F0; }
-.ie-btn-dark:hover:not(:disabled) { background-color: #2D3748; border-color: var(--brass-bright); color: #FFFFFF; }
+.ie-btn-dark { background-color: #242B37; border-color: rgba(255,255,255,0.20); color: #E2E8F0; }
+.ie-btn-dark:hover:not(:disabled) { background-color: #323B4D; border-color: var(--brass-bright); color: #FFFFFF; }
 
 .sb-group-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 12px 12px 5px; }
 .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
@@ -229,11 +159,12 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .sb-user { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; }
 .sb-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brass-bright); color: #090B0E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
 .sb-user-meta { min-width: 0; } .sb-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sb-user-role { font-size: 10.5px; color: var(--muted); }
+.sb-kbd-hint { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: 10px; color: var(--muted); padding: 4px 10px 8px; }
 
 .main-col { flex: 1; margin-left: 248px; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
 .topbar { position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-.tb-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-title { font-size: 16px; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-sep { color: var(--border-strong); flex-shrink: 0; }
 .tb-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
@@ -258,7 +189,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .seg button.active { background-color: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
 
 .bulk-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; border-radius: var(--r-md); background: var(--brass-soft); border: 1px solid var(--brass-border); font-size: 12.5px; font-weight: 600; color: var(--text); }
-.bulk-bar.open { display: flex; }
+.bulk-bar.open { display: flex; animation: fadeSlide 0.16s var(--ease); }
 .bulk-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-xs); overflow: hidden; }
@@ -290,7 +221,7 @@ tbody tr.is-sel { background: var(--brass-soft); }
 .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 
 .pbar { height: 6px; width: 104px; border-radius: var(--pill); background: var(--border); overflow: hidden; margin-top: 6px; }
-.pfill { height: 100%; border-radius: var(--pill); background: var(--brass-bright); }
+.pfill { height: 100%; border-radius: var(--pill); background: var(--brass-bright); transition: width 0.25s var(--ease); }
 .pfill.warn { background: var(--warn); } .pfill.crit { background: var(--danger); }
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--pill); font-size: 11px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
 .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
@@ -298,24 +229,26 @@ tbody tr.is-sel { background: var(--brass-soft); }
 .badge-gold { background: var(--brass-soft); color: var(--brass); border-color: var(--brass-border); }
 .badge-neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 
+/* Soft gray borders matching site UI philosophy! */
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; }
-.m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
-.m-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.m-card { background: var(--surface-2); border: 1px solid var(--thumb-border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s; }
+.m-card:hover { border-color: var(--brass-border); box-shadow: var(--shadow-sm); }
 .m-card.is-sel { border-color: var(--brass-bright); box-shadow: 0 0 0 2px var(--brass-soft); }
-.m-img-box { position: relative; aspect-ratio: 4 / 3; background: #0B0D11; overflow: hidden; border-bottom: 1px solid var(--border); cursor: pointer; }
-.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.m-img-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: var(--pill); font-size: 10.5px; font-weight: 700; background: rgba(9, 11, 14, 0.80); color: #FFF; backdrop-filter: blur(8px); }
+.m-img-box { position: relative; aspect-ratio: 4 / 3; background: var(--thumb-bg); overflow: hidden; border-bottom: 1px solid var(--thumb-border); cursor: pointer; }
+.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.26s var(--ease); }
+.m-img-box:hover img { transform: scale(1.03); }
+.m-img-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: var(--pill); font-size: 10.5px; font-weight: 700; background: rgba(20, 24, 31, 0.78); color: #FFF; backdrop-filter: blur(8px); }
 .m-img-tag.off { background: rgba(220, 38, 38, 0.88); }
-.m-img-check { position: absolute; top: 9px; right: 9px; z-index: 2; background: rgba(9, 11, 14, 0.65); padding: 4px; border-radius: 10px; backdrop-filter: blur(8px); display: flex; }
+.m-img-check { position: absolute; top: 9px; right: 9px; z-index: 2; background: rgba(20, 24, 31, 0.56); padding: 4px; border-radius: 10px; backdrop-filter: blur(8px); display: flex; }
 .m-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .m-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.grout-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex-shrink: 0; }
+.grout-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--thumb-border); flex-shrink: 0; }
 .m-meta { font-size: 11.5px; color: var(--muted); }
 .m-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
 
 .paint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 13px; }
-.paint-swatch-box { height: 96px; position: relative; border-bottom: 1px solid var(--border); cursor: pointer; }
-.paint-swatch-box .m-img-check { background: rgba(9,11,14,0.48); }
+.paint-swatch-box { height: 96px; position: relative; border-bottom: 1px solid var(--thumb-border); background: var(--thumb-bg); cursor: pointer; }
+.paint-swatch-box .m-img-check { background: rgba(20,24,31,0.42); }
 
 .cat-list-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .cat-chip-row { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-strong); font-size: 12.5px; font-weight: 600; }
@@ -340,7 +273,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
 .dz-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 .dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); padding: 12px 14px; background: var(--surface-2); display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .dropzone:hover, .dropzone.dragover { border-color: var(--brass); background: var(--brass-soft); }
-.dropzone img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; background: #1A1F26; flex-shrink: 0; border: 1px solid var(--border); }
+.dropzone img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; background: var(--thumb-bg); flex-shrink: 0; border: 1px solid var(--thumb-border); }
 .dz-text { font-size: 12px; color: var(--muted); min-width: 0; flex: 1; }
 .dz-text strong { display: block; color: var(--text); font-size: 12.5px; margin-bottom: 2px; }
 .dz-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
@@ -363,30 +296,22 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
 .empty { text-align: center; padding: 38px 20px; color: var(--muted); font-size: 13px; }
 .empty strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
 
-.modal-backdrop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10, 14, 20, 0.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .modal-backdrop.open { display: flex; }
 .modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); width: 100%; max-width: 620px; max-height: 92dvh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); animation: modalPop 0.2s var(--ease); }
 .modal-head { flex-shrink: 0; padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
 .modal-body { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; }
 .modal-foot { flex-shrink: 0; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--surface-2); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-.lb-img { width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 14px; background: #000; display: block; }
+.lb-img { width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 14px; background: var(--thumb-bg); display: block; border: 1px solid var(--thumb-border); }
 
-/* TILE IMAGE STUDIO EDITOR */
 #imgEditorModal { z-index: 210; padding: 10px; }
-.ie-modal { max-width: 920px; height: min(92dvh, 800px); background: #0D1016; border-color: rgba(255,255,255,0.12); color: #F2F4F8; }
+.ie-modal { max-width: 920px; height: min(92dvh, 800px); background: #0D1016; border-color: rgba(255,255,255,0.14); color: #F2F4F8; }
 .ie-head { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; background: #11151D; }
 .ie-head-l { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .ie-head h3 { margin: 0; font-size: 14.5px; font-weight: 700; white-space: nowrap; }
-.ie-stage {
-  position: relative; flex: 1; min-height: 220px; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; padding: 18px;
-  background-color: #06080B;
-  background-image: linear-gradient(45deg, #0E1218 25%, transparent 25%), linear-gradient(-45deg, #0E1218 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0E1218 75%), linear-gradient(-45deg, transparent 75%, #0E1218 75%);
-  background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-  touch-action: none; user-select: none; -webkit-user-select: none;
-}
-.ie-canvas-wrap { position: relative; line-height: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.65); border-radius: 6px; flex-shrink: 0; }
+.ie-stage { position: relative; flex: 1; min-height: 220px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 18px; background-color: #090C11; background-image: linear-gradient(45deg, #12161E 25%, transparent 25%), linear-gradient(-45deg, #12161E 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #12161E 75%), linear-gradient(-45deg, transparent 75%, #12161E 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; touch-action: none; user-select: none; }
+.ie-canvas-wrap { position: relative; line-height: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.60); border-radius: 6px; flex-shrink: 0; }
 #ieCanvas { display: block; border-radius: 4px; }
 #ieTilePreview { position: absolute; inset: 0; display: none; border-radius: 6px; background-repeat: repeat; background-size: 50% 50%; z-index: 6; box-shadow: inset 0 0 0 2px var(--brass-bright); }
 #ieTilePreview.open { display: block; }
@@ -395,7 +320,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
 .crop-box::before { background: linear-gradient(to right, transparent 33.1%, rgba(255,255,255,0.6) 33.3%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.6) 66.7%, transparent 67%); }
 .crop-box::after { background: linear-gradient(to bottom, transparent 33.1%, rgba(255,255,255,0.6) 33.3%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.6) 66.7%, transparent 67%); }
 .crop-h { position: absolute; width: 32px; height: 32px; z-index: 7; touch-action: none; }
-.crop-h::after { content: ""; position: absolute; border: 3.5px solid #FFF; box-shadow: 0 0 6px rgba(0,0,0,0.55); width: 16px; height: 16px; }
+.crop-h::after { content: ""; position: absolute; border: 3.5px solid #FFF; width: 16px; height: 16px; }
 .crop-h.nw { top: -12px; left: -12px; cursor: nwse-resize; } .crop-h.nw::after { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
 .crop-h.ne { top: -12px; right: -12px; cursor: nesw-resize; } .crop-h.ne::after { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
 .crop-h.sw { bottom: -12px; left: -12px; cursor: nesw-resize; } .crop-h.sw::after { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
@@ -413,7 +338,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
 .ie-chip-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; align-items: center; }
 .ie-chip-row::-webkit-scrollbar { display: none; }
 .ie-chip { border: 1px solid rgba(255,255,255,0.16); background-color: #1A212E; color: #E2E8F0; font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-.ie-chip:hover { background-color: #2A3447; border-color: rgba(212,175,55,0.55); color: #FFF; }
 .ie-chip.active { background-color: rgba(212,175,55,0.20); border-color: var(--brass-bright); color: #F7DE84; font-weight: 700; }
 .ie-slider-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 720px) { .ie-slider-grid { grid-template-columns: 1fr 1fr; gap: 8px 12px; } }
@@ -431,6 +355,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
   .sidebar { inset: 0; width: 100%; border-right: none; padding: 16px 18px max(18px, env(safe-area-inset-bottom)); z-index: 120; transform: translateX(-100%); visibility: hidden; pointer-events: none; }
   .sidebar.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
   .sb-close, .menu-toggle { display: inline-flex !important; }
+  .sb-kbd-hint, kbd.kchip { display: none; }
   .main-col { margin-left: 0; padding-bottom: 84px; }
   .topbar { padding: 0 12px; height: 58px; gap: 8px; }
   .tb-sep, .tb-sub, .live-pill, .btn-refresh-txt { display: none; }
@@ -455,8 +380,8 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
       <img id="loginLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
       <div><h1>BHOOMI</h1><p>Admin Control Console</p></div>
     </div>
-    <div class="field"><label for="admUser">Username</label><input class="input" id="admUser" autocomplete="username" placeholder="Admin username" required></div>
-    <div class="field"><label for="admPass">Password</label><input class="input" id="admPass" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+    <div class="field"><label for="admUser">Username</label><input class="input" id="admUser" autocomplete="username" placeholder="Admin username" required oninput="this.classList.toggle('is-valid',this.value.trim().length>=2)"></div>
+    <div class="field"><label for="admPass">Password</label><input class="input" id="admPass" type="password" autocomplete="current-password" placeholder="••••••••" required oninput="this.classList.toggle('is-valid',this.value.length>=4)"></div>
     <div class="login-err" id="admErr"></div>
     <button type="submit" class="btn btn-gold" id="admLoginBtn" style="width:100%;height:42px;">Sign In</button>
   </form>
@@ -469,9 +394,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         <img id="sbLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
         <div><div class="sb-brand-name">BHOOMI</div><div class="sb-brand-tag">Admin Console</div></div>
       </div>
-      <button type="button" class="btn btn-icon sb-close" onclick="toggleSidebar(false)" aria-label="Close menu">
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <button type="button" class="btn btn-icon sb-close" onclick="toggleSidebar(false)" aria-label="Close menu">×</button>
     </div>
 
     <nav class="nav-list">
@@ -490,6 +413,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
     </nav>
 
     <div class="sb-foot">
+      <div class="sb-kbd-hint"><kbd class="kchip">/</kbd> Search · <kbd class="kchip">R</kbd> Refresh · <kbd class="kchip">Esc</kbd> Close</div>
       <div class="sb-user">
         <div class="sb-avatar" id="sbAvatar">A</div>
         <div class="sb-user-meta"><div class="sb-user-name" id="sbAdminName">Admin</div><div class="sb-user-role">Workspace Owner</div></div>
@@ -513,14 +437,13 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         <span class="live-pill"><span class="live-dot"></span><span>Realtime</span></span>
         <button type="button" class="btn btn-sm" id="btnRefresh" onclick="refreshAll()" title="Refresh data (R)">
           <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span class="btn-refresh-txt">Refresh</span>
+          <span class="btn-refresh-txt">Refresh</span> <kbd class="kchip">R</kbd>
         </button>
         <button type="button" class="btn btn-gold btn-sm" id="primaryCta" onclick="openUserModal()">+ New User</button>
       </div>
     </header>
 
     <main class="content">
-      <!-- OVERVIEW -->
       <section class="section active" id="tab-overview">
         <div class="kpi-grid" id="kpiGrid"></div>
         <div class="two-col">
@@ -535,7 +458,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- USERS -->
       <section class="section" id="tab-users">
         <div class="card">
           <div class="card-head">
@@ -558,7 +480,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- TILES -->
       <section class="section" id="tab-tiles">
         <div class="card">
           <div class="card-head">
@@ -582,7 +503,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- WALL PAINTS -->
       <section class="section" id="tab-paints">
         <div class="card">
           <div class="card-head">
@@ -602,7 +522,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- ROOM PHOTOS (Lazy-loaded & Paginated for instant Admin speed!) -->
       <section class="section" id="tab-photos">
         <div class="card">
           <div class="card-head">
@@ -628,7 +547,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- DEMOS -->
       <section class="section" id="tab-demos">
         <div class="card">
           <div class="card-head">
@@ -648,7 +566,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- DEFAULTS -->
       <section class="section" id="tab-defaults">
         <div class="two-col">
           <div class="card">
@@ -671,7 +588,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
                 <div class="field"><label for="defBrightness">Brightness (-30 to 30)</label><input type="number" class="input tnum" id="defBrightness" min="-30" max="30" oninput="validateDefBounds(this,-30,30)"></div>
                 <div class="field"><label for="defClean">Stain Cleanup (0 to 100)</label><input type="number" class="input tnum" id="defClean" min="0" max="100" oninput="validateDefBounds(this,0,100)"></div>
                 <div class="field"><label for="defFeather">Edge Crispness (0 to 6 px)</label><input type="number" class="input tnum" id="defFeather" min="0" max="6" step="0.25" oninput="validateDefBounds(this,0,6)"></div>
-                <div class="field"><label for="defGrout">Real Grout Spacer (0.5 to 16 mm)</label><input type="number" class="input tnum" id="defGrout" min="0.5" max="16" step="0.5" oninput="validateDefBounds(this,0.5,16)"></div>
+                <div class="field"><label for="defGrout">Floor Grout (0.5 to 16 mm)</label><input type="number" class="input tnum" id="defGrout" min="0.5" max="16" step="0.5" oninput="validateDefBounds(this,0.5,16)"></div>
                 <div class="field"><label for="defShadow">Shadow Strength (0–100%)</label><input type="number" class="input tnum" id="defShadow" min="0" max="100" oninput="validateDefBounds(this,0,100)"></div>
                 <div class="field"><label for="defGloss">Gloss Reflection (0–100%)</label><input type="number" class="input tnum" id="defGloss" min="0" max="100" oninput="validateDefBounds(this,0,100)"></div>
               </div>
@@ -681,7 +598,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- CACHE -->
       <section class="section" id="tab-cache">
         <div class="card">
           <div class="card-head">
@@ -701,7 +617,6 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </section>
 
-      <!-- EXPORT & LOGS -->
       <section class="section" id="tab-export">
         <div class="export-grid">
           <button type="button" class="export-card" onclick="exportData('csv')"><span class="badge badge-gold" style="width:max-content;">CSV</span><h4>Users Spreadsheet</h4><p>UTF-8 Excel-safe export of showroom accounts, quotas, usage counts &amp; notes.</p></button>
@@ -733,15 +648,16 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
   <button type="button" class="mob-tab" data-mtab="paints" onclick="switchTab('paints')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Paints</span></button>
 </nav>
 
-<!-- CATEGORIES MANAGER MODAL -->
+<!-- CATEGORIES MANAGER (Inline Validation!) -->
 <div class="modal-backdrop" id="categoriesModal" onclick="if(event.target===this)closeModal('categoriesModal')">
   <div class="modal" style="max-width:460px;">
     <div class="modal-head"><h3>Manage Tile Categories</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('categoriesModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <div style="display:flex;gap:8px;">
-        <input class="input" id="newCatInput" placeholder="e.g. Onyx, Subway, Exterior..." maxlength="28" onkeydown="if(event.key==='Enter'){event.preventDefault();addGlobalCategory();}">
-        <button type="button" class="btn btn-gold" onclick="addGlobalCategory()">Add</button>
+        <input class="input" id="newCatInput" placeholder="e.g. Onyx, Subway, Exterior..." maxlength="28" oninput="validateNewCatInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();addGlobalCategory();}">
+        <button type="button" class="btn btn-gold" id="btnAddGlobalCat" onclick="addGlobalCategory()" disabled>Add</button>
       </div>
+      <div class="val-msg" id="newCatErr"></div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">Changes sync live to all showroom accounts immediately.</div>
       <div class="cat-list-chips" id="catMgrChips"></div>
     </div>
@@ -756,8 +672,8 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
     <div class="modal-body">
       <input type="hidden" id="uId">
       <div class="form-grid">
-        <div class="field"><label for="uName">Showroom / Name *</label><input class="input" id="uName" placeholder="e.g. Sharma Marble" oninput="this.classList.toggle('is-invalid',!this.value.trim());$('uNameErr').classList.toggle('show',!this.value.trim())"><div class="val-msg" id="uNameErr">Name is required</div></div>
-        <div class="field"><label for="uPhone">Phone Number</label><input class="input" id="uPhone" placeholder="e.g. 98765 43210"></div>
+        <div class="field"><label for="uName">Showroom / Name *</label><input class="input" id="uName" placeholder="e.g. Sharma Marble" oninput="validateUserForm()"><div class="val-msg" id="uNameErr">Name is required (min 2 chars)</div></div>
+        <div class="field"><label for="uPhone">Phone Number</label><input class="input tnum" id="uPhone" placeholder="e.g. 98765 43210" oninput="validateUserPhone()"><div class="val-msg" id="uPhoneErr"></div></div>
         <div class="field"><label for="uPhotoLim">Scan Limit (blank = global, 0 = ∞)</label><input type="number" class="input tnum" id="uPhotoLim" min="0" placeholder="Inherit global"></div>
         <div class="field"><label for="uRefineLim">Refine Limit (blank = global, 0 = ∞)</label><input type="number" class="input tnum" id="uRefineLim" min="0" placeholder="Inherit global"></div>
       </div>
@@ -765,21 +681,23 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         <div class="field"><label for="uTileLim">Own Tile Storage Limit (0 = ∞)</label><input type="number" class="input tnum" id="uTileLim" min="0" placeholder="Inherit global"></div>
         <div class="field"><label for="uNotes">Internal Notes</label><input class="input" id="uNotes" placeholder="City, plan, dealer tier..."></div>
       </div>
-      <div class="field"><label for="uWsKey">Personal AI Engine Key (Encrypted Vault)</label><div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div><div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div></div>
-      <details style="margin:10px 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
-        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2);">Per-User Studio Defaults Override</summary>
-        <div class="form-grid" style="margin-top:12px;">
-          <div class="field"><label>Brightness (-30..30)</label><input type="number" class="input tnum" id="uDefBright" placeholder="Global"></div>
-          <div class="field"><label>Stain Cleanup (0..100)</label><input type="number" class="input tnum" id="uDefClean" placeholder="Global"></div>
-          <div class="field"><label>Edge Crispness (px)</label><input type="number" class="input tnum" id="uDefFeather" step="0.25" placeholder="Global"></div>
-          <div class="field"><label>Grout Width (mm)</label><input type="number" class="input tnum" id="uDefGrout" step="0.5" placeholder="Global"></div>
-          <div class="field"><label>Shadow (%)</label><input type="number" class="input tnum" id="uDefShadow" min="0" max="100" placeholder="Global"></div>
-          <div class="field"><label>Gloss (%)</label><input type="number" class="input tnum" id="uDefGloss" min="0" max="100" placeholder="Global"></div>
+      <div class="field"><label class="cbox-wrap"><input type="checkbox" id="uActive" checked><span>Account Active</span></label></div>
+      <details style="margin:10px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--brass);">Advanced: API Key, Studio Defaults &amp; Tile Access</summary>
+        <div style="margin-top:12px;">
+          <div class="field"><label for="uWsKey">Personal AI Engine Key (Encrypted Vault)</label><div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div><div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div></div>
+          <div class="form-grid">
+            <div class="field"><label>Brightness (-30..30)</label><input type="number" class="input tnum" id="uDefBright" placeholder="Global"></div>
+            <div class="field"><label>Stain Cleanup (0..100)</label><input type="number" class="input tnum" id="uDefClean" placeholder="Global"></div>
+            <div class="field"><label>Edge Crispness (px)</label><input type="number" class="input tnum" id="uDefFeather" step="0.25" placeholder="Global"></div>
+            <div class="field"><label>Floor Grout (mm)</label><input type="number" class="input tnum" id="uDefGrout" step="0.5" placeholder="Global"></div>
+            <div class="field"><label>Shadow (%)</label><input type="number" class="input tnum" id="uDefShadow" min="0" max="100" placeholder="Global"></div>
+            <div class="field"><label>Gloss (%)</label><input type="number" class="input tnum" id="uDefGloss" min="0" max="100" placeholder="Global"></div>
+          </div>
+          <div class="field"><label class="cbox-wrap"><input type="checkbox" id="uAllTiles" checked><span>Allow all global tiles plus assigned tiles below</span></label></div>
+          <div class="field"><label>Assigned Specific Tiles</label><div class="check-list" id="uTilesList"></div></div>
         </div>
       </details>
-      <div class="field"><label class="cbox-wrap"><input type="checkbox" id="uAllTiles" checked><span>Allow all global tiles plus assigned tiles below</span></label></div>
-      <div class="field"><label>Assigned Specific Tiles</label><div class="check-list" id="uTilesList"></div></div>
-      <div class="field"><label class="cbox-wrap"><input type="checkbox" id="uActive" checked><span>Account Active</span></label></div>
     </div>
     <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('userModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="saveUser()">Save User</button></div>
   </div>
@@ -791,18 +709,18 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
     <div class="modal-head"><h3 id="paintModalTitle">Add Wall Paint</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('paintModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="pId">
-      <div id="pLiveBanner" style="height:68px;border-radius:14px;border:1px solid var(--border-strong);margin-bottom:14px;background:#E6DEC8;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 12px;">
-        <span id="pLiveName" style="font-weight:700;font-size:12px;background:rgba(10,12,16,0.65);color:#FFF;padding:2px 9px;border-radius:999px;">New Shade</span>
-        <span id="pLiveHex" class="mono" style="background:rgba(10,12,16,0.65);color:#FFF;padding:2px 9px;border-radius:999px;">#E6DEC8</span>
+      <div id="pLiveBanner" style="height:68px;border-radius:14px;border:1px solid var(--thumb-border);margin-bottom:14px;background:#E6DEC8;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 12px;">
+        <span id="pLiveName" style="font-weight:700;font-size:12px;background:rgba(20,24,31,0.68);color:#FFF;padding:2px 9px;border-radius:999px;">New Shade</span>
+        <span id="pLiveHex" class="mono" style="background:rgba(20,24,31,0.68);color:#FFF;padding:2px 9px;border-radius:999px;">#E6DEC8</span>
       </div>
       <div class="form-grid">
-        <div class="field"><label for="pName">Shade Name *</label><input class="input" id="pName" placeholder="e.g. Royal Ivory" oninput="$('pLiveName').textContent=this.value.trim()||'New Shade'"></div>
+        <div class="field"><label for="pName">Shade Name *</label><input class="input" id="pName" placeholder="e.g. Royal Ivory" oninput="$('pLiveName').textContent=this.value.trim()||'New Shade';this.classList.toggle('is-invalid',!this.value.trim());"></div>
         <div class="field"><label for="pCode">Shade Code</label><input class="input" id="pCode" placeholder="e.g. 8296"></div>
         <div class="field"><label for="pBrand">Collection / Brand</label><input class="input" id="pBrand" value="Asian Paints Royale"></div>
         <div class="field"><label for="pSheen">Finish Sheen</label><select id="pSheen" data-custom-select><option value="matte">Matte (Soft Flat)</option><option value="eggshell">Eggshell (Subtle Sheen)</option><option value="silk">Royale Silk (Luminous)</option><option value="velvet">Velvet (Rich Satin)</option></select></div>
       </div>
       <div class="form-grid" style="align-items:end;">
-        <div class="field"><label for="pHex">Color Picker / Hex</label><div style="display:flex;gap:8px;align-items:center;"><label class="color-dot" id="pColorDot" style="width:40px;height:40px;border-radius:12px;background:#E6DEC8;"><input type="color" id="pColor" value="#E6DEC8" oninput="syncPaintHexFromPicker(this.value)"></label><input class="input mono" id="pHex" value="#E6DEC8" maxlength="7" oninput="syncPaintHexFromText(this.value)"></div></div>
+        <div class="field"><label for="pHex">Color Picker / Hex</label><div style="display:flex;gap:8px;align-items:center;"><label class="color-dot" id="pColorDot" style="width:40px;height:40px;border-radius:12px;background:#E6DEC8;"><input type="color" id="pColor" value="#E6DEC8" oninput="syncPaintHexFromPicker(this.value)"></label><input class="input mono" id="pHex" value="#E6DEC8" maxlength="7" oninput="syncPaintHexFromText(this.value)"></div><div class="val-msg" id="pHexErr">Invalid 6-digit hex</div></div>
         <div class="field"><label class="cbox-wrap" style="height:40px;"><input type="checkbox" id="pActive" checked><span>Active (Visible in Studio)</span></label></div>
       </div>
     </div>
@@ -823,14 +741,8 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
           <input type="file" id="tFile" accept="image/*" hidden onchange="onTileFilePicked(this.files[0])">
         </label>
         <div class="dz-actions">
-          <button type="button" class="btn btn-sm btn-ai" id="btnOpenImgEditor" onclick="openTileImageEditor(false)" disabled>
-            <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
-            <span>Edit / Crop / AI Extract</span>
-          </button>
-          <button type="button" class="btn btn-sm" id="btnQuickAiExtract" onclick="openTileImageEditor(true)" disabled>
-            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/></svg>
-            <span>Extract Slab with BHOOMI AI</span>
-          </button>
+          <button type="button" class="btn btn-sm btn-ai" id="btnOpenImgEditor" onclick="openTileImageEditor(false)" disabled>Edit / Crop / AI Extract</button>
+          <button type="button" class="btn btn-sm" id="btnQuickAiExtract" onclick="openTileImageEditor(true)" disabled>Extract Slab with BHOOMI AI</button>
         </div>
       </div>
 
@@ -908,7 +820,10 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         <div class="field"><label for="tGrout">Default Grout Color</label><label class="color-pill"><span class="color-dot" id="tGroutDot" style="background:#c9c6be;"><input type="color" id="tGrout" value="#c9c6be" oninput="$('tGroutDot').style.background=this.value;$('tGroutHex').textContent=this.value"></span><span id="tGroutHex" class="mono" style="color:var(--muted);">#c9c6be</span></label></div>
         <div class="field" style="gap:10px;padding-top:16px;"><label class="cbox-wrap"><input type="checkbox" id="tGlobal" checked><span>Global (visible to all)</span></label><label class="cbox-wrap"><input type="checkbox" id="tActive" checked><span>Active</span></label></div>
       </div>
-      <div class="field"><label>Assign to Specific Users</label><div class="check-list" id="tUsersList"></div></div>
+      <details style="margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
+        <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--brass);">Restrict / Assign to Specific Users</summary>
+        <div class="check-list" id="tUsersList" style="margin-top:10px;border:none;padding:2px;background:transparent;"></div>
+      </details>
     </div>
     <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('tileModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="saveTile()">Save Tile</button></div>
   </div>
@@ -926,44 +841,15 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
       </div>
       <button type="button" class="btn btn-icon ie-btn-dark" style="width:32px;height:32px;min-width:32px;min-height:32px;" onclick="closeTileImageEditor()" aria-label="Close editor">×</button>
     </div>
-
     <div class="ie-stage" id="ieStage">
-      <div class="ie-ai-veil" id="ieAiVeil">
-        <canvas id="iePixelCanvas"></canvas>
-        <div class="ie-ai-card">
-          <span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span>
-          <span id="ieAiTitle">Extracting borderless tile slab…</span>
-          <span id="ieAiSub" style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; lighting via BHOOMI AI</span>
-        </div>
-      </div>
-
-      <div class="ie-canvas-wrap" id="ieCanvasWrap">
-        <canvas id="ieCanvas"></canvas>
-        <div id="ieTilePreview"></div>
-        <div class="crop-box" id="ieCropBox">
-          <div class="crop-h nw" data-h="nw"></div>
-          <div class="crop-h ne" data-h="ne"></div>
-          <div class="crop-h sw" data-h="sw"></div>
-          <div class="crop-h se" data-h="se"></div>
-        </div>
-      </div>
+      <div class="ie-ai-veil" id="ieAiVeil"><canvas id="iePixelCanvas"></canvas><div class="ie-ai-card"><span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span><span id="ieAiTitle">Extracting borderless tile slab…</span><span id="ieAiSub" style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; lighting via BHOOMI AI</span></div></div>
+      <div class="ie-canvas-wrap" id="ieCanvasWrap"><canvas id="ieCanvas"></canvas><div id="ieTilePreview"></div><div class="crop-box" id="ieCropBox"><div class="crop-h nw" data-h="nw"></div><div class="crop-h ne" data-h="ne"></div><div class="crop-h sw" data-h="sw"></div><div class="crop-h se" data-h="se"></div></div></div>
     </div>
-
     <div class="ie-controls">
       <div class="ie-tabs-row">
-        <div class="ie-seg" id="ieTabSeg">
-          <button type="button" class="active" data-ietab="crop" onclick="switchIeTab('crop')">Crop &amp; Rotate</button>
-          <button type="button" data-ietab="adjust" onclick="switchIeTab('adjust')">Adjust</button>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm ie-btn-dark" id="ieUndoAiBtn" style="display:none;height:31px;" onclick="undoIeAi()">Undo AI</button>
-          <button type="button" class="btn btn-sm btn-ai" id="ieAiBtn" onclick="runTileAiExtract()">
-            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/></svg>
-            <span>Refine with BHOOMI AI</span>
-          </button>
-        </div>
+        <div class="ie-seg" id="ieTabSeg"><button type="button" class="active" data-ietab="crop" onclick="switchIeTab('crop')">Crop &amp; Rotate</button><button type="button" data-ietab="adjust" onclick="switchIeTab('adjust')">Adjust</button></div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-sm ie-btn-dark" id="ieUndoAiBtn" style="display:none;height:31px;" onclick="undoIeAi()">Undo AI</button><button type="button" class="btn btn-sm btn-ai" id="ieAiBtn" onclick="runTileAiExtract()"><span>Refine with BHOOMI AI</span></button></div>
       </div>
-
       <div class="ie-panel active" id="iePanelCrop">
         <div class="ie-chip-row" id="ieAspectChips">
           <button type="button" class="ie-chip active" data-ar="free" onclick="setIeAspect('free')">Free</button>
@@ -978,12 +864,8 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
           <button type="button" class="ie-chip" id="ieFlipH" onclick="ieToggleFlip('h')">Flip H</button>
           <button type="button" class="ie-chip" id="ieFlipV" onclick="ieToggleFlip('v')">Flip V</button>
         </div>
-        <div class="ie-sl">
-          <div class="ie-sl-top"><span>Straighten Angle</span><b id="ieAngleVal">0.0°</b></div>
-          <input type="range" id="ieAngle" min="-15" max="15" step="0.2" value="0" oninput="onIeTransformChange()">
-        </div>
+        <div class="ie-sl"><div class="ie-sl-top"><span>Straighten Angle</span><b id="ieAngleVal">0.0°</b></div><input type="range" id="ieAngle" min="-15" max="15" step="0.2" value="0" oninput="onIeTransformChange()"></div>
       </div>
-
       <div class="ie-panel" id="iePanelAdjust">
         <div class="ie-slider-grid">
           <div class="ie-sl"><div class="ie-sl-top"><span>Brightness</span><b id="ieBriVal">0</b></div><input type="range" id="ieBri" min="-40" max="40" step="1" value="0" oninput="onIeTransformChange()"></div>
@@ -993,17 +875,7 @@ details.meta-drop > summary::-webkit-details-marker { display: none; }
         </div>
       </div>
     </div>
-
-    <div class="ie-foot">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button type="button" class="btn btn-sm ie-btn-dark" onclick="resetIeAll()">Reset All</button>
-        <span class="ie-dim-info" id="ieDimInfo">0 × 0 px</span>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn btn-sm ie-btn-dark" onclick="closeTileImageEditor()">Cancel</button>
-        <button type="button" class="btn btn-gold btn-sm" onclick="applyTileImageEditor()">Done — Use Image</button>
-      </div>
-    </div>
+    <div class="ie-foot"><div style="display:flex;align-items:center;gap:10px;"><button type="button" class="btn btn-sm ie-btn-dark" onclick="resetIeAll()">Reset All</button><span class="ie-dim-info" id="ieDimInfo">0 × 0 px</span></div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-sm ie-btn-dark" onclick="closeTileImageEditor()">Cancel</button><button type="button" class="btn btn-gold btn-sm" onclick="applyTileImageEditor()">Done — Use Image</button></div></div>
   </div>
 </div>
 
@@ -1051,11 +923,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API = '';
 const SNAP_KEY = 'bhoomi_admin_snap_v2';
-const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%231C212B'/%3E%3C/svg%3E";
+const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23262C36'/%3E%3C/svg%3E";
 const DEFAULT_CATEGORIES = ['Marble', 'Wall Tile', 'Wood', 'Terrazzo', 'Stone', 'Vitrified'];
 const RT_CH = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bhoomi_realtime') : null;
 
-// Safe Logo & Favicon Auto-Upgrade (Inline SVG default -> /logo.svg -> /logo.png)
+// Safe Logo & Favicon Auto-Upgrade
 (function resolveBrandLogos() {
   const candidates = ['/logo.svg', '/logo.png'];
   const tryNext = idx => {
@@ -1081,11 +953,11 @@ const NOMINAL_FT = { 150:'0.5', 200:'0.65', 300:'1', 400:'1.3', 450:'1.5', 600:'
 const mmToFtLabel = mm => NOMINAL_FT[Math.round(mm)] || (mm / 304.8).toFixed(1).replace(/\.0$/, '');
 const fmtTileDisplay = (w, h) => `${NOMINAL_FT[Math.round(w)] && NOMINAL_FT[Math.round(h)] ? `${mmToFtLabel(w)}×${mmToFtLabel(h)} ft · ` : ''}${Math.round(w/10)}×${Math.round(h/10)} cm`;
 const fmtNum = n => Number(n || 0).toLocaleString('en-IN');
-const fmtPhone = p => { const d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? `${d.slice(0,5)} ${d.slice(5)}` : String(p || ''); };
+const fmtPhone = p => { const d = String(p || '').replace(/\D/g, ''); if (d.length === 10) return `${d.slice(0,5)} ${d.slice(5)}`; if (d.length === 12 && d.startsWith('91')) return `+91 ${d.slice(2,7)} ${d.slice(7)}`; return String(p || ''); };
 const fmtSha = s => String(s || '').slice(0, 12).replace(/(.{4})(?=.)/g, '$1 ') + '…';
 const clamp = (v, lo, hi) => v < lo ? lo : (v > hi ? hi : v);
 function bumpEl(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
-function validateDefBounds(el, min, max) { const v = Number(el.value); el.classList.toggle('is-invalid', el.value !== '' && (!Number.isFinite(v) || v < min || v > max)); }
+function validateDefBounds(el, min, max) { const v = Number(el.value); const ok = el.value === '' || (Number.isFinite(v) && v >= min && v <= max); el.classList.toggle('is-invalid', !ok); el.classList.toggle('is-valid', el.value !== '' && ok); }
 function syncSliderTrack(i) { if (!i) return; const mn = parseFloat(i.min || 0), mx = parseFloat(i.max || 100), v = parseFloat(i.value || 0); i.style.setProperty('--pct', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 0).toFixed(1) + '%'); }
 document.addEventListener('input', e => { if (e.target?.type === 'range') syncSliderTrack(e.target); });
 
@@ -1099,309 +971,99 @@ let currentTab = 'overview', syncVersion = 0, syncTimer = null;
 let selUsers = new Set(), selTiles = new Set(), selPaints = new Set(), selDemos = new Set(), selCache = new Set(), selectedPhotoKeys = new Set();
 let admSizeUnit = 'mm', curTileWmm = 600, curTileHmm = 1200, editedTileDataUrl = null, currentTileSrcUrl = '';
 
-// Gloss Preset Dropdown + Slider Sync
+// Inline validation helpers (Law 2!)
+function validateUserForm() { const el = $('uName'), ok = el.value.trim().length >= 2; el.classList.toggle('is-invalid', !ok); el.classList.toggle('is-valid', ok); $('uNameErr').classList.toggle('show', !ok); }
+function validateUserPhone() { const el = $('uPhone'), d = el.value.replace(/\D/g, ''), err = $('uPhoneErr'); if (!el.value.trim()) { el.classList.remove('is-invalid','is-valid'); err.classList.remove('show','ok'); return; } if (d.length < 10) { el.classList.add('is-invalid'); el.classList.remove('is-valid'); err.textContent = `${d.length}/10 digits`; err.className = 'val-msg show'; } else { el.classList.remove('is-invalid'); el.classList.add('is-valid'); err.textContent = `Formatted: ${fmtPhone(d)}`; err.className = 'val-msg show ok'; } }
+function validateNewCatInput() { const el = $('newCatInput'), v = el.value.trim(), err = $('newCatErr'), btn = $('btnAddGlobalCat'); if (!v) { el.classList.remove('is-invalid','is-valid'); err.classList.remove('show','ok'); btn.disabled = true; return; } if (v.length < 2) { el.classList.add('is-invalid'); err.textContent = 'Min 2 characters'; err.className = 'val-msg show'; btn.disabled = true; return; } if (DATA.categories.some(c => c.toLowerCase() === v.toLowerCase())) { el.classList.add('is-invalid'); err.textContent = `"${v}" already exists`; err.className = 'val-msg show'; btn.disabled = true; return; } el.classList.remove('is-invalid'); el.classList.add('is-valid'); err.textContent = 'Ready to add'; err.className = 'val-msg show ok'; btn.disabled = false; }
+
 function onGlossPresetChange(val) { if (val === 'custom') return; syncGlossSliderUI(clamp(Number(val) || 0, 0, 100), true); }
 function syncGlossSliderUI(val, fromPreset = false) {
   const n = clamp(Math.round(Number(val) || 0), 0, 100);
   $('tGlossRange').value = n; $('tGloss').value = n;
-  $('tGlossBadge').textContent = n === 0 ? '0% Locked' : `${n}%`;
+  $('tGlossBadge').textContent = n === 0 ? '0% Locked' : `${n}%`; bumpEl($('tGlossBadge'));
   syncSliderTrack($('tGlossRange'));
-  if (!fromPreset) {
-    const sel = $('tGlossPreset'), found = Array.from(sel.options).find(o => o.value === String(n));
-    sel.value = found ? found.value : 'custom'; syncCustomSelect(sel);
-  }
+  if (!fromPreset) { const sel = $('tGlossPreset'), found = Array.from(sel.options).find(o => o.value === String(n)); sel.value = found ? found.value : 'custom'; syncCustomSelect(sel); }
 }
 
-// Categories Manager
 function populateAdminCategoryUI() {
   const cats = DATA.categories?.length ? DATA.categories : DEFAULT_CATEGORIES;
-  // Filter bar
-  const tf = $('tileFilters');
-  tf.innerHTML = `<button type="button" class="${tFilter === '' ? 'active' : ''}" data-tf="">All</button>` +
+  $('tileFilters').innerHTML = `<button type="button" class="${tFilter === '' ? 'active' : ''}" data-tf="">All</button>` +
     cats.map(c => `<button type="button" class="${tFilter === c ? 'active' : ''}" data-tf="${esc(c)}">${esc(c)}</button>`).join('') +
     `<button type="button" class="${tFilter === '__user' ? 'active' : ''}" data-tf="__user">User Uploads</button>`;
-  // Tile modal category select
   const sel = $('tCat'), curVal = sel.value;
   sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   if (cats.includes(curVal)) sel.value = curVal;
   else if (curVal && !cats.includes(curVal)) { const o = document.createElement('option'); o.value = curVal; o.textContent = curVal; sel.appendChild(o); sel.value = curVal; }
   syncCustomSelect(sel);
-  // Category modal chips
   $('catMgrChips').innerHTML = cats.map(c => `<span class="cat-chip-row"><span>${esc(c)}</span><button type="button" class="cat-chip-del" title="Delete category" onclick="delGlobalCategory('${esc(c).replace(/'/g, "\\'")}')">×</button></span>`).join('');
 }
-function openCategoriesModal() { populateAdminCategoryUI(); openModal('categoriesModal'); }
-async function persistCategories(next) {
-  const res = await api('/api/admin/categories', { method: 'PUT', body: JSON.stringify({ categories: next }) });
-  DATA.categories = res.categories; populateAdminCategoryUI(); broadcastSync(res.version); saveAdminSnap();
-}
-async function addGlobalCategory() {
-  const inp = $('newCatInput'), name = inp.value.trim().slice(0, 28);
-  if (name.length < 2) return toast('Enter at least 2 characters.');
-  if (DATA.categories.some(c => c.toLowerCase() === name.toLowerCase())) return toast('Category already exists.');
-  try { await persistCategories([...DATA.categories, name]); inp.value = ''; toast(`Added "${name}" · Live`); } catch (e) { toast(e.message); }
-}
-async function delGlobalCategory(name) {
-  if (DATA.categories.length <= 1) return toast('Keep at least one category.');
-  if (!(await askConfirm('Delete Category', `Remove "${name}" from global categories? Existing tiles keep their label.`, 'Delete'))) return;
-  try { await persistCategories(DATA.categories.filter(c => c !== name)); if (tFilter === name) tFilter = ''; renderTiles(); toast(`Removed "${name}"`); } catch (e) { toast(e.message); }
-}
+function openCategoriesModal() { populateAdminCategoryUI(); $('newCatInput').value = ''; validateNewCatInput(); openModal('categoriesModal'); }
+async function persistCategories(next) { const res = await api('/api/admin/categories', { method: 'PUT', body: JSON.stringify({ categories: next }) }); DATA.categories = res.categories; populateAdminCategoryUI(); broadcastSync(res.version); saveAdminSnap(); }
+async function addGlobalCategory() { const inp = $('newCatInput'), name = inp.value.trim().slice(0, 28); if (name.length < 2 || DATA.categories.some(c => c.toLowerCase() === name.toLowerCase())) return; try { await persistCategories([...DATA.categories, name]); inp.value = ''; validateNewCatInput(); toast(`Added "${name}" · Live`); } catch (e) { toast(e.message); } }
+async function delGlobalCategory(name) { if (DATA.categories.length <= 1) return toast('Keep at least one category.'); if (!(await askConfirm('Delete Category', `Remove "${name}" from global categories?`, 'Delete'))) return; try { await persistCategories(DATA.categories.filter(c => c !== name)); if (tFilter === name) tFilter = ''; renderTiles(); toast(`Removed "${name}"`); } catch (e) { toast(e.message); } }
 
-// Tile Size Presets
 function mmToU(mm, u) { return u === 'ft' ? Number((mm / 304.8).toFixed(2)) : (u === 'cm' ? Number((mm / 10).toFixed(1)) : Math.round(mm)); }
 function uToMm(v, u) { const n = Number(v); if (!Number.isFinite(n) || n <= 0) return 0; return u === 'ft' ? Math.round(n * 304.8) : (u === 'cm' ? Math.round(n * 10) : Math.round(n)); }
-function syncAdmSizeSummary() {
-  $('admSizeSummary').textContent = `Saved as ${fmtNum(curTileWmm)} × ${fmtNum(curTileHmm)} mm · ${fmtTileDisplay(curTileWmm, curTileHmm)}`;
-  document.querySelectorAll('#admSizePresets button').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.w) - curTileWmm) <= 5 && Math.abs(Number(b.dataset.h) - curTileHmm) <= 5));
-}
-function setAdminSizeUnit(u) {
-  admSizeUnit = u;
-  document.querySelectorAll('#admUnitPills button').forEach(b => b.classList.toggle('active', b.dataset.u === u));
-  $('admLblW').textContent = `Width (${u})`; $('admLblH').textContent = `Height (${u})`;
-  $('tW').value = mmToU(curTileWmm, u); $('tH').value = mmToU(curTileHmm, u);
-  $('tW').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10'); $('tH').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
-  syncAdmSizeSummary();
-}
-function onAdminDimInput() {
-  const w = uToMm($('tW').value, admSizeUnit), h = uToMm($('tH').value, admSizeUnit);
-  const okW = w >= 50 && w <= 3000, okH = h >= 50 && h <= 3000;
-  $('tW').classList.toggle('is-invalid', !okW); $('tH').classList.toggle('is-invalid', !okH);
-  if (okW) curTileWmm = w; if (okH) curTileHmm = h; syncAdmSizeSummary();
-}
-function swapAdminTileDims() { [curTileWmm, curTileHmm] = [curTileHmm, curTileWmm]; $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); syncAdmSizeSummary(); }
+function syncAdmSizeSummary() { $('admSizeSummary').textContent = `Saved as ${fmtNum(curTileWmm)} × ${fmtNum(curTileHmm)} mm · ${fmtTileDisplay(curTileWmm, curTileHmm)}`; document.querySelectorAll('#admSizePresets button').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.w) - curTileWmm) <= 5 && Math.abs(Number(b.dataset.h) - curTileHmm) <= 5)); }
+function setAdminSizeUnit(u) { admSizeUnit = u; document.querySelectorAll('#admUnitPills button').forEach(b => b.classList.toggle('active', b.dataset.u === u)); $('admLblW').textContent = `Width (${u})`; $('admLblH').textContent = `Height (${u})`; $('tW').value = mmToU(curTileWmm, u); $('tH').value = mmToU(curTileHmm, u); $('tW').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10'); $('tH').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10'); syncAdmSizeSummary(); }
+function onAdminDimInput() { const w = uToMm($('tW').value, admSizeUnit), h = uToMm($('tH').value, admSizeUnit), okW = w >= 50 && w <= 3000, okH = h >= 50 && h <= 3000; $('tW').classList.toggle('is-invalid', !okW); $('tH').classList.toggle('is-invalid', !okH); if (okW) curTileWmm = w; if (okH) curTileHmm = h; syncAdmSizeSummary(); }
+function swapAdminTileDims() { [curTileWmm, curTileHmm] = [curTileHmm, curTileWmm]; $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); syncAdmSizeSummary(); bumpEl($('admSizeSummary')); }
 $('admSizePresets').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; curTileWmm = Number(b.dataset.w); curTileHmm = Number(b.dataset.h); $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); syncAdmSizeSummary(); bumpEl($('admSizeSummary')); });
 
 function setTileImgButtons(enabled) { $('btnOpenImgEditor').disabled = !enabled; $('btnQuickAiExtract').disabled = !enabled; }
-function onTileFilePicked(file) {
-  if (!file) return;
-  editedTileDataUrl = null;
-  if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl);
-  currentTileSrcUrl = URL.createObjectURL(file);
-  $('tPreview').src = currentTileSrcUrl;
-  $('tFileMeta').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB) — crop or refine with BHOOMI AI`;
-  setTileImgButtons(true);
-}
+function onTileFilePicked(file) { if (!file) return; editedTileDataUrl = null; if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl); currentTileSrcUrl = URL.createObjectURL(file); $('tPreview').src = currentTileSrcUrl; $('tFileMeta').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB) — crop or refine with BHOOMI AI`; setTileImgButtons(true); }
 
-// =============================================================================
-// TILE IMAGE STUDIO (Enhanced Border Auto-Trim + Seamless Blend + BHOOMI AI)
-// =============================================================================
-const IE = {
-  origBitmap: null, curBitmap: null, prevBeforeAi: null,
-  rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0,
-  aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 },
-  drag: null, aiBusy: false, pxRaf: 0, dispW: 0, dispH: 0,
-};
-async function loadImageToCanvasBitmap(src) {
-  const r = await fetch(src, src.startsWith('data:') || src.startsWith('blob:') ? {} : { mode: 'cors' });
-  if (!r.ok) throw new Error('Could not load tile image.');
-  const blob = await r.blob();
-  try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (_) { return await createImageBitmap(blob); }
-}
+// Tile Image Studio
+const IE = { origBitmap: null, curBitmap: null, prevBeforeAi: null, rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0, aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 }, drag: null, aiBusy: false, pxRaf: 0, dispW: 0, dispH: 0 };
+async function loadImageToCanvasBitmap(src) { const r = await fetch(src, src.startsWith('data:') || src.startsWith('blob:') ? {} : { mode: 'cors' }); if (!r.ok) throw new Error('Could not load tile image.'); const blob = await r.blob(); try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (_) { return await createImageBitmap(blob); } }
 function autoTrimBorderCanvas(srcCv) {
   const w = srcCv.width, h = srcCv.height, data = srcCv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-  const statsRow = y => {
-    let minL = 255, maxL = 0, sR = 0, sG = 0, sB = 0, c = 0;
-    const step = Math.max(1, Math.floor(w / 48));
-    for (let x = 0; x < w; x += step) { const i = (y * w + x) * 4, r = data[i], g = data[i+1], b = data[i+2], l = 0.299*r + 0.587*g + 0.114*b; if (l < minL) minL = l; if (l > maxL) maxL = l; sR += r; sG += g; sB += b; c++; }
-    return { span: maxL - minL, r: sR/c, g: sG/c, b: sB/c };
-  };
-  const statsCol = x => {
-    let minL = 255, maxL = 0, sR = 0, sG = 0, sB = 0, c = 0;
-    const step = Math.max(1, Math.floor(h / 48));
-    for (let y = 0; y < h; y += step) { const i = (y * w + x) * 4, r = data[i], g = data[i+1], b = data[i+2], l = 0.299*r + 0.587*g + 0.114*b; if (l < minL) minL = l; if (l > maxL) maxL = l; sR += r; sG += g; sB += b; c++; }
-    return { span: maxL - minL, r: sR/c, g: sG/c, b: sB/c };
-  };
-  const isNearWhiteOrBlack = s => (s.r > 240 && s.g > 240 && s.b > 240) || (s.r < 16 && s.g < 16 && s.b < 16);
-  const maxTrim = Math.floor(Math.min(w, h) * 0.14);
-  let top = 0, bot = h - 1, left = 0, right = w - 1;
-  while (top < maxTrim) { const s = statsRow(top); if (s.span < 12 || isNearWhiteOrBlack(s)) top++; else break; }
-  while (bot > h - 1 - maxTrim) { const s = statsRow(bot); if (s.span < 12 || isNearWhiteOrBlack(s)) bot--; else break; }
-  while (left < maxTrim) { const s = statsCol(left); if (s.span < 12 || isNearWhiteOrBlack(s)) left++; else break; }
-  while (right > w - 1 - maxTrim) { const s = statsCol(right); if (s.span < 12 || isNearWhiteOrBlack(s)) right--; else break; }
-  if (top > 0) top += 2; if (bot < h - 1) bot -= 2; if (left > 0) left += 2; if (right < w - 1) right -= 2;
-  const nw = Math.max(64, right - left + 1), nh = Math.max(64, bot - top + 1);
-  if (nw === w && nh === h) return srcCv;
-  const out = document.createElement('canvas'); out.width = nw; out.height = nh;
-  out.getContext('2d').drawImage(srcCv, left, top, nw, nh, 0, 0, nw, nh);
-  return out;
+  const statsRow = y => { let minL=255,maxL=0,sR=0,sG=0,sB=0,c=0; const step=Math.max(1,Math.floor(w/48)); for(let x=0;x<w;x+=step){const i=(y*w+x)*4,l=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2];if(l<minL)minL=l;if(l>maxL)maxL=l;sR+=data[i];sG+=data[i+1];sB+=data[i+2];c++;} return{span:maxL-minL,r:sR/c,g:sG/c,b:sB/c}; };
+  const statsCol = x => { let minL=255,maxL=0,sR=0,sG=0,sB=0,c=0; const step=Math.max(1,Math.floor(h/48)); for(let y=0;y<h;y+=step){const i=(y*w+x)*4,l=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2];if(l<minL)minL=l;if(l>maxL)maxL=l;sR+=data[i];sG+=data[i+1];sB+=data[i+2];c++;} return{span:maxL-minL,r:sR/c,g:sG/c,b:sB/c}; };
+  const wb = s => (s.r>240&&s.g>240&&s.b>240)||(s.r<16&&s.g<16&&s.b<16), mxT = Math.floor(Math.min(w,h)*0.14);
+  let top=0,bot=h-1,left=0,right=w-1;
+  while(top<mxT){const s=statsRow(top);if(s.span<12||wb(s))top++;else break;} while(bot>h-1-mxT){const s=statsRow(bot);if(s.span<12||wb(s))bot--;else break;}
+  while(left<mxT){const s=statsCol(left);if(s.span<12||wb(s))left++;else break;} while(right>w-1-mxT){const s=statsCol(right);if(s.span<12||wb(s))right--;else break;}
+  if(top>0)top+=2;if(bot<h-1)bot-=2;if(left>0)left+=2;if(right<w-1)right-=2;
+  const nw=Math.max(64,right-left+1),nh=Math.max(64,bot-top+1); if(nw===w&&nh===h)return srcCv;
+  const out=document.createElement('canvas');out.width=nw;out.height=nh;out.getContext('2d').drawImage(srcCv,left,top,nw,nh,0,0,nw,nh);return out;
 }
 function makeSeamlessCanvas(srcCv, blendFrac = 0.14) {
-  const trimmed = autoTrimBorderCanvas(srcCv), w = trimmed.width, h = trimmed.height;
-  const out = document.createElement('canvas'); out.width = w; out.height = h;
-  const oCtx = out.getContext('2d', { willReadFrequently: true }); oCtx.drawImage(trimmed, 0, 0);
-  const base = oCtx.getImageData(0, 0, w, h);
-  const shift = document.createElement('canvas'); shift.width = w; shift.height = h;
-  const sCtx = shift.getContext('2d', { willReadFrequently: true }), hx = w >> 1, hy = h >> 1;
-  sCtx.drawImage(trimmed, hx, hy); sCtx.drawImage(trimmed, hx - w, hy); sCtx.drawImage(trimmed, hx, hy - h); sCtx.drawImage(trimmed, hx - w, hy - h);
-  const sd = sCtx.getImageData(0, 0, w, h).data, bd = base.data, bw = Math.max(4, w * blendFrac), bh = Math.max(4, h * blendFrac);
-  for (let y = 0; y < h; y++) { const dy = Math.min(y, h - 1 - y), ty = dy >= bh ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dy / bh))); for (let x = 0; x < w; x++) { const dx = Math.min(x, w - 1 - x), tx = dx >= bw ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dx / bw))), a = Math.max(tx, ty); if (a <= 0.001) continue; const i = (y * w + x) * 4; bd[i] = Math.round(bd[i]*(1-a) + sd[i]*a); bd[i+1] = Math.round(bd[i+1]*(1-a) + sd[i+1]*a); bd[i+2] = Math.round(bd[i+2]*(1-a) + sd[i+2]*a); } }
-  oCtx.putImageData(base, 0, 0); return out;
+  const tr=autoTrimBorderCanvas(srcCv),w=tr.width,h=tr.height,out=document.createElement('canvas');out.width=w;out.height=h;const oCtx=out.getContext('2d',{willReadFrequently:true});oCtx.drawImage(tr,0,0);const base=oCtx.getImageData(0,0,w,h);
+  const sh=document.createElement('canvas');sh.width=w;sh.height=h;const sCtx=sh.getContext('2d',{willReadFrequently:true}),hx=w>>1,hy=h>>1;sCtx.drawImage(tr,hx,hy);sCtx.drawImage(tr,hx-w,hy);sCtx.drawImage(tr,hx,hy-h);sCtx.drawImage(tr,hx-w,hy-h);const sd=sCtx.getImageData(0,0,w,h).data,bd=base.data,bw=Math.max(4,w*blendFrac),bh=Math.max(4,h*blendFrac);
+  for(let y=0;y<h;y++){const dy=Math.min(y,h-1-y),ty=dy>=bh?0:0.5*(1+Math.cos(Math.PI*(dy/bh)));for(let x=0;x<w;x++){const dx=Math.min(x,w-1-x),tx=dx>=bw?0:0.5*(1+Math.cos(Math.PI*(dx/bw))),a=Math.max(tx,ty);if(a<=0.001)continue;const i=(y*w+x)*4;bd[i]=Math.round(bd[i]*(1-a)+sd[i]*a);bd[i+1]=Math.round(bd[i+1]*(1-a)+sd[i+1]*a);bd[i+2]=Math.round(bd[i+2]*(1-a)+sd[i+2]*a);}}oCtx.putImageData(base,0,0);return out;
 }
-async function makeIeSeamless() {
-  if (!IE.curBitmap || IE.aiBusy) return;
-  IE.prevBeforeAi = IE.curBitmap;
-  IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(buildIeOutputCanvas(1536), 0.14));
-  IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false; IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
-  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
-  $('ieUndoAiBtn').style.display = 'inline-flex'; onIeTransformChange();
-  if (!IE.showRepeat) toggleIeRepeat(); toast('Borders trimmed & edges blended!');
-}
-function startIePixelAnim() {
-  stopIePixelAnim();
-  const cv = $('iePixelCanvas'), r = $('ieStage').getBoundingClientRect();
-  cv.width = Math.max(120, Math.round(r.width)); cv.height = Math.max(120, Math.round(r.height));
-  const step = 22, cols = Math.ceil(cv.width / step), rows = Math.ceil(cv.height / step), cells = [];
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push({ x: x*step, y: y*step, ph: Math.random()*6.28, sp: 2+Math.random()*2.4, d: (x/cols)*0.55+(y/rows)*0.45, g: Math.random()<0.28 });
-  const ctx = cv.getContext('2d');
-  const tick = now => { if (!$('ieAiVeil').classList.contains('open')) return stopIePixelAnim(); ctx.clearRect(0,0,cv.width,cv.height); const t=now*0.001, sw=(t*0.44)%1.35-0.18; for (const c of cells) { const wv=Math.sin(t*c.sp+c.ph)*0.5+0.5, di=Math.abs(c.d-sw), b=di<0.18?1-di/0.18:0, a=wv*0.13+b*0.36; if (a<0.05) continue; ctx.fillStyle=c.g&&b>0.2?`rgba(212,175,55,${(a*0.85).toFixed(2)})`:`rgba(255,255,255,${(a*0.46).toFixed(2)})`; ctx.fillRect(c.x+1,c.y+1,step-2,step-2); } IE.pxRaf = requestAnimationFrame(tick); };
-  IE.pxRaf = requestAnimationFrame(tick);
-}
+async function makeIeSeamless() { if (!IE.curBitmap || IE.aiBusy) return; IE.prevBeforeAi = IE.curBitmap; IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(buildIeOutputCanvas(1536), 0.14)); IE.rot90=0;IE.angle=0;IE.flipH=false;IE.flipV=false;IE.bri=0;IE.con=0;IE.sat=0;IE.warm=0;IE.crop={x:0,y:0,w:1,h:1}; ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id=>$(id).value=0); $('ieUndoAiBtn').style.display='inline-flex'; onIeTransformChange(); if(!IE.showRepeat)toggleIeRepeat(); toast('Borders trimmed & edges blended!'); }
+function startIePixelAnim() { stopIePixelAnim(); const cv=$('iePixelCanvas'),r=$('ieStage').getBoundingClientRect(); cv.width=Math.max(120,Math.round(r.width)); cv.height=Math.max(120,Math.round(r.height)); const step=22,cols=Math.ceil(cv.width/step),rows=Math.ceil(cv.height/step),cells=[]; for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)cells.push({x:x*step,y:y*step,ph:Math.random()*6.28,sp:2+Math.random()*2.4,d:(x/cols)*0.55+(y/rows)*0.45,g:Math.random()<0.28}); const ctx=cv.getContext('2d'); const tick=now=>{if(!$('ieAiVeil').classList.contains('open'))return stopIePixelAnim();ctx.clearRect(0,0,cv.width,cv.height);const t=now*0.001,sw=(t*0.44)%1.35-0.18;for(const c of cells){const wv=Math.sin(t*c.sp+c.ph)*0.5+0.5,di=Math.abs(c.d-sw),b=di<0.18?1-di/0.18:0,a=wv*0.13+b*0.36;if(a<0.05)continue;ctx.fillStyle=c.g&&b>0.2?`rgba(212,175,55,${(a*0.85).toFixed(2)})`:`rgba(255,255,255,${(a*0.46).toFixed(2)})`;ctx.fillRect(c.x+1,c.y+1,step-2,step-2);}IE.pxRaf=requestAnimationFrame(tick);}; IE.pxRaf=requestAnimationFrame(tick); }
 function stopIePixelAnim() { if (IE.pxRaf) { cancelAnimationFrame(IE.pxRaf); IE.pxRaf = 0; } }
-async function openTileImageEditor(autoRunAi = false) {
-  const src = editedTileDataUrl || currentTileSrcUrl; if (!src) return toast('Upload a tile image first.');
-  try {
-    const bmp = await loadImageToCanvasBitmap(src);
-    Object.assign(IE, { origBitmap: bmp, curBitmap: bmp, prevBeforeAi: null, rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0, aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 } });
-    ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => { $(id).value = 0; syncSliderTrack($(id)); });
-    $('ieUndoAiBtn').style.display = 'none'; $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active');
-    $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = 'block';
-    document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === 'free'));
-    $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active');
-    switchIeTab('crop'); openModal('imgEditorModal'); await new Promise(r => requestAnimationFrame(r)); renderIeCanvas();
-    if (autoRunAi) runTileAiExtract();
-  } catch (e) { toast(e.message || 'Could not open image editor.'); }
-}
+async function openTileImageEditor(autoRunAi = false) { const src = editedTileDataUrl || currentTileSrcUrl; if (!src) return toast('Upload a tile image first.'); try { const bmp = await loadImageToCanvasBitmap(src); Object.assign(IE, { origBitmap: bmp, curBitmap: bmp, prevBeforeAi: null, rot90:0, angle:0, flipH:false, flipV:false, bri:0, con:0, sat:0, warm:0, aspect:'free', showOrig:false, showRepeat:false, crop:{x:0,y:0,w:1,h:1} }); ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id=>{$(id).value=0;syncSliderTrack($(id));}); $('ieUndoAiBtn').style.display='none'; $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active'); $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display='block'; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c=>c.classList.toggle('active',c.dataset.ar==='free')); $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); switchIeTab('crop'); openModal('imgEditorModal'); await new Promise(r=>requestAnimationFrame(r)); renderIeCanvas(); if(autoRunAi)runTileAiExtract(); } catch(e) { toast(e.message || 'Could not open image editor.'); } }
 function closeTileImageEditor() { if (IE.aiBusy) return; stopIePixelAnim(); closeModal('imgEditorModal'); }
-function switchIeTab(name) { document.querySelectorAll('#ieTabSeg button').forEach(b => b.classList.toggle('active', b.dataset.ietab === name)); $('iePanelCrop').classList.toggle('active', name === 'crop'); $('iePanelAdjust').classList.toggle('active', name === 'adjust'); }
+function switchIeTab(name) { document.querySelectorAll('#ieTabSeg button').forEach(b=>b.classList.toggle('active',b.dataset.ietab===name)); $('iePanelCrop').classList.toggle('active',name==='crop'); $('iePanelAdjust').classList.toggle('active',name==='adjust'); }
 function getIeTargetRatio() { if (IE.aspect === 'free') return null; if (IE.aspect === 'match') return curTileWmm / Math.max(1, curTileHmm); const v = Number(IE.aspect); return Number.isFinite(v) && v > 0 ? v : null; }
-function setIeAspect(ar) {
-  IE.aspect = ar; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === ar));
-  const ratio = getIeTargetRatio();
-  if (ratio && IE.dispW && IE.dispH) { const imgR = IE.dispW / IE.dispH; let cw = IE.crop.w, ch = IE.crop.h; if (imgR / ratio > 1) cw = clamp((ch * ratio) / imgR, 0.12, 1); else ch = clamp((cw * imgR) / ratio, 0.12, 1); const cx = IE.crop.x + IE.crop.w / 2, cy = IE.crop.y + IE.crop.h / 2; IE.crop = { x: clamp(cx - cw / 2, 0, 1 - cw), y: clamp(cy - ch / 2, 0, 1 - ch), w: cw, h: ch }; syncIeCropBox(); }
-}
-function ieRotate90(deg) { IE.rot90 = (IE.rot90 + deg + 360) % 360; IE.crop = { x: 0, y: 0, w: 1, h: 1 }; renderIeCanvas(); }
+function setIeAspect(ar) { IE.aspect = ar; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c=>c.classList.toggle('active',c.dataset.ar===ar)); const ratio = getIeTargetRatio(); if (ratio && IE.dispW && IE.dispH) { const imgR = IE.dispW / IE.dispH; let cw = IE.crop.w, ch = IE.crop.h; if (imgR / ratio > 1) cw = clamp((ch * ratio) / imgR, 0.12, 1); else ch = clamp((cw * imgR) / ratio, 0.12, 1); const cx = IE.crop.x + IE.crop.w/2, cy = IE.crop.y + IE.crop.h/2; IE.crop = { x:clamp(cx-cw/2,0,1-cw), y:clamp(cy-ch/2,0,1-ch), w:cw, h:ch }; syncIeCropBox(); } }
+function ieRotate90(deg) { IE.rot90 = (IE.rot90 + deg + 360) % 360; IE.crop = { x:0,y:0,w:1,h:1 }; renderIeCanvas(); }
 function ieToggleFlip(axis) { if (axis === 'h') { IE.flipH = !IE.flipH; $('ieFlipH').classList.toggle('active', IE.flipH); } else { IE.flipV = !IE.flipV; $('ieFlipV').classList.toggle('active', IE.flipV); } renderIeCanvas(); }
 function toggleIeOriginal() { IE.showOrig = !IE.showOrig; $('ieOrigBtn').classList.toggle('active', IE.showOrig); $('ieCropBox').style.display = (IE.showOrig || IE.showRepeat) ? 'none' : 'block'; renderIeCanvas(); }
 function toggleIeRepeat() { IE.showRepeat = !IE.showRepeat; $('ieRepeatBtn').classList.toggle('active', IE.showRepeat); if (IE.showRepeat) { $('ieTilePreview').style.backgroundImage = `url(${buildIeOutputCanvas(512).toDataURL('image/jpeg', 0.85)})`; $('ieTilePreview').classList.add('open'); $('ieCropBox').style.display = 'none'; } else { $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = IE.showOrig ? 'none' : 'block'; } }
-function onIeTransformChange() {
-  IE.angle = Number($('ieAngle').value) || 0; IE.bri = Number($('ieBri').value) || 0; IE.con = Number($('ieCon').value) || 0; IE.sat = Number($('ieSat').value) || 0; IE.warm = Number($('ieWarm').value) || 0;
-  $('ieAngleVal').textContent = `${IE.angle.toFixed(1)}°`; $('ieBriVal').textContent = IE.bri > 0 ? `+${IE.bri}` : `${IE.bri}`; $('ieConVal').textContent = IE.con > 0 ? `+${IE.con}` : `${IE.con}`; $('ieSatVal').textContent = IE.sat > 0 ? `+${IE.sat}` : `${IE.sat}`; $('ieWarmVal').textContent = IE.warm > 0 ? `+${IE.warm}` : `${IE.warm}`;
-  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => syncSliderTrack($(id))); renderIeCanvas();
-}
-function resetIeAll() {
-  Object.assign(IE, { curBitmap: IE.origBitmap, prevBeforeAi: null, rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0, aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 } });
-  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
-  $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active');
-  $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = 'block'; $('ieUndoAiBtn').style.display = 'none';
-  document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === 'free')); onIeTransformChange();
-}
+function onIeTransformChange() { IE.angle=Number($('ieAngle').value)||0; IE.bri=Number($('ieBri').value)||0; IE.con=Number($('ieCon').value)||0; IE.sat=Number($('ieSat').value)||0; IE.warm=Number($('ieWarm').value)||0; $('ieAngleVal').textContent=`${IE.angle.toFixed(1)}°`; $('ieBriVal').textContent=IE.bri>0?`+${IE.bri}`:`${IE.bri}`; $('ieConVal').textContent=IE.con>0?`+${IE.con}`:`${IE.con}`; $('ieSatVal').textContent=IE.sat>0?`+${IE.sat}`:`${IE.sat}`; $('ieWarmVal').textContent=IE.warm>0?`+${IE.warm}`:`${IE.warm}`; ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id=>syncSliderTrack($(id))); renderIeCanvas(); }
+function resetIeAll() { Object.assign(IE, { curBitmap:IE.origBitmap, prevBeforeAi:null, rot90:0, angle:0, flipH:false, flipV:false, bri:0, con:0, sat:0, warm:0, aspect:'free', showOrig:false, showRepeat:false, crop:{x:0,y:0,w:1,h:1} }); ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id=>$(id).value=0); $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active'); $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display='block'; $('ieUndoAiBtn').style.display='none'; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c=>c.classList.toggle('active',c.dataset.ar==='free')); onIeTransformChange(); }
 function getIeFilterString() { return `brightness(${(1+IE.bri/100).toFixed(2)}) contrast(${(1+IE.con/100).toFixed(2)}) saturate(${(1+IE.sat/100).toFixed(2)})${IE.warm>0?` sepia(${(IE.warm/100).toFixed(2)})`:''}${IE.warm<0?` hue-rotate(${(IE.warm*0.6).toFixed(1)}deg)`:''}`; }
-function drawTransformedBitmap(ctx, bmp, outW, outH, applyAdjust) {
-  ctx.save(); ctx.clearRect(0,0,outW,outH); ctx.fillStyle='#0D1016'; ctx.fillRect(0,0,outW,outH); if (applyAdjust) ctx.filter = getIeFilterString();
-  const totalRad=(IE.rot90+(applyAdjust?IE.angle:0))*Math.PI/180, swap=IE.rot90===90||IE.rot90===270, srcW=swap?bmp.height:bmp.width, srcH=swap?bmp.width:bmp.height, absA=applyAdjust?Math.abs(IE.angle)*Math.PI/180:0, fillScale=absA>0.001?Math.max(1,(Math.cos(absA)+Math.sin(absA)*Math.max(srcW/srcH,srcH/srcW))):1;
-  ctx.translate(outW/2,outH/2); ctx.scale(IE.flipH&&applyAdjust?-1:1,IE.flipV&&applyAdjust?-1:1); ctx.rotate(totalRad);
-  const sc=Math.min(outW/srcW,outH/srcH)*fillScale; ctx.drawImage(bmp,-bmp.width*sc/2,-bmp.height*sc/2,bmp.width*sc,bmp.height*sc); ctx.restore();
-}
-function renderIeCanvas() {
-  const bmp = IE.showOrig ? IE.origBitmap : IE.curBitmap; if (!bmp) return;
-  const st = $('ieStage'), maxW = Math.max(180, st.clientWidth - 40), maxH = Math.max(160, st.clientHeight - 40);
-  const swap = !IE.showOrig && (IE.rot90 === 90 || IE.rot90 === 270), rw = swap ? bmp.height : bmp.width, rh = swap ? bmp.width : bmp.height;
-  const sc = Math.min(maxW / rw, maxH / rh), dw = Math.max(60, Math.round(rw * sc)), dh = Math.max(60, Math.round(rh * sc));
-  IE.dispW = dw; IE.dispH = dh; const cv = $('ieCanvas'); cv.width = dw; cv.height = dh; cv.style.width = `${dw}px`; cv.style.height = `${dh}px`;
-  $('ieCanvasWrap').style.width = `${dw}px`; $('ieCanvasWrap').style.height = `${dh}px`;
-  drawTransformedBitmap(cv.getContext('2d'), bmp, dw, dh, !IE.showOrig); syncIeCropBox();
-  if (IE.showRepeat) $('ieTilePreview').style.backgroundImage = `url(${buildIeOutputCanvas(512).toDataURL('image/jpeg', 0.84)})`;
-}
-function syncIeCropBox() {
-  const box = $('ieCropBox');
-  box.style.left = `${(IE.crop.x*IE.dispW).toFixed(1)}px`; box.style.top = `${(IE.crop.y*IE.dispH).toFixed(1)}px`;
-  box.style.width = `${(IE.crop.w*IE.dispW).toFixed(1)}px`; box.style.height = `${(IE.crop.h*IE.dispH).toFixed(1)}px`;
-  if (IE.curBitmap) { const swap = IE.rot90 === 90 || IE.rot90 === 270; $('ieDimInfo').textContent = `${fmtNum(Math.round((swap?IE.curBitmap.height:IE.curBitmap.width)*IE.crop.w))} × ${fmtNum(Math.round((swap?IE.curBitmap.width:IE.curBitmap.height)*IE.crop.h))} px`; }
-}
-function buildIeOutputCanvas(maxDim = 1536) {
-  const bmp = IE.curBitmap, swap = IE.rot90 === 90 || IE.rot90 === 270, fw = swap ? bmp.height : bmp.width, fh = swap ? bmp.width : bmp.height;
-  const full = document.createElement('canvas'); full.width = fw; full.height = fh; drawTransformedBitmap(full.getContext('2d'), bmp, fw, fh, true);
-  const sx = Math.round(IE.crop.x*fw), sy = Math.round(IE.crop.y*fh), sw = Math.max(16, Math.round(IE.crop.w*fw)), sh = Math.max(16, Math.round(IE.crop.h*fh)), sc = Math.min(1, maxDim / Math.max(sw, sh));
-  const out = document.createElement('canvas'); out.width = Math.max(16, Math.round(sw*sc)); out.height = Math.max(16, Math.round(sh*sc)); out.getContext('2d').drawImage(full, sx, sy, sw, sh, 0, 0, out.width, out.height); return out;
-}
-(function bindIeCropDrag() {
-  const box = $('ieCropBox');
-  box.addEventListener('pointerdown', e => { if (IE.aiBusy || IE.showOrig || IE.showRepeat) return; e.preventDefault(); e.stopPropagation(); IE.drag = { h: e.target.closest('.crop-h')?.dataset.h || 'move', sx: e.clientX, sy: e.clientY, start: { ...IE.crop } }; try { box.setPointerCapture(e.pointerId); } catch (_) {} });
-  window.addEventListener('pointermove', e => {
-    if (!IE.drag || !IE.dispW || !IE.dispH) return;
-    const dx = (e.clientX - IE.drag.sx) / IE.dispW, dy = (e.clientY - IE.drag.sy) / IE.dispH, st = IE.drag.start, h = IE.drag.h, minS = 0.12, ratio = getIeTargetRatio(), imgR = IE.dispW / IE.dispH;
-    if (h === 'move') { IE.crop.x = clamp(st.x + dx, 0, 1 - st.w); IE.crop.y = clamp(st.y + dy, 0, 1 - st.h); }
-    else { let x1=st.x, y1=st.y, x2=st.x+st.w, y2=st.y+st.h; if (h.includes('w')) x1=clamp(st.x+dx,0,x2-minS); if (h.includes('e')) x2=clamp(st.x+st.w+dx,x1+minS,1); if (h.includes('n')) y1=clamp(st.y+dy,0,y2-minS); if (h.includes('s')) y2=clamp(st.y+st.h+dy,y1+minS,1); let nw=x2-x1, nh=y2-y1; if (ratio) { const wh=(nw*imgR)/ratio; if (wh<=(h.includes('n')?y2:1-y1)) { nh=Math.max(minS,wh); if (h.includes('n')) y1=y2-nh; else y2=y1+nh; } else { nh=h.includes('n')?y2:1-y1; nw=Math.max(minS,(nh*ratio)/imgR); if (h.includes('w')) x1=x2-nw; else x2=x1+nw; } } IE.crop = { x:clamp(x1,0,1-minS), y:clamp(y1,0,1-minS), w:clamp(nw,minS,1), h:clamp(nh,minS,1) }; }
-    syncIeCropBox();
-  });
-  window.addEventListener('pointerup', () => { IE.drag = null; });
-  window.addEventListener('resize', () => { if ($('imgEditorModal').classList.contains('open')) renderIeCanvas(); });
-})();
-async function runTileAiExtract() {
-  if (!IE.curBitmap || IE.aiBusy) return;
-  IE.aiBusy = true; $('ieAiBtn').classList.add('busy'); $('ieAiBtn').disabled = true;
-  $('ieAiVeil').classList.add('open'); startIePixelAnim();
-  try {
-    const dataUrl = buildIeOutputCanvas(1280).toDataURL('image/jpeg', 0.90);
-    const hint = $('tName').value.trim() ? `${$('tName').value.trim()} (${$('tFinishLabel').value.trim() || $('tCat').value})` : $('tCat').value;
-    const res = await api('/api/admin/tiles/extract-ai', { method: 'POST', body: JSON.stringify({ image: dataUrl, hint }) });
-    let resultUrl = res.image || null;
-    if (!resultUrl && res.id) {
-      const end = Date.now() + 90000; let wait = 1800;
-      while (Date.now() < end) { await new Promise(r => setTimeout(r, wait)); const pd = await api(`/api/admin/tiles/extract-result?id=${encodeURIComponent(res.id)}`); if (pd.status === 'completed' && pd.image) { resultUrl = pd.image; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Extraction stopped.'); wait = Math.min(3800, wait * 1.18); }
-    }
-    if (!resultUrl) throw new Error('Extraction timed out.');
-    IE.prevBeforeAi = IE.curBitmap;
-    const rawBmp = await loadImageToCanvasBitmap(resultUrl), tmp = document.createElement('canvas'); tmp.width = rawBmp.width; tmp.height = rawBmp.height; tmp.getContext('2d').drawImage(rawBmp, 0, 0);
-    IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(tmp, 0.12));
-    IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false; IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
-    ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
-    $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieUndoAiBtn').style.display = 'inline-flex'; IE.showOrig = false; $('ieOrigBtn').classList.remove('active');
-    onIeTransformChange(); toast('Seamless borderless tile ready!');
-  } catch (e) { toast(e.message || 'Tile extraction failed.'); }
-  finally { IE.aiBusy = false; $('ieAiBtn').classList.remove('busy'); $('ieAiBtn').disabled = false; $('ieAiVeil').classList.remove('open'); stopIePixelAnim(); }
-}
-function undoIeAi() { if (!IE.prevBeforeAi) return; IE.curBitmap = IE.prevBeforeAi; IE.prevBeforeAi = null; $('ieUndoAiBtn').style.display = 'none'; IE.crop = { x: 0, y: 0, w: 1, h: 1 }; renderIeCanvas(); toast('Reverted image'); }
-function applyTileImageEditor() { if (!IE.curBitmap) return; const out = buildIeOutputCanvas(1536), webp = out.toDataURL('image/webp', 0.90); editedTileDataUrl = webp.startsWith('data:image/webp') ? webp : out.toDataURL('image/jpeg', 0.92); $('tPreview').src = editedTileDataUrl; $('tFileMeta').textContent = `Edited slab ready (${fmtNum(out.width)}×${fmtNum(out.height)} px WebP)`; closeTileImageEditor(); toast('Image updated — click Save Tile'); }
+function drawTransformedBitmap(ctx, bmp, outW, outH, applyAdjust) { ctx.save(); ctx.clearRect(0,0,outW,outH); ctx.fillStyle='#0D1016'; ctx.fillRect(0,0,outW,outH); if(applyAdjust)ctx.filter=getIeFilterString(); const totalRad=(IE.rot90+(applyAdjust?IE.angle:0))*Math.PI/180,swap=IE.rot90===90||IE.rot90===270,srcW=swap?bmp.height:bmp.width,srcH=swap?bmp.width:bmp.height,absA=applyAdjust?Math.abs(IE.angle)*Math.PI/180:0,fillScale=absA>0.001?Math.max(1,(Math.cos(absA)+Math.sin(absA)*Math.max(srcW/srcH,srcH/srcW))):1; ctx.translate(outW/2,outH/2); ctx.scale(IE.flipH&&applyAdjust?-1:1,IE.flipV&&applyAdjust?-1:1); ctx.rotate(totalRad); const sc=Math.min(outW/srcW,outH/srcH)*fillScale; ctx.drawImage(bmp,-bmp.width*sc/2,-bmp.height*sc/2,bmp.width*sc,bmp.height*sc); ctx.restore(); }
+function renderIeCanvas() { const bmp=IE.showOrig?IE.origBitmap:IE.curBitmap; if(!bmp)return; const st=$('ieStage'),maxW=Math.max(180,st.clientWidth-40),maxH=Math.max(160,st.clientHeight-40),swap=!IE.showOrig&&(IE.rot90===90||IE.rot90===270),rw=swap?bmp.height:bmp.width,rh=swap?bmp.width:bmp.height,sc=Math.min(maxW/rw,maxH/rh),dw=Math.max(60,Math.round(rw*sc)),dh=Math.max(60,Math.round(rh*sc)); IE.dispW=dw; IE.dispH=dh; const cv=$('ieCanvas'); cv.width=dw; cv.height=dh; cv.style.width=`${dw}px`; cv.style.height=`${dh}px`; $('ieCanvasWrap').style.width=`${dw}px`; $('ieCanvasWrap').style.height=`${dh}px`; drawTransformedBitmap(cv.getContext('2d'),bmp,dw,dh,!IE.showOrig); syncIeCropBox(); if(IE.showRepeat)$('ieTilePreview').style.backgroundImage=`url(${buildIeOutputCanvas(512).toDataURL('image/jpeg',0.84)})`; }
+function syncIeCropBox() { const box=$('ieCropBox'); box.style.left=`${(IE.crop.x*IE.dispW).toFixed(1)}px`; box.style.top=`${(IE.crop.y*IE.dispH).toFixed(1)}px`; box.style.width=`${(IE.crop.w*IE.dispW).toFixed(1)}px`; box.style.height=`${(IE.crop.h*IE.dispH).toFixed(1)}px`; if(IE.curBitmap){const swap=IE.rot90===90||IE.rot90===270;$('ieDimInfo').textContent=`${fmtNum(Math.round((swap?IE.curBitmap.height:IE.curBitmap.width)*IE.crop.w))} × ${fmtNum(Math.round((swap?IE.curBitmap.width:IE.curBitmap.height)*IE.crop.h))} px`;} }
+function buildIeOutputCanvas(maxDim=1536) { const bmp=IE.curBitmap,swap=IE.rot90===90||IE.rot90===270,fw=swap?bmp.height:bmp.width,fh=swap?bmp.width:bmp.height,full=document.createElement('canvas'); full.width=fw; full.height=fh; drawTransformedBitmap(full.getContext('2d'),bmp,fw,fh,true); const sx=Math.round(IE.crop.x*fw),sy=Math.round(IE.crop.y*fh),sw=Math.max(16,Math.round(IE.crop.w*fw)),sh=Math.max(16,Math.round(IE.crop.h*fh)),sc=Math.min(1,maxDim/Math.max(sw,sh)),out=document.createElement('canvas'); out.width=Math.max(16,Math.round(sw*sc)); out.height=Math.max(16,Math.round(sh*sc)); out.getContext('2d').drawImage(full,sx,sy,sw,sh,0,0,out.width,out.height); return out; }
+(function bindIeCropDrag(){ const box=$('ieCropBox'); box.addEventListener('pointerdown',e=>{if(IE.aiBusy||IE.showOrig||IE.showRepeat)return;e.preventDefault();e.stopPropagation();IE.drag={h:e.target.closest('.crop-h')?.dataset.h||'move',sx:e.clientX,sy:e.clientY,start:{...IE.crop}};try{box.setPointerCapture(e.pointerId);}catch(_){}}); window.addEventListener('pointermove',e=>{if(!IE.drag||!IE.dispW||!IE.dispH)return;const dx=(e.clientX-IE.drag.sx)/IE.dispW,dy=(e.clientY-IE.drag.sy)/IE.dispH,st=IE.drag.start,h=IE.drag.h,minS=0.12,ratio=getIeTargetRatio(),imgR=IE.dispW/IE.dispH;if(h==='move'){IE.crop.x=clamp(st.x+dx,0,1-st.w);IE.crop.y=clamp(st.y+dy,0,1-st.h);}else{let x1=st.x,y1=st.y,x2=st.x+st.w,y2=st.y+st.h;if(h.includes('w'))x1=clamp(st.x+dx,0,x2-minS);if(h.includes('e'))x2=clamp(st.x+st.w+dx,x1+minS,1);if(h.includes('n'))y1=clamp(st.y+dy,0,y2-minS);if(h.includes('s'))y2=clamp(st.y+st.h+dy,y1+minS,1);let nw=x2-x1,nh=y2-y1;if(ratio){const wh=(nw*imgR)/ratio;if(wh<=(h.includes('n')?y2:1-y1)){nh=Math.max(minS,wh);if(h.includes('n'))y1=y2-nh;else y2=y1+nh;}else{nh=h.includes('n')?y2:1-y1;nw=Math.max(minS,(nh*ratio)/imgR);if(h.includes('w'))x1=x2-nw;else x2=x1+nw;}}IE.crop={x:clamp(x1,0,1-minS),y:clamp(y1,0,1-minS),w:clamp(nw,minS,1),h:clamp(nh,minS,1)};}syncIeCropBox();}); window.addEventListener('pointerup',()=>{IE.drag=null;}); window.addEventListener('resize',()=>{if($('imgEditorModal').classList.contains('open'))renderIeCanvas();}); })();
+async function runTileAiExtract() { if (!IE.curBitmap || IE.aiBusy) return; IE.aiBusy=true; $('ieAiBtn').classList.add('busy'); $('ieAiBtn').disabled=true; $('ieAiVeil').classList.add('open'); startIePixelAnim(); try { const dataUrl=buildIeOutputCanvas(1280).toDataURL('image/jpeg',0.90),hint=$('tName').value.trim()?`${$('tName').value.trim()} (${$('tFinishLabel').value.trim()||$('tCat').value})`:$('tCat').value,res=await api('/api/admin/tiles/extract-ai',{method:'POST',body:JSON.stringify({image:dataUrl,hint})}); let resultUrl=res.image||null; if(!resultUrl&&res.id){const end=Date.now()+90000;let wait=1800;while(Date.now()<end){await new Promise(r=>setTimeout(r,wait));const pd=await api(`/api/admin/tiles/extract-result?id=${encodeURIComponent(res.id)}`);if(pd.status==='completed'&&pd.image){resultUrl=pd.image;break;}if(['failed','cancelled','timeout','deleted'].includes(pd.status))throw new Error(pd.error||'Extraction stopped.');wait=Math.min(3800,wait*1.18);}} if(!resultUrl)throw new Error('Extraction timed out.'); IE.prevBeforeAi=IE.curBitmap; const rawBmp=await loadImageToCanvasBitmap(resultUrl),tmp=document.createElement('canvas');tmp.width=rawBmp.width;tmp.height=rawBmp.height;tmp.getContext('2d').drawImage(rawBmp,0,0); IE.curBitmap=await createImageBitmap(makeSeamlessCanvas(tmp,0.12)); IE.rot90=0;IE.angle=0;IE.flipH=false;IE.flipV=false;IE.bri=0;IE.con=0;IE.sat=0;IE.warm=0;IE.crop={x:0,y:0,w:1,h:1}; ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id=>$(id).value=0); $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieUndoAiBtn').style.display='inline-flex'; IE.showOrig=false; $('ieOrigBtn').classList.remove('active'); onIeTransformChange(); toast('Seamless borderless tile ready!'); } catch(e){toast(e.message||'Tile extraction failed.');} finally { IE.aiBusy=false; $('ieAiBtn').classList.remove('busy'); $('ieAiBtn').disabled=false; $('ieAiVeil').classList.remove('open'); stopIePixelAnim(); } }
+function undoIeAi() { if (!IE.prevBeforeAi) return; IE.curBitmap=IE.prevBeforeAi; IE.prevBeforeAi=null; $('ieUndoAiBtn').style.display='none'; IE.crop={x:0,y:0,w:1,h:1}; renderIeCanvas(); toast('Reverted image'); }
+function applyTileImageEditor() { if (!IE.curBitmap) return; const out=buildIeOutputCanvas(1536),webp=out.toDataURL('image/webp',0.90); editedTileDataUrl=webp.startsWith('data:image/webp')?webp:out.toDataURL('image/jpeg',0.92); $('tPreview').src=editedTileDataUrl; $('tFileMeta').textContent=`Edited slab ready (${fmtNum(out.width)}×${fmtNum(out.height)} px WebP)`; closeTileImageEditor(); toast('Image updated — click Save Tile'); }
 
-// =============================================================================
-// CUSTOM SELECTS, NAV, SHORTCUTS
-// =============================================================================
+// Custom Selects & Nav
 let openSelectPortal = null, openSelectTrigger = null;
 function closeCustomSelect() { if (openSelectPortal) { openSelectPortal.remove(); openSelectPortal = null; } if (openSelectTrigger) { openSelectTrigger.setAttribute('aria-expanded', 'false'); openSelectTrigger = null; } }
 function syncCustomSelect(sel) { if (!sel || !sel._cselText) return; const opt = sel.options[sel.selectedIndex] || sel.options[0]; sel._cselText.textContent = opt ? opt.textContent : ''; if (sel._cselTrigger) sel._cselTrigger.disabled = !!sel.disabled; }
-function initCustomSelects() {
-  document.querySelectorAll('select[data-custom-select]').forEach(sel => {
-    if (sel.dataset.enhanced) return; sel.dataset.enhanced = '1'; sel.classList.add('native-enhanced');
-    const wrap = document.createElement('div'); wrap.className = 'csel';
-    const trig = document.createElement('button'); trig.type = 'button'; trig.className = 'csel-trigger'; trig.setAttribute('aria-expanded', 'false');
-    const txt = document.createElement('span');
-    const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.setAttribute('stroke-linecap', 'round'); chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
-    trig.append(txt, chev); sel.parentNode.insertBefore(wrap, sel); wrap.append(trig, sel); sel._cselText = txt; sel._cselTrigger = trig; syncCustomSelect(sel);
-    trig.addEventListener('click', e => {
-      e.stopPropagation(); if (sel.disabled) return;
-      const same = openSelectTrigger === trig; closeCustomSelect(); if (same) return;
-      const rect = trig.getBoundingClientRect(), portal = document.createElement('div'); portal.className = 'csel-portal';
-      portal.style.width = `${rect.width}px`; portal.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`;
-      if (window.innerHeight - rect.bottom - 12 < 200 && rect.top > 180) portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; else portal.style.top = `${rect.bottom + 6}px`;
-      Array.from(sel.options).forEach((o, idx) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'csel-opt' + (idx === sel.selectedIndex ? ' selected' : '');
-        const lbl = document.createElement('span'); lbl.textContent = o.textContent; b.appendChild(lbl);
-        if (idx === sel.selectedIndex) b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>');
-        b.onclick = ev => { ev.stopPropagation(); sel.value = o.value; syncCustomSelect(sel); sel.dispatchEvent(new Event('change')); closeCustomSelect(); };
-        portal.appendChild(b);
-      });
-      document.body.appendChild(portal); trig.setAttribute('aria-expanded', 'true'); openSelectPortal = portal; openSelectTrigger = trig;
-    });
-  });
-}
+function initCustomSelects() { document.querySelectorAll('select[data-custom-select]').forEach(sel => { if (sel.dataset.enhanced) return; sel.dataset.enhanced = '1'; sel.classList.add('native-enhanced'); const wrap = document.createElement('div'); wrap.className = 'csel'; const trig = document.createElement('button'); trig.type = 'button'; trig.className = 'csel-trigger'; trig.setAttribute('aria-expanded', 'false'); const txt = document.createElement('span'); const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>'; trig.append(txt, chev); sel.parentNode.insertBefore(wrap, sel); wrap.append(trig, sel); sel._cselText = txt; sel._cselTrigger = trig; syncCustomSelect(sel); trig.addEventListener('click', e => { e.stopPropagation(); if (sel.disabled) return; const same = openSelectTrigger === trig; closeCustomSelect(); if (same) return; const rect = trig.getBoundingClientRect(), portal = document.createElement('div'); portal.className = 'csel-portal'; portal.style.width = `${rect.width}px`; portal.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`; if (window.innerHeight - rect.bottom - 12 < 200 && rect.top > 180) portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; else portal.style.top = `${rect.bottom + 6}px`; Array.from(sel.options).forEach((o, idx) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'csel-opt' + (idx === sel.selectedIndex ? ' selected' : ''); const lbl = document.createElement('span'); lbl.textContent = o.textContent; b.appendChild(lbl); if (idx === sel.selectedIndex) b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>'); b.onclick = ev => { ev.stopPropagation(); sel.value = o.value; syncCustomSelect(sel); sel.dispatchEvent(new Event('change')); closeCustomSelect(); }; portal.appendChild(b); }); document.body.appendChild(portal); trig.setAttribute('aria-expanded', 'true'); openSelectPortal = portal; openSelectTrigger = trig; }); }); }
 window.addEventListener('click', closeCustomSelect); window.addEventListener('resize', closeCustomSelect); window.addEventListener('scroll', closeCustomSelect, true);
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeCustomSelect(); if ($('imgEditorModal').classList.contains('open')) { closeTileImageEditor(); return; } if (confirmCb) resolveConfirm(false); ['photoLbModal','userModal','tileModal','paintModal','demoModal','categoriesModal'].forEach(closeModal); return; }
-  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) $(m[currentTab])?.focus(); return; }
-  if (!typing && e.key === '/') { const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) { e.preventDefault(); $(m[currentTab])?.focus(); } }
-  if (!typing && e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && TOKEN) refreshAll();
-});
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCustomSelect(); if ($('imgEditorModal').classList.contains('open')) { closeTileImageEditor(); return; } if (confirmCb) resolveConfirm(false); ['photoLbModal','userModal','tileModal','paintModal','demoModal','categoriesModal'].forEach(closeModal); return; } const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || ''); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) $(m[currentTab])?.focus(); return; } if (!typing && e.key === '/') { const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) { e.preventDefault(); $(m[currentTab])?.focus(); } } if (!typing && e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && TOKEN) refreshAll(); });
 
 function broadcastSync(version) { if (version) syncVersion = version; if (RT_CH) RT_CH.postMessage({ type: 'sync', version: syncVersion, ts: Date.now() }); }
 async function pollAdminSync() { if (!TOKEN || document.visibilityState !== 'visible') return; try { const d = await api(`/api/admin/sync?v=${syncVersion}`); if (d.changed) await refreshCore(true); } catch (_) {} }
@@ -1440,9 +1102,7 @@ function switchTab(name) {
   $('pageTitle').textContent = meta[0]; $('pageSub').textContent = meta[1];
   const cta = $('primaryCta'); cta.textContent = meta[2]; cta.onclick = meta[3];
   cta.className = name === 'cache' ? 'btn btn-danger btn-sm' : 'btn btn-gold btn-sm';
-  // Lazy-load heavy tabs on demand!
-  if (name === 'photos' && !lazyLoaded.photos) fetchPhotos(true);
-  else if (name === 'photos') syncPhotoSelectionUI();
+  if (name === 'photos' && !lazyLoaded.photos) fetchPhotos(true); else if (name === 'photos') syncPhotoSelectionUI();
   if (name === 'cache' && !lazyLoaded.cache) fetchCache();
   if (name === 'export' && !lazyLoaded.logs) fetchLogs();
 }
@@ -1466,53 +1126,22 @@ function enterApp() { $('loginView').style.display = 'none'; $('appShell').class
 function logoutAdmin() { stopAdminSync(); TOKEN = ''; sessionStorage.removeItem('bhoomi_admin_token'); $('appShell').classList.remove('visible'); $('mobBar').style.display = 'none'; $('loginView').style.display = 'flex'; }
 function setCountBadge(id, val) { const el = $(id), next = fmtNum(val); if (el && el.textContent !== next) { el.textContent = next; bumpEl(el); } }
 
-// Instant Local Snapshot Cache (0ms first paint!)
 function saveAdminSnap() { try { localStorage.setItem(SNAP_KEY, JSON.stringify({ overview: DATA.overview, users: DATA.users, tiles: DATA.tiles, paints: DATA.paints, categories: DATA.categories, demos: DATA.demos, settings: DATA.settings, ts: Date.now() })); } catch (_) {} }
 function loadAdminSnap() { try { const s = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); if (!s) return; Object.assign(DATA, s); populateAdminCategoryUI(); renderAllCore(); } catch (_) {} }
-
-function renderAllCore() {
-  setCountBadge('ncUsers', DATA.users.length); setCountBadge('ncTiles', DATA.tiles.length);
-  setCountBadge('ncPaints', DATA.paints.length); setCountBadge('ncDemos', DATA.demos.length);
-  setCountBadge('ncCache', DATA.overview?.cache_items ?? DATA.cache.length);
-  setCountBadge('ncPhotos', DATA.overview?.uploaded_photos ?? photosMeta.total_count);
-  renderOverview(); renderUsers(); renderTiles(); renderPaints(); renderDemos();
-}
+function renderAllCore() { setCountBadge('ncUsers', DATA.users.length); setCountBadge('ncTiles', DATA.tiles.length); setCountBadge('ncPaints', DATA.paints.length); setCountBadge('ncDemos', DATA.demos.length); setCountBadge('ncCache', DATA.overview?.cache_items ?? DATA.cache.length); setCountBadge('ncPhotos', DATA.overview?.uploaded_photos ?? photosMeta.total_count); renderOverview(); renderUsers(); renderTiles(); renderPaints(); renderDemos(); }
 
 async function refreshCore(silent = false) {
   const btn = $('btnRefresh'); if (!silent) btn.disabled = true;
   try {
-    const [ov, u, t, pt, ct, d, s] = await Promise.all([
-      api('/api/admin/overview'), api('/api/admin/users'), api('/api/admin/tiles'),
-      api('/api/admin/paints'), api('/api/admin/categories'), api('/api/admin/demos'), api('/api/admin/settings'),
-    ]);
+    const [ov, u, t, pt, ct, d, s] = await Promise.all([api('/api/admin/overview'), api('/api/admin/users'), api('/api/admin/tiles'), api('/api/admin/paints'), api('/api/admin/categories'), api('/api/admin/demos'), api('/api/admin/settings')]);
     syncVersion = ov.version || syncVersion;
-    DATA.overview = ov; DATA.users = u.users || []; DATA.tiles = t.tiles || [];
-    DATA.paints = pt.paints || []; DATA.categories = ct.categories || DEFAULT_CATEGORIES.slice();
-    DATA.demos = d.demos || []; DATA.settings = s.settings || {};
-    selUsers = new Set([...selUsers].filter(id => DATA.users.some(x => x.id === id)));
-    selTiles = new Set([...selTiles].filter(id => DATA.tiles.some(x => x.id === id)));
-    selPaints = new Set([...selPaints].filter(id => DATA.paints.some(x => x.id === id)));
-    selDemos = new Set([...selDemos].filter(id => DATA.demos.some(x => x.id === id)));
-    populateAdminCategoryUI(); renderAllCore(); if (!silent) renderDefaults(); saveAdminSnap();
-    if (!lazyLoaded.logs) fetchLogs();
-  } catch (e) { if (!silent) toast(e.message); }
-  finally { if (!silent) btn.disabled = false; }
+    DATA.overview = ov; DATA.users = u.users || []; DATA.tiles = t.tiles || []; DATA.paints = pt.paints || []; DATA.categories = ct.categories || DEFAULT_CATEGORIES.slice(); DATA.demos = d.demos || []; DATA.settings = s.settings || {};
+    selUsers = new Set([...selUsers].filter(id => DATA.users.some(x => x.id === id))); selTiles = new Set([...selTiles].filter(id => DATA.tiles.some(x => x.id === id))); selPaints = new Set([...selPaints].filter(id => DATA.paints.some(x => x.id === id))); selDemos = new Set([...selDemos].filter(id => DATA.demos.some(x => x.id === id)));
+    populateAdminCategoryUI(); renderAllCore(); if (!silent) renderDefaults(); saveAdminSnap(); if (!lazyLoaded.logs) fetchLogs();
+  } catch (e) { if (!silent) toast(e.message); } finally { if (!silent) btn.disabled = false; }
 }
-async function refreshAll(silent = false) {
-  await refreshCore(silent);
-  if (currentTab === 'photos' || lazyLoaded.photos) fetchPhotos(true);
-  if (currentTab === 'cache' || lazyLoaded.cache) fetchCache();
-  if (currentTab === 'export' || lazyLoaded.logs) fetchLogs();
-}
-async function fetchPhotos(reset = true) {
-  if (reset) { photosMeta.offset = 0; $('photosGrid').innerHTML = '<div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div>'; }
-  try {
-    const r = await api(`/api/admin/photos?limit=36&offset=${photosMeta.offset}`);
-    DATA.photos = reset ? (r.photos || []) : [...DATA.photos, ...(r.photos || [])];
-    photosMeta = { total_count: r.total_count || DATA.photos.length, has_more: !!r.has_more, offset: DATA.photos.length };
-    lazyLoaded.photos = true; setCountBadge('ncPhotos', photosMeta.total_count); renderPhotos();
-  } catch (e) { toast(e.message); }
-}
+async function refreshAll(silent = false) { await refreshCore(silent); if (currentTab === 'photos' || lazyLoaded.photos) fetchPhotos(true); if (currentTab === 'cache' || lazyLoaded.cache) fetchCache(); if (currentTab === 'export' || lazyLoaded.logs) fetchLogs(); }
+async function fetchPhotos(reset = true) { if (reset) { photosMeta.offset = 0; $('photosGrid').innerHTML = '<div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div>'; } try { const r = await api(`/api/admin/photos?limit=36&offset=${photosMeta.offset}`); DATA.photos = reset ? (r.photos || []) : [...DATA.photos, ...(r.photos || [])]; photosMeta = { total_count: r.total_count || DATA.photos.length, has_more: !!r.has_more, offset: DATA.photos.length }; lazyLoaded.photos = true; setCountBadge('ncPhotos', photosMeta.total_count); renderPhotos(); } catch (e) { toast(e.message); } }
 async function loadMorePhotos() { const b = $('btnLoadMorePhotos'); b.disabled = true; b.textContent = 'Loading...'; await fetchPhotos(false); b.disabled = false; b.textContent = 'Load More Photos'; }
 async function fetchCache() { try { const r = await api('/api/admin/cache'); DATA.cache = r.items || []; lazyLoaded.cache = true; setCountBadge('ncCache', DATA.cache.length); renderCache(); } catch (e) { toast(e.message); } }
 async function fetchLogs() { try { const r = await api('/api/admin/logs'); DATA.logs = r.logs || []; lazyLoaded.logs = true; renderOverview(); renderLogs(); } catch (_) {} }
@@ -1525,7 +1154,7 @@ function renderOverview() {
     ['Tiles & Paints', `${fmtNum(o.tiles ?? DATA.tiles.length)} / ${fmtNum(o.paints ?? DATA.paints.length)}`, `${fmtNum(o.categories ?? DATA.categories.length)} categories · ${fmtNum(o.demos ?? DATA.demos.length)} demos`, '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>'],
     ['Cache Savings', fmtNum(o.cache_hits || 0), `hits · ${fmtNum(o.cache_items || 0)} files (${mb} MB)`, '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>'],
   ];
-  $('kpiGrid').innerHTML = kpis.map(([lbl, val, sub, path]) => `<div class="kpi"><div class="kpi-top"><span>${esc(lbl)}</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg></div><div class="kpi-val tnum">${esc(val)}</div><div class="kpi-foot">${esc(sub)}</div></div>`).join('');
+  $('kpiGrid').innerHTML = kpis.map(([lbl, val, sub, path]) => `<div class="kpi"><div class="kpi-top"><span>${esc(lbl)}</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${path}</svg></div><div class="kpi-val tnum">${esc(val)}</div><div class="kpi-foot">${esc(sub)}</div></div>`).join('');
   const top = [...DATA.users].sort((a, b) => (b.photos_used + b.refines_used) - (a.photos_used + a.refines_used)).slice(0, 6);
   $('ovUsers').innerHTML = top.length ? top.map(u => { const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), tLim = u.tile_limit === 0 ? 0 : (u.tile_limit ?? DATA.settings.tile_limit ?? 20), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : ''); return `<tr><td><strong>${esc(u.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.phone ? fmtPhone(u.phone) : 'No phone')}</div></td><td class="tnum">${fmtNum(u.photos_used)} / ${pLim === 0 ? '∞' : fmtNum(pLim)}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${fmtNum(u.refines_used)} / ${rLim === 0 ? '∞' : fmtNum(rLim)}</td><td class="tnum">${fmtNum(u.custom_tiles_used || 0)} / ${tLim === 0 ? '∞' : fmtNum(tLim)}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty"><strong>No users yet</strong>Create your first showroom account.</div></td></tr>';
   $('ovLogs').innerHTML = DATA.logs.length ? DATA.logs.slice(0, 7).map(l => { const isErr = /fail|error/i.test(l.action); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(l.user_name || 'system')}</strong> <span style="color:${isErr ? 'var(--danger)' : 'var(--muted)'};margin-left:4px;">${esc(l.action)}</span></div><span class="tnum" style="color:var(--muted);font-size:11px;white-space:nowrap;">${fmtDate(l.created_at)}</span></div>`; }).join('') : '<div class="empty">Loading activity…</div>';
@@ -1535,149 +1164,49 @@ function renderOverview() {
 function filteredUsers() { const q = $('userSearch').value.trim().toLowerCase(); return DATA.users.filter(u => (!q || u.name.toLowerCase().includes(q) || (u.phone || '').includes(q) || (u.notes || '').toLowerCase().includes(q)) && (uFilter !== 'active' || u.active) && (uFilter !== 'paused' || !u.active) && (uFilter !== 'customkey' || u.has_custom_key)); }
 function syncUserBulkBar() { const list = filteredUsers(), n = [...selUsers].filter(id => list.some(u => u.id === id)).length; $('userBulkBar').classList.toggle('open', n > 0); $('userSelLbl').textContent = `${n} user${n === 1 ? '' : 's'} selected`; $('chkAllUsers').checked = list.length > 0 && n === list.length; }
 function toggleAllUsers(on) { filteredUsers().forEach(u => on ? selUsers.add(u.id) : selUsers.delete(u.id)); renderUsers(); }
-function renderUsers() {
-  const list = filteredUsers();
-  $('usersBody').innerHTML = list.length ? list.map(u => {
-    const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), tLim = u.tile_limit === 0 ? 0 : (u.tile_limit ?? DATA.settings.tile_limit ?? 20), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : ''), chk = selUsers.has(u.id);
-    return `<tr class="${chk ? 'is-sel' : ''}"><td class="col-chk"><label class="cbox-wrap"><input type="checkbox" data-act="sel-user" data-id="${esc(u.id)}" ${chk ? 'checked' : ''}></label></td><td><strong>${esc(u.name)}</strong>${u.notes ? `<div style="font-size:11px;color:var(--muted);">${esc(u.notes)}</div>` : ''}</td><td class="tnum">${u.phone ? `<button type="button" class="btn btn-ghost btn-sm" style="height:26px;padding:0 6px;" data-act="copy-phone" data-val="${esc(u.phone)}">${esc(fmtPhone(u.phone))}</button>` : '<span style="color:var(--muted);">—</span>'}</td><td class="tnum">${fmtNum(u.photos_used)} / ${pLim === 0 ? '∞' : fmtNum(pLim)}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${fmtNum(u.refines_used)} / ${rLim === 0 ? '∞' : fmtNum(rLim)}</td><td class="tnum"><span class="badge badge-neutral">${fmtNum(u.custom_tiles_used || 0)} / ${tLim === 0 ? '∞' : fmtNum(tLim)}</span></td><td>${u.has_custom_key ? `<span class="badge badge-gold mono">••${esc(u.key_last4)}</span>` : '<span class="badge badge-neutral">Global</span>'}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td><td><div class="row-actions"><button type="button" class="btn btn-sm" data-act="edit-user" data-id="${esc(u.id)}">Edit</button><button type="button" class="btn btn-sm" data-act="reset-user" data-id="${esc(u.id)}">Reset</button><button type="button" class="btn btn-danger btn-sm" data-act="del-user" data-id="${esc(u.id)}">Delete</button></div></td></tr>`;
-  }).join('') : '<tr><td colspan="9"><div class="empty"><strong>No matching users</strong>Adjust your search or create a new user.</div></td></tr>';
-  syncUserBulkBar();
-}
+function renderUsers() { const list = filteredUsers(); $('usersBody').innerHTML = list.length ? list.map(u => { const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), tLim = u.tile_limit === 0 ? 0 : (u.tile_limit ?? DATA.settings.tile_limit ?? 20), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : ''), chk = selUsers.has(u.id); return `<tr class="${chk ? 'is-sel' : ''}"><td class="col-chk"><label class="cbox-wrap"><input type="checkbox" data-act="sel-user" data-id="${esc(u.id)}" ${chk ? 'checked' : ''}></label></td><td><strong>${esc(u.name)}</strong>${u.notes ? `<div style="font-size:11px;color:var(--muted);">${esc(u.notes)}</div>` : ''}</td><td class="tnum">${u.phone ? `<button type="button" class="btn btn-ghost btn-sm" style="height:26px;padding:0 6px;" data-act="copy-phone" data-val="${esc(u.phone)}">${esc(fmtPhone(u.phone))}</button>` : '<span style="color:var(--muted);">—</span>'}</td><td class="tnum">${fmtNum(u.photos_used)} / ${pLim === 0 ? '∞' : fmtNum(pLim)}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${fmtNum(u.refines_used)} / ${rLim === 0 ? '∞' : fmtNum(rLim)}</td><td class="tnum"><span class="badge badge-neutral">${fmtNum(u.custom_tiles_used || 0)} / ${tLim === 0 ? '∞' : fmtNum(tLim)}</span></td><td>${u.has_custom_key ? `<span class="badge badge-gold mono">••${esc(u.key_last4)}</span>` : '<span class="badge badge-neutral">Global</span>'}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td><td><div class="row-actions"><button type="button" class="btn btn-sm" data-act="edit-user" data-id="${esc(u.id)}">Edit</button><button type="button" class="btn btn-sm" data-act="reset-user" data-id="${esc(u.id)}">Reset</button><button type="button" class="btn btn-danger btn-sm" data-act="del-user" data-id="${esc(u.id)}">Delete</button></div></td></tr>`; }).join('') : '<tr><td colspan="9"><div class="empty"><strong>No matching users</strong>Adjust your search or create a new user.</div></td></tr>'; syncUserBulkBar(); }
 $('usersBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act, u = DATA.users.find(x => x.id === b.dataset.id); if (act === 'copy-phone') copyText(b.dataset.val, 'Phone copied'); else if (act === 'edit-user' && u) openUserModal(u.id); else if (act === 'reset-user' && u) resetQuota(u.id, u.name); else if (act === 'del-user' && u) delUser(u.id, u.name); });
 $('usersBody').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-user') return; const id = e.target.dataset.id; if (e.target.checked) selUsers.add(id); else selUsers.delete(id); e.target.closest('tr')?.classList.toggle('is-sel', e.target.checked); syncUserBulkBar(); });
 async function bulkUserAction(mode) { const ids = [...selUsers]; if (!ids.length) return; if (mode === 'reset' && !(await askConfirm('Reset Selected Quotas', `Reset scan & refine counters to 0 for ${ids.length} user(s)?`, 'Reset'))) return; try { const res = await api('/api/admin/users/bulk-status', { method: 'POST', body: JSON.stringify(mode === 'reset' ? { ids, reset_quota: true } : { ids, active: mode === 'activate' }) }); broadcastSync(res.version); toast(`Updated ${ids.length} user(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
 async function bulkDeleteUsers() { const ids = [...selUsers]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Users', `Permanently delete ${ids.length} selected account(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/users', { method: 'DELETE', body: JSON.stringify({ ids }) }); selUsers.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} user(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
-function openUserModal(id = '') {
-  uClearKey = false; const u = DATA.users.find(x => x.id === id);
-  $('userModalTitle').textContent = u ? `Edit User · ${u.name}` : 'Create Showroom User';
-  $('uId').value = u?.id || ''; $('uName').value = u?.name || ''; $('uName').classList.remove('is-invalid'); $('uNameErr').classList.remove('show');
-  $('uPhone').value = u?.phone || ''; $('uPhotoLim').value = u?.photo_limit ?? ''; $('uRefineLim').value = u?.refine_limit ?? '';
-  $('uTileLim').value = u?.tile_limit ?? ''; $('uNotes').value = u?.notes || ''; $('uWsKey').value = '';
-  $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted personal key stored (ending in ${u.key_last4}). Leave blank to keep.` : 'Leave blank to use global server key.';
-  $('uDefBright').value = u?.defaults?.brightness ?? ''; $('uDefClean').value = u?.defaults?.clean ?? '';
-  $('uDefFeather').value = u?.defaults?.feather ?? ''; $('uDefGrout').value = u?.defaults?.grout_mm ?? '';
-  $('uDefShadow').value = u?.defaults?.shadow ?? ''; $('uDefGloss').value = u?.defaults?.gloss ?? '';
-  $('uAllTiles').checked = u ? u.all_tiles : true; $('uActive').checked = u ? u.active : true;
-  const set = new Set(u?.tile_ids || []);
-  $('uTilesList').innerHTML = DATA.tiles.filter(t => !t.owner_uid).length ? DATA.tiles.filter(t => !t.owner_uid).map(t => `<label class="cbox-wrap"><input type="checkbox" value="${esc(t.id)}" ${set.has(t.id) ? 'checked' : ''}><span>${esc(t.name)}</span><span style="color:var(--muted);margin-left:auto;font-size:11.5px;" class="tnum">${fmtTileDisplay(t.w_mm, t.h_mm)}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">Upload global tiles first.</span>';
-  openModal('userModal');
-}
-async function saveUser() {
-  const id = $('uId').value, name = $('uName').value.trim(); if (!name) { $('uName').classList.add('is-invalid'); $('uNameErr').classList.add('show'); return toast('Showroom name is required.'); }
-  const defaults = {};
-  if ($('uDefBright').value !== '') defaults.brightness = Number($('uDefBright').value); if ($('uDefClean').value !== '') defaults.clean = Number($('uDefClean').value);
-  if ($('uDefFeather').value !== '') defaults.feather = Number($('uDefFeather').value); if ($('uDefGrout').value !== '') defaults.grout_mm = Number($('uDefGrout').value);
-  if ($('uDefShadow').value !== '') defaults.shadow = Number($('uDefShadow').value); if ($('uDefGloss').value !== '') defaults.gloss = Number($('uDefGloss').value);
-  const body = { name, phone: $('uPhone').value.trim(), notes: $('uNotes').value.trim(), photo_limit: $('uPhotoLim').value, refine_limit: $('uRefineLim').value, tile_limit: $('uTileLim').value, wavespeed_api_key: $('uWsKey').value.trim(), clear_api_key: uClearKey, defaults, all_tiles: $('uAllTiles').checked, active: $('uActive').checked, tile_ids: [...document.querySelectorAll('#uTilesList input:checked')].map(i => i.value) };
-  try { const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Live' : 'User created'); await refreshCore(); } catch (e) { toast(e.message); }
-}
+function openUserModal(id = '') { uClearKey = false; const u = DATA.users.find(x => x.id === id); $('userModalTitle').textContent = u ? `Edit User · ${u.name}` : 'Create Showroom User'; $('uId').value = u?.id || ''; $('uName').value = u?.name || ''; $('uName').classList.remove('is-invalid','is-valid'); $('uNameErr').classList.remove('show'); $('uPhone').value = u?.phone ? fmtPhone(u.phone) : ''; validateUserPhone(); $('uPhotoLim').value = u?.photo_limit ?? ''; $('uRefineLim').value = u?.refine_limit ?? ''; $('uTileLim').value = u?.tile_limit ?? ''; $('uNotes').value = u?.notes || ''; $('uWsKey').value = ''; $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted key stored (ending ••${u.key_last4}). Blank keeps existing.` : 'Leave blank to use global server key.'; $('uDefBright').value = u?.defaults?.brightness ?? ''; $('uDefClean').value = u?.defaults?.clean ?? ''; $('uDefFeather').value = u?.defaults?.feather ?? ''; $('uDefGrout').value = u?.defaults?.grout_mm ?? ''; $('uDefShadow').value = u?.defaults?.shadow ?? ''; $('uDefGloss').value = u?.defaults?.gloss ?? ''; $('uAllTiles').checked = u ? u.all_tiles : true; $('uActive').checked = u ? u.active : true; const set = new Set(u?.tile_ids || []); $('uTilesList').innerHTML = DATA.tiles.filter(t => !t.owner_uid).length ? DATA.tiles.filter(t => !t.owner_uid).map(t => `<label class="cbox-wrap"><input type="checkbox" value="${esc(t.id)}" ${set.has(t.id) ? 'checked' : ''}><span>${esc(t.name)}</span><span style="color:var(--muted);margin-left:auto;font-size:11.5px;" class="tnum">${fmtTileDisplay(t.w_mm, t.h_mm)}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">Upload global tiles first.</span>'; openModal('userModal'); }
+async function saveUser() { const id = $('uId').value, name = $('uName').value.trim(); if (name.length < 2) { validateUserForm(); return toast('Showroom name is required.'); } const defaults = {}; if ($('uDefBright').value !== '') defaults.brightness = Number($('uDefBright').value); if ($('uDefClean').value !== '') defaults.clean = Number($('uDefClean').value); if ($('uDefFeather').value !== '') defaults.feather = Number($('uDefFeather').value); if ($('uDefGrout').value !== '') defaults.grout_mm = Number($('uDefGrout').value); if ($('uDefShadow').value !== '') defaults.shadow = Number($('uDefShadow').value); if ($('uDefGloss').value !== '') defaults.gloss = Number($('uDefGloss').value); const body = { name, phone: $('uPhone').value.trim(), notes: $('uNotes').value.trim(), photo_limit: $('uPhotoLim').value, refine_limit: $('uRefineLim').value, tile_limit: $('uTileLim').value, wavespeed_api_key: $('uWsKey').value.trim(), clear_api_key: uClearKey, defaults, all_tiles: $('uAllTiles').checked, active: $('uActive').checked, tile_ids: [...document.querySelectorAll('#uTilesList input:checked')].map(i => i.value) }; try { const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Live' : 'User created'); await refreshCore(); } catch (e) { toast(e.message); } }
 async function resetQuota(id, name) { if (!(await askConfirm('Reset Usage Counters', `Reset scan and refine counters to 0 for "${name}"?`, 'Reset'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}/reset`, { method: 'POST' }); broadcastSync(res.version); toast('Counters reset'); await refreshCore(); } catch (e) { toast(e.message); } }
 async function delUser(id, name) { if (!(await askConfirm('Delete User', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('User deleted'); await refreshCore(); } catch (e) { toast(e.message); } }
 
-// Wall Paints CRUD
-function syncPaintHexFromPicker(v) { const h = v.toUpperCase(); $('pHex').value = h; $('pColorDot').style.background = h; $('pLiveBanner').style.background = h; $('pLiveHex').textContent = h; }
-function syncPaintHexFromText(v) { let s = v.trim(); if (s && !s.startsWith('#')) s = '#' + s; if (/^#[0-9a-f]{6}$/i.test(s)) { $('pColor').value = s; $('pColorDot').style.background = s; $('pLiveBanner').style.background = s; $('pLiveHex').textContent = s.toUpperCase(); $('pHex').classList.remove('is-invalid'); } else $('pHex').classList.add('is-invalid'); }
+// Paints
+function syncPaintHexFromPicker(v) { const h = v.toUpperCase(); $('pHex').value = h; $('pHex').classList.remove('is-invalid'); $('pHexErr').classList.remove('show'); $('pColorDot').style.background = h; $('pLiveBanner').style.background = h; $('pLiveHex').textContent = h; }
+function syncPaintHexFromText(v) { let s = v.trim(); if (s && !s.startsWith('#')) s = '#' + s; const ok = /^#[0-9a-f]{6}$/i.test(s); $('pHex').classList.toggle('is-invalid', s.length > 0 && !ok); $('pHex').classList.toggle('is-valid', ok); $('pHexErr').classList.toggle('show', s.length > 0 && !ok); if (ok) { $('pColor').value = s; $('pColorDot').style.background = s; $('pLiveBanner').style.background = s; $('pLiveHex').textContent = s.toUpperCase(); } }
 function filteredPaints() { const q = ($('paintSearch')?.value || '').trim().toLowerCase(); return DATA.paints.filter(p => !q || `${p.name} ${p.code} ${p.brand} ${p.hex} ${p.sheen}`.toLowerCase().includes(q)); }
 function syncPaintBulkBar() { const list = filteredPaints(), n = [...selPaints].filter(id => list.some(p => p.id === id)).length; $('paintBulkBar').classList.toggle('open', n > 0); $('paintSelLbl').textContent = `${n} shade${n === 1 ? '' : 's'} selected`; $('btnSelAllPaints').textContent = (list.length > 0 && n === list.length) ? 'Unselect All' : 'Select All'; }
 function toggleSelectAllPaints() { const list = filteredPaints(), allSel = list.length > 0 && list.every(p => selPaints.has(p.id)); list.forEach(p => allSel ? selPaints.delete(p.id) : selPaints.add(p.id)); renderPaints(); }
-function renderPaints() {
-  const list = filteredPaints();
-  $('paintsGrid').innerHTML = list.length ? list.map(p => {
-    const chk = selPaints.has(p.id);
-    return `<div class="m-card ${chk ? 'is-sel' : ''}">
-      <div class="paint-swatch-box" style="background:${esc(p.hex)};" data-act="edit-paint" data-id="${esc(p.id)}">
-        <span class="m-img-tag ${p.active !== false ? '' : 'off'}">${p.active !== false ? esc(p.sheen) : 'Hidden'}</span>
-        <label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-paint" data-id="${esc(p.id)}" ${chk ? 'checked' : ''}></label>
-      </div>
-      <div class="m-body">
-        <div class="m-title"><span>${esc(p.name)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">${esc(p.hex)}</span></div>
-        <div class="m-meta">${esc(p.brand || 'Custom')}${p.code ? ` · <strong>${esc(p.code)}</strong>` : ''}</div>
-        <div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" data-act="edit-paint" data-id="${esc(p.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del-paint" data-id="${esc(p.id)}">Delete</button></div>
-      </div>
-    </div>`;
-  }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No paint shades</strong>Add custom or luxury shades.</div>';
-  syncPaintBulkBar();
-}
+function renderPaints() { const list = filteredPaints(); $('paintsGrid').innerHTML = list.length ? list.map(p => { const chk = selPaints.has(p.id); return `<div class="m-card ${chk ? 'is-sel' : ''}"><div class="paint-swatch-box" style="background:${esc(p.hex)};" data-act="edit-paint" data-id="${esc(p.id)}"><span class="m-img-tag ${p.active !== false ? '' : 'off'}">${p.active !== false ? esc(p.sheen) : 'Hidden'}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-paint" data-id="${esc(p.id)}" ${chk ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(p.name)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">${esc(p.hex)}</span></div><div class="m-meta">${esc(p.brand || 'Custom')}${p.code ? ` · <strong>${esc(p.code)}</strong>` : ''}</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" data-act="edit-paint" data-id="${esc(p.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del-paint" data-id="${esc(p.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No paint shades</strong>Add custom or luxury shades.</div>'; syncPaintBulkBar(); }
 $('paintsGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const p = DATA.paints.find(x => x.id === b.dataset.id); if (!p) return; if (b.dataset.act === 'edit-paint') openPaintModal(p.id); else if (b.dataset.act === 'del-paint') delPaint(p.id, p.name); });
 $('paintsGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-paint') return; const id = e.target.dataset.id; if (e.target.checked) selPaints.add(id); else selPaints.delete(id); e.target.closest('.m-card')?.classList.toggle('is-sel', e.target.checked); syncPaintBulkBar(); });
-function openPaintModal(id = '') {
-  const p = DATA.paints.find(x => x.id === id);
-  $('paintModalTitle').textContent = p ? `Edit Paint · ${p.name}` : 'Add Wall Paint';
-  $('pId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCode').value = p?.code || '';
-  $('pBrand').value = p?.brand || 'Asian Paints Royale';
-  $('pSheen').value = p?.sheen || 'eggshell'; syncCustomSelect($('pSheen'));
-  const hx = (p?.hex || '#E6DEC8').toUpperCase(); $('pColor').value = hx; syncPaintHexFromPicker(hx);
-  $('pLiveName').textContent = p?.name || 'New Shade'; $('pActive').checked = p ? p.active !== false : true;
-  openModal('paintModal');
-}
+function openPaintModal(id = '') { const p = DATA.paints.find(x => x.id === id); $('paintModalTitle').textContent = p ? `Edit Paint · ${p.name}` : 'Add Wall Paint'; $('pId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCode').value = p?.code || ''; $('pBrand').value = p?.brand || 'Asian Paints Royale'; $('pSheen').value = p?.sheen || 'eggshell'; syncCustomSelect($('pSheen')); const hx = (p?.hex || '#E6DEC8').toUpperCase(); $('pColor').value = hx; syncPaintHexFromPicker(hx); $('pLiveName').textContent = p?.name || 'New Shade'; $('pActive').checked = p ? p.active !== false : true; openModal('paintModal'); }
 async function persistPaints(next) { const res = await api('/api/admin/paints', { method: 'PUT', body: JSON.stringify({ paints: next }) }); DATA.paints = res.paints; setCountBadge('ncPaints', DATA.paints.length); broadcastSync(res.version); renderPaints(); saveAdminSnap(); }
-async function savePaint() {
-  const id = $('pId').value, name = $('pName').value.trim(); let hex = $('pHex').value.trim(); if (hex && !hex.startsWith('#')) hex = '#' + hex;
-  if (!name) return toast('Shade name is required.'); if (!/^#[0-9a-f]{6}$/i.test(hex)) return toast('Enter a valid 6-digit hex color.');
-  const item = { id: id || `wp_${Date.now()}`, name, code: $('pCode').value.trim(), brand: $('pBrand').value.trim() || 'Custom', hex: hex.toUpperCase(), sheen: $('pSheen').value, luxury: true, active: $('pActive').checked };
-  const next = id ? DATA.paints.map(p => p.id === id ? item : p) : [item, ...DATA.paints];
-  try { await persistPaints(next); closeModal('paintModal'); toast(id ? 'Paint updated · Live' : 'Paint added · Live'); } catch (e) { toast(e.message); }
-}
+async function savePaint() { const id = $('pId').value, name = $('pName').value.trim(); let hex = $('pHex').value.trim(); if (hex && !hex.startsWith('#')) hex = '#' + hex; if (!name) return toast('Shade name is required.'); if (!/^#[0-9a-f]{6}$/i.test(hex)) return toast('Enter a valid 6-digit hex color.'); const item = { id: id || `wp_${Date.now()}`, name, code: $('pCode').value.trim(), brand: $('pBrand').value.trim() || 'Custom', hex: hex.toUpperCase(), sheen: $('pSheen').value, luxury: true, active: $('pActive').checked }; const next = id ? DATA.paints.map(p => p.id === id ? item : p) : [item, ...DATA.paints]; try { await persistPaints(next); closeModal('paintModal'); toast(id ? 'Paint updated · Live' : 'Paint added · Live'); } catch (e) { toast(e.message); } }
 async function delPaint(id, name) { if (!(await askConfirm('Delete Paint Shade', `Remove "${name}" from the studio palette?`, 'Delete'))) return; try { await persistPaints(DATA.paints.filter(p => p.id !== id)); toast('Paint deleted'); } catch (e) { toast(e.message); } }
 async function bulkDeletePaints() { const ids = [...selPaints]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Paints', `Remove ${ids.length} paint shade(s)?`, 'Delete All'))) return; try { await persistPaints(DATA.paints.filter(p => !selPaints.has(p.id))); selPaints.clear(); renderPaints(); toast(`Deleted ${ids.length} shade(s)`); } catch (e) { toast(e.message); } }
 
 // Tiles
-function onTileFinishTypeChange() {
-  const ft = $('tFinishType').value, gInp = $('tGloss'), gRng = $('tGlossRange'), badge = $('tGlossBadge'), hint = $('tGlossHint'), lbl = $('tFinishLabel'), pr = $('tGlossPreset');
-  if (ft === 'matte' || ft === 'textured') { syncGlossSliderUI(0, false); gInp.disabled = true; gRng.disabled = true; pr.disabled = true; syncCustomSelect(pr); badge.textContent = '0% Locked'; hint.textContent = 'Zero reflection strictly enforced in Visualizer.'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = ft === 'matte' ? 'Matte' : 'Textured'; }
-  else { gInp.disabled = false; gRng.disabled = false; pr.disabled = false; syncCustomSelect(pr); if (ft === 'satin') { syncGlossSliderUI(Math.min(40, Math.max(8, Number(gInp.value) || 15))); hint.textContent = 'Soft satin sheen (8–40%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Satin'; } else if (ft === 'high_gloss') { syncGlossSliderUI(Math.max(65, Number(gInp.value) || 72)); hint.textContent = 'Strong mirror-like reflections (65–100%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'High Gloss'; } else { syncGlossSliderUI(Math.max(32, Math.min(75, Number(gInp.value) || 58))); hint.textContent = 'Active glossy reflections (32–75%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Glossy'; } }
-}
+function onTileFinishTypeChange() { const ft = $('tFinishType').value, gInp = $('tGloss'), gRng = $('tGlossRange'), badge = $('tGlossBadge'), hint = $('tGlossHint'), lbl = $('tFinishLabel'), pr = $('tGlossPreset'); if (ft === 'matte' || ft === 'textured') { syncGlossSliderUI(0, false); gInp.disabled = true; gRng.disabled = true; pr.disabled = true; syncCustomSelect(pr); badge.textContent = '0% Locked'; hint.textContent = 'Zero reflection strictly enforced in Visualizer.'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = ft === 'matte' ? 'Matte' : 'Textured'; } else { gInp.disabled = false; gRng.disabled = false; pr.disabled = false; syncCustomSelect(pr); if (ft === 'satin') { syncGlossSliderUI(Math.min(40, Math.max(8, Number(gInp.value) || 15))); hint.textContent = 'Soft satin sheen (8–40%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Satin'; } else if (ft === 'high_gloss') { syncGlossSliderUI(Math.max(65, Number(gInp.value) || 72)); hint.textContent = 'Strong mirror-like reflections (65–100%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'High Gloss'; } else { syncGlossSliderUI(Math.max(32, Math.min(75, Number(gInp.value) || 58))); hint.textContent = 'Active glossy reflections (32–75%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Glossy'; } } }
 function filteredTiles() { const q = $('tileSearch').value.trim().toLowerCase(); return DATA.tiles.filter(t => { if (tFilter === '__user' && !t.owner_uid) return false; if (tFilter && tFilter !== '__user' && t.cat !== tFilter) return false; return !q || t.name.toLowerCase().includes(q) || (t.finish || '').toLowerCase().includes(q); }); }
 function syncTileBulkBar() { const list = filteredTiles(), n = [...selTiles].filter(id => list.some(t => t.id === id)).length; $('tileBulkBar').classList.toggle('open', n > 0); $('tileSelLbl').textContent = `${n} tile${n === 1 ? '' : 's'} selected`; $('btnSelAllTiles').textContent = (list.length > 0 && n === list.length) ? 'Unselect All' : 'Select All'; }
 function toggleSelectAllTiles() { const list = filteredTiles(), allSel = list.length > 0 && list.every(t => selTiles.has(t.id)); list.forEach(t => allSel ? selTiles.delete(t.id) : selTiles.add(t.id)); renderTiles(); }
-function renderTiles() {
-  const list = filteredTiles();
-  $('tilesGrid').innerHTML = list.length ? list.map(t => {
-    const noRefl = t.finish_type === 'matte' || t.finish_type === 'textured', chk = selTiles.has(t.id);
-    const badgeTxt = !t.active ? 'Hidden' : (t.owner_uid ? 'User Tile' : (t.is_global ? 'Global' : `${t.user_ids.length} assigned`));
-    return `<div class="m-card ${chk ? 'is-sel' : ''}" data-tid="${esc(t.id)}"><div class="m-img-box" data-act="edit-tile" data-id="${esc(t.id)}"><img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}" loading="lazy"><span class="m-img-tag ${t.active ? '' : 'off'}">${badgeTxt}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-tile" data-id="${esc(t.id)}" ${chk ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(t.name)}</span><span class="grout-dot" style="background:${esc(t.grout_color)}"></span></div><div class="m-meta">${esc(t.cat)} · <strong>${esc(t.finish)}</strong></div><div class="m-meta tnum">${esc(fmtTileDisplay(t.w_mm, t.h_mm))} · ${noRefl ? '0% Matte' : `${Math.round(t.gloss * 100)}% Gloss`}</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" data-act="edit-tile" data-id="${esc(t.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del-tile" data-id="${esc(t.id)}">Delete</button></div></div></div>`;
-  }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No tiles found</strong>Upload your first stone slab.</div>';
-  syncTileBulkBar();
-}
+function renderTiles() { const list = filteredTiles(); $('tilesGrid').innerHTML = list.length ? list.map(t => { const noRefl = t.finish_type === 'matte' || t.finish_type === 'textured', chk = selTiles.has(t.id), badgeTxt = !t.active ? 'Hidden' : (t.owner_uid ? 'User Tile' : (t.is_global ? 'Global' : `${t.user_ids.length} assigned`)); return `<div class="m-card ${chk ? 'is-sel' : ''}" data-tid="${esc(t.id)}"><div class="m-img-box" data-act="edit-tile" data-id="${esc(t.id)}"><img src="${esc(API)}/media/${esc(t.media_key)}" alt="${esc(t.name)}" loading="lazy"><span class="m-img-tag ${t.active ? '' : 'off'}">${badgeTxt}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-tile" data-id="${esc(t.id)}" ${chk ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(t.name)}</span><span class="grout-dot" style="background:${esc(t.grout_color)}"></span></div><div class="m-meta">${esc(t.cat)} · <strong>${esc(t.finish)}</strong></div><div class="m-meta tnum">${esc(fmtTileDisplay(t.w_mm, t.h_mm))} · ${noRefl ? '0% Matte' : `${Math.round(t.gloss * 100)}% Gloss`}</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" data-act="edit-tile" data-id="${esc(t.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del-tile" data-id="${esc(t.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No tiles found</strong>Upload your first stone slab.</div>'; syncTileBulkBar(); }
 $('tilesGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const t = DATA.tiles.find(x => x.id === b.dataset.id); if (!t) return; if (b.dataset.act === 'edit-tile') openTileModal(t.id); else if (b.dataset.act === 'del-tile') delTile(t.id, t.name); });
 $('tilesGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-tile') return; const id = e.target.dataset.id; if (e.target.checked) selTiles.add(id); else selTiles.delete(id); e.target.closest('.m-card')?.classList.toggle('is-sel', e.target.checked); syncTileBulkBar(); });
 async function bulkDeleteTiles() { const ids = [...selTiles]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Tiles', `Permanently delete ${ids.length} tile(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/tiles', { method: 'DELETE', body: JSON.stringify({ ids }) }); selTiles.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} tile(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
-function openTileModal(id = '') {
-  const t = DATA.tiles.find(x => x.id === id); editedTileDataUrl = null;
-  if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl);
-  currentTileSrcUrl = t ? `${API}/media/${t.media_key}` : '';
-  populateAdminCategoryUI();
-  $('tileModalTitle').textContent = t ? `Edit Tile · ${t.name}` : 'Add Tile Slab';
-  $('tId').value = t?.id || ''; $('tName').value = t?.name || ''; $('tName').classList.remove('is-invalid'); $('tNameErr').classList.remove('show');
-  $('tCat').value = t?.cat || DATA.categories[0] || 'Marble';
-  if ($('tCat').value !== (t?.cat || DATA.categories[0])) { const o = document.createElement('option'); o.value = t.cat; o.textContent = t.cat; $('tCat').appendChild(o); $('tCat').value = t.cat; }
-  syncCustomSelect($('tCat'));
-  $('tFinishType').value = t?.finish_type || 'glossy'; syncCustomSelect($('tFinishType'));
-  $('tFinishLabel').value = t?.finish || 'Glossy';
-  syncGlossSliderUI(Math.round((t?.gloss ?? 0.58) * 100)); onTileFinishTypeChange();
-  const gc = t?.grout_color || '#c9c6be'; $('tGrout').value = gc; $('tGroutDot').style.background = gc; $('tGroutHex').textContent = gc;
-  curTileWmm = t?.w_mm || 600; curTileHmm = t?.h_mm || 1200; setAdminSizeUnit(admSizeUnit);
-  $('tGlobal').checked = t ? t.is_global : true; $('tActive').checked = t ? t.active !== false : true;
-  $('tFile').value = ''; $('tFileMeta').textContent = t ? 'Keep existing image, or crop / refine below' : 'Crop, adjust, make seamless & refine with BHOOMI AI';
-  $('tPreview').src = currentTileSrcUrl || BLANK_IMG; setTileImgButtons(!!currentTileSrcUrl);
-  const us = new Set(t?.user_ids || []); $('tUsersList').innerHTML = DATA.users.length ? DATA.users.map(u => `<label class="cbox-wrap"><input type="checkbox" value="${esc(u.id)}" ${us.has(u.id) ? 'checked' : ''}><span>${esc(u.name)}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">No users yet.</span>';
-  openModal('tileModal');
-}
-async function saveTile() {
-  const id = $('tId').value, name = $('tName').value.trim(), f = $('tFile').files[0];
-  if (!name) { $('tName').classList.add('is-invalid'); $('tNameErr').classList.add('show'); return toast('Tile name is required.'); }
-  if (!id && !f && !editedTileDataUrl) return toast('Please upload a tile image.');
-  const ft = $('tFinishType').value, glossPct = (ft === 'matte' || ft === 'textured') ? 0 : clamp(Number($('tGloss').value) || 0, 0, 100);
-  const body = { name, cat: $('tCat').value, finish_type: ft, finish: $('tFinishLabel').value.trim() || ft, grout_color: $('tGrout').value, w_mm: Math.max(50, curTileWmm), h_mm: Math.max(50, curTileHmm), gloss: glossPct / 100, is_global: $('tGlobal').checked, active: $('tActive').checked, user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i => i.value) };
-  try { if (editedTileDataUrl) body.image = editedTileDataUrl; else if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88); const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); editedTileDataUrl = null; closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Live' : 'Tile uploaded · Live'); await refreshCore(); } catch (e) { toast(e.message); }
-}
+function openTileModal(id = '') { const t = DATA.tiles.find(x => x.id === id); editedTileDataUrl = null; if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl); currentTileSrcUrl = t ? `${API}/media/${t.media_key}` : ''; populateAdminCategoryUI(); $('tileModalTitle').textContent = t ? `Edit Tile · ${t.name}` : 'Add Tile Slab'; $('tId').value = t?.id || ''; $('tName').value = t?.name || ''; $('tName').classList.remove('is-invalid'); $('tNameErr').classList.remove('show'); $('tCat').value = t?.cat || DATA.categories[0] || 'Marble'; if ($('tCat').value !== (t?.cat || DATA.categories[0])) { const o = document.createElement('option'); o.value = t.cat; o.textContent = t.cat; $('tCat').appendChild(o); $('tCat').value = t.cat; } syncCustomSelect($('tCat')); $('tFinishType').value = t?.finish_type || 'glossy'; syncCustomSelect($('tFinishType')); $('tFinishLabel').value = t?.finish || 'Glossy'; syncGlossSliderUI(Math.round((t?.gloss ?? 0.58) * 100)); onTileFinishTypeChange(); const gc = t?.grout_color || '#c9c6be'; $('tGrout').value = gc; $('tGroutDot').style.background = gc; $('tGroutHex').textContent = gc; curTileWmm = t?.w_mm || 600; curTileHmm = t?.h_mm || 1200; setAdminSizeUnit(admSizeUnit); $('tGlobal').checked = t ? t.is_global : true; $('tActive').checked = t ? t.active !== false : true; $('tFile').value = ''; $('tFileMeta').textContent = t ? 'Keep existing image, or crop / refine below' : 'Crop, adjust, make seamless & refine with BHOOMI AI'; $('tPreview').src = currentTileSrcUrl || BLANK_IMG; setTileImgButtons(!!currentTileSrcUrl); const us = new Set(t?.user_ids || []); $('tUsersList').innerHTML = DATA.users.length ? DATA.users.map(u => `<label class="cbox-wrap"><input type="checkbox" value="${esc(u.id)}" ${us.has(u.id) ? 'checked' : ''}><span>${esc(u.name)}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">No users yet.</span>'; openModal('tileModal'); }
+async function saveTile() { const id = $('tId').value, name = $('tName').value.trim(), f = $('tFile').files[0]; if (!name) { $('tName').classList.add('is-invalid'); $('tNameErr').classList.add('show'); return toast('Tile name is required.'); } if (!id && !f && !editedTileDataUrl) return toast('Please upload a tile image.'); const ft = $('tFinishType').value, glossPct = (ft === 'matte' || ft === 'textured') ? 0 : clamp(Number($('tGloss').value) || 0, 0, 100); const body = { name, cat: $('tCat').value, finish_type: ft, finish: $('tFinishLabel').value.trim() || ft, grout_color: $('tGrout').value, w_mm: Math.max(50, curTileWmm), h_mm: Math.max(50, curTileHmm), gloss: glossPct / 100, is_global: $('tGlobal').checked, active: $('tActive').checked, user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i => i.value) }; try { if (editedTileDataUrl) body.image = editedTileDataUrl; else if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88); const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); editedTileDataUrl = null; closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Live' : 'Tile uploaded · Live'); await refreshCore(); } catch (e) { toast(e.message); } }
 async function delTile(id, name) { if (!(await askConfirm('Delete Tile', `Remove "${name}" permanently?`, 'Delete'))) return; try { const res = await api(`/api/admin/tiles/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Tile deleted'); await refreshCore(); } catch (e) { toast(e.message); } }
 
-// Room Photos (Paginated)
+// Photos
 function filteredPhotos() { const q = ($('photoSearch')?.value || '').trim().toLowerCase(); return DATA.photos.filter(p => (!pFilter || p.source === pFilter) && (!q || `${p.user_name} ${p.user_phone} ${p.filename} ${p.device?.platform} ${p.exif?.make} ${p.exif?.model} ${p.ip}`.toLowerCase().includes(q))); }
 function syncPhotoSelectionUI() { const list = filteredPhotos(), totalBytes = list.reduce((a, p) => a + (p.saved_size_bytes || 0), 0); $('photoSummary').textContent = `${fmtNum(list.length)} of ${fmtNum(photosMeta.total_count)} photos · ${(totalBytes / (1024 * 1024)).toFixed(2)} MB · Private`; $('photosLoadMoreWrap').style.display = photosMeta.has_more ? 'block' : 'none'; const selCnt = [...selectedPhotoKeys].filter(k => list.some(p => p.image_key === k)).length; $('btnDelSelPhotos').style.display = selCnt > 0 ? 'inline-flex' : 'none'; $('btnDelSelPhotos').textContent = `Delete (${selCnt})`; $('btnSelAllPhotos').textContent = (list.length > 0 && selCnt === list.length) ? 'Unselect All' : 'Select All'; if (currentTab === 'photos') $('primaryCta').textContent = selCnt > 0 ? `ZIP (${selCnt})` : 'Download ZIP'; }
-function buildMetaRowsHtml(p) { const d = p.device || {}, x = p.exif || {}, rows = []; const add = (k, v, href) => { if (v !== undefined && v !== null && v !== '') rows.push(`<div class="meta-row"><span>${esc(k)}</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div>`); }; add('User', p.user_name + (p.user_phone ? ` (${fmtPhone(p.user_phone)})` : '')); add('Source', p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Camera' : 'File Upload')); add('Filename', p.filename); add('Captured', p.captured_at ? new Date(p.captured_at).toLocaleString() : ''); add('Uploaded', fmtDate(p.uploaded_at)); add('Original Size', `${p.orig_w}×${p.orig_h} · ${(p.orig_size_bytes / 1024).toFixed(0)} KB`); add('Stored WebP', `${p.saved_w}×${p.saved_h} · ${(p.saved_size_bytes / 1024).toFixed(0)} KB`); add('IP / Country', [p.ip, p.country].filter(Boolean).join(' · ')); add('Device / OS', `${d.mobile ? 'Mobile' : 'Desktop'} · ${d.platform || 'Unknown'}`); add('Screen', d.screen); add('Network', d.network); add('Camera', [x.make, x.model].filter(Boolean).join(' ')); if (p.sha) add('SHA-256', fmtSha(p.sha)); return rows.join(''); }
-function renderPhotos() { const list = filteredPhotos(); $('photosGrid').innerHTML = list.length ? list.map(p => { const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`, srcLbl = p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Cam' : 'Upload'), checked = selectedPhotoKeys.has(p.image_key); return `<div class="m-card ${checked ? 'is-sel' : ''}" data-pkey="${esc(p.image_key)}"><div class="m-img-box" data-act="lb-photo" data-id="${esc(p.id)}"><img src="${esc(absUrl)}" alt="${esc(p.filename)}" loading="lazy"><span class="m-img-tag">${srcLbl}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-photo" data-key="${esc(p.image_key)}" ${checked ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(p.user_name)}</span><span class="tnum" style="font-size:10.5px;color:var(--muted);">${(p.saved_size_bytes / 1024).toFixed(0)} KB</span></div><div class="m-meta tnum">${fmtDate(p.uploaded_at)} · ${p.orig_w}×${p.orig_h}</div><details class="meta-drop"><summary><span>Device &amp; EXIF Details</span></summary><div class="meta-kv">${buildMetaRowsHtml(p)}</div></details><div class="m-foot"><a class="btn btn-sm" style="flex:1;text-decoration:none;" href="${esc(dlUrl)}" download>Download</a><button type="button" class="btn btn-danger btn-sm" data-act="del-photo" data-id="${esc(p.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No room photos yet</strong>Photos appear here privately.</div>'; syncPhotoSelectionUI(); }
+function buildMetaRowsHtml(p) { const d = p.device || {}, x = p.exif || {}, rows = []; const add = (k, v, href) => { if (v !== undefined && v !== null && v !== '') rows.push(`<div class="meta-row"><span>${esc(k)}</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div>`); }; add('User', p.user_name + (p.user_phone ? ` (${fmtPhone(p.user_phone)})` : '')); add('Source', p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Camera' : 'File Upload')); add('Filename', p.filename); add('Captured', p.captured_at ? new Date(p.captured_at).toLocaleString() : ''); add('Uploaded', fmtDate(p.uploaded_at)); add('Original Size', `${fmtNum(p.orig_w)}×${fmtNum(p.orig_h)} · ${(p.orig_size_bytes / 1024).toFixed(0)} KB`); add('Stored WebP', `${fmtNum(p.saved_w)}×${fmtNum(p.saved_h)} · ${(p.saved_size_bytes / 1024).toFixed(0)} KB`); add('IP / Country', [p.ip, p.country].filter(Boolean).join(' · ')); add('Device / OS', `${d.mobile ? 'Mobile' : 'Desktop'} · ${d.platform || 'Unknown'}`); add('Screen', d.screen); add('Network', d.network); add('Camera', [x.make, x.model].filter(Boolean).join(' ')); if (p.sha) add('SHA-256', fmtSha(p.sha)); return rows.join(''); }
+function renderPhotos() { const list = filteredPhotos(); $('photosGrid').innerHTML = list.length ? list.map(p => { const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`, srcLbl = p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Cam' : 'Upload'), checked = selectedPhotoKeys.has(p.image_key); return `<div class="m-card ${checked ? 'is-sel' : ''}" data-pkey="${esc(p.image_key)}"><div class="m-img-box" data-act="lb-photo" data-id="${esc(p.id)}"><img src="${esc(absUrl)}" alt="${esc(p.filename)}" loading="lazy"><span class="m-img-tag">${srcLbl}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-photo" data-key="${esc(p.image_key)}" ${checked ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(p.user_name)}</span><span class="tnum" style="font-size:10.5px;color:var(--muted);">${(p.saved_size_bytes / 1024).toFixed(0)} KB</span></div><div class="m-meta tnum">${fmtDate(p.uploaded_at)} · ${fmtNum(p.orig_w)}×${fmtNum(p.orig_h)}</div><details class="meta-drop"><summary><span>Device &amp; EXIF Details</span></summary><div class="meta-kv">${buildMetaRowsHtml(p)}</div></details><div class="m-foot"><a class="btn btn-sm" style="flex:1;text-decoration:none;" href="${esc(dlUrl)}" download>Download</a><button type="button" class="btn btn-danger btn-sm" data-act="del-photo" data-id="${esc(p.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No room photos yet</strong>Photos appear here privately.</div>'; syncPhotoSelectionUI(); }
 $('photosGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const p = DATA.photos.find(x => x.id === b.dataset.id); if (!p) return; if (b.dataset.act === 'lb-photo') openPhotoLightbox(p.id); else if (b.dataset.act === 'del-photo') delSinglePhoto(p.image_key, p.filename); });
 $('photosGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-photo') return; const key = e.target.dataset.key, on = e.target.checked; if (on) selectedPhotoKeys.add(key); else selectedPhotoKeys.delete(key); e.target.closest('.m-card')?.classList.toggle('is-sel', on); syncPhotoSelectionUI(); });
 function toggleSelectAllPhotos() { const list = filteredPhotos(), allSel = list.length > 0 && list.every(p => selectedPhotoKeys.has(p.image_key)); list.forEach(p => allSel ? selectedPhotoKeys.delete(p.image_key) : selectedPhotoKeys.add(p.image_key)); renderPhotos(); }
@@ -1713,7 +1242,7 @@ async function askPurgeCache() { if (!DATA.cache.length) return toast('Cache is 
 function renderLogs() { const q = $('logSearch').value.trim().toLowerCase(), list = DATA.logs.filter(l => { const a = String(l.action || '').toLowerCase(); if (lFilter === 'error' && !/fail|error/.test(a)) return false; if (lFilter === 'login' && !a.includes('login')) return false; if (lFilter === 'ai' && !/(floor_detect|wall_detect|clean_plate|clean_wall|ai_refine|tile_ai_extract|prep|refine)/.test(a)) return false; if (q && !a.includes(q) && !(l.user_name || '').toLowerCase().includes(q) && !(l.detail || '').toLowerCase().includes(q) && !(l.ip || '').includes(q)) return false; return true; }); $('logCountBadge').textContent = `${fmtNum(list.length)} events`; $('logsBody').innerHTML = list.length ? list.map(l => { const isErr = /fail|error/i.test(l.action); return `<tr><td class="tnum" style="white-space:nowrap;color:var(--muted);">${fmtDate(l.created_at)}</td><td><strong>${esc(l.user_name || 'system')}</strong></td><td><span class="badge ${isErr ? 'badge-off' : 'badge-gold'}">${esc(l.action)}</span></td><td style="color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(l.detail || '')}">${esc(l.detail || '—')}</td><td class="mono" style="color:var(--muted);">${esc(l.ip || '—')}</td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty">No matching log events.</div></td></tr>'; }
 async function clearAllLogs() { if (!DATA.logs.length) return toast('Logs are already empty'); if (!(await askConfirm('Clear All Audit Logs', 'Permanently delete all stored activity logs?', 'Clear Logs'))) return; try { const res = await api('/api/admin/logs', { method: 'DELETE' }); broadcastSync(res.version); toast('Audit logs cleared'); await fetchLogs(); } catch (e) { toast(e.message); } }
 function dlBlob(content, name, mime) { const b = content instanceof Blob ? content : new Blob([content], { type: mime }), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
-async function exportData(fmt) { try { const dump = await api('/api/admin/export'), stamp = new Date().toISOString().slice(0, 10); if (fmt === 'csv') { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')]; dump.users.forEach(u => lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(','))); dlBlob('\uFEFF' + lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;'); } else if (fmt === 'xlsx') { if (!window.XLSX) { toast('Excel library unavailable — exporting CSV.'); return exportData('csv'); } const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.wall_paints || []), 'Wall Paints'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs'); XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`); } else { const rows = (arr, cols) => arr.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join(''); dlBlob(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Inter,Segoe UI,sans-serif;background:#EAE7E0;color:#1F242B;padding:32px;max-width:1100px;margin:auto}h1{border-bottom:2px solid #D4AF37;padding-bottom:10px}h2{margin-top:28px;font-size:15px}table{width:100%;border-collapse:collapse;background:#F6F4EF;border:1px solid #DDD;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #DDD;font-size:12px;text-align:left}th{background:#11141B;color:#E5C760}</style></head><body><h1>BHOOMI Executive Report</h1><p style="color:#646D7A;font-size:12px">Generated ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W</th><th>H</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Wall Paints (${(dump.wall_paints||[]).length})</h2><table><thead><tr><th>Name</th><th>Code</th><th>Brand</th><th>Hex</th><th>Sheen</th></tr></thead><tbody>${rows(dump.wall_paints||[],['name','code','brand','hex','sheen'])}</tbody></table></body></html>`, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;'); } toast(`Exported .${fmt.toUpperCase()}`); } catch (e) { toast(e.message); } }
+async function exportData(fmt) { try { const dump = await api('/api/admin/export'), stamp = new Date().toISOString().slice(0, 10); if (fmt === 'csv') { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')]; dump.users.forEach(u => lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(','))); dlBlob('\uFEFF' + lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;'); } else if (fmt === 'xlsx') { if (!window.XLSX) { toast('Excel library unavailable — exporting CSV.'); return exportData('csv'); } const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.wall_paints || []), 'Wall Paints'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs'); XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`); } else { const rows = (arr, cols) => arr.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join(''); dlBlob(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Inter,Segoe UI,sans-serif;background:#EAE7E0;color:#1F242B;padding:32px;max-width:1100px;margin:auto}h1{border-bottom:2px solid #D4AF37;padding-bottom:10px}h2{margin-top:28px;font-size:15px}table{width:100%;border-collapse:collapse;background:#F6F4EF;border:1px solid #DDD;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #DDD;font-size:12px;text-align:left}th{background:#141820;color:#E5C760}</style></head><body><h1>BHOOMI Executive Report</h1><p style="color:#646D7A;font-size:12px">Generated ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W</th><th>H</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Wall Paints (${(dump.wall_paints||[]).length})</h2><table><thead><tr><th>Name</th><th>Code</th><th>Brand</th><th>Hex</th><th>Sheen</th></tr></thead><tbody>${rows(dump.wall_paints||[],['name','code','brand','hex','sheen'])}</tbody></table></body></html>`, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;'); } toast(`Exported .${fmt.toUpperCase()}`); } catch (e) { toast(e.message); } }
 
 initCustomSelects();
 populateAdminCategoryUI();
