@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>BHOOMI — Admin Console</title>
 <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='27,25 50,38 50,45 27,32' fill='%239A6C1D'/%3E%3Cpolygon points='73,25 50,38 50,45 73,32' fill='%23724D12'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpath d='M16,38 L35,51' stroke='%23F3D98B' stroke-width='1.8'/%3E%3Cpolygon points='47,44 25,57 25,64 47,51' fill='%23E3BE5C'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpath d='M84,38 L66,51' stroke='%23E5D9B5' stroke-width='1.8'/%3E%3Cpolygon points='53,44 75,57 75,64 53,51' fill='%23E3BE5C'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpath d='M38,57 L62,68' stroke='%23F3D98B' stroke-width='2.2'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
+<link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23E3BE5C'/%3E%3C/svg%3E">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script>
@@ -28,14 +29,12 @@ try {
   --text: #F2F4F8;
   --text-2: #CBD5E1;
   --muted: #8C98AA;
-
   --accent: #F2F4F8;
   --accent-fg: #090B0E;
   --brass: #E6C761;
   --brass-bright: #D4AF37;
   --brass-soft: rgba(212, 175, 55, 0.16);
   --brass-border: rgba(212, 175, 55, 0.42);
-
   --ok: #4ADE80;
   --ok-soft: rgba(34, 197, 94, 0.13);
   --ok-border: rgba(34, 197, 94, 0.30);
@@ -43,7 +42,6 @@ try {
   --danger: #F87171;
   --danger-soft: rgba(239, 68, 68, 0.14);
   --danger-border: rgba(239, 68, 68, 0.34);
-
   --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.44);
   --shadow-bar: 0 16px 40px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.44);
@@ -52,7 +50,6 @@ try {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
 html[data-theme="light"] {
   color-scheme: light;
   --bg: #EAE7E0;
@@ -65,14 +62,12 @@ html[data-theme="light"] {
   --text: #1F242B;
   --text-2: #434B57;
   --muted: #646D7A;
-
   --accent: #1F242B;
   --accent-fg: #F6F4EF;
   --brass: #8B670B;
   --brass-bright: #D4AF37;
   --brass-soft: rgba(202, 163, 47, 0.16);
   --brass-border: rgba(154, 116, 17, 0.38);
-
   --ok: #15803D;
   --ok-soft: rgba(21, 128, 61, 0.11);
   --ok-border: rgba(21, 128, 61, 0.28);
@@ -80,7 +75,6 @@ html[data-theme="light"] {
   --danger: #C92A2A;
   --danger-soft: rgba(201, 42, 42, 0.10);
   --danger-border: rgba(201, 42, 42, 0.28);
-
   --shadow-xs: 0 1px 2px rgba(20, 20, 18, 0.05);
   --shadow-sm: 0 6px 18px rgba(20, 20, 18, 0.08);
   --shadow-bar: 0 14px 34px rgba(20, 20, 18, 0.16), 0 2px 6px rgba(20, 20, 18, 0.08);
@@ -108,8 +102,12 @@ svg.ico { display: block; flex-shrink: 0; }
 @keyframes badgeBump { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes popDrop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 .bump { animation: badgeBump 0.26s var(--bounce); }
 .spin { width: 14px; height: 14px; border: 2px solid rgba(212, 175, 55, 0.28); border-top-color: var(--brass-bright); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+.skel { background: linear-gradient(90deg, rgba(148,163,184,0.10) 25%, rgba(148,163,184,0.20) 50%, rgba(148,163,184,0.10) 75%); background-size: 200% 100%; animation: shimmer 1.25s infinite linear; border-radius: 12px; }
 
 .input.is-invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 3px var(--danger-soft) !important; }
 .val-msg { font-size: 11px; font-weight: 600; color: var(--danger); display: none; margin-top: 2px; }
@@ -131,7 +129,7 @@ svg.ico { display: block; flex-shrink: 0; }
 .cbox-wrap input[type="checkbox"]:checked { background: var(--brass-bright); border-color: var(--brass-bright); }
 .cbox-wrap input[type="checkbox"]:checked::before { transform: scale(1); }
 
-/* Custom Select */
+/* Custom Glass Select */
 select.native-enhanced { display: none !important; }
 .csel { position: relative; width: 100%; }
 .csel-trigger {
@@ -141,18 +139,19 @@ select.native-enhanced { display: none !important; }
   cursor: pointer; font-size: 13px; font-weight: 500; text-align: left;
   transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
 }
-.csel-trigger:hover { border-color: var(--brass); background-color: var(--hover); }
+.csel-trigger:hover:not(:disabled) { border-color: var(--brass); background-color: var(--hover); }
+.csel-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 .csel-trigger[aria-expanded="true"] { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
 .csel-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csel-chev { transition: transform 0.18s var(--ease); color: var(--muted); flex-shrink: 0; }
 .csel-trigger[aria-expanded="true"] .csel-chev { transform: rotate(180deg); color: var(--brass); }
 .csel-portal {
-  position: fixed; z-index: 290; background: var(--surface); border: 1px solid var(--border-strong);
+  position: fixed; z-index: 320; background: var(--surface); border: 1px solid var(--border-strong);
   border-radius: 16px; padding: 6px; box-shadow: var(--shadow-lg);
-  display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  display: flex; flex-direction: column; gap: 2px; max-height: 270px; overflow-y: auto;
   animation: popDrop 0.15s var(--ease);
 }
-@keyframes popDrop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .csel-opt { width: 100%; border: none; background-color: transparent; color: var(--text); padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
 .csel-opt:hover { background-color: var(--hover); color: var(--text); }
 .csel-opt.selected { background-color: var(--brass-soft); color: var(--brass); font-weight: 700; }
@@ -161,7 +160,6 @@ select.native-enhanced { display: none !important; }
 .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.75); box-shadow: 0 1px 4px rgba(0,0,0,0.3); position: relative; overflow: hidden; flex-shrink: 0; }
 .color-dot input[type="color"] { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; border: none; }
 
-/* Range Slider with filled brass progress track */
 input[type="range"] {
   -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; outline: none; cursor: pointer;
   background: linear-gradient(90deg, var(--brass-bright) var(--pct, 50%), var(--border-strong) var(--pct, 50%));
@@ -189,7 +187,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .sb-brand-name { font-weight: 800; font-size: 14.5px; letter-spacing: 0.08em; line-height: 1.1; }
 .sb-brand-tag { font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
-/* FIXED DARK-MODE BUTTONS — Zero black-flash or invisible hover/active states! */
+/* Buttons (Guaranteed visible in both Dark & Light!) */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 36px; padding: 0 15px; border-radius: var(--pill);
@@ -202,60 +200,26 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .btn:active:not(:disabled) { background-color: var(--active-bg); transform: scale(0.96); color: var(--text); }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brass-soft); }
 .btn:disabled { opacity: 0.44; cursor: not-allowed; }
-
-.btn-primary { background-color: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.btn-primary:hover:not(:disabled) { background-color: var(--accent); color: var(--accent-fg); filter: brightness(0.92); }
-.btn-primary:active:not(:disabled) { background-color: var(--accent); color: var(--accent-fg); filter: brightness(0.84); }
-
-.btn-gold {
-  background-color: #D4AF37; background-image: linear-gradient(135deg, #EDD074, #C89E28);
-  border-color: rgba(255, 255, 255, 0.28); color: #0B0D11; font-weight: 700;
-}
-.btn-gold:hover:not(:disabled) {
-  background-color: #E2BE4C; background-image: linear-gradient(135deg, #F6DC87, #D4AA32);
-  border-color: #F3D98B; color: #090B0E;
-}
-.btn-gold:active:not(:disabled) {
-  background-color: #B99220; background-image: linear-gradient(135deg, #DFBC52, #B99220);
-  color: #090B0E;
-}
-
-.btn-ai {
-  background-color: #2B2313;
-  background-image: linear-gradient(125deg, #211D15 0%, #3F3118 50%, #211D15 100%);
-  background-size: 220% 100%; background-position: 0% 0%;
-  border: 1px solid rgba(212, 175, 55, 0.72); color: #F7DE84; font-weight: 700;
-}
-.btn-ai:hover:not(:disabled), .btn-ai:focus-visible:not(:disabled) {
-  background-color: #3A2F19;
-  background-image: linear-gradient(125deg, #2C2518 0%, #523F1D 50%, #2C2518 100%);
-  background-position: 100% 0%;
-  border-color: #F6DA7F; color: #FFF5C8;
-}
-.btn-ai:active:not(:disabled) { background-color: #46381C; color: #FFF5C8; }
+.btn-gold { background-color: #D4AF37; background-image: linear-gradient(135deg, #EDD074, #C89E28); border-color: rgba(255, 255, 255, 0.28); color: #0B0D11; font-weight: 700; }
+.btn-gold:hover:not(:disabled) { background-color: #E2BE4C; background-image: linear-gradient(135deg, #F6DC87, #D4AA32); border-color: #F3D98B; color: #090B0E; }
+.btn-gold:active:not(:disabled) { background-color: #B99220; background-image: linear-gradient(135deg, #DFBC52, #B99220); color: #090B0E; }
+.btn-ai { background-color: #2B2313; background-image: linear-gradient(125deg, #211D15 0%, #3F3118 50%, #211D15 100%); background-size: 220% 100%; border: 1px solid rgba(212, 175, 55, 0.72); color: #F7DE84; font-weight: 700; }
+.btn-ai:hover:not(:disabled) { background-color: #3A2F19; background-image: linear-gradient(125deg, #2C2518 0%, #523F1D 50%, #2C2518 100%); border-color: #F6DA7F; color: #FFF5C8; }
 .btn-ai.busy { animation: shimmer 1.4s linear infinite; pointer-events: none; }
-
 .btn-danger { background-color: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); box-shadow: none; }
 .btn-danger:hover:not(:disabled) { background-color: #DC2626; border-color: #DC2626; color: #FFFFFF; }
-.btn-danger:active:not(:disabled) { background-color: #B91C1C; border-color: #B91C1C; color: #FFFFFF; }
-
 .btn-ghost { border-color: transparent; background-color: transparent; color: var(--text-2); box-shadow: none; }
 .btn-ghost:hover:not(:disabled) { background-color: var(--hover); color: var(--text); border-color: transparent; }
-.btn-ghost:active:not(:disabled) { background-color: var(--active-bg); color: var(--text); }
-
 .btn-sm { height: 31px; padding: 0 12px; font-size: 12px; }
 .btn-icon { width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; flex-shrink: 0; aspect-ratio: 1 / 1; }
 .btn.active, .btn.active:hover:not(:disabled) { background-color: var(--brass-soft); border-color: var(--brass-bright); color: var(--brass); }
 .sb-close, .menu-toggle { display: none !important; }
-
-/* Dark studio modal button override */
 .ie-btn-dark { background-color: #1F2633; border-color: rgba(255,255,255,0.20); color: #E2E8F0; }
 .ie-btn-dark:hover:not(:disabled) { background-color: #2D3748; border-color: var(--brass-bright); color: #FFFFFF; }
-.ie-btn-dark:active:not(:disabled) { background-color: #364155; color: #FFFFFF; }
 
 .sb-group-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 12px 12px 5px; }
 .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
-.nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; border: none; background-color: transparent; color: var(--text-2); padding: 10px 12px; border-radius: var(--r-md); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: background-color 0.14s, color 0.14s; }
+.nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; border: none; background-color: transparent; color: var(--text-2); padding: 10px 12px; border-radius: var(--r-md); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; }
 .nav-btn-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nav-btn:hover { background-color: var(--hover); color: var(--text); }
 .nav-btn.active { background-color: var(--brass-soft); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--brass-border); }
@@ -280,9 +244,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .content { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; flex: 1; }
 .section { display: none; flex-direction: column; gap: 18px; }
 .section.active { display: flex; animation: fadeSlide 0.2s var(--ease); }
-@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-.input { width: 100%; height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-size: 13px; outline: none; transition: border-color 0.14s, box-shadow 0.14s; }
+.input { width: 100%; height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-size: 13px; outline: none; }
 .input:focus { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
 .search-wrap { position: relative; flex: 1; min-width: 0; max-width: 340px; }
 .search-wrap svg.ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -295,14 +258,14 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .seg button.active { background-color: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
 
 .bulk-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; border-radius: var(--r-md); background: var(--brass-soft); border: 1px solid var(--brass-border); font-size: 12.5px; font-weight: 600; color: var(--text); }
-.bulk-bar.open { display: flex; animation: fadeSlide 0.16s var(--ease); }
+.bulk-bar.open { display: flex; }
 .bulk-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-xs); overflow: hidden; }
 .card-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
 .card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; flex-wrap: wrap; }
 .card-head-inline { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.card-title { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.card-title { margin: 0; font-size: 14px; font-weight: 700; }
 .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .card-body { padding: 18px 20px; }
 
@@ -313,7 +276,6 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .kpi-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 600; }
 .kpi-val { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
 .kpi-foot { font-size: 11.5px; color: var(--muted); }
-
 .two-col { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
 @media (max-width: 1060px) { .two-col { grid-template-columns: 1fr; } }
 
@@ -328,9 +290,8 @@ tbody tr.is-sel { background: var(--brass-soft); }
 .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 
 .pbar { height: 6px; width: 104px; border-radius: var(--pill); background: var(--border); overflow: hidden; margin-top: 6px; }
-.pfill { height: 100%; border-radius: var(--pill); background: var(--brass-bright); transition: width 0.25s var(--ease); }
+.pfill { height: 100%; border-radius: var(--pill); background: var(--brass-bright); }
 .pfill.warn { background: var(--warn); } .pfill.crit { background: var(--danger); }
-
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--pill); font-size: 11px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
 .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
 .badge-off { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
@@ -338,12 +299,11 @@ tbody tr.is-sel { background: var(--brass-soft); }
 .badge-neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; }
-.m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s; }
+.m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
 .m-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 .m-card.is-sel { border-color: var(--brass-bright); box-shadow: 0 0 0 2px var(--brass-soft); }
 .m-img-box { position: relative; aspect-ratio: 4 / 3; background: #0B0D11; overflow: hidden; border-bottom: 1px solid var(--border); cursor: pointer; }
-.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s var(--ease); }
-.m-img-box:hover img { transform: scale(1.03); }
+.m-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-img-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: var(--pill); font-size: 10.5px; font-weight: 700; background: rgba(9, 11, 14, 0.80); color: #FFF; backdrop-filter: blur(8px); }
 .m-img-tag.off { background: rgba(220, 38, 38, 0.88); }
 .m-img-check { position: absolute; top: 9px; right: 9px; z-index: 2; background: rgba(9, 11, 14, 0.65); padding: 4px; border-radius: 10px; backdrop-filter: blur(8px); display: flex; }
@@ -353,32 +313,32 @@ tbody tr.is-sel { background: var(--brass-soft); }
 .m-meta { font-size: 11.5px; color: var(--muted); }
 .m-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
 
-/* Wall Paint Swatch Cards */
 .paint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 13px; }
 .paint-swatch-box { height: 96px; position: relative; border-bottom: 1px solid var(--border); cursor: pointer; }
 .paint-swatch-box .m-img-check { background: rgba(9,11,14,0.48); }
 
+.cat-list-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cat-chip-row { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-strong); font-size: 12.5px; font-weight: 600; }
+.cat-chip-del { width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--danger-soft); color: var(--danger); cursor: pointer; font-weight: 800; line-height: 1; display: grid; place-items: center; }
+.cat-chip-del:hover { background: #DC2626; color: #FFF; }
+
 details.meta-drop { margin-top: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
 details.meta-drop > summary { list-style: none; cursor: pointer; padding: 7.5px 11px; font-size: 11.5px; font-weight: 600; color: var(--brass); display: flex; align-items: center; justify-content: space-between; user-select: none; }
 details.meta-drop > summary::-webkit-details-marker { display: none; }
-details.meta-drop[open] > summary { border-bottom: 1px solid var(--border); }
-details.meta-drop > summary svg { transition: transform 0.18s var(--ease); }
-details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 .meta-kv { padding: 8px 11px; display: grid; grid-template-columns: 1fr; gap: 5px; font-size: 11px; max-height: 220px; overflow-y: auto; }
 .meta-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
-.meta-row:last-child { border-bottom: none; padding-bottom: 0; }
 .meta-row span:first-child { color: var(--muted); flex-shrink: 0; }
 .meta-row span:last-child, .meta-row a { color: var(--text-2); font-weight: 600; text-align: right; word-break: break-word; text-decoration: none; }
 .meta-row a { color: var(--brass); }
 
 .export-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 820px) { .export-grid { grid-template-columns: 1fr; } }
-.export-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left; color: var(--text); transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s; }
-.export-card:hover { border-color: var(--brass-border); background-color: var(--surface-2); box-shadow: var(--shadow-sm); }
+.export-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left; color: var(--text); }
+.export-card:hover { border-color: var(--brass-border); background-color: var(--surface-2); }
 .export-card h4 { margin: 0; font-size: 14.5px; font-weight: 700; } .export-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
 .dz-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-.dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); padding: 12px 14px; background: var(--surface-2); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.dropzone { border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); padding: 12px 14px; background: var(--surface-2); display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .dropzone:hover, .dropzone.dragover { border-color: var(--brass); background: var(--brass-soft); }
 .dropzone img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; background: #1A1F26; flex-shrink: 0; border: 1px solid var(--border); }
 .dz-text { font-size: 12px; color: var(--muted); min-width: 0; flex: 1; }
@@ -390,7 +350,6 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 .size-box-head label { font-size: 11.5px; font-weight: 700; color: var(--text-2); }
 .unit-pills { display: inline-flex; padding: 2px; border-radius: var(--pill); background: var(--surface); border: 1px solid var(--border-strong); gap: 1px; }
 .unit-pills button { border: none; background-color: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--pill); cursor: pointer; }
-.unit-pills button:hover { color: var(--text); }
 .unit-pills button.active { background-color: var(--brass-bright); color: #090B0E; }
 .presets { display: flex; gap: 5px; flex-wrap: wrap; }
 .size-summary { font-size: 11px; color: var(--brass); font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; }
@@ -407,14 +366,13 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 .modal-backdrop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .modal-backdrop.open { display: flex; }
 .modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); width: 100%; max-width: 620px; max-height: 92dvh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); animation: modalPop 0.2s var(--ease); }
-@keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 .modal-head { flex-shrink: 0; padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
 .modal-body { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; }
 .modal-foot { flex-shrink: 0; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--surface-2); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .lb-img { width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 14px; background: #000; display: block; }
 
-/* TILE IMAGE STUDIO EDITOR (Fixed aspect-ratio, zero stretching!) */
+/* TILE IMAGE STUDIO EDITOR */
 #imgEditorModal { z-index: 210; padding: 10px; }
 .ie-modal { max-width: 920px; height: min(92dvh, 800px); background: #0D1016; border-color: rgba(255,255,255,0.12); color: #F2F4F8; }
 .ie-head { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; background: #11151D; }
@@ -436,21 +394,20 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 .crop-box::before, .crop-box::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; }
 .crop-box::before { background: linear-gradient(to right, transparent 33.1%, rgba(255,255,255,0.6) 33.3%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.6) 66.7%, transparent 67%); }
 .crop-box::after { background: linear-gradient(to bottom, transparent 33.1%, rgba(255,255,255,0.6) 33.3%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.6) 66.7%, transparent 67%); }
-.crop-h { position: absolute; width: 28px; height: 28px; z-index: 7; touch-action: none; }
-.crop-h::after { content: ""; position: absolute; background: transparent; border: 3.5px solid #FFF; box-shadow: 0 0 6px rgba(0,0,0,0.55); width: 16px; height: 16px; }
-.crop-h.nw { top: -10px; left: -10px; cursor: nwse-resize; } .crop-h.nw::after { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
-.crop-h.ne { top: -10px; right: -10px; cursor: nesw-resize; } .crop-h.ne::after { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
-.crop-h.sw { bottom: -10px; left: -10px; cursor: nesw-resize; } .crop-h.sw::after { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
-.crop-h.se { bottom: -10px; right: -10px; cursor: nwse-resize; } .crop-h.se::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
-.ie-ai-veil { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; overflow: hidden; background: rgba(8, 10, 14, 0.48); }
+.crop-h { position: absolute; width: 32px; height: 32px; z-index: 7; touch-action: none; }
+.crop-h::after { content: ""; position: absolute; border: 3.5px solid #FFF; box-shadow: 0 0 6px rgba(0,0,0,0.55); width: 16px; height: 16px; }
+.crop-h.nw { top: -12px; left: -12px; cursor: nwse-resize; } .crop-h.nw::after { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.crop-h.ne { top: -12px; right: -12px; cursor: nesw-resize; } .crop-h.ne::after { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.crop-h.sw { bottom: -12px; left: -12px; cursor: nesw-resize; } .crop-h.sw::after { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.crop-h.se { bottom: -12px; right: -12px; cursor: nwse-resize; } .crop-h.se::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.ie-ai-veil { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; overflow: hidden; background: rgba(8, 10, 14, 0.50); }
 .ie-ai-veil.open { display: flex; }
 #iePixelCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.ie-ai-card { position: relative; z-index: 2; padding: 16px 22px; border-radius: 18px; text-align: center; background: rgba(14, 17, 23, 0.88); border: 1px solid rgba(212,175,55,0.48); backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 8px; color: #FFF; font-size: 13px; font-weight: 700; }
+.ie-ai-card { position: relative; z-index: 2; padding: 16px 22px; border-radius: 18px; text-align: center; background: rgba(14, 17, 23, 0.90); border: 1px solid rgba(212,175,55,0.48); backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 8px; color: #FFF; font-size: 13px; font-weight: 700; }
 .ie-controls { flex-shrink: 0; background: #11151D; border-top: 1px solid rgba(255,255,255,0.09); padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
 .ie-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .ie-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: #1A202C; border: 1px solid rgba(255,255,255,0.10); gap: 2px; }
 .ie-seg button { border: none; background-color: transparent; color: #94A3B8; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
-.ie-seg button:hover { color: #FFF; background-color: #263042; }
 .ie-seg button.active { background-color: var(--brass-bright); color: #090B0E; font-weight: 700; }
 .ie-panel { display: none; flex-direction: column; gap: 9px; } .ie-panel.active { display: flex; }
 .ie-chip-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; align-items: center; }
@@ -466,18 +423,18 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 .ie-foot { flex-shrink: 0; padding: 11px 16px; background: #0C0F15; border-top: 1px solid rgba(255,255,255,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ie-dim-info { font-size: 11px; color: #8C98AA; font-variant-numeric: tabular-nums; }
 
-.toast { position: fixed; bottom: 20px; right: 20px; z-index: 320; background: var(--brass-bright); color: #090B0E; padding: 11px 18px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.22s var(--ease); }
+.toast { position: fixed; bottom: 20px; right: 20px; z-index: 360; background: var(--brass-bright); color: #090B0E; padding: 11px 18px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.22s var(--ease); }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 .mob-bar { display: none; }
 @media (max-width: 900px) {
-  .sidebar { inset: 0; width: 100%; max-width: 100%; border-right: none; padding: 16px 18px max(18px, env(safe-area-inset-bottom)); z-index: 120; transform: translateX(-100%); visibility: hidden; pointer-events: none; }
+  .sidebar { inset: 0; width: 100%; border-right: none; padding: 16px 18px max(18px, env(safe-area-inset-bottom)); z-index: 120; transform: translateX(-100%); visibility: hidden; pointer-events: none; }
   .sidebar.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
   .sb-close, .menu-toggle { display: inline-flex !important; }
   .main-col { margin-left: 0; padding-bottom: 84px; }
   .topbar { padding: 0 12px; height: 58px; gap: 8px; }
   .tb-sep, .tb-sub, .live-pill, .btn-refresh-txt { display: none; }
-  #btnRefresh { width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 50%; aspect-ratio: 1 / 1; }
+  #btnRefresh { width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 50%; }
   #primaryCta { padding: 0 13px; height: 34px; font-size: 12px; }
   .content { padding: 14px; }
   .search-wrap { max-width: none; }
@@ -492,11 +449,10 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 </head>
 <body>
 
-<!-- LOGIN -->
 <div class="login-shell" id="loginView">
   <form class="login-card" onsubmit="event.preventDefault();doAdminLogin();">
     <div class="login-brand">
-      <img id="loginLogoImg" src="/logo.svg" alt="BHOOMI">
+      <img id="loginLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
       <div><h1>BHOOMI</h1><p>Admin Control Console</p></div>
     </div>
     <div class="field"><label for="admUser">Username</label><input class="input" id="admUser" autocomplete="username" placeholder="Admin username" required></div>
@@ -506,12 +462,11 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
   </form>
 </div>
 
-<!-- APP SHELL -->
 <div class="app-shell" id="appShell">
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="sb-brand-left">
-        <img id="sbLogoImg" src="/logo.svg" alt="BHOOMI">
+        <img id="sbLogoImg" alt="BHOOMI" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151B' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpolygon points='50,12 73,25 50,38 27,25' fill='%23F4D473'/%3E%3Cpolygon points='25,31 47,44 25,57 5,44' fill='%234E5764'/%3E%3Cpolygon points='75,31 95,44 75,57 53,44' fill='%234E5764'/%3E%3Cpolygon points='50,49 73,62 50,75 27,62' fill='%23414956'/%3E%3Cpolygon points='27,62 50,75 50,83 27,70' fill='%238C723C'/%3E%3Cpolygon points='73,62 50,75 50,83 73,70' fill='%23E3BE5C'/%3E%3C/svg%3E">
         <div><div class="sb-brand-name">BHOOMI</div><div class="sb-brand-tag">Admin Console</div></div>
       </div>
       <button type="button" class="btn btn-icon sb-close" onclick="toggleSidebar(false)" aria-label="Close menu">
@@ -571,7 +526,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <div class="two-col">
           <div class="card">
             <div class="card-head card-head-inline"><div><h3 class="card-title">Quota Utilization</h3><div class="card-sub">Top showroom accounts</div></div><button type="button" class="btn btn-sm" onclick="switchTab('users')">View all</button></div>
-            <div class="table-wrap"><table><thead><tr><th>Account</th><th>Floor/Wall Scans</th><th>Refines</th><th>My Tiles</th><th>Status</th></tr></thead><tbody id="ovUsers"></tbody></table></div>
+            <div class="table-wrap"><table><thead><tr><th>Account</th><th>Scans</th><th>Refines</th><th>My Tiles</th><th>Status</th></tr></thead><tbody id="ovUsers"></tbody></table></div>
           </div>
           <div class="card">
             <div class="card-head card-head-inline"><div><h3 class="card-title">Recent Activity</h3><div class="card-sub">Live API &amp; admin events</div></div><button type="button" class="btn btn-sm" onclick="switchTab('export')">Audit logs</button></div>
@@ -609,9 +564,12 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
           <div class="card-head">
             <div class="card-head-row">
               <div class="search-wrap"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" id="tileSearch" placeholder="Search tile name or finish... (/)" oninput="renderTiles()"></div>
-              <button type="button" class="btn btn-sm" id="btnSelAllTiles" onclick="toggleSelectAllTiles()">Select All</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-sm" onclick="openCategoriesModal()">Manage Categories</button>
+                <button type="button" class="btn btn-sm" id="btnSelAllTiles" onclick="toggleSelectAllTiles()">Select All</button>
+              </div>
             </div>
-            <div class="seg" id="tileFilters"><button type="button" class="active" data-tf="">All</button><button type="button" data-tf="Marble">Marble</button><button type="button" data-tf="Wall Tile">Wall Tile</button><button type="button" data-tf="Wood">Wood</button><button type="button" data-tf="Terrazzo">Terrazzo</button><button type="button" data-tf="Stone">Stone</button><button type="button" data-tf="Vitrified">Vitrified</button><button type="button" data-tf="__user">User Uploads</button></div>
+            <div class="seg" id="tileFilters"></div>
             <div class="bulk-bar" id="tileBulkBar">
               <span id="tileSelLbl">0 selected</span>
               <div class="bulk-bar-actions">
@@ -624,7 +582,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         </div>
       </section>
 
-      <!-- WALL PAINTS VAULT (Luxury Asian Paints + Custom Admin Colors!) -->
+      <!-- WALL PAINTS -->
       <section class="section" id="tab-paints">
         <div class="card">
           <div class="card-head">
@@ -644,7 +602,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         </div>
       </section>
 
-      <!-- ROOM PHOTOS -->
+      <!-- ROOM PHOTOS (Lazy-loaded & Paginated for instant Admin speed!) -->
       <section class="section" id="tab-photos">
         <div class="card">
           <div class="card-head">
@@ -658,10 +616,15 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
             </div>
             <div class="card-head-row" style="align-items:center;">
               <div class="seg" id="photoFilters"><button type="button" class="active" data-pf="">All</button><button type="button" data-pf="camera">Live Camera</button><button type="button" data-pf="upload">Uploads</button><button type="button" data-pf="native_camera">Native Cam</button></div>
-              <span class="card-sub tnum" id="photoSummary">0 photos · 0.00 MB · Private</span>
+              <span class="card-sub tnum" id="photoSummary">0 photos · Private</span>
             </div>
           </div>
-          <div class="card-body"><div class="media-grid" id="photosGrid"></div></div>
+          <div class="card-body">
+            <div class="media-grid" id="photosGrid"></div>
+            <div id="photosLoadMoreWrap" style="text-align:center;margin-top:16px;display:none;">
+              <button type="button" class="btn" id="btnLoadMorePhotos" onclick="loadMorePhotos()">Load More Photos</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -712,7 +675,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
                 <div class="field"><label for="defShadow">Shadow Strength (0–100%)</label><input type="number" class="input tnum" id="defShadow" min="0" max="100" oninput="validateDefBounds(this,0,100)"></div>
                 <div class="field"><label for="defGloss">Gloss Reflection (0–100%)</label><input type="number" class="input tnum" id="defGloss" min="0" max="100" oninput="validateDefBounds(this,0,100)"></div>
               </div>
-              <div class="field" style="margin-top:8px;"><label for="defAiMode">Default Scan Mode</label><select id="defAiMode" data-custom-select><option value="with_ai">With AI (Clean plate + SAM3 mask)</option><option value="without_ai">Fast Mode (Local shadows only)</option></select></div>
+              <div class="field" style="margin-top:8px;"><label for="defAiMode">Default Scan Mode</label><select id="defAiMode" data-custom-select><option value="with_ai">Enhanced (BHOOMI AI Lighting + Vision)</option><option value="without_ai">Standard (Fast Local Shading)</option></select></div>
             </div>
           </div>
         </div>
@@ -763,7 +726,6 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
   </div>
 </div>
 
-<!-- Floating Mobile Bottom Bar -->
 <nav class="mob-bar" id="mobBar" style="display:none;">
   <button type="button" class="mob-tab active" data-mtab="overview" onclick="switchTab('overview')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Home</span></button>
   <button type="button" class="mob-tab" data-mtab="users" onclick="switchTab('users')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Users</span></button>
@@ -771,10 +733,26 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
   <button type="button" class="mob-tab" data-mtab="paints" onclick="switchTab('paints')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Paints</span></button>
 </nav>
 
+<!-- CATEGORIES MANAGER MODAL -->
+<div class="modal-backdrop" id="categoriesModal" onclick="if(event.target===this)closeModal('categoriesModal')">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head"><h3>Manage Tile Categories</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('categoriesModal')" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;">
+        <input class="input" id="newCatInput" placeholder="e.g. Onyx, Subway, Exterior..." maxlength="28" onkeydown="if(event.key==='Enter'){event.preventDefault();addGlobalCategory();}">
+        <button type="button" class="btn btn-gold" onclick="addGlobalCategory()">Add</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">Changes sync live to all showroom accounts immediately.</div>
+      <div class="cat-list-chips" id="catMgrChips"></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-gold" onclick="closeModal('categoriesModal')">Done</button></div>
+  </div>
+</div>
+
 <!-- USER MODAL -->
 <div class="modal-backdrop" id="userModal" onclick="if(event.target===this)closeModal('userModal')">
   <div class="modal">
-    <div class="modal-head"><h3 id="userModalTitle">Create User</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('userModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-head"><h3 id="userModalTitle">Create User</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('userModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="uId">
       <div class="form-grid">
@@ -787,7 +765,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <div class="field"><label for="uTileLim">Own Tile Storage Limit (0 = ∞)</label><input type="number" class="input tnum" id="uTileLim" min="0" placeholder="Inherit global"></div>
         <div class="field"><label for="uNotes">Internal Notes</label><input class="input" id="uNotes" placeholder="City, plan, dealer tier..."></div>
       </div>
-      <div class="field"><label for="uWsKey">Personal WaveSpeed API Key (Encrypted Vault)</label><div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div><div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div></div>
+      <div class="field"><label for="uWsKey">Personal AI Engine Key (Encrypted Vault)</label><div style="display:flex;gap:8px;"><input type="password" class="input" id="uWsKey" placeholder="Optional — blank keeps existing"><button type="button" class="btn btn-danger btn-sm" style="height:40px;" onclick="uClearKey=true;toast('API key will be cleared on save');">Clear</button></div><div id="uKeyHint" style="font-size:11.5px;color:var(--muted);"></div></div>
       <details style="margin:10px 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2);">Per-User Studio Defaults Override</summary>
         <div class="form-grid" style="margin-top:12px;">
@@ -810,7 +788,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 <!-- WALL PAINT MODAL -->
 <div class="modal-backdrop" id="paintModal" onclick="if(event.target===this)closeModal('paintModal')">
   <div class="modal" style="max-width:460px;">
-    <div class="modal-head"><h3 id="paintModalTitle">Add Wall Paint</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('paintModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-head"><h3 id="paintModalTitle">Add Wall Paint</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('paintModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="pId">
       <div id="pLiveBanner" style="height:68px;border-radius:14px;border:1px solid var(--border-strong);margin-bottom:14px;background:#E6DEC8;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 12px;">
@@ -832,16 +810,16 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
   </div>
 </div>
 
-<!-- TILE MODAL (With Manual Gloss Dropdown + ft/cm/mm Presets + Image Studio!) -->
+<!-- TILE MODAL -->
 <div class="modal-backdrop" id="tileModal" onclick="if(event.target===this)closeModal('tileModal')">
   <div class="modal">
-    <div class="modal-head"><h3 id="tileModalTitle">Add Tile</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('tileModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-head"><h3 id="tileModalTitle">Add Tile</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('tileModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="tId">
       <div class="dz-wrap">
         <label class="dropzone" id="tDrop">
           <img id="tPreview" src="" alt="">
-          <div class="dz-text"><strong>Click or drop tile slab / room photo</strong><span id="tFileMeta">Crop, adjust, make seamless &amp; AI-extract before saving</span></div>
+          <div class="dz-text"><strong>Click or drop tile slab / room photo</strong><span id="tFileMeta">Crop, adjust, make seamless &amp; refine with BHOOMI AI</span></div>
           <input type="file" id="tFile" accept="image/*" hidden onchange="onTileFilePicked(this.files[0])">
         </label>
         <div class="dz-actions">
@@ -851,14 +829,14 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
           </button>
           <button type="button" class="btn btn-sm" id="btnQuickAiExtract" onclick="openTileImageEditor(true)" disabled>
             <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/></svg>
-            <span>Extract Slab with AI</span>
+            <span>Extract Slab with BHOOMI AI</span>
           </button>
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field"><label for="tName">Tile Name *</label><input class="input" id="tName" placeholder="e.g. Tunis Black Marble" oninput="this.classList.toggle('is-invalid',!this.value.trim());$('tNameErr').classList.toggle('show',!this.value.trim())"><div class="val-msg" id="tNameErr">Tile name is required</div></div>
-        <div class="field"><label for="tCat">Category</label><select id="tCat" data-custom-select><option value="Marble">Marble</option><option value="Wall Tile">Wall Tile</option><option value="Wood">Wood</option><option value="Terrazzo">Terrazzo</option><option value="Stone">Stone</option><option value="Vitrified">Vitrified</option></select></div>
+        <div class="field"><label for="tCat">Category</label><div style="display:flex;gap:6px;"><select id="tCat" data-custom-select></select><button type="button" class="btn btn-icon" style="width:40px;height:40px;min-width:40px;border-radius:12px;" title="Add/delete categories" onclick="openCategoriesModal()">+</button></div></div>
         <div class="field"><label for="tFinishType">Surface Finish</label>
           <select id="tFinishType" data-custom-select onchange="onTileFinishTypeChange()">
             <option value="matte">Matte (0% — No Reflection)</option>
@@ -886,10 +864,10 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <div class="presets" style="margin-bottom:10px;" id="admSizePresets">
           <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="300" data-h="300">1×1 ft</button>
           <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="300" data-h="600">1×2 ft</button>
-          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="600" data-h="600">2×2 ft (60×60)</button>
-          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="600" data-h="1200">2×4 ft (60×120)</button>
-          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="1200" data-h="1200">4×4 ft (120×120)</button>
-          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="1200" data-h="1800">4×6 ft (120×180)</button>
+          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="600" data-h="600">2×2 ft</button>
+          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="600" data-h="1200">2×4 ft</button>
+          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="1200" data-h="1200">4×4 ft</button>
+          <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="1200" data-h="1800">4×6 ft</button>
           <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="800" data-h="800">80×80 cm</button>
           <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="800" data-h="1600">80×160 cm</button>
           <button type="button" class="btn btn-sm" style="height:27px;padding:0 10px;font-size:11px;" data-w="200" data-h="1200">Wood 20×120</button>
@@ -901,7 +879,6 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <div class="size-summary" id="admSizeSummary">Saved as 600 × 1,200 mm · 2×4 ft · 60×120 cm</div>
       </div>
 
-      <!-- FIXED: Manual Reflection / Gloss Strength with DROPDOWN preset menu + filled slider! -->
       <div class="field" style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <label for="tGlossPreset" style="margin:0;">Manual Reflection / Gloss Strength</label>
@@ -937,7 +914,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
   </div>
 </div>
 
-<!-- TILE IMAGE STUDIO EDITOR MODAL -->
+<!-- TILE IMAGE STUDIO EDITOR -->
 <div class="modal-backdrop" id="imgEditorModal">
   <div class="modal ie-modal">
     <div class="ie-head">
@@ -945,11 +922,9 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <h3>Tile Image Studio</h3>
         <button type="button" class="btn btn-sm ie-btn-dark" id="ieOrigBtn" style="height:28px;padding:0 10px;font-size:11px;" onclick="toggleIeOriginal()">Original</button>
         <button type="button" class="btn btn-sm ie-btn-dark" id="ieRepeatBtn" style="height:28px;padding:0 10px;font-size:11px;" onclick="toggleIeRepeat()">2×2 Check</button>
-        <button type="button" class="btn btn-sm ie-btn-dark" style="height:28px;padding:0 10px;font-size:11px;" onclick="makeIeSeamless()" title="Trim borders & blend opposite edges seamlessly">Make Seamless</button>
+        <button type="button" class="btn btn-sm ie-btn-dark" style="height:28px;padding:0 10px;font-size:11px;" onclick="makeIeSeamless()">Make Seamless</button>
       </div>
-      <button type="button" class="btn btn-icon ie-btn-dark" style="width:32px;height:32px;min-width:32px;min-height:32px;" onclick="closeTileImageEditor()" aria-label="Close editor">
-        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <button type="button" class="btn btn-icon ie-btn-dark" style="width:32px;height:32px;min-width:32px;min-height:32px;" onclick="closeTileImageEditor()" aria-label="Close editor">×</button>
     </div>
 
     <div class="ie-stage" id="ieStage">
@@ -957,8 +932,8 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <canvas id="iePixelCanvas"></canvas>
         <div class="ie-ai-card">
           <span class="spin" style="width:24px;height:24px;border-width:2.5px;"></span>
-          <span id="ieAiTitle">Extracting seamless tile slab…</span>
-          <span id="ieAiSub" style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; lighting via Flux AI</span>
+          <span id="ieAiTitle">Extracting borderless tile slab…</span>
+          <span id="ieAiSub" style="font-size:11px;font-weight:500;color:#CBD5E1;">Removing borders &amp; lighting via BHOOMI AI</span>
         </div>
       </div>
 
@@ -984,7 +959,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
           <button type="button" class="btn btn-sm ie-btn-dark" id="ieUndoAiBtn" style="display:none;height:31px;" onclick="undoIeAi()">Undo AI</button>
           <button type="button" class="btn btn-sm btn-ai" id="ieAiBtn" onclick="runTileAiExtract()">
             <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.3L20.5 10l-6.4 1.7L12 18l-2.1-6.3L3.5 10l6.4-1.7L12 2z"/></svg>
-            <span>Refine with AI (Flux)</span>
+            <span>Refine with BHOOMI AI</span>
           </button>
         </div>
       </div>
@@ -993,10 +968,10 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
         <div class="ie-chip-row" id="ieAspectChips">
           <button type="button" class="ie-chip active" data-ar="free" onclick="setIeAspect('free')">Free</button>
           <button type="button" class="ie-chip" data-ar="match" onclick="setIeAspect('match')">Match Tile Size</button>
-          <button type="button" class="ie-chip" data-ar="1" onclick="setIeAspect('1')">1:1 (2×2 / 4×4)</button>
-          <button type="button" class="ie-chip" data-ar="0.5" onclick="setIeAspect('0.5')">1:2 (2×4)</button>
-          <button type="button" class="ie-chip" data-ar="0.6667" onclick="setIeAspect('0.6667')">2:3 (4×6)</button>
-          <button type="button" class="ie-chip" data-ar="0.1667" onclick="setIeAspect('0.1667')">1:6 (Wood)</button>
+          <button type="button" class="ie-chip" data-ar="1" onclick="setIeAspect('1')">1:1</button>
+          <button type="button" class="ie-chip" data-ar="0.5" onclick="setIeAspect('0.5')">1:2</button>
+          <button type="button" class="ie-chip" data-ar="0.6667" onclick="setIeAspect('0.6667')">2:3</button>
+          <button type="button" class="ie-chip" data-ar="0.1667" onclick="setIeAspect('0.1667')">1:6 Wood</button>
           <button type="button" class="ie-chip" data-ar="1.3333" onclick="setIeAspect('1.3333')">4:3</button>
           <button type="button" class="ie-chip" onclick="ieRotate90(-90)" style="margin-left:auto;">↺ 90°</button>
           <button type="button" class="ie-chip" onclick="ieRotate90(90)">↻ 90°</button>
@@ -1035,7 +1010,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 <!-- DEMO MODAL -->
 <div class="modal-backdrop" id="demoModal" onclick="if(event.target===this)closeModal('demoModal')">
   <div class="modal">
-    <div class="modal-head"><h3 id="demoModalTitle">Upload Demo Room</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('demoModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-head"><h3 id="demoModalTitle">Upload Demo Room</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('demoModal')" aria-label="Close">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="dId">
       <label class="dropzone" id="dDrop" style="margin-bottom:14px;"><img id="dPreview" src="" alt=""><div class="dz-text"><strong>Click or drop room photo</strong><span id="dFileMeta">Optimized to WebP before upload</span></div><input type="file" id="dFile" accept="image/*" hidden onchange="handleDzFile(this.files[0],'dPreview','dFileMeta')"></label>
@@ -1054,7 +1029,7 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 <!-- PHOTO LIGHTBOX -->
 <div class="modal-backdrop" id="photoLbModal" onclick="if(event.target===this)closeModal('photoLbModal')">
   <div class="modal" style="max-width:780px;">
-    <div class="modal-head"><h3 id="lbTitle">Room Photo</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('photoLbModal')" aria-label="Close"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-head"><h3 id="lbTitle">Room Photo</h3><button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('photoLbModal')" aria-label="Close">×</button></div>
     <div class="modal-body" id="lbBody"></div>
     <div class="modal-foot"><button type="button" class="btn" onclick="closeModal('photoLbModal')">Close</button><a class="btn btn-gold" id="lbDownloadBtn" href="#" download>Download Photo</a></div>
   </div>
@@ -1075,9 +1050,32 @@ details.meta-drop[open] > summary svg { transform: rotate(180deg); }
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API = '';
+const SNAP_KEY = 'bhoomi_admin_snap_v2';
 const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%231C212B'/%3E%3C/svg%3E";
-const DEFAULT_LOGO_URI = $('appFavicon').getAttribute('href');
+const DEFAULT_CATEGORIES = ['Marble', 'Wall Tile', 'Wood', 'Terrazzo', 'Stone', 'Vitrified'];
 const RT_CH = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bhoomi_realtime') : null;
+
+// Safe Logo & Favicon Auto-Upgrade (Inline SVG default -> /logo.svg -> /logo.png)
+(function resolveBrandLogos() {
+  const candidates = ['/logo.svg', '/logo.png'];
+  const tryNext = idx => {
+    if (idx >= candidates.length) return;
+    const url = candidates[idx];
+    fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(r => {
+      const ct = (r.headers.get('Content-Type') || '').toLowerCase();
+      if (!r.ok || (!ct.includes('image') && !ct.includes('svg'))) return tryNext(idx + 1);
+      const im = new Image();
+      im.onload = () => {
+        ['loginLogoImg', 'sbLogoImg'].forEach(id => { if ($(id)) $(id).src = url; });
+        const fav = $('appFavicon'); if (fav) { fav.type = url.endsWith('.svg') ? 'image/svg+xml' : 'image/png'; fav.href = url; }
+        if ($('appleTouchIcon')) $('appleTouchIcon').href = url;
+      };
+      im.onerror = () => tryNext(idx + 1);
+      im.src = url;
+    }).catch(() => tryNext(idx + 1));
+  };
+  tryNext(0);
+})();
 
 const NOMINAL_FT = { 150:'0.5', 200:'0.65', 300:'1', 400:'1.3', 450:'1.5', 600:'2', 800:'2.6', 900:'3', 1000:'3.3', 1200:'4', 1600:'5.2', 1800:'6', 2400:'8', 3000:'10' };
 const mmToFtLabel = mm => NOMINAL_FT[Math.round(mm)] || (mm / 304.8).toFixed(1).replace(/\.0$/, '');
@@ -1091,42 +1089,64 @@ function validateDefBounds(el, min, max) { const v = Number(el.value); el.classL
 function syncSliderTrack(i) { if (!i) return; const mn = parseFloat(i.min || 0), mx = parseFloat(i.max || 100), v = parseFloat(i.value || 0); i.style.setProperty('--pct', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 0).toFixed(1) + '%'); }
 document.addEventListener('input', e => { if (e.target?.type === 'range') syncSliderTrack(e.target); });
 
-(function initLogoAsset() {
-  ['loginLogoImg', 'sbLogoImg'].forEach(id => { const im = $(id); if (im) im.onerror = () => { im.onerror = null; im.src = DEFAULT_LOGO_URI; }; });
-  fetch('/logo.svg', { method: 'HEAD' }).then(r => { if (r.ok && (r.headers.get('Content-Type') || '').includes('svg')) $('appFavicon').href = '/logo.svg'; }).catch(() => {});
-})();
-
 let TOKEN = sessionStorage.getItem('bhoomi_admin_token') || '';
 let ADMIN_NAME = sessionStorage.getItem('bhoomi_admin_user') || 'Admin';
-let DATA = { overview:{}, users:[], tiles:[], paints:[], demos:[], photos:[], cache:[], logs:[], settings:{} };
+let DATA = { overview:{}, users:[], tiles:[], paints:[], categories:DEFAULT_CATEGORIES.slice(), demos:[], photos:[], cache:[], logs:[], settings:{} };
+let lazyLoaded = { photos: false, cache: false, logs: false };
+let photosMeta = { total_count: 0, has_more: false, offset: 0 };
 let uFilter = 'all', tFilter = '', pFilter = '', cFilter = '', lFilter = '', uClearKey = false, confirmCb = null;
 let currentTab = 'overview', syncVersion = 0, syncTimer = null;
 let selUsers = new Set(), selTiles = new Set(), selPaints = new Set(), selDemos = new Set(), selCache = new Set(), selectedPhotoKeys = new Set();
+let admSizeUnit = 'mm', curTileWmm = 600, curTileHmm = 1200, editedTileDataUrl = null, currentTileSrcUrl = '';
 
-let admSizeUnit = 'mm', curTileWmm = 600, curTileHmm = 1200;
-let editedTileDataUrl = null, currentTileSrcUrl = '';
-
-// Manual Gloss Dropdown + Slider Sync
-function onGlossPresetChange(val) {
-  if (val === 'custom') return;
-  const n = clamp(Number(val) || 0, 0, 100);
-  syncGlossSliderUI(n, true);
-}
+// Gloss Preset Dropdown + Slider Sync
+function onGlossPresetChange(val) { if (val === 'custom') return; syncGlossSliderUI(clamp(Number(val) || 0, 0, 100), true); }
 function syncGlossSliderUI(val, fromPreset = false) {
   const n = clamp(Math.round(Number(val) || 0), 0, 100);
-  $('tGlossRange').value = n;
-  $('tGloss').value = n;
+  $('tGlossRange').value = n; $('tGloss').value = n;
   $('tGlossBadge').textContent = n === 0 ? '0% Locked' : `${n}%`;
   syncSliderTrack($('tGlossRange'));
   if (!fromPreset) {
-    const sel = $('tGlossPreset');
-    const found = Array.from(sel.options).find(o => o.value === String(n));
-    sel.value = found ? found.value : 'custom';
-    syncCustomSelect(sel);
+    const sel = $('tGlossPreset'), found = Array.from(sel.options).find(o => o.value === String(n));
+    sel.value = found ? found.value : 'custom'; syncCustomSelect(sel);
   }
 }
 
-// Tile Size Units & Presets
+// Categories Manager
+function populateAdminCategoryUI() {
+  const cats = DATA.categories?.length ? DATA.categories : DEFAULT_CATEGORIES;
+  // Filter bar
+  const tf = $('tileFilters');
+  tf.innerHTML = `<button type="button" class="${tFilter === '' ? 'active' : ''}" data-tf="">All</button>` +
+    cats.map(c => `<button type="button" class="${tFilter === c ? 'active' : ''}" data-tf="${esc(c)}">${esc(c)}</button>`).join('') +
+    `<button type="button" class="${tFilter === '__user' ? 'active' : ''}" data-tf="__user">User Uploads</button>`;
+  // Tile modal category select
+  const sel = $('tCat'), curVal = sel.value;
+  sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (cats.includes(curVal)) sel.value = curVal;
+  else if (curVal && !cats.includes(curVal)) { const o = document.createElement('option'); o.value = curVal; o.textContent = curVal; sel.appendChild(o); sel.value = curVal; }
+  syncCustomSelect(sel);
+  // Category modal chips
+  $('catMgrChips').innerHTML = cats.map(c => `<span class="cat-chip-row"><span>${esc(c)}</span><button type="button" class="cat-chip-del" title="Delete category" onclick="delGlobalCategory('${esc(c).replace(/'/g, "\\'")}')">×</button></span>`).join('');
+}
+function openCategoriesModal() { populateAdminCategoryUI(); openModal('categoriesModal'); }
+async function persistCategories(next) {
+  const res = await api('/api/admin/categories', { method: 'PUT', body: JSON.stringify({ categories: next }) });
+  DATA.categories = res.categories; populateAdminCategoryUI(); broadcastSync(res.version); saveAdminSnap();
+}
+async function addGlobalCategory() {
+  const inp = $('newCatInput'), name = inp.value.trim().slice(0, 28);
+  if (name.length < 2) return toast('Enter at least 2 characters.');
+  if (DATA.categories.some(c => c.toLowerCase() === name.toLowerCase())) return toast('Category already exists.');
+  try { await persistCategories([...DATA.categories, name]); inp.value = ''; toast(`Added "${name}" · Live`); } catch (e) { toast(e.message); }
+}
+async function delGlobalCategory(name) {
+  if (DATA.categories.length <= 1) return toast('Keep at least one category.');
+  if (!(await askConfirm('Delete Category', `Remove "${name}" from global categories? Existing tiles keep their label.`, 'Delete'))) return;
+  try { await persistCategories(DATA.categories.filter(c => c !== name)); if (tFilter === name) tFilter = ''; renderTiles(); toast(`Removed "${name}"`); } catch (e) { toast(e.message); }
+}
+
+// Tile Size Presets
 function mmToU(mm, u) { return u === 'ft' ? Number((mm / 304.8).toFixed(2)) : (u === 'cm' ? Number((mm / 10).toFixed(1)) : Math.round(mm)); }
 function uToMm(v, u) { const n = Number(v); if (!Number.isFinite(n) || n <= 0) return 0; return u === 'ft' ? Math.round(n * 304.8) : (u === 'cm' ? Math.round(n * 10) : Math.round(n)); }
 function syncAdmSizeSummary() {
@@ -1138,19 +1158,17 @@ function setAdminSizeUnit(u) {
   document.querySelectorAll('#admUnitPills button').forEach(b => b.classList.toggle('active', b.dataset.u === u));
   $('admLblW').textContent = `Width (${u})`; $('admLblH').textContent = `Height (${u})`;
   $('tW').value = mmToU(curTileWmm, u); $('tH').value = mmToU(curTileHmm, u);
-  $('tW').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
-  $('tH').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
+  $('tW').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10'); $('tH').step = u === 'ft' ? '0.1' : (u === 'cm' ? '1' : '10');
   syncAdmSizeSummary();
 }
 function onAdminDimInput() {
   const w = uToMm($('tW').value, admSizeUnit), h = uToMm($('tH').value, admSizeUnit);
   const okW = w >= 50 && w <= 3000, okH = h >= 50 && h <= 3000;
   $('tW').classList.toggle('is-invalid', !okW); $('tH').classList.toggle('is-invalid', !okH);
-  if (okW) curTileWmm = w; if (okH) curTileHmm = h;
-  syncAdmSizeSummary();
+  if (okW) curTileWmm = w; if (okH) curTileHmm = h; syncAdmSizeSummary();
 }
 function swapAdminTileDims() { [curTileWmm, curTileHmm] = [curTileHmm, curTileWmm]; $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); syncAdmSizeSummary(); }
-$('admSizePresets').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; curTileWmm = Number(b.dataset.w); curTileHmm = Number(b.dataset.h); $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); $('tW').classList.remove('is-invalid'); $('tH').classList.remove('is-invalid'); syncAdmSizeSummary(); bumpEl($('admSizeSummary')); });
+$('admSizePresets').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; curTileWmm = Number(b.dataset.w); curTileHmm = Number(b.dataset.h); $('tW').value = mmToU(curTileWmm, admSizeUnit); $('tH').value = mmToU(curTileHmm, admSizeUnit); syncAdmSizeSummary(); bumpEl($('admSizeSummary')); });
 
 function setTileImgButtons(enabled) { $('btnOpenImgEditor').disabled = !enabled; $('btnQuickAiExtract').disabled = !enabled; }
 function onTileFilePicked(file) {
@@ -1159,155 +1177,96 @@ function onTileFilePicked(file) {
   if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl);
   currentTileSrcUrl = URL.createObjectURL(file);
   $('tPreview').src = currentTileSrcUrl;
-  $('tFileMeta').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB) — crop or AI-extract below`;
+  $('tFileMeta').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB) — crop or refine with BHOOMI AI`;
   setTileImgButtons(true);
 }
 
 // =============================================================================
-// TILE IMAGE STUDIO EDITOR (Aspect-locked, Auto-Trim Borders, Seamless Blend, Flux AI)
+// TILE IMAGE STUDIO (Enhanced Border Auto-Trim + Seamless Blend + BHOOMI AI)
 // =============================================================================
 const IE = {
   origBitmap: null, curBitmap: null, prevBeforeAi: null,
-  rot90: 0, angle: 0, flipH: false, flipV: false,
-  bri: 0, con: 0, sat: 0, warm: 0,
-  aspect: 'free', showOrig: false, showRepeat: false,
-  crop: { x: 0, y: 0, w: 1, h: 1 },
+  rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0,
+  aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 },
   drag: null, aiBusy: false, pxRaf: 0, dispW: 0, dispH: 0,
 };
-
 async function loadImageToCanvasBitmap(src) {
   const r = await fetch(src, src.startsWith('data:') || src.startsWith('blob:') ? {} : { mode: 'cors' });
-  if (!r.ok) throw new Error('Could not load tile image for editing.');
+  if (!r.ok) throw new Error('Could not load tile image.');
   const blob = await r.blob();
-  try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); }
-  catch (_) { return await createImageBitmap(blob); }
+  try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (_) { return await createImageBitmap(blob); }
 }
-
-// Auto-trim uniform outer border margins (white/black/frame bars)
 function autoTrimBorderCanvas(srcCv) {
-  const w = srcCv.width, h = srcCv.height, ctx = srcCv.getContext('2d', { willReadFrequently: true });
-  const data = ctx.getImageData(0, 0, w, h).data;
-  const rowDiff = y => {
-    let minL = 255, maxL = 0;
-    for (let x = 0; x < w; x += Math.max(1, Math.floor(w / 48))) {
-      const i = (y * w + x) * 4, l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-      if (l < minL) minL = l; if (l > maxL) maxL = l;
-    }
-    return maxL - minL;
+  const w = srcCv.width, h = srcCv.height, data = srcCv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const statsRow = y => {
+    let minL = 255, maxL = 0, sR = 0, sG = 0, sB = 0, c = 0;
+    const step = Math.max(1, Math.floor(w / 48));
+    for (let x = 0; x < w; x += step) { const i = (y * w + x) * 4, r = data[i], g = data[i+1], b = data[i+2], l = 0.299*r + 0.587*g + 0.114*b; if (l < minL) minL = l; if (l > maxL) maxL = l; sR += r; sG += g; sB += b; c++; }
+    return { span: maxL - minL, r: sR/c, g: sG/c, b: sB/c };
   };
-  const colDiff = x => {
-    let minL = 255, maxL = 0;
-    for (let y = 0; y < h; y += Math.max(1, Math.floor(h / 48))) {
-      const i = (y * w + x) * 4, l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-      if (l < minL) minL = l; if (l > maxL) maxL = l;
-    }
-    return maxL - minL;
+  const statsCol = x => {
+    let minL = 255, maxL = 0, sR = 0, sG = 0, sB = 0, c = 0;
+    const step = Math.max(1, Math.floor(h / 48));
+    for (let y = 0; y < h; y += step) { const i = (y * w + x) * 4, r = data[i], g = data[i+1], b = data[i+2], l = 0.299*r + 0.587*g + 0.114*b; if (l < minL) minL = l; if (l > maxL) maxL = l; sR += r; sG += g; sB += b; c++; }
+    return { span: maxL - minL, r: sR/c, g: sG/c, b: sB/c };
   };
-  const maxTrim = Math.floor(Math.min(w, h) * 0.08);
+  const isNearWhiteOrBlack = s => (s.r > 240 && s.g > 240 && s.b > 240) || (s.r < 16 && s.g < 16 && s.b < 16);
+  const maxTrim = Math.floor(Math.min(w, h) * 0.14);
   let top = 0, bot = h - 1, left = 0, right = w - 1;
-  while (top < maxTrim && rowDiff(top) < 10) top++;
-  while (bot > h - 1 - maxTrim && rowDiff(bot) < 10) bot--;
-  while (left < maxTrim && colDiff(left) < 10) left++;
-  while (right > w - 1 - maxTrim && colDiff(right) < 10) right--;
-  // Extra 1px safety shave so faint 1px anti-aliased edge never survives
-  if (top > 0) top += 1; if (bot < h - 1) bot -= 1; if (left > 0) left += 1; if (right < w - 1) right -= 1;
+  while (top < maxTrim) { const s = statsRow(top); if (s.span < 12 || isNearWhiteOrBlack(s)) top++; else break; }
+  while (bot > h - 1 - maxTrim) { const s = statsRow(bot); if (s.span < 12 || isNearWhiteOrBlack(s)) bot--; else break; }
+  while (left < maxTrim) { const s = statsCol(left); if (s.span < 12 || isNearWhiteOrBlack(s)) left++; else break; }
+  while (right > w - 1 - maxTrim) { const s = statsCol(right); if (s.span < 12 || isNearWhiteOrBlack(s)) right--; else break; }
+  if (top > 0) top += 2; if (bot < h - 1) bot -= 2; if (left > 0) left += 2; if (right < w - 1) right -= 2;
   const nw = Math.max(64, right - left + 1), nh = Math.max(64, bot - top + 1);
   if (nw === w && nh === h) return srcCv;
   const out = document.createElement('canvas'); out.width = nw; out.height = nh;
   out.getContext('2d').drawImage(srcCv, left, top, nw, nh, 0, 0, nw, nh);
   return out;
 }
-
-// Seamless periodic crossfade edge blend (removes visible seam in 2×2 tile repeat!)
 function makeSeamlessCanvas(srcCv, blendFrac = 0.14) {
-  const trimmed = autoTrimBorderCanvas(srcCv);
-  const w = trimmed.width, h = trimmed.height;
+  const trimmed = autoTrimBorderCanvas(srcCv), w = trimmed.width, h = trimmed.height;
   const out = document.createElement('canvas'); out.width = w; out.height = h;
-  const oCtx = out.getContext('2d', { willReadFrequently: true });
-  oCtx.drawImage(trimmed, 0, 0);
+  const oCtx = out.getContext('2d', { willReadFrequently: true }); oCtx.drawImage(trimmed, 0, 0);
   const base = oCtx.getImageData(0, 0, w, h);
-
   const shift = document.createElement('canvas'); shift.width = w; shift.height = h;
-  const sCtx = shift.getContext('2d', { willReadFrequently: true });
-  const hx = w >> 1, hy = h >> 1;
-  sCtx.drawImage(trimmed, hx, hy); sCtx.drawImage(trimmed, hx - w, hy);
-  sCtx.drawImage(trimmed, hx, hy - h); sCtx.drawImage(trimmed, hx - w, hy - h);
-  const sh = sCtx.getImageData(0, 0, w, h);
-
-  const bd = base.data, sd = sh.data, bw = Math.max(4, w * blendFrac), bh = Math.max(4, h * blendFrac);
-  for (let y = 0; y < h; y++) {
-    const dy = Math.min(y, h - 1 - y);
-    const ty = dy >= bh ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dy / bh)));
-    for (let x = 0; x < w; x++) {
-      const dx = Math.min(x, w - 1 - x);
-      const tx = dx >= bw ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dx / bw)));
-      const a = Math.max(tx, ty);
-      if (a <= 0.001) continue;
-      const i = (y * w + x) * 4;
-      bd[i] = Math.round(bd[i] * (1 - a) + sd[i] * a);
-      bd[i + 1] = Math.round(bd[i + 1] * (1 - a) + sd[i + 1] * a);
-      bd[i + 2] = Math.round(bd[i + 2] * (1 - a) + sd[i + 2] * a);
-    }
-  }
-  oCtx.putImageData(base, 0, 0);
-  return out;
+  const sCtx = shift.getContext('2d', { willReadFrequently: true }), hx = w >> 1, hy = h >> 1;
+  sCtx.drawImage(trimmed, hx, hy); sCtx.drawImage(trimmed, hx - w, hy); sCtx.drawImage(trimmed, hx, hy - h); sCtx.drawImage(trimmed, hx - w, hy - h);
+  const sd = sCtx.getImageData(0, 0, w, h).data, bd = base.data, bw = Math.max(4, w * blendFrac), bh = Math.max(4, h * blendFrac);
+  for (let y = 0; y < h; y++) { const dy = Math.min(y, h - 1 - y), ty = dy >= bh ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dy / bh))); for (let x = 0; x < w; x++) { const dx = Math.min(x, w - 1 - x), tx = dx >= bw ? 0 : 0.5 * (1 + Math.cos(Math.PI * (dx / bw))), a = Math.max(tx, ty); if (a <= 0.001) continue; const i = (y * w + x) * 4; bd[i] = Math.round(bd[i]*(1-a) + sd[i]*a); bd[i+1] = Math.round(bd[i+1]*(1-a) + sd[i+1]*a); bd[i+2] = Math.round(bd[i+2]*(1-a) + sd[i+2]*a); } }
+  oCtx.putImageData(base, 0, 0); return out;
 }
-
 async function makeIeSeamless() {
   if (!IE.curBitmap || IE.aiBusy) return;
   IE.prevBeforeAi = IE.curBitmap;
-  const out = makeSeamlessCanvas(buildIeOutputCanvas(1536), 0.14);
-  IE.curBitmap = await createImageBitmap(out);
-  IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false;
-  IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
-  $('ieAngle').value = 0; $('ieBri').value = 0; $('ieCon').value = 0; $('ieSat').value = 0; $('ieWarm').value = 0;
-  $('ieUndoAiBtn').style.display = 'inline-flex';
-  onIeTransformChange();
-  if (!IE.showRepeat) toggleIeRepeat();
-  toast('Borders trimmed & edges blended seamlessly!');
+  IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(buildIeOutputCanvas(1536), 0.14));
+  IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false; IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
+  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
+  $('ieUndoAiBtn').style.display = 'inline-flex'; onIeTransformChange();
+  if (!IE.showRepeat) toggleIeRepeat(); toast('Borders trimmed & edges blended!');
 }
-
 function startIePixelAnim() {
   stopIePixelAnim();
-  const cv = $('iePixelCanvas'), host = $('ieStage'), r = host.getBoundingClientRect();
+  const cv = $('iePixelCanvas'), r = $('ieStage').getBoundingClientRect();
   cv.width = Math.max(120, Math.round(r.width)); cv.height = Math.max(120, Math.round(r.height));
   const step = 22, cols = Math.ceil(cv.width / step), rows = Math.ceil(cv.height / step), cells = [];
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push({ x: x * step, y: y * step, ph: Math.random() * 6.28, sp: 2 + Math.random() * 2.4, d: (x / cols) * 0.55 + (y / rows) * 0.45, g: Math.random() < 0.28 });
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push({ x: x*step, y: y*step, ph: Math.random()*6.28, sp: 2+Math.random()*2.4, d: (x/cols)*0.55+(y/rows)*0.45, g: Math.random()<0.28 });
   const ctx = cv.getContext('2d');
-  const tick = now => {
-    if (!$('ieAiVeil').classList.contains('open')) return stopIePixelAnim();
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    const t = now * 0.001, sw = (t * 0.44) % 1.35 - 0.18;
-    for (const c of cells) {
-      const wave = Math.sin(t * c.sp + c.ph) * 0.5 + 0.5, dist = Math.abs(c.d - sw), band = dist < 0.18 ? 1 - dist / 0.18 : 0, a = wave * 0.13 + band * 0.36;
-      if (a < 0.05) continue;
-      ctx.fillStyle = c.g && band > 0.2 ? `rgba(212,175,55,${(a * 0.85).toFixed(2)})` : `rgba(255,255,255,${(a * 0.46).toFixed(2)})`;
-      ctx.fillRect(c.x + 1, c.y + 1, step - 2, step - 2);
-    }
-    IE.pxRaf = requestAnimationFrame(tick);
-  };
+  const tick = now => { if (!$('ieAiVeil').classList.contains('open')) return stopIePixelAnim(); ctx.clearRect(0,0,cv.width,cv.height); const t=now*0.001, sw=(t*0.44)%1.35-0.18; for (const c of cells) { const wv=Math.sin(t*c.sp+c.ph)*0.5+0.5, di=Math.abs(c.d-sw), b=di<0.18?1-di/0.18:0, a=wv*0.13+b*0.36; if (a<0.05) continue; ctx.fillStyle=c.g&&b>0.2?`rgba(212,175,55,${(a*0.85).toFixed(2)})`:`rgba(255,255,255,${(a*0.46).toFixed(2)})`; ctx.fillRect(c.x+1,c.y+1,step-2,step-2); } IE.pxRaf = requestAnimationFrame(tick); };
   IE.pxRaf = requestAnimationFrame(tick);
 }
 function stopIePixelAnim() { if (IE.pxRaf) { cancelAnimationFrame(IE.pxRaf); IE.pxRaf = 0; } }
-
 async function openTileImageEditor(autoRunAi = false) {
-  const src = editedTileDataUrl || currentTileSrcUrl;
-  if (!src) return toast('Upload a tile image first.');
+  const src = editedTileDataUrl || currentTileSrcUrl; if (!src) return toast('Upload a tile image first.');
   try {
     const bmp = await loadImageToCanvasBitmap(src);
-    IE.origBitmap = bmp; IE.curBitmap = bmp; IE.prevBeforeAi = null;
-    IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false;
-    IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0;
-    IE.aspect = 'free'; IE.showOrig = false; IE.showRepeat = false;
-    IE.crop = { x: 0, y: 0, w: 1, h: 1 };
+    Object.assign(IE, { origBitmap: bmp, curBitmap: bmp, prevBeforeAi: null, rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0, aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 } });
     ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => { $(id).value = 0; syncSliderTrack($(id)); });
     $('ieUndoAiBtn').style.display = 'none'; $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active');
     $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = 'block';
     document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === 'free'));
     $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active');
-    switchIeTab('crop'); openModal('imgEditorModal');
-    await new Promise(r => requestAnimationFrame(r));
-    renderIeCanvas();
+    switchIeTab('crop'); openModal('imgEditorModal'); await new Promise(r => requestAnimationFrame(r)); renderIeCanvas();
     if (autoRunAi) runTileAiExtract();
   } catch (e) { toast(e.message || 'Could not open image editor.'); }
 }
@@ -1315,89 +1274,54 @@ function closeTileImageEditor() { if (IE.aiBusy) return; stopIePixelAnim(); clos
 function switchIeTab(name) { document.querySelectorAll('#ieTabSeg button').forEach(b => b.classList.toggle('active', b.dataset.ietab === name)); $('iePanelCrop').classList.toggle('active', name === 'crop'); $('iePanelAdjust').classList.toggle('active', name === 'adjust'); }
 function getIeTargetRatio() { if (IE.aspect === 'free') return null; if (IE.aspect === 'match') return curTileWmm / Math.max(1, curTileHmm); const v = Number(IE.aspect); return Number.isFinite(v) && v > 0 ? v : null; }
 function setIeAspect(ar) {
-  IE.aspect = ar;
-  document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === ar));
+  IE.aspect = ar; document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === ar));
   const ratio = getIeTargetRatio();
-  if (ratio && IE.dispW && IE.dispH) {
-    const imgR = IE.dispW / IE.dispH;
-    let cw = IE.crop.w, ch = IE.crop.h;
-    if (imgR / ratio > 1) { ch = IE.crop.h; cw = clamp((ch * ratio) / imgR, 0.12, 1); }
-    else { cw = IE.crop.w; ch = clamp((cw * imgR) / ratio, 0.12, 1); }
-    const cx = IE.crop.x + IE.crop.w / 2, cy = IE.crop.y + IE.crop.h / 2;
-    IE.crop = { x: clamp(cx - cw / 2, 0, 1 - cw), y: clamp(cy - ch / 2, 0, 1 - ch), w: cw, h: ch };
-    syncIeCropBox();
-  }
+  if (ratio && IE.dispW && IE.dispH) { const imgR = IE.dispW / IE.dispH; let cw = IE.crop.w, ch = IE.crop.h; if (imgR / ratio > 1) cw = clamp((ch * ratio) / imgR, 0.12, 1); else ch = clamp((cw * imgR) / ratio, 0.12, 1); const cx = IE.crop.x + IE.crop.w / 2, cy = IE.crop.y + IE.crop.h / 2; IE.crop = { x: clamp(cx - cw / 2, 0, 1 - cw), y: clamp(cy - ch / 2, 0, 1 - ch), w: cw, h: ch }; syncIeCropBox(); }
 }
 function ieRotate90(deg) { IE.rot90 = (IE.rot90 + deg + 360) % 360; IE.crop = { x: 0, y: 0, w: 1, h: 1 }; renderIeCanvas(); }
 function ieToggleFlip(axis) { if (axis === 'h') { IE.flipH = !IE.flipH; $('ieFlipH').classList.toggle('active', IE.flipH); } else { IE.flipV = !IE.flipV; $('ieFlipV').classList.toggle('active', IE.flipV); } renderIeCanvas(); }
 function toggleIeOriginal() { IE.showOrig = !IE.showOrig; $('ieOrigBtn').classList.toggle('active', IE.showOrig); $('ieCropBox').style.display = (IE.showOrig || IE.showRepeat) ? 'none' : 'block'; renderIeCanvas(); }
-function toggleIeRepeat() { IE.showRepeat = !IE.showRepeat; $('ieRepeatBtn').classList.toggle('active', IE.showRepeat); if (IE.showRepeat) { const out = buildIeOutputCanvas(512); $('ieTilePreview').style.backgroundImage = `url(${out.toDataURL('image/jpeg', 0.85)})`; $('ieTilePreview').classList.add('open'); $('ieCropBox').style.display = 'none'; } else { $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = IE.showOrig ? 'none' : 'block'; } }
+function toggleIeRepeat() { IE.showRepeat = !IE.showRepeat; $('ieRepeatBtn').classList.toggle('active', IE.showRepeat); if (IE.showRepeat) { $('ieTilePreview').style.backgroundImage = `url(${buildIeOutputCanvas(512).toDataURL('image/jpeg', 0.85)})`; $('ieTilePreview').classList.add('open'); $('ieCropBox').style.display = 'none'; } else { $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = IE.showOrig ? 'none' : 'block'; } }
 function onIeTransformChange() {
   IE.angle = Number($('ieAngle').value) || 0; IE.bri = Number($('ieBri').value) || 0; IE.con = Number($('ieCon').value) || 0; IE.sat = Number($('ieSat').value) || 0; IE.warm = Number($('ieWarm').value) || 0;
-  $('ieAngleVal').textContent = `${IE.angle.toFixed(1)}°`;
-  $('ieBriVal').textContent = IE.bri > 0 ? `+${IE.bri}` : `${IE.bri}`; $('ieConVal').textContent = IE.con > 0 ? `+${IE.con}` : `${IE.con}`;
-  $('ieSatVal').textContent = IE.sat > 0 ? `+${IE.sat}` : `${IE.sat}`; $('ieWarmVal').textContent = IE.warm > 0 ? `+${IE.warm}` : `${IE.warm}`;
-  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => syncSliderTrack($(id)));
-  renderIeCanvas();
+  $('ieAngleVal').textContent = `${IE.angle.toFixed(1)}°`; $('ieBriVal').textContent = IE.bri > 0 ? `+${IE.bri}` : `${IE.bri}`; $('ieConVal').textContent = IE.con > 0 ? `+${IE.con}` : `${IE.con}`; $('ieSatVal').textContent = IE.sat > 0 ? `+${IE.sat}` : `${IE.sat}`; $('ieWarmVal').textContent = IE.warm > 0 ? `+${IE.warm}` : `${IE.warm}`;
+  ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => syncSliderTrack($(id))); renderIeCanvas();
 }
 function resetIeAll() {
-  IE.curBitmap = IE.origBitmap; IE.prevBeforeAi = null; IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false;
-  IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.aspect = 'free'; IE.showOrig = false; IE.showRepeat = false; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
+  Object.assign(IE, { curBitmap: IE.origBitmap, prevBeforeAi: null, rot90: 0, angle: 0, flipH: false, flipV: false, bri: 0, con: 0, sat: 0, warm: 0, aspect: 'free', showOrig: false, showRepeat: false, crop: { x: 0, y: 0, w: 1, h: 1 } });
   ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
   $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieOrigBtn').classList.remove('active'); $('ieRepeatBtn').classList.remove('active');
   $('ieTilePreview').classList.remove('open'); $('ieCropBox').style.display = 'block'; $('ieUndoAiBtn').style.display = 'none';
-  document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === 'free'));
-  onIeTransformChange();
+  document.querySelectorAll('#ieAspectChips .ie-chip[data-ar]').forEach(c => c.classList.toggle('active', c.dataset.ar === 'free')); onIeTransformChange();
 }
-function getIeFilterString() {
-  const b = (1 + IE.bri / 100).toFixed(2), c = (1 + IE.con / 100).toFixed(2), s = (1 + IE.sat / 100).toFixed(2);
-  return `brightness(${b}) contrast(${c}) saturate(${s})${IE.warm > 0 ? ` sepia(${(IE.warm / 100).toFixed(2)})` : ''}${IE.warm < 0 ? ` hue-rotate(${(IE.warm * 0.6).toFixed(1)}deg)` : ''}`;
-}
+function getIeFilterString() { return `brightness(${(1+IE.bri/100).toFixed(2)}) contrast(${(1+IE.con/100).toFixed(2)}) saturate(${(1+IE.sat/100).toFixed(2)})${IE.warm>0?` sepia(${(IE.warm/100).toFixed(2)})`:''}${IE.warm<0?` hue-rotate(${(IE.warm*0.6).toFixed(1)}deg)`:''}`; }
 function drawTransformedBitmap(ctx, bmp, outW, outH, applyAdjust) {
-  ctx.save(); ctx.clearRect(0, 0, outW, outH); ctx.fillStyle = '#0D1016'; ctx.fillRect(0, 0, outW, outH);
-  if (applyAdjust) ctx.filter = getIeFilterString();
-  const totalRad = (IE.rot90 + (applyAdjust ? IE.angle : 0)) * Math.PI / 180;
-  const swap = IE.rot90 === 90 || IE.rot90 === 270;
-  const srcW = swap ? bmp.height : bmp.width, srcH = swap ? bmp.width : bmp.height;
-  const absA = applyAdjust ? Math.abs(IE.angle) * Math.PI / 180 : 0;
-  const fillScale = absA > 0.001 ? Math.max(1, (Math.cos(absA) + Math.sin(absA) * Math.max(srcW / srcH, srcH / srcW))) : 1;
-  ctx.translate(outW / 2, outH / 2); ctx.scale(IE.flipH && applyAdjust ? -1 : 1, IE.flipV && applyAdjust ? -1 : 1); ctx.rotate(totalRad);
-  const baseScale = Math.min(outW / srcW, outH / srcH) * fillScale;
-  ctx.drawImage(bmp, -bmp.width * baseScale / 2, -bmp.height * baseScale / 2, bmp.width * baseScale, bmp.height * baseScale);
-  ctx.restore();
+  ctx.save(); ctx.clearRect(0,0,outW,outH); ctx.fillStyle='#0D1016'; ctx.fillRect(0,0,outW,outH); if (applyAdjust) ctx.filter = getIeFilterString();
+  const totalRad=(IE.rot90+(applyAdjust?IE.angle:0))*Math.PI/180, swap=IE.rot90===90||IE.rot90===270, srcW=swap?bmp.height:bmp.width, srcH=swap?bmp.width:bmp.height, absA=applyAdjust?Math.abs(IE.angle)*Math.PI/180:0, fillScale=absA>0.001?Math.max(1,(Math.cos(absA)+Math.sin(absA)*Math.max(srcW/srcH,srcH/srcW))):1;
+  ctx.translate(outW/2,outH/2); ctx.scale(IE.flipH&&applyAdjust?-1:1,IE.flipV&&applyAdjust?-1:1); ctx.rotate(totalRad);
+  const sc=Math.min(outW/srcW,outH/srcH)*fillScale; ctx.drawImage(bmp,-bmp.width*sc/2,-bmp.height*sc/2,bmp.width*sc,bmp.height*sc); ctx.restore();
 }
 function renderIeCanvas() {
   const bmp = IE.showOrig ? IE.origBitmap : IE.curBitmap; if (!bmp) return;
-  const stage = $('ieStage'), maxW = Math.max(180, stage.clientWidth - 40), maxH = Math.max(160, stage.clientHeight - 40);
-  const swap = !IE.showOrig && (IE.rot90 === 90 || IE.rot90 === 270);
-  const rw = swap ? bmp.height : bmp.width, rh = swap ? bmp.width : bmp.height;
-  const sc = Math.min(maxW / rw, maxH / rh);
-  const dw = Math.max(60, Math.round(rw * sc)), dh = Math.max(60, Math.round(rh * sc));
-  IE.dispW = dw; IE.dispH = dh;
-  // Lock BOTH intrinsic and CSS pixels identically — guarantees ZERO stretching!
-  const cv = $('ieCanvas'); cv.width = dw; cv.height = dh; cv.style.width = `${dw}px`; cv.style.height = `${dh}px`;
+  const st = $('ieStage'), maxW = Math.max(180, st.clientWidth - 40), maxH = Math.max(160, st.clientHeight - 40);
+  const swap = !IE.showOrig && (IE.rot90 === 90 || IE.rot90 === 270), rw = swap ? bmp.height : bmp.width, rh = swap ? bmp.width : bmp.height;
+  const sc = Math.min(maxW / rw, maxH / rh), dw = Math.max(60, Math.round(rw * sc)), dh = Math.max(60, Math.round(rh * sc));
+  IE.dispW = dw; IE.dispH = dh; const cv = $('ieCanvas'); cv.width = dw; cv.height = dh; cv.style.width = `${dw}px`; cv.style.height = `${dh}px`;
   $('ieCanvasWrap').style.width = `${dw}px`; $('ieCanvasWrap').style.height = `${dh}px`;
-  drawTransformedBitmap(cv.getContext('2d'), bmp, dw, dh, !IE.showOrig);
-  syncIeCropBox();
-  if (IE.showRepeat) { const out = buildIeOutputCanvas(512); $('ieTilePreview').style.backgroundImage = `url(${out.toDataURL('image/jpeg', 0.84)})`; }
+  drawTransformedBitmap(cv.getContext('2d'), bmp, dw, dh, !IE.showOrig); syncIeCropBox();
+  if (IE.showRepeat) $('ieTilePreview').style.backgroundImage = `url(${buildIeOutputCanvas(512).toDataURL('image/jpeg', 0.84)})`;
 }
 function syncIeCropBox() {
   const box = $('ieCropBox');
-  box.style.left = `${(IE.crop.x * IE.dispW).toFixed(1)}px`; box.style.top = `${(IE.crop.y * IE.dispH).toFixed(1)}px`;
-  box.style.width = `${(IE.crop.w * IE.dispW).toFixed(1)}px`; box.style.height = `${(IE.crop.h * IE.dispH).toFixed(1)}px`;
-  const bmp = IE.curBitmap; if (bmp) { const swap = IE.rot90 === 90 || IE.rot90 === 270; $('ieDimInfo').textContent = `${fmtNum(Math.round((swap ? bmp.height : bmp.width) * IE.crop.w))} × ${fmtNum(Math.round((swap ? bmp.width : bmp.height) * IE.crop.h))} px`; }
+  box.style.left = `${(IE.crop.x*IE.dispW).toFixed(1)}px`; box.style.top = `${(IE.crop.y*IE.dispH).toFixed(1)}px`;
+  box.style.width = `${(IE.crop.w*IE.dispW).toFixed(1)}px`; box.style.height = `${(IE.crop.h*IE.dispH).toFixed(1)}px`;
+  if (IE.curBitmap) { const swap = IE.rot90 === 90 || IE.rot90 === 270; $('ieDimInfo').textContent = `${fmtNum(Math.round((swap?IE.curBitmap.height:IE.curBitmap.width)*IE.crop.w))} × ${fmtNum(Math.round((swap?IE.curBitmap.width:IE.curBitmap.height)*IE.crop.h))} px`; }
 }
 function buildIeOutputCanvas(maxDim = 1536) {
-  const bmp = IE.curBitmap, swap = IE.rot90 === 90 || IE.rot90 === 270;
-  const fullW = swap ? bmp.height : bmp.width, fullH = swap ? bmp.width : bmp.height;
-  const full = document.createElement('canvas'); full.width = fullW; full.height = fullH;
-  drawTransformedBitmap(full.getContext('2d'), bmp, fullW, fullH, true);
-  const sx = Math.round(IE.crop.x * fullW), sy = Math.round(IE.crop.y * fullH);
-  const sw = Math.max(16, Math.round(IE.crop.w * fullW)), sh = Math.max(16, Math.round(IE.crop.h * fullH));
-  const sc = Math.min(1, maxDim / Math.max(sw, sh));
-  const out = document.createElement('canvas'); out.width = Math.max(16, Math.round(sw * sc)); out.height = Math.max(16, Math.round(sh * sc));
-  out.getContext('2d').drawImage(full, sx, sy, sw, sh, 0, 0, out.width, out.height);
-  return out;
+  const bmp = IE.curBitmap, swap = IE.rot90 === 90 || IE.rot90 === 270, fw = swap ? bmp.height : bmp.width, fh = swap ? bmp.width : bmp.height;
+  const full = document.createElement('canvas'); full.width = fw; full.height = fh; drawTransformedBitmap(full.getContext('2d'), bmp, fw, fh, true);
+  const sx = Math.round(IE.crop.x*fw), sy = Math.round(IE.crop.y*fh), sw = Math.max(16, Math.round(IE.crop.w*fw)), sh = Math.max(16, Math.round(IE.crop.h*fh)), sc = Math.min(1, maxDim / Math.max(sw, sh));
+  const out = document.createElement('canvas'); out.width = Math.max(16, Math.round(sw*sc)); out.height = Math.max(16, Math.round(sh*sc)); out.getContext('2d').drawImage(full, sx, sy, sw, sh, 0, 0, out.width, out.height); return out;
 }
 (function bindIeCropDrag() {
   const box = $('ieCropBox');
@@ -1406,80 +1330,59 @@ function buildIeOutputCanvas(maxDim = 1536) {
     if (!IE.drag || !IE.dispW || !IE.dispH) return;
     const dx = (e.clientX - IE.drag.sx) / IE.dispW, dy = (e.clientY - IE.drag.sy) / IE.dispH, st = IE.drag.start, h = IE.drag.h, minS = 0.12, ratio = getIeTargetRatio(), imgR = IE.dispW / IE.dispH;
     if (h === 'move') { IE.crop.x = clamp(st.x + dx, 0, 1 - st.w); IE.crop.y = clamp(st.y + dy, 0, 1 - st.h); }
-    else {
-      let x1 = st.x, y1 = st.y, x2 = st.x + st.w, y2 = st.y + st.h;
-      if (h.includes('w')) x1 = clamp(st.x + dx, 0, x2 - minS); if (h.includes('e')) x2 = clamp(st.x + st.w + dx, x1 + minS, 1);
-      if (h.includes('n')) y1 = clamp(st.y + dy, 0, y2 - minS); if (h.includes('s')) y2 = clamp(st.y + st.h + dy, y1 + minS, 1);
-      let nw = x2 - x1, nh = y2 - y1;
-      if (ratio) { const wantH = (nw * imgR) / ratio; if (wantH <= (h.includes('n') ? y2 : 1 - y1)) { nh = Math.max(minS, wantH); if (h.includes('n')) y1 = y2 - nh; else y2 = y1 + nh; } else { nh = h.includes('n') ? y2 : 1 - y1; nw = Math.max(minS, (nh * ratio) / imgR); if (h.includes('w')) x1 = x2 - nw; else x2 = x1 + nw; } }
-      IE.crop = { x: clamp(x1, 0, 1 - minS), y: clamp(y1, 0, 1 - minS), w: clamp(nw, minS, 1), h: clamp(nh, minS, 1) };
-    }
+    else { let x1=st.x, y1=st.y, x2=st.x+st.w, y2=st.y+st.h; if (h.includes('w')) x1=clamp(st.x+dx,0,x2-minS); if (h.includes('e')) x2=clamp(st.x+st.w+dx,x1+minS,1); if (h.includes('n')) y1=clamp(st.y+dy,0,y2-minS); if (h.includes('s')) y2=clamp(st.y+st.h+dy,y1+minS,1); let nw=x2-x1, nh=y2-y1; if (ratio) { const wh=(nw*imgR)/ratio; if (wh<=(h.includes('n')?y2:1-y1)) { nh=Math.max(minS,wh); if (h.includes('n')) y1=y2-nh; else y2=y1+nh; } else { nh=h.includes('n')?y2:1-y1; nw=Math.max(minS,(nh*ratio)/imgR); if (h.includes('w')) x1=x2-nw; else x2=x1+nw; } } IE.crop = { x:clamp(x1,0,1-minS), y:clamp(y1,0,1-minS), w:clamp(nw,minS,1), h:clamp(nh,minS,1) }; }
     syncIeCropBox();
   });
   window.addEventListener('pointerup', () => { IE.drag = null; });
   window.addEventListener('resize', () => { if ($('imgEditorModal').classList.contains('open')) renderIeCanvas(); });
 })();
-
 async function runTileAiExtract() {
   if (!IE.curBitmap || IE.aiBusy) return;
   IE.aiBusy = true; $('ieAiBtn').classList.add('busy'); $('ieAiBtn').disabled = true;
-  $('ieAiVeil').classList.add('open'); $('ieAiTitle').textContent = 'Extracting seamless tile slab…'; $('ieAiSub').textContent = 'Removing borders & lighting via Flux AI';
-  startIePixelAnim();
+  $('ieAiVeil').classList.add('open'); startIePixelAnim();
   try {
     const dataUrl = buildIeOutputCanvas(1280).toDataURL('image/jpeg', 0.90);
     const hint = $('tName').value.trim() ? `${$('tName').value.trim()} (${$('tFinishLabel').value.trim() || $('tCat').value})` : $('tCat').value;
     const res = await api('/api/admin/tiles/extract-ai', { method: 'POST', body: JSON.stringify({ image: dataUrl, hint }) });
     let resultUrl = res.image || null;
     if (!resultUrl && res.id) {
-      $('ieAiSub').textContent = 'Generating borderless catalogue texture…';
       const end = Date.now() + 90000; let wait = 1800;
-      while (Date.now() < end) {
-        await new Promise(r => setTimeout(r, wait));
-        const pd = await api(`/api/admin/tiles/extract-result?id=${encodeURIComponent(res.id)}`);
-        if (pd.status === 'completed' && pd.image) { resultUrl = pd.image; break; }
-        if (['failed', 'cancelled', 'timeout', 'deleted'].includes(pd.status)) throw new Error(pd.error || 'AI extraction stopped.');
-        wait = Math.min(3800, wait * 1.18);
-      }
+      while (Date.now() < end) { await new Promise(r => setTimeout(r, wait)); const pd = await api(`/api/admin/tiles/extract-result?id=${encodeURIComponent(res.id)}`); if (pd.status === 'completed' && pd.image) { resultUrl = pd.image; break; } if (['failed','cancelled','timeout','deleted'].includes(pd.status)) throw new Error(pd.error || 'Extraction stopped.'); wait = Math.min(3800, wait * 1.18); }
     }
-    if (!resultUrl) throw new Error('AI extraction timed out.');
+    if (!resultUrl) throw new Error('Extraction timed out.');
     IE.prevBeforeAi = IE.curBitmap;
-    // Automatically trim any faint outer border & apply soft seamless edge wrap!
-    const rawBmp = await loadImageToCanvasBitmap(resultUrl);
-    const tmp = document.createElement('canvas'); tmp.width = rawBmp.width; tmp.height = rawBmp.height; tmp.getContext('2d').drawImage(rawBmp, 0, 0);
-    const seamless = makeSeamlessCanvas(tmp, 0.12);
-    IE.curBitmap = await createImageBitmap(seamless);
+    const rawBmp = await loadImageToCanvasBitmap(resultUrl), tmp = document.createElement('canvas'); tmp.width = rawBmp.width; tmp.height = rawBmp.height; tmp.getContext('2d').drawImage(rawBmp, 0, 0);
+    IE.curBitmap = await createImageBitmap(makeSeamlessCanvas(tmp, 0.12));
     IE.rot90 = 0; IE.angle = 0; IE.flipH = false; IE.flipV = false; IE.bri = 0; IE.con = 0; IE.sat = 0; IE.warm = 0; IE.crop = { x: 0, y: 0, w: 1, h: 1 };
     ['ieAngle','ieBri','ieCon','ieSat','ieWarm'].forEach(id => $(id).value = 0);
-    $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active');
-    $('ieUndoAiBtn').style.display = 'inline-flex'; IE.showOrig = false; $('ieOrigBtn').classList.remove('active');
-    onIeTransformChange();
-    toast('Seamless borderless tile extracted with AI!');
-  } catch (e) { toast(e.message || 'AI tile extraction failed.'); }
+    $('ieFlipH').classList.remove('active'); $('ieFlipV').classList.remove('active'); $('ieUndoAiBtn').style.display = 'inline-flex'; IE.showOrig = false; $('ieOrigBtn').classList.remove('active');
+    onIeTransformChange(); toast('Seamless borderless tile ready!');
+  } catch (e) { toast(e.message || 'Tile extraction failed.'); }
   finally { IE.aiBusy = false; $('ieAiBtn').classList.remove('busy'); $('ieAiBtn').disabled = false; $('ieAiVeil').classList.remove('open'); stopIePixelAnim(); }
 }
-function undoIeAi() { if (!IE.prevBeforeAi) return; IE.curBitmap = IE.prevBeforeAi; IE.prevBeforeAi = null; $('ieUndoAiBtn').style.display = 'none'; IE.crop = { x: 0, y: 0, w: 1, h: 1 }; renderIeCanvas(); toast('Reverted to image before AI'); }
-function applyTileImageEditor() { if (!IE.curBitmap) return; const out = buildIeOutputCanvas(1536), webp = out.toDataURL('image/webp', 0.90); editedTileDataUrl = webp.startsWith('data:image/webp') ? webp : out.toDataURL('image/jpeg', 0.92); $('tPreview').src = editedTileDataUrl; $('tFileMeta').textContent = `Edited slab ready (${fmtNum(out.width)}×${fmtNum(out.height)} px WebP)`; closeTileImageEditor(); toast('Image updated — click Save Tile to publish'); }
+function undoIeAi() { if (!IE.prevBeforeAi) return; IE.curBitmap = IE.prevBeforeAi; IE.prevBeforeAi = null; $('ieUndoAiBtn').style.display = 'none'; IE.crop = { x: 0, y: 0, w: 1, h: 1 }; renderIeCanvas(); toast('Reverted image'); }
+function applyTileImageEditor() { if (!IE.curBitmap) return; const out = buildIeOutputCanvas(1536), webp = out.toDataURL('image/webp', 0.90); editedTileDataUrl = webp.startsWith('data:image/webp') ? webp : out.toDataURL('image/jpeg', 0.92); $('tPreview').src = editedTileDataUrl; $('tFileMeta').textContent = `Edited slab ready (${fmtNum(out.width)}×${fmtNum(out.height)} px WebP)`; closeTileImageEditor(); toast('Image updated — click Save Tile'); }
 
 // =============================================================================
 // CUSTOM SELECTS, NAV, SHORTCUTS
 // =============================================================================
 let openSelectPortal = null, openSelectTrigger = null;
 function closeCustomSelect() { if (openSelectPortal) { openSelectPortal.remove(); openSelectPortal = null; } if (openSelectTrigger) { openSelectTrigger.setAttribute('aria-expanded', 'false'); openSelectTrigger = null; } }
-function syncCustomSelect(sel) { if (!sel || !sel._cselText) return; const opt = sel.options[sel.selectedIndex] || sel.options[0]; sel._cselText.textContent = opt ? opt.textContent : ''; }
+function syncCustomSelect(sel) { if (!sel || !sel._cselText) return; const opt = sel.options[sel.selectedIndex] || sel.options[0]; sel._cselText.textContent = opt ? opt.textContent : ''; if (sel._cselTrigger) sel._cselTrigger.disabled = !!sel.disabled; }
 function initCustomSelects() {
   document.querySelectorAll('select[data-custom-select]').forEach(sel => {
     if (sel.dataset.enhanced) return; sel.dataset.enhanced = '1'; sel.classList.add('native-enhanced');
     const wrap = document.createElement('div'); wrap.className = 'csel';
     const trig = document.createElement('button'); trig.type = 'button'; trig.className = 'csel-trigger'; trig.setAttribute('aria-expanded', 'false');
     const txt = document.createElement('span');
-    const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.setAttribute('stroke-linecap', 'round'); chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
-    trig.append(txt, chev); sel.parentNode.insertBefore(wrap, sel); wrap.append(trig, sel); sel._cselText = txt; syncCustomSelect(sel);
-    trig.addEventListener('click', (e) => {
-      e.stopPropagation(); const same = openSelectTrigger === trig; closeCustomSelect(); if (same) return;
+    const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('class', 'ico csel-chev'); chev.setAttribute('width', '15'); chev.setAttribute('height', '15'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('fill', 'none'); chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '2.2'); chev.setAttribute('stroke-linecap', 'round'); chev.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
+    trig.append(txt, chev); sel.parentNode.insertBefore(wrap, sel); wrap.append(trig, sel); sel._cselText = txt; sel._cselTrigger = trig; syncCustomSelect(sel);
+    trig.addEventListener('click', e => {
+      e.stopPropagation(); if (sel.disabled) return;
+      const same = openSelectTrigger === trig; closeCustomSelect(); if (same) return;
       const rect = trig.getBoundingClientRect(), portal = document.createElement('div'); portal.className = 'csel-portal';
       portal.style.width = `${rect.width}px`; portal.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`;
-      if (window.innerHeight - rect.bottom - 12 < 180 && rect.top > 180) portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; else portal.style.top = `${rect.bottom + 6}px`;
+      if (window.innerHeight - rect.bottom - 12 < 200 && rect.top > 180) portal.style.bottom = `${window.innerHeight - rect.top + 6}px`; else portal.style.top = `${rect.bottom + 6}px`;
       Array.from(sel.options).forEach((o, idx) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'csel-opt' + (idx === sel.selectedIndex ? ' selected' : '');
         const lbl = document.createElement('span'); lbl.textContent = o.textContent; b.appendChild(lbl);
@@ -1493,7 +1396,7 @@ function initCustomSelects() {
 }
 window.addEventListener('click', closeCustomSelect); window.addEventListener('resize', closeCustomSelect); window.addEventListener('scroll', closeCustomSelect, true);
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeCustomSelect(); if ($('imgEditorModal').classList.contains('open')) { closeTileImageEditor(); return; } if (confirmCb) resolveConfirm(false); closeModal('photoLbModal'); closeModal('userModal'); closeModal('tileModal'); closeModal('paintModal'); closeModal('demoModal'); return; }
+  if (e.key === 'Escape') { closeCustomSelect(); if ($('imgEditorModal').classList.contains('open')) { closeTileImageEditor(); return; } if (confirmCb) resolveConfirm(false); ['photoLbModal','userModal','tileModal','paintModal','demoModal','categoriesModal'].forEach(closeModal); return; }
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) $(m[currentTab])?.focus(); return; }
   if (!typing && e.key === '/') { const m = { users:'userSearch', tiles:'tileSearch', paints:'paintSearch', photos:'photoSearch', export:'logSearch' }; if (m[currentTab]) { e.preventDefault(); $(m[currentTab])?.focus(); } }
@@ -1501,14 +1404,14 @@ window.addEventListener('keydown', e => {
 });
 
 function broadcastSync(version) { if (version) syncVersion = version; if (RT_CH) RT_CH.postMessage({ type: 'sync', version: syncVersion, ts: Date.now() }); }
-async function pollAdminSync() { if (!TOKEN || document.visibilityState !== 'visible') return; try { const d = await api(`/api/admin/sync?v=${syncVersion}`); if (d.changed) await refreshAll(true); } catch (_) {} }
-function startAdminSync() { if (syncTimer) clearInterval(syncTimer); syncTimer = setInterval(pollAdminSync, 5000); }
+async function pollAdminSync() { if (!TOKEN || document.visibilityState !== 'visible') return; try { const d = await api(`/api/admin/sync?v=${syncVersion}`); if (d.changed) await refreshCore(true); } catch (_) {} }
+function startAdminSync() { if (syncTimer) clearInterval(syncTimer); syncTimer = setInterval(pollAdminSync, 6000); }
 function stopAdminSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = null; } }
 
 const PAGE_META = {
   overview: ['Overview', 'Realtime showroom control & private media vault', '+ New User', () => openUserModal()],
   users: ['Users & Keys', 'Accounts, scan/tile quotas & vault keys', '+ New User', () => openUserModal()],
-  tiles: ['Tiles Vault', 'Tile image studio, presets & access control', '+ Add Tile', () => openTileModal()],
+  tiles: ['Tiles Vault', 'Tile image studio, categories & access control', '+ Add Tile', () => openTileModal()],
   paints: ['Wall Paints', 'Luxury Asian Paints palette & custom shades', '+ Add Paint', () => openPaintModal()],
   photos: ['Room Photos', 'Private uploads with EXIF & retention cleanup', 'Download ZIP', () => downloadPhotosZip()],
   demos: ['Demo Rooms', 'Synced live inside the visualizer', '+ Upload Demo', () => openDemoModal()],
@@ -1537,7 +1440,11 @@ function switchTab(name) {
   $('pageTitle').textContent = meta[0]; $('pageSub').textContent = meta[1];
   const cta = $('primaryCta'); cta.textContent = meta[2]; cta.onclick = meta[3];
   cta.className = name === 'cache' ? 'btn btn-danger btn-sm' : 'btn btn-gold btn-sm';
-  if (name === 'photos') syncPhotoSelectionUI();
+  // Lazy-load heavy tabs on demand!
+  if (name === 'photos' && !lazyLoaded.photos) fetchPhotos(true);
+  else if (name === 'photos') syncPhotoSelectionUI();
+  if (name === 'cache' && !lazyLoaded.cache) fetchCache();
+  if (name === 'export' && !lazyLoaded.logs) fetchLogs();
 }
 document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -1554,49 +1461,74 @@ bindDropzone('tDrop', 'tFile', onTileFilePicked); bindDropzone('dDrop', 'dFile',
 function fileToWebpDataUrl(file, maxDim = 1600, q = 0.87) { return new Promise((res, rej) => { createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file)).then(bmp => { const sc = Math.min(1, maxDim / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.max(16, Math.round(bmp.width * sc)); cv.height = Math.max(16, Math.round(bmp.height * sc)); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); if (bmp.close) bmp.close(); const out = cv.toDataURL('image/webp', q); res(out.startsWith('data:image/webp') ? out : cv.toDataURL('image/jpeg', 0.90)); }).catch(rej); }); }
 
 async function api(path, opts = {}) { const r = await fetch(`${API}${path}`, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}), ...(opts.headers || {}) } }); const d = await r.json().catch(() => ({})); if (r.status === 401 && !path.endsWith('/login')) { logoutAdmin(); throw new Error('Session expired.'); } if (!r.ok) throw new Error(d.error || `Request failed (${r.status})`); return d; }
-async function doAdminLogin() { const err = $('admErr'), btn = $('admLoginBtn'); err.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in...'; try { const res = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('admUser').value.trim(), password: $('admPass').value }) }); TOKEN = res.token; ADMIN_NAME = res.username || 'Admin'; sessionStorage.setItem('bhoomi_admin_token', TOKEN); sessionStorage.setItem('bhoomi_admin_user', ADMIN_NAME); enterApp(); await refreshAll(); } catch (e) { err.textContent = e.message; } finally { btn.disabled = false; btn.textContent = 'Sign In'; } }
-function enterApp() { $('loginView').style.display = 'none'; $('appShell').classList.add('visible'); $('mobBar').style.display = ''; $('sbAdminName').textContent = ADMIN_NAME; $('sbAvatar').textContent = (ADMIN_NAME[0] || 'A').toUpperCase(); startAdminSync(); }
+async function doAdminLogin() { const err = $('admErr'), btn = $('admLoginBtn'); err.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in...'; try { const res = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('admUser').value.trim(), password: $('admPass').value }) }); TOKEN = res.token; ADMIN_NAME = res.username || 'Admin'; sessionStorage.setItem('bhoomi_admin_token', TOKEN); sessionStorage.setItem('bhoomi_admin_user', ADMIN_NAME); enterApp(); await refreshCore(); } catch (e) { err.textContent = e.message; } finally { btn.disabled = false; btn.textContent = 'Sign In'; } }
+function enterApp() { $('loginView').style.display = 'none'; $('appShell').classList.add('visible'); $('mobBar').style.display = ''; $('sbAdminName').textContent = ADMIN_NAME; $('sbAvatar').textContent = (ADMIN_NAME[0] || 'A').toUpperCase(); loadAdminSnap(); startAdminSync(); }
 function logoutAdmin() { stopAdminSync(); TOKEN = ''; sessionStorage.removeItem('bhoomi_admin_token'); $('appShell').classList.remove('visible'); $('mobBar').style.display = 'none'; $('loginView').style.display = 'flex'; }
-function setCountBadge(id, val) { const el = $(id), next = fmtNum(val); if (el.textContent !== next) { el.textContent = next; bumpEl(el); } }
+function setCountBadge(id, val) { const el = $(id), next = fmtNum(val); if (el && el.textContent !== next) { el.textContent = next; bumpEl(el); } }
 
-async function refreshAll(silent = false) {
+// Instant Local Snapshot Cache (0ms first paint!)
+function saveAdminSnap() { try { localStorage.setItem(SNAP_KEY, JSON.stringify({ overview: DATA.overview, users: DATA.users, tiles: DATA.tiles, paints: DATA.paints, categories: DATA.categories, demos: DATA.demos, settings: DATA.settings, ts: Date.now() })); } catch (_) {} }
+function loadAdminSnap() { try { const s = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); if (!s) return; Object.assign(DATA, s); populateAdminCategoryUI(); renderAllCore(); } catch (_) {} }
+
+function renderAllCore() {
+  setCountBadge('ncUsers', DATA.users.length); setCountBadge('ncTiles', DATA.tiles.length);
+  setCountBadge('ncPaints', DATA.paints.length); setCountBadge('ncDemos', DATA.demos.length);
+  setCountBadge('ncCache', DATA.overview?.cache_items ?? DATA.cache.length);
+  setCountBadge('ncPhotos', DATA.overview?.uploaded_photos ?? photosMeta.total_count);
+  renderOverview(); renderUsers(); renderTiles(); renderPaints(); renderDemos();
+}
+
+async function refreshCore(silent = false) {
   const btn = $('btnRefresh'); if (!silent) btn.disabled = true;
   try {
-    const [ov, u, t, pt, d, s, c, l, ph] = await Promise.all([
+    const [ov, u, t, pt, ct, d, s] = await Promise.all([
       api('/api/admin/overview'), api('/api/admin/users'), api('/api/admin/tiles'),
-      api('/api/admin/paints'), api('/api/admin/demos'), api('/api/admin/settings'),
-      api('/api/admin/cache'), api('/api/admin/logs'), api('/api/admin/photos'),
+      api('/api/admin/paints'), api('/api/admin/categories'), api('/api/admin/demos'), api('/api/admin/settings'),
     ]);
     syncVersion = ov.version || syncVersion;
-    DATA = { overview: ov, users: u.users || [], tiles: t.tiles || [], paints: pt.paints || [], demos: d.demos || [], settings: s.settings || {}, cache: c.items || [], logs: l.logs || [], photos: ph.photos || [] };
+    DATA.overview = ov; DATA.users = u.users || []; DATA.tiles = t.tiles || [];
+    DATA.paints = pt.paints || []; DATA.categories = ct.categories || DEFAULT_CATEGORIES.slice();
+    DATA.demos = d.demos || []; DATA.settings = s.settings || {};
     selUsers = new Set([...selUsers].filter(id => DATA.users.some(x => x.id === id)));
     selTiles = new Set([...selTiles].filter(id => DATA.tiles.some(x => x.id === id)));
     selPaints = new Set([...selPaints].filter(id => DATA.paints.some(x => x.id === id)));
     selDemos = new Set([...selDemos].filter(id => DATA.demos.some(x => x.id === id)));
-    selCache = new Set([...selCache].filter(k => DATA.cache.some(x => x.cache_key === k)));
-    selectedPhotoKeys = new Set([...selectedPhotoKeys].filter(k => DATA.photos.some(x => x.image_key === k)));
-    setCountBadge('ncUsers', DATA.users.length); setCountBadge('ncTiles', DATA.tiles.length);
-    setCountBadge('ncPaints', DATA.paints.length); setCountBadge('ncDemos', DATA.demos.length);
-    setCountBadge('ncCache', DATA.cache.length); setCountBadge('ncPhotos', DATA.photos.length);
-    renderOverview(); renderUsers(); renderTiles(); renderPaints(); renderPhotos(); renderDemos();
-    if (!silent) renderDefaults();
-    renderCache(); renderLogs();
+    populateAdminCategoryUI(); renderAllCore(); if (!silent) renderDefaults(); saveAdminSnap();
+    if (!lazyLoaded.logs) fetchLogs();
   } catch (e) { if (!silent) toast(e.message); }
   finally { if (!silent) btn.disabled = false; }
 }
+async function refreshAll(silent = false) {
+  await refreshCore(silent);
+  if (currentTab === 'photos' || lazyLoaded.photos) fetchPhotos(true);
+  if (currentTab === 'cache' || lazyLoaded.cache) fetchCache();
+  if (currentTab === 'export' || lazyLoaded.logs) fetchLogs();
+}
+async function fetchPhotos(reset = true) {
+  if (reset) { photosMeta.offset = 0; $('photosGrid').innerHTML = '<div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div><div class="skel" style="height:220px;"></div>'; }
+  try {
+    const r = await api(`/api/admin/photos?limit=36&offset=${photosMeta.offset}`);
+    DATA.photos = reset ? (r.photos || []) : [...DATA.photos, ...(r.photos || [])];
+    photosMeta = { total_count: r.total_count || DATA.photos.length, has_more: !!r.has_more, offset: DATA.photos.length };
+    lazyLoaded.photos = true; setCountBadge('ncPhotos', photosMeta.total_count); renderPhotos();
+  } catch (e) { toast(e.message); }
+}
+async function loadMorePhotos() { const b = $('btnLoadMorePhotos'); b.disabled = true; b.textContent = 'Loading...'; await fetchPhotos(false); b.disabled = false; b.textContent = 'Load More Photos'; }
+async function fetchCache() { try { const r = await api('/api/admin/cache'); DATA.cache = r.items || []; lazyLoaded.cache = true; setCountBadge('ncCache', DATA.cache.length); renderCache(); } catch (e) { toast(e.message); } }
+async function fetchLogs() { try { const r = await api('/api/admin/logs'); DATA.logs = r.logs || []; lazyLoaded.logs = true; renderOverview(); renderLogs(); } catch (_) {} }
 
 function renderOverview() {
   const o = DATA.overview, mb = ((o.cache_bytes || 0) / (1024 * 1024)).toFixed(2);
   const kpis = [
-    ['Active Users', fmtNum(o.active_users ?? o.users ?? 0), `${fmtNum(o.users || 0)} total accounts`, '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>'],
-    ['Room Photos', fmtNum(o.uploaded_photos ?? DATA.photos.length), `${fmtNum(o.photos_used || 0)} scans · ${fmtNum(o.refines_used || 0)} refines`, '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
-    ['Tiles & Paints', `${fmtNum(o.tiles || 0)} / ${fmtNum(o.paints ?? DATA.paints.length)}`, `${fmtNum(o.demos || 0)} demo rooms stored`, '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>'],
+    ['Active Users', fmtNum(o.active_users ?? DATA.users.filter(u => u.active).length), `${fmtNum(o.users ?? DATA.users.length)} total accounts`, '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>'],
+    ['Room Photos', fmtNum(o.uploaded_photos ?? photosMeta.total_count), `${fmtNum(o.photos_used || 0)} scans · ${fmtNum(o.refines_used || 0)} refines`, '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
+    ['Tiles & Paints', `${fmtNum(o.tiles ?? DATA.tiles.length)} / ${fmtNum(o.paints ?? DATA.paints.length)}`, `${fmtNum(o.categories ?? DATA.categories.length)} categories · ${fmtNum(o.demos ?? DATA.demos.length)} demos`, '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>'],
     ['Cache Savings', fmtNum(o.cache_hits || 0), `hits · ${fmtNum(o.cache_items || 0)} files (${mb} MB)`, '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>'],
   ];
   $('kpiGrid').innerHTML = kpis.map(([lbl, val, sub, path]) => `<div class="kpi"><div class="kpi-top"><span>${esc(lbl)}</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg></div><div class="kpi-val tnum">${esc(val)}</div><div class="kpi-foot">${esc(sub)}</div></div>`).join('');
   const top = [...DATA.users].sort((a, b) => (b.photos_used + b.refines_used) - (a.photos_used + a.refines_used)).slice(0, 6);
   $('ovUsers').innerHTML = top.length ? top.map(u => { const pLim = u.photo_limit === 0 ? 0 : (u.photo_limit ?? DATA.settings.photo_limit ?? 50), rLim = u.refine_limit === 0 ? 0 : (u.refine_limit ?? DATA.settings.refine_limit ?? 25), tLim = u.tile_limit === 0 ? 0 : (u.tile_limit ?? DATA.settings.tile_limit ?? 20), pct = pLim > 0 ? Math.min(100, Math.round(u.photos_used / pLim * 100)) : 0, cls = pct >= 95 ? 'crit' : (pct >= 75 ? 'warn' : ''); return `<tr><td><strong>${esc(u.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.phone ? fmtPhone(u.phone) : 'No phone')}</div></td><td class="tnum">${fmtNum(u.photos_used)} / ${pLim === 0 ? '∞' : fmtNum(pLim)}<div class="pbar"><div class="pfill ${cls}" style="width:${pLim === 0 ? 8 : pct}%"></div></div></td><td class="tnum">${fmtNum(u.refines_used)} / ${rLim === 0 ? '∞' : fmtNum(rLim)}</td><td class="tnum">${fmtNum(u.custom_tiles_used || 0)} / ${tLim === 0 ? '∞' : fmtNum(tLim)}</td><td><span class="badge ${u.active ? 'badge-ok' : 'badge-off'}">${u.active ? 'Active' : 'Paused'}</span></td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty"><strong>No users yet</strong>Create your first showroom account.</div></td></tr>';
-  $('ovLogs').innerHTML = DATA.logs.length ? DATA.logs.slice(0, 7).map(l => { const isErr = /fail|error/i.test(l.action); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(l.user_name || 'system')}</strong> <span style="color:${isErr ? 'var(--danger)' : 'var(--muted)'};margin-left:4px;">${esc(l.action)}</span></div><span class="tnum" style="color:var(--muted);font-size:11px;white-space:nowrap;">${fmtDate(l.created_at)}</span></div>`; }).join('') : '<div class="empty">No activity yet.</div>';
+  $('ovLogs').innerHTML = DATA.logs.length ? DATA.logs.slice(0, 7).map(l => { const isErr = /fail|error/i.test(l.action); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(l.user_name || 'system')}</strong> <span style="color:${isErr ? 'var(--danger)' : 'var(--muted)'};margin-left:4px;">${esc(l.action)}</span></div><span class="tnum" style="color:var(--muted);font-size:11px;white-space:nowrap;">${fmtDate(l.created_at)}</span></div>`; }).join('') : '<div class="empty">Loading activity…</div>';
 }
 
 // Users
@@ -1613,15 +1545,15 @@ function renderUsers() {
 }
 $('usersBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act, u = DATA.users.find(x => x.id === b.dataset.id); if (act === 'copy-phone') copyText(b.dataset.val, 'Phone copied'); else if (act === 'edit-user' && u) openUserModal(u.id); else if (act === 'reset-user' && u) resetQuota(u.id, u.name); else if (act === 'del-user' && u) delUser(u.id, u.name); });
 $('usersBody').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-user') return; const id = e.target.dataset.id; if (e.target.checked) selUsers.add(id); else selUsers.delete(id); e.target.closest('tr')?.classList.toggle('is-sel', e.target.checked); syncUserBulkBar(); });
-async function bulkUserAction(mode) { const ids = [...selUsers]; if (!ids.length) return; if (mode === 'reset' && !(await askConfirm('Reset Selected Quotas', `Reset scan & refine counters to 0 for ${ids.length} user(s)?`, 'Reset'))) return; try { const res = await api('/api/admin/users/bulk-status', { method: 'POST', body: JSON.stringify(mode === 'reset' ? { ids, reset_quota: true } : { ids, active: mode === 'activate' }) }); broadcastSync(res.version); toast(`Updated ${ids.length} user(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
-async function bulkDeleteUsers() { const ids = [...selUsers]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Users', `Permanently delete ${ids.length} selected account(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/users', { method: 'DELETE', body: JSON.stringify({ ids }) }); selUsers.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} user(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
+async function bulkUserAction(mode) { const ids = [...selUsers]; if (!ids.length) return; if (mode === 'reset' && !(await askConfirm('Reset Selected Quotas', `Reset scan & refine counters to 0 for ${ids.length} user(s)?`, 'Reset'))) return; try { const res = await api('/api/admin/users/bulk-status', { method: 'POST', body: JSON.stringify(mode === 'reset' ? { ids, reset_quota: true } : { ids, active: mode === 'activate' }) }); broadcastSync(res.version); toast(`Updated ${ids.length} user(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
+async function bulkDeleteUsers() { const ids = [...selUsers]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Users', `Permanently delete ${ids.length} selected account(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/users', { method: 'DELETE', body: JSON.stringify({ ids }) }); selUsers.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} user(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
 function openUserModal(id = '') {
   uClearKey = false; const u = DATA.users.find(x => x.id === id);
   $('userModalTitle').textContent = u ? `Edit User · ${u.name}` : 'Create Showroom User';
   $('uId').value = u?.id || ''; $('uName').value = u?.name || ''; $('uName').classList.remove('is-invalid'); $('uNameErr').classList.remove('show');
   $('uPhone').value = u?.phone || ''; $('uPhotoLim').value = u?.photo_limit ?? ''; $('uRefineLim').value = u?.refine_limit ?? '';
   $('uTileLim').value = u?.tile_limit ?? ''; $('uNotes').value = u?.notes || ''; $('uWsKey').value = '';
-  $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted personal key stored (ending in ${u.key_last4}). Leave blank to keep.` : 'Leave blank to use global server API key.';
+  $('uKeyHint').textContent = u?.has_custom_key ? `Encrypted personal key stored (ending in ${u.key_last4}). Leave blank to keep.` : 'Leave blank to use global server key.';
   $('uDefBright').value = u?.defaults?.brightness ?? ''; $('uDefClean').value = u?.defaults?.clean ?? '';
   $('uDefFeather').value = u?.defaults?.feather ?? ''; $('uDefGrout').value = u?.defaults?.grout_mm ?? '';
   $('uDefShadow').value = u?.defaults?.shadow ?? ''; $('uDefGloss').value = u?.defaults?.gloss ?? '';
@@ -1637,12 +1569,12 @@ async function saveUser() {
   if ($('uDefFeather').value !== '') defaults.feather = Number($('uDefFeather').value); if ($('uDefGrout').value !== '') defaults.grout_mm = Number($('uDefGrout').value);
   if ($('uDefShadow').value !== '') defaults.shadow = Number($('uDefShadow').value); if ($('uDefGloss').value !== '') defaults.gloss = Number($('uDefGloss').value);
   const body = { name, phone: $('uPhone').value.trim(), notes: $('uNotes').value.trim(), photo_limit: $('uPhotoLim').value, refine_limit: $('uRefineLim').value, tile_limit: $('uTileLim').value, wavespeed_api_key: $('uWsKey').value.trim(), clear_api_key: uClearKey, defaults, all_tiles: $('uAllTiles').checked, active: $('uActive').checked, tile_ids: [...document.querySelectorAll('#uTilesList input:checked')].map(i => i.value) };
-  try { const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Live' : 'User created'); await refreshAll(); } catch (e) { toast(e.message); }
+  try { const res = await api(id ? `/api/admin/users/${encodeURIComponent(id)}` : '/api/admin/users', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('userModal'); broadcastSync(res.version); toast(id ? 'User updated · Live' : 'User created'); await refreshCore(); } catch (e) { toast(e.message); }
 }
-async function resetQuota(id, name) { if (!(await askConfirm('Reset Usage Counters', `Reset photo scans and refines to 0 for "${name}"?`, 'Reset'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}/reset`, { method: 'POST' }); broadcastSync(res.version); toast('Counters reset'); await refreshAll(); } catch (e) { toast(e.message); } }
-async function delUser(id, name) { if (!(await askConfirm('Delete User', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('User deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function resetQuota(id, name) { if (!(await askConfirm('Reset Usage Counters', `Reset scan and refine counters to 0 for "${name}"?`, 'Reset'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}/reset`, { method: 'POST' }); broadcastSync(res.version); toast('Counters reset'); await refreshCore(); } catch (e) { toast(e.message); } }
+async function delUser(id, name) { if (!(await askConfirm('Delete User', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('User deleted'); await refreshCore(); } catch (e) { toast(e.message); } }
 
-// Wall Paints CRUD + Bulk
+// Wall Paints CRUD
 function syncPaintHexFromPicker(v) { const h = v.toUpperCase(); $('pHex').value = h; $('pColorDot').style.background = h; $('pLiveBanner').style.background = h; $('pLiveHex').textContent = h; }
 function syncPaintHexFromText(v) { let s = v.trim(); if (s && !s.startsWith('#')) s = '#' + s; if (/^#[0-9a-f]{6}$/i.test(s)) { $('pColor').value = s; $('pColorDot').style.background = s; $('pLiveBanner').style.background = s; $('pLiveHex').textContent = s.toUpperCase(); $('pHex').classList.remove('is-invalid'); } else $('pHex').classList.add('is-invalid'); }
 function filteredPaints() { const q = ($('paintSearch')?.value || '').trim().toLowerCase(); return DATA.paints.filter(p => !q || `${p.name} ${p.code} ${p.brand} ${p.hex} ${p.sheen}`.toLowerCase().includes(q)); }
@@ -1678,10 +1610,7 @@ function openPaintModal(id = '') {
   $('pLiveName').textContent = p?.name || 'New Shade'; $('pActive').checked = p ? p.active !== false : true;
   openModal('paintModal');
 }
-async function persistPaints(next) {
-  const res = await api('/api/admin/paints', { method: 'PUT', body: JSON.stringify({ paints: next }) });
-  DATA.paints = res.paints; setCountBadge('ncPaints', DATA.paints.length); broadcastSync(res.version); renderPaints();
-}
+async function persistPaints(next) { const res = await api('/api/admin/paints', { method: 'PUT', body: JSON.stringify({ paints: next }) }); DATA.paints = res.paints; setCountBadge('ncPaints', DATA.paints.length); broadcastSync(res.version); renderPaints(); saveAdminSnap(); }
 async function savePaint() {
   const id = $('pId').value, name = $('pName').value.trim(); let hex = $('pHex').value.trim(); if (hex && !hex.startsWith('#')) hex = '#' + hex;
   if (!name) return toast('Shade name is required.'); if (!/^#[0-9a-f]{6}$/i.test(hex)) return toast('Enter a valid 6-digit hex color.');
@@ -1695,8 +1624,8 @@ async function bulkDeletePaints() { const ids = [...selPaints]; if (!ids.length)
 // Tiles
 function onTileFinishTypeChange() {
   const ft = $('tFinishType').value, gInp = $('tGloss'), gRng = $('tGlossRange'), badge = $('tGlossBadge'), hint = $('tGlossHint'), lbl = $('tFinishLabel'), pr = $('tGlossPreset');
-  if (ft === 'matte' || ft === 'textured') { syncGlossSliderUI(0, false); gInp.disabled = true; gRng.disabled = true; pr.disabled = true; badge.textContent = '0% Locked'; hint.textContent = 'Zero reflection strictly enforced in Visualizer.'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = ft === 'matte' ? 'Matte' : 'Textured'; }
-  else { gInp.disabled = false; gRng.disabled = false; pr.disabled = false; if (ft === 'satin') { syncGlossSliderUI(Math.min(40, Math.max(8, Number(gInp.value) || 15))); hint.textContent = 'Soft satin sheen (8–40%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Satin'; } else if (ft === 'high_gloss') { syncGlossSliderUI(Math.max(65, Number(gInp.value) || 72)); hint.textContent = 'Strong mirror-like reflections (65–100%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'High Gloss'; } else { syncGlossSliderUI(Math.max(32, Math.min(75, Number(gInp.value) || 58))); hint.textContent = 'Active glossy reflections (32–75%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Glossy'; } }
+  if (ft === 'matte' || ft === 'textured') { syncGlossSliderUI(0, false); gInp.disabled = true; gRng.disabled = true; pr.disabled = true; syncCustomSelect(pr); badge.textContent = '0% Locked'; hint.textContent = 'Zero reflection strictly enforced in Visualizer.'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = ft === 'matte' ? 'Matte' : 'Textured'; }
+  else { gInp.disabled = false; gRng.disabled = false; pr.disabled = false; syncCustomSelect(pr); if (ft === 'satin') { syncGlossSliderUI(Math.min(40, Math.max(8, Number(gInp.value) || 15))); hint.textContent = 'Soft satin sheen (8–40%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Satin'; } else if (ft === 'high_gloss') { syncGlossSliderUI(Math.max(65, Number(gInp.value) || 72)); hint.textContent = 'Strong mirror-like reflections (65–100%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'High Gloss'; } else { syncGlossSliderUI(Math.max(32, Math.min(75, Number(gInp.value) || 58))); hint.textContent = 'Active glossy reflections (32–75%).'; if (!lbl.value || /^(glossy|high gloss|satin|matte|textured)$/i.test(lbl.value.trim())) lbl.value = 'Glossy'; } }
 }
 function filteredTiles() { const q = $('tileSearch').value.trim().toLowerCase(); return DATA.tiles.filter(t => { if (tFilter === '__user' && !t.owner_uid) return false; if (tFilter && tFilter !== '__user' && t.cat !== tFilter) return false; return !q || t.name.toLowerCase().includes(q) || (t.finish || '').toLowerCase().includes(q); }); }
 function syncTileBulkBar() { const list = filteredTiles(), n = [...selTiles].filter(id => list.some(t => t.id === id)).length; $('tileBulkBar').classList.toggle('open', n > 0); $('tileSelLbl').textContent = `${n} tile${n === 1 ? '' : 's'} selected`; $('btnSelAllTiles').textContent = (list.length > 0 && n === list.length) ? 'Unselect All' : 'Select All'; }
@@ -1712,21 +1641,24 @@ function renderTiles() {
 }
 $('tilesGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const t = DATA.tiles.find(x => x.id === b.dataset.id); if (!t) return; if (b.dataset.act === 'edit-tile') openTileModal(t.id); else if (b.dataset.act === 'del-tile') delTile(t.id, t.name); });
 $('tilesGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-tile') return; const id = e.target.dataset.id; if (e.target.checked) selTiles.add(id); else selTiles.delete(id); e.target.closest('.m-card')?.classList.toggle('is-sel', e.target.checked); syncTileBulkBar(); });
-async function bulkDeleteTiles() { const ids = [...selTiles]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Tiles', `Permanently delete ${ids.length} tile(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/tiles', { method: 'DELETE', body: JSON.stringify({ ids }) }); selTiles.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} tile(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
+async function bulkDeleteTiles() { const ids = [...selTiles]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Tiles', `Permanently delete ${ids.length} tile(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/tiles', { method: 'DELETE', body: JSON.stringify({ ids }) }); selTiles.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} tile(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
 function openTileModal(id = '') {
   const t = DATA.tiles.find(x => x.id === id); editedTileDataUrl = null;
   if (currentTileSrcUrl && currentTileSrcUrl.startsWith('blob:')) URL.revokeObjectURL(currentTileSrcUrl);
   currentTileSrcUrl = t ? `${API}/media/${t.media_key}` : '';
+  populateAdminCategoryUI();
   $('tileModalTitle').textContent = t ? `Edit Tile · ${t.name}` : 'Add Tile Slab';
   $('tId').value = t?.id || ''; $('tName').value = t?.name || ''; $('tName').classList.remove('is-invalid'); $('tNameErr').classList.remove('show');
-  $('tCat').value = t?.cat || 'Marble'; syncCustomSelect($('tCat'));
+  $('tCat').value = t?.cat || DATA.categories[0] || 'Marble';
+  if ($('tCat').value !== (t?.cat || DATA.categories[0])) { const o = document.createElement('option'); o.value = t.cat; o.textContent = t.cat; $('tCat').appendChild(o); $('tCat').value = t.cat; }
+  syncCustomSelect($('tCat'));
   $('tFinishType').value = t?.finish_type || 'glossy'; syncCustomSelect($('tFinishType'));
   $('tFinishLabel').value = t?.finish || 'Glossy';
   syncGlossSliderUI(Math.round((t?.gloss ?? 0.58) * 100)); onTileFinishTypeChange();
   const gc = t?.grout_color || '#c9c6be'; $('tGrout').value = gc; $('tGroutDot').style.background = gc; $('tGroutHex').textContent = gc;
   curTileWmm = t?.w_mm || 600; curTileHmm = t?.h_mm || 1200; setAdminSizeUnit(admSizeUnit);
   $('tGlobal').checked = t ? t.is_global : true; $('tActive').checked = t ? t.active !== false : true;
-  $('tFile').value = ''; $('tFileMeta').textContent = t ? 'Keep existing image, or crop / AI-extract below' : 'Crop, adjust, make seamless & AI-extract before saving';
+  $('tFile').value = ''; $('tFileMeta').textContent = t ? 'Keep existing image, or crop / refine below' : 'Crop, adjust, make seamless & refine with BHOOMI AI';
   $('tPreview').src = currentTileSrcUrl || BLANK_IMG; setTileImgButtons(!!currentTileSrcUrl);
   const us = new Set(t?.user_ids || []); $('tUsersList').innerHTML = DATA.users.length ? DATA.users.map(u => `<label class="cbox-wrap"><input type="checkbox" value="${esc(u.id)}" ${us.has(u.id) ? 'checked' : ''}><span>${esc(u.name)}</span></label>`).join('') : '<span style="color:var(--muted);font-size:12px;">No users yet.</span>';
   openModal('tileModal');
@@ -1737,23 +1669,23 @@ async function saveTile() {
   if (!id && !f && !editedTileDataUrl) return toast('Please upload a tile image.');
   const ft = $('tFinishType').value, glossPct = (ft === 'matte' || ft === 'textured') ? 0 : clamp(Number($('tGloss').value) || 0, 0, 100);
   const body = { name, cat: $('tCat').value, finish_type: ft, finish: $('tFinishLabel').value.trim() || ft, grout_color: $('tGrout').value, w_mm: Math.max(50, curTileWmm), h_mm: Math.max(50, curTileHmm), gloss: glossPct / 100, is_global: $('tGlobal').checked, active: $('tActive').checked, user_ids: [...document.querySelectorAll('#tUsersList input:checked')].map(i => i.value) };
-  try { if (editedTileDataUrl) body.image = editedTileDataUrl; else if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88); const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); editedTileDataUrl = null; closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Live' : 'Tile uploaded · Live'); await refreshAll(); } catch (e) { toast(e.message); }
+  try { if (editedTileDataUrl) body.image = editedTileDataUrl; else if (f) body.image = await fileToWebpDataUrl(f, 1536, 0.88); const res = await api(id ? `/api/admin/tiles/${encodeURIComponent(id)}` : '/api/admin/tiles', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); editedTileDataUrl = null; closeModal('tileModal'); broadcastSync(res.version); toast(id ? 'Tile updated · Live' : 'Tile uploaded · Live'); await refreshCore(); } catch (e) { toast(e.message); }
 }
-async function delTile(id, name) { if (!(await askConfirm('Delete Tile', `Remove "${name}" permanently?`, 'Delete'))) return; try { const res = await api(`/api/admin/tiles/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Tile deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function delTile(id, name) { if (!(await askConfirm('Delete Tile', `Remove "${name}" permanently?`, 'Delete'))) return; try { const res = await api(`/api/admin/tiles/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Tile deleted'); await refreshCore(); } catch (e) { toast(e.message); } }
 
-// Room Photos
+// Room Photos (Paginated)
 function filteredPhotos() { const q = ($('photoSearch')?.value || '').trim().toLowerCase(); return DATA.photos.filter(p => (!pFilter || p.source === pFilter) && (!q || `${p.user_name} ${p.user_phone} ${p.filename} ${p.device?.platform} ${p.exif?.make} ${p.exif?.model} ${p.ip}`.toLowerCase().includes(q))); }
-function syncPhotoSelectionUI() { const list = filteredPhotos(), totalBytes = list.reduce((a, p) => a + (p.saved_size_bytes || 0), 0); $('photoSummary').textContent = `${fmtNum(list.length)} photos · ${(totalBytes / (1024 * 1024)).toFixed(2)} MB · Private`; const selCnt = [...selectedPhotoKeys].filter(k => list.some(p => p.image_key === k)).length; $('btnDelSelPhotos').style.display = selCnt > 0 ? 'inline-flex' : 'none'; $('btnDelSelPhotos').textContent = `Delete (${selCnt})`; $('btnSelAllPhotos').textContent = (list.length > 0 && selCnt === list.length) ? 'Unselect All' : 'Select All'; if (currentTab === 'photos') $('primaryCta').textContent = selCnt > 0 ? `ZIP (${selCnt})` : 'Download ZIP'; }
-function buildMetaRowsHtml(p) { const d = p.device || {}, x = p.exif || {}, rows = []; const add = (k, v, href) => { if (v !== undefined && v !== null && v !== '') rows.push(`<div class="meta-row"><span>${esc(k)}</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div>`); }; add('User', p.user_name + (p.user_phone ? ` (${fmtPhone(p.user_phone)})` : '')); add('Source', p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Camera' : 'File Upload')); add('Filename', p.filename); add('Captured', p.captured_at ? new Date(p.captured_at).toLocaleString() : ''); add('Uploaded', fmtDate(p.uploaded_at)); add('Original Size', `${p.orig_w}×${p.orig_h} · ${(p.orig_size_bytes / 1024).toFixed(0)} KB`); add('Stored WebP', `${p.saved_w}×${p.saved_h} · ${(p.saved_size_bytes / 1024).toFixed(0)} KB`); add('IP / Country', [p.ip, p.country].filter(Boolean).join(' · ')); add('Device / OS', `${d.mobile ? 'Mobile' : 'Desktop'} · ${d.platform || 'Unknown'}`); add('Screen', d.screen); add('Network', d.network); add('Memory / CPU', [d.memory_gb ? `${d.memory_gb} GB` : '', d.cpu_cores ? `${d.cpu_cores} cores` : ''].filter(Boolean).join(' · ')); add('Language / TZ', [d.language, d.timezone].filter(Boolean).join(' · ')); if (x.make || x.model) add('Camera', [x.make, x.model].filter(Boolean).join(' ')); add('Date Taken (EXIF)', x.date_taken); add('Exposure / Aperture', [x.exposure, x.aperture].filter(Boolean).join(' · ')); add('ISO / Focal', [x.iso ? `ISO ${x.iso}` : '', x.focal_length].filter(Boolean).join(' · ')); add('Flash (EXIF)', x.flash); add('Software', x.software); add('Orientation', x.orientation); if (x.gps_lat && x.gps_lon) add('GPS Coords', `${x.gps_lat}, ${x.gps_lon} ↗`, `https://maps.google.com/?q=${x.gps_lat},${x.gps_lon}`); if (p.sha) add('SHA-256', fmtSha(p.sha)); return rows.join(''); }
-function renderPhotos() { const list = filteredPhotos(); $('photosGrid').innerHTML = list.length ? list.map(p => { const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`, srcLbl = p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Cam' : 'Upload'), checked = selectedPhotoKeys.has(p.image_key); return `<div class="m-card ${checked ? 'is-sel' : ''}" data-pkey="${esc(p.image_key)}"><div class="m-img-box" data-act="lb-photo" data-id="${esc(p.id)}"><img src="${esc(absUrl)}" alt="${esc(p.filename)}" loading="lazy"><span class="m-img-tag">${srcLbl}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-photo" data-key="${esc(p.image_key)}" ${checked ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(p.user_name)}</span><span class="tnum" style="font-size:10.5px;color:var(--muted);">${(p.saved_size_bytes / 1024).toFixed(0)} KB</span></div><div class="m-meta tnum">${fmtDate(p.uploaded_at)} · ${p.orig_w}×${p.orig_h}</div><details class="meta-drop"><summary><span>Device &amp; EXIF Details</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meta-kv">${buildMetaRowsHtml(p)}</div></details><div class="m-foot"><a class="btn btn-sm" style="flex:1;text-decoration:none;" href="${esc(dlUrl)}" download>Download</a><button type="button" class="btn btn-danger btn-sm" data-act="del-photo" data-id="${esc(p.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No room photos yet</strong>Photos appear here privately.</div>'; syncPhotoSelectionUI(); }
+function syncPhotoSelectionUI() { const list = filteredPhotos(), totalBytes = list.reduce((a, p) => a + (p.saved_size_bytes || 0), 0); $('photoSummary').textContent = `${fmtNum(list.length)} of ${fmtNum(photosMeta.total_count)} photos · ${(totalBytes / (1024 * 1024)).toFixed(2)} MB · Private`; $('photosLoadMoreWrap').style.display = photosMeta.has_more ? 'block' : 'none'; const selCnt = [...selectedPhotoKeys].filter(k => list.some(p => p.image_key === k)).length; $('btnDelSelPhotos').style.display = selCnt > 0 ? 'inline-flex' : 'none'; $('btnDelSelPhotos').textContent = `Delete (${selCnt})`; $('btnSelAllPhotos').textContent = (list.length > 0 && selCnt === list.length) ? 'Unselect All' : 'Select All'; if (currentTab === 'photos') $('primaryCta').textContent = selCnt > 0 ? `ZIP (${selCnt})` : 'Download ZIP'; }
+function buildMetaRowsHtml(p) { const d = p.device || {}, x = p.exif || {}, rows = []; const add = (k, v, href) => { if (v !== undefined && v !== null && v !== '') rows.push(`<div class="meta-row"><span>${esc(k)}</span>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div>`); }; add('User', p.user_name + (p.user_phone ? ` (${fmtPhone(p.user_phone)})` : '')); add('Source', p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Camera' : 'File Upload')); add('Filename', p.filename); add('Captured', p.captured_at ? new Date(p.captured_at).toLocaleString() : ''); add('Uploaded', fmtDate(p.uploaded_at)); add('Original Size', `${p.orig_w}×${p.orig_h} · ${(p.orig_size_bytes / 1024).toFixed(0)} KB`); add('Stored WebP', `${p.saved_w}×${p.saved_h} · ${(p.saved_size_bytes / 1024).toFixed(0)} KB`); add('IP / Country', [p.ip, p.country].filter(Boolean).join(' · ')); add('Device / OS', `${d.mobile ? 'Mobile' : 'Desktop'} · ${d.platform || 'Unknown'}`); add('Screen', d.screen); add('Network', d.network); add('Camera', [x.make, x.model].filter(Boolean).join(' ')); if (p.sha) add('SHA-256', fmtSha(p.sha)); return rows.join(''); }
+function renderPhotos() { const list = filteredPhotos(); $('photosGrid').innerHTML = list.length ? list.map(p => { const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`, srcLbl = p.source === 'camera' ? 'Live Camera' : (p.source === 'native_camera' ? 'Native Cam' : 'Upload'), checked = selectedPhotoKeys.has(p.image_key); return `<div class="m-card ${checked ? 'is-sel' : ''}" data-pkey="${esc(p.image_key)}"><div class="m-img-box" data-act="lb-photo" data-id="${esc(p.id)}"><img src="${esc(absUrl)}" alt="${esc(p.filename)}" loading="lazy"><span class="m-img-tag">${srcLbl}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-photo" data-key="${esc(p.image_key)}" ${checked ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title"><span>${esc(p.user_name)}</span><span class="tnum" style="font-size:10.5px;color:var(--muted);">${(p.saved_size_bytes / 1024).toFixed(0)} KB</span></div><div class="m-meta tnum">${fmtDate(p.uploaded_at)} · ${p.orig_w}×${p.orig_h}</div><details class="meta-drop"><summary><span>Device &amp; EXIF Details</span></summary><div class="meta-kv">${buildMetaRowsHtml(p)}</div></details><div class="m-foot"><a class="btn btn-sm" style="flex:1;text-decoration:none;" href="${esc(dlUrl)}" download>Download</a><button type="button" class="btn btn-danger btn-sm" data-act="del-photo" data-id="${esc(p.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No room photos yet</strong>Photos appear here privately.</div>'; syncPhotoSelectionUI(); }
 $('photosGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const p = DATA.photos.find(x => x.id === b.dataset.id); if (!p) return; if (b.dataset.act === 'lb-photo') openPhotoLightbox(p.id); else if (b.dataset.act === 'del-photo') delSinglePhoto(p.image_key, p.filename); });
 $('photosGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-photo') return; const key = e.target.dataset.key, on = e.target.checked; if (on) selectedPhotoKeys.add(key); else selectedPhotoKeys.delete(key); e.target.closest('.m-card')?.classList.toggle('is-sel', on); syncPhotoSelectionUI(); });
-function toggleSelectAllPhotos() { const list = filteredPhotos(), allSel = list.length > 0 && list.every(p => selectedPhotoKeys.has(p.image_key)); list.forEach(p => allSel ? selectedPhotoKeys.delete(p.image_key) : selectedPhotoKeys.add(p.image_key)); document.querySelectorAll('#photosGrid .m-card').forEach(card => { const chk = card.querySelector('input[data-act="sel-photo"]'), on = !allSel; if (chk) chk.checked = on; card.classList.toggle('is-sel', on); }); syncPhotoSelectionUI(); }
-function openPhotoLightbox(id) { const p = DATA.photos.find(x => x.id === id); if (!p) return; const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`; $('lbTitle').textContent = `${p.user_name} · ${p.filename}`; $('lbDownloadBtn').href = dlUrl; $('lbBody').innerHTML = `<img class="lb-img" src="${esc(absUrl)}" alt="${esc(p.filename)}"><details class="meta-drop" open style="margin-top:14px;"><summary><span>Full Device &amp; EXIF Metadata</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meta-kv" style="max-height:none;">${buildMetaRowsHtml(p)}</div></details>`; openModal('photoLbModal'); }
-async function delSinglePhoto(key, name) { if (!(await askConfirm('Delete Room Photo', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/photos?key=${encodeURIComponent(key)}`, { method: 'DELETE' }); selectedPhotoKeys.delete(key); broadcastSync(res.version); toast('Photo deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
-async function deleteSelectedPhotos() { const keys = Array.from(selectedPhotoKeys); if (!keys.length) return; if (!(await askConfirm('Delete Selected Photos', `Permanently delete ${keys.length} room photos?`, 'Delete All'))) return; try { const res = await api('/api/admin/photos', { method: 'DELETE', body: JSON.stringify({ keys }) }); selectedPhotoKeys.clear(); broadcastSync(res.version); toast(`Deleted ${keys.length} photos`); await refreshAll(); } catch (e) { toast(e.message); } }
-async function purgeOldPhotos(days) { if (!(await askConfirm('Retention Cleanup', `Delete uploads older than ${days} days?`, `Purge >${days}d`))) return; try { const res = await api('/api/admin/photos/purge', { method: 'POST', body: JSON.stringify({ older_than_days: days }) }); broadcastSync(res.version); toast(`Purged ${res.deleted || 0} photo(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
-async function downloadPhotosZip() { const list = filteredPhotos(), targets = selectedPhotoKeys.size ? list.filter(p => selectedPhotoKeys.has(p.image_key)) : list; if (!targets.length) return toast('No photos to download.'); if (!window.JSZip) return toast('ZIP library still loading.'); toast(`Packing ${targets.length} photo(s)...`); try { const zip = new JSZip(), manifest = []; for (let i = 0; i < targets.length; i++) { const p = targets[i], r = await fetch(`${API}${p.url}`); if (!r.ok) continue; const blob = await r.blob(), ext = (p.saved_mime || '').includes('jpeg') ? 'jpg' : 'webp', zipName = `${String(i + 1).padStart(3, '0')}_${String(p.user_name || 'user').replace(/[^A-Za-z0-9_-]/g, '_')}_${p.source}.${ext}`; zip.file(zipName, blob); manifest.push({ file: zipName, ...p, url: undefined }); } zip.file('metadata.json', JSON.stringify(manifest, null, 2)); dlBlob(await zip.generateAsync({ type: 'blob' }), `bhoomi-room-photos-${new Date().toISOString().slice(0, 10)}.zip`, 'application/zip'); toast(`Downloaded ZIP (${manifest.length})!`); } catch (e) { toast(e.message || 'ZIP failed.'); } }
+function toggleSelectAllPhotos() { const list = filteredPhotos(), allSel = list.length > 0 && list.every(p => selectedPhotoKeys.has(p.image_key)); list.forEach(p => allSel ? selectedPhotoKeys.delete(p.image_key) : selectedPhotoKeys.add(p.image_key)); renderPhotos(); }
+function openPhotoLightbox(id) { const p = DATA.photos.find(x => x.id === id); if (!p) return; const absUrl = `${API}${p.url}`, dlUrl = `${absUrl}&dl=1&name=${encodeURIComponent(p.filename || (p.id + '.webp'))}`; $('lbTitle').textContent = `${p.user_name} · ${p.filename}`; $('lbDownloadBtn').href = dlUrl; $('lbBody').innerHTML = `<img class="lb-img" src="${esc(absUrl)}" alt="${esc(p.filename)}"><details class="meta-drop" open style="margin-top:14px;"><summary><span>Full Device &amp; EXIF Metadata</span></summary><div class="meta-kv" style="max-height:none;">${buildMetaRowsHtml(p)}</div></details>`; openModal('photoLbModal'); }
+async function delSinglePhoto(key, name) { if (!(await askConfirm('Delete Room Photo', `Permanently delete "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/photos?key=${encodeURIComponent(key)}`, { method: 'DELETE' }); selectedPhotoKeys.delete(key); broadcastSync(res.version); toast('Photo deleted'); await fetchPhotos(true); } catch (e) { toast(e.message); } }
+async function deleteSelectedPhotos() { const keys = Array.from(selectedPhotoKeys); if (!keys.length) return; if (!(await askConfirm('Delete Selected Photos', `Permanently delete ${keys.length} room photos?`, 'Delete All'))) return; try { const res = await api('/api/admin/photos', { method: 'DELETE', body: JSON.stringify({ keys }) }); selectedPhotoKeys.clear(); broadcastSync(res.version); toast(`Deleted ${keys.length} photos`); await fetchPhotos(true); } catch (e) { toast(e.message); } }
+async function purgeOldPhotos(days) { if (!(await askConfirm('Retention Cleanup', `Delete uploads older than ${days} days?`, `Purge >${days}d`))) return; try { const res = await api('/api/admin/photos/purge', { method: 'POST', body: JSON.stringify({ older_than_days: days }) }); broadcastSync(res.version); toast(`Purged ${res.deleted || 0} photo(s)`); await fetchPhotos(true); } catch (e) { toast(e.message); } }
+async function downloadPhotosZip() { const list = filteredPhotos(), targets = selectedPhotoKeys.size ? list.filter(p => selectedPhotoKeys.has(p.image_key)) : list; if (!targets.length) return toast('No photos loaded yet.'); if (!window.JSZip) return toast('ZIP library still loading.'); toast(`Packing ${targets.length} photo(s)...`); try { const zip = new JSZip(), manifest = []; for (let i = 0; i < targets.length; i++) { const p = targets[i], r = await fetch(`${API}${p.url}`); if (!r.ok) continue; const blob = await r.blob(), ext = (p.saved_mime || '').includes('jpeg') ? 'jpg' : 'webp', zipName = `${String(i + 1).padStart(3, '0')}_${String(p.user_name || 'user').replace(/[^A-Za-z0-9_-]/g, '_')}_${p.source}.${ext}`; zip.file(zipName, blob); manifest.push({ file: zipName, ...p, url: undefined }); } zip.file('metadata.json', JSON.stringify(manifest, null, 2)); dlBlob(await zip.generateAsync({ type: 'blob' }), `bhoomi-room-photos-${new Date().toISOString().slice(0, 10)}.zip`, 'application/zip'); toast(`Downloaded ZIP (${manifest.length})!`); } catch (e) { toast(e.message || 'ZIP failed.'); } }
 
 // Demos
 function syncDemoBulkBar() { const n = [...selDemos].filter(id => DATA.demos.some(d => d.id === id)).length; $('demoBulkBar').classList.toggle('open', n > 0); $('demoSelLbl').textContent = `${n} demo${n === 1 ? '' : 's'} selected`; $('btnSelAllDemos').textContent = (DATA.demos.length > 0 && n === DATA.demos.length) ? 'Unselect All' : 'Select All'; }
@@ -1761,32 +1693,33 @@ function toggleSelectAllDemos() { const allSel = DATA.demos.length > 0 && DATA.d
 function renderDemos() { $('demosGrid').innerHTML = DATA.demos.length ? DATA.demos.map(d => { const chk = selDemos.has(d.id); return `<div class="m-card ${chk ? 'is-sel' : ''}"><div class="m-img-box" data-act="edit-demo" data-id="${esc(d.id)}"><img src="${esc(API)}/media/${esc(d.media_key)}" alt="${esc(d.name)}" loading="lazy"><span class="m-img-tag ${d.active ? '' : 'off'}">${d.active ? 'Active' : 'Hidden'}</span><label class="m-img-check cbox-wrap" onclick="event.stopPropagation()"><input type="checkbox" data-act="sel-demo" data-id="${esc(d.id)}" ${chk ? 'checked' : ''}></label></div><div class="m-body"><div class="m-title">${esc(d.name)}</div><div class="m-meta tnum">${esc(d.type_label)} · ${d.span_w_ft}×${d.span_h_ft} ft</div><div class="m-foot"><button type="button" class="btn btn-sm" style="flex:1;" data-act="edit-demo" data-id="${esc(d.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del-demo" data-id="${esc(d.id)}">Delete</button></div></div></div>`; }).join('') : '<div class="empty" style="grid-column:1/-1;"><strong>No demo rooms</strong>Upload a room photo.</div>'; syncDemoBulkBar(); }
 $('demosGrid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const d = DATA.demos.find(x => x.id === b.dataset.id); if (!d) return; if (b.dataset.act === 'edit-demo') openDemoModal(d.id); else if (b.dataset.act === 'del-demo') delDemo(d.id, d.name); });
 $('demosGrid').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-demo') return; const id = e.target.dataset.id; if (e.target.checked) selDemos.add(id); else selDemos.delete(id); e.target.closest('.m-card')?.classList.toggle('is-sel', e.target.checked); syncDemoBulkBar(); });
-async function bulkDeleteDemos() { const ids = [...selDemos]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Demos', `Permanently delete ${ids.length} demo room(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/demos', { method: 'DELETE', body: JSON.stringify({ ids }) }); selDemos.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} demo(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
+async function bulkDeleteDemos() { const ids = [...selDemos]; if (!ids.length) return; if (!(await askConfirm('Delete Selected Demos', `Permanently delete ${ids.length} demo room(s)?`, 'Delete All'))) return; try { const res = await api('/api/admin/demos', { method: 'DELETE', body: JSON.stringify({ ids }) }); selDemos.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} demo(s)`); await refreshCore(); } catch (e) { toast(e.message); } }
 function openDemoModal(id = '') { const d = DATA.demos.find(x => x.id === id); $('demoModalTitle').textContent = d ? `Edit Demo · ${d.name}` : 'Upload Demo Room'; $('dId').value = d?.id || ''; $('dName').value = d?.name || ''; $('dType').value = d?.type_label || 'Floor Demo'; $('dSW').value = d?.span_w_ft || 8; $('dSH').value = d?.span_h_ft || 8; $('dActive').value = d ? (d.active ? '1' : '0') : '1'; syncCustomSelect($('dActive')); $('dFile').value = ''; $('dFileMeta').textContent = d ? 'Leave empty to keep existing photo' : 'Optimized to WebP before upload'; $('dPreview').src = d ? `${API}/media/${d.media_key}` : BLANK_IMG; openModal('demoModal'); }
-async function saveDemo() { const id = $('dId').value, name = $('dName').value.trim(), f = $('dFile').files[0]; if (!name) return toast('Demo title is required.'); if (!id && !f) return toast('Please upload a room photo.'); const body = { name, type_label: $('dType').value.trim(), span_w_ft: Number($('dSW').value) || 8, span_h_ft: Number($('dSH').value) || 8, active: $('dActive').value === '1' }; try { if (f) body.image = await fileToWebpDataUrl(f, 1600, 0.86); const res = await api(id ? `/api/admin/demos/${encodeURIComponent(id)}` : '/api/admin/demos', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('demoModal'); broadcastSync(res.version); toast(id ? 'Demo updated · Live' : 'Demo uploaded · Live'); await refreshAll(); } catch (e) { toast(e.message); } }
-async function delDemo(id, name) { if (!(await askConfirm('Delete Demo Room', `Remove "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/demos/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Demo deleted'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function saveDemo() { const id = $('dId').value, name = $('dName').value.trim(), f = $('dFile').files[0]; if (!name) return toast('Demo title is required.'); if (!id && !f) return toast('Please upload a room photo.'); const body = { name, type_label: $('dType').value.trim(), span_w_ft: Number($('dSW').value) || 8, span_h_ft: Number($('dSH').value) || 8, active: $('dActive').value === '1' }; try { if (f) body.image = await fileToWebpDataUrl(f, 1600, 0.86); const res = await api(id ? `/api/admin/demos/${encodeURIComponent(id)}` : '/api/admin/demos', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); closeModal('demoModal'); broadcastSync(res.version); toast(id ? 'Demo updated · Live' : 'Demo uploaded · Live'); await refreshCore(); } catch (e) { toast(e.message); } }
+async function delDemo(id, name) { if (!(await askConfirm('Delete Demo Room', `Remove "${name}"?`, 'Delete'))) return; try { const res = await api(`/api/admin/demos/${encodeURIComponent(id)}`, { method: 'DELETE' }); broadcastSync(res.version); toast('Demo deleted'); await refreshCore(); } catch (e) { toast(e.message); } }
 
 // Defaults, Cache, Logs, Exports
 function renderDefaults() { const s = DATA.settings; $('defPhotoLimit').value = s.photo_limit ?? 50; $('defRefineLimit').value = s.refine_limit ?? 25; $('defTileLimit').value = s.tile_limit ?? 20; $('defBrightness').value = s.brightness ?? -10; $('defClean').value = s.clean ?? 80; $('defFeather').value = s.feather ?? 3.5; $('defGrout').value = s.grout_mm ?? 2.5; $('defShadow').value = s.shadow ?? 95; $('defGloss').value = s.gloss ?? 54; $('defAiMode').value = s.ai_mode === 'without_ai' ? 'without_ai' : 'with_ai'; syncCustomSelect($('defAiMode')); }
-async function saveGlobalDefaults() { try { const res = await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify({ photo_limit: Number($('defPhotoLimit').value) || 0, refine_limit: Number($('defRefineLimit').value) || 0, tile_limit: Number($('defTileLimit').value) || 0, brightness: Number($('defBrightness').value), clean: Number($('defClean').value), feather: Number($('defFeather').value), grout_mm: Number($('defGrout').value), shadow: Number($('defShadow').value), gloss: Number($('defGloss').value), ai_mode: $('defAiMode').value }) }); broadcastSync(res.version); toast('Defaults saved · Pushed live!'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function saveGlobalDefaults() { try { const res = await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify({ photo_limit: Number($('defPhotoLimit').value) || 0, refine_limit: Number($('defRefineLimit').value) || 0, tile_limit: Number($('defTileLimit').value) || 0, brightness: Number($('defBrightness').value), clean: Number($('defClean').value), feather: Number($('defFeather').value), grout_mm: Number($('defGrout').value), shadow: Number($('defShadow').value), gloss: Number($('defGloss').value), ai_mode: $('defAiMode').value }) }); broadcastSync(res.version); toast('Defaults saved · Pushed live!'); await refreshCore(); } catch (e) { toast(e.message); } }
 function filteredCache() { return DATA.cache.filter(c => !cFilter || c.kind === cFilter); }
 function syncCacheBulkBar() { const list = filteredCache(), n = [...selCache].filter(k => list.some(c => c.cache_key === k)).length; $('cacheBulkBar').classList.toggle('open', n > 0); $('cacheSelLbl').textContent = `${n} file${n === 1 ? '' : 's'} selected`; $('chkAllCache').checked = list.length > 0 && n === list.length; }
 function toggleAllCache(on) { filteredCache().forEach(c => on ? selCache.add(c.cache_key) : selCache.delete(c.cache_key)); renderCache(); }
 function renderCache() { const mb = (DATA.cache.reduce((a, c) => a + (c.size_bytes || 0), 0) / (1024 * 1024)).toFixed(2), hits = DATA.cache.reduce((a, c) => a + (c.hits || 0), 0); $('cacheSummary').textContent = `${fmtNum(DATA.cache.length)} files · ${mb} MB · ${fmtNum(hits)} reuse hits`; const list = filteredCache(); $('cacheBody').innerHTML = list.length ? list.map(c => { const chk = selCache.has(c.cache_key); return `<tr class="${chk ? 'is-sel' : ''}"><td class="col-chk"><label class="cbox-wrap"><input type="checkbox" data-act="sel-cache" data-key="${esc(c.cache_key)}" ${chk ? 'checked' : ''}></label></td><td><button type="button" class="btn btn-ghost btn-sm mono" style="height:26px;padding:0 6px;" data-act="copy-sha" data-val="${esc(c.sha)}">${esc(fmtSha(c.sha))}</button></td><td><span class="badge ${c.kind === 'cleanplate' ? 'badge-gold' : 'badge-neutral'}">${c.cache_key.includes('wall') ? 'Wall ' : 'Floor '}${c.kind === 'cleanplate' ? 'Plate' : 'Mask'}</span></td><td class="tnum">${(c.size_bytes / 1024).toFixed(1)} KB</td><td class="tnum"><span class="badge badge-ok">${fmtNum(c.hits)} hits</span></td><td class="tnum" style="color:var(--muted);">${fmtDate(c.last_hit_at)}</td><td style="text-align:right;"><button type="button" class="btn btn-danger btn-sm" data-act="del-cache" data-key="${esc(c.cache_key)}">Delete</button></td></tr>`; }).join('') : '<tr><td colspan="7"><div class="empty">Cache is empty.</div></td></tr>'; syncCacheBulkBar(); }
 $('cacheBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'copy-sha') copyText(b.dataset.val, 'SHA copied'); else if (b.dataset.act === 'del-cache') delCacheItem(b.dataset.key); });
 $('cacheBody').addEventListener('change', e => { if (e.target.dataset.act !== 'sel-cache') return; const k = e.target.dataset.key; if (e.target.checked) selCache.add(k); else selCache.delete(k); e.target.closest('tr')?.classList.toggle('is-sel', e.target.checked); syncCacheBulkBar(); });
-async function delCacheItem(k) { try { const res = await api(`/api/admin/cache?key=${encodeURIComponent(k)}`, { method: 'DELETE' }); selCache.delete(k); broadcastSync(res.version); toast('Cache item removed'); await refreshAll(); } catch (e) { toast(e.message); } }
-async function bulkDeleteCache() { const keys = [...selCache]; if (!keys.length) return; if (!(await askConfirm('Delete Selected Cache', `Remove ${keys.length} cached file(s)?`, 'Delete'))) return; try { const res = await api('/api/admin/cache', { method: 'DELETE', body: JSON.stringify({ keys }) }); selCache.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} cache file(s)`); await refreshAll(); } catch (e) { toast(e.message); } }
-async function askPurgeCache() { if (!DATA.cache.length) return toast('Cache is already empty'); if (!(await askConfirm('Purge All Cached Scans', `Delete all ${DATA.cache.length} cached masks and plates?`, 'Purge All'))) return; try { const res = await api('/api/admin/cache', { method: 'DELETE' }); selCache.clear(); broadcastSync(res.version); toast('Cache purged · Live'); await refreshAll(); } catch (e) { toast(e.message); } }
-function renderLogs() { const q = $('logSearch').value.trim().toLowerCase(), list = DATA.logs.filter(l => { const a = String(l.action || '').toLowerCase(); if (lFilter === 'error' && !/fail|error/.test(a)) return false; if (lFilter === 'login' && !a.includes('login')) return false; if (lFilter === 'ai' && !/(floor_detect|wall_detect|clean_plate|clean_wall|ai_refine|tile_ai_extract|sam3|prep|refine)/.test(a)) return false; if (q && !a.includes(q) && !(l.user_name || '').toLowerCase().includes(q) && !(l.detail || '').toLowerCase().includes(q) && !(l.ip || '').includes(q)) return false; return true; }); $('logCountBadge').textContent = `${fmtNum(list.length)} events`; $('logsBody').innerHTML = list.length ? list.map(l => { const isErr = /fail|error/i.test(l.action); return `<tr><td class="tnum" style="white-space:nowrap;color:var(--muted);">${fmtDate(l.created_at)}</td><td><strong>${esc(l.user_name || 'system')}</strong></td><td><span class="badge ${isErr ? 'badge-off' : 'badge-gold'}">${esc(l.action)}</span></td><td style="color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(l.detail || '')}">${esc(l.detail || '—')}</td><td class="mono" style="color:var(--muted);">${esc(l.ip || '—')}</td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty">No matching log events.</div></td></tr>'; }
-async function clearAllLogs() { if (!DATA.logs.length) return toast('Logs are already empty'); if (!(await askConfirm('Clear All Audit Logs', 'Permanently delete all stored activity logs?', 'Clear Logs'))) return; try { const res = await api('/api/admin/logs', { method: 'DELETE' }); broadcastSync(res.version); toast('Audit logs cleared'); await refreshAll(); } catch (e) { toast(e.message); } }
+async function delCacheItem(k) { try { const res = await api(`/api/admin/cache?key=${encodeURIComponent(k)}`, { method: 'DELETE' }); selCache.delete(k); broadcastSync(res.version); toast('Cache item removed'); await fetchCache(); } catch (e) { toast(e.message); } }
+async function bulkDeleteCache() { const keys = [...selCache]; if (!keys.length) return; if (!(await askConfirm('Delete Selected Cache', `Remove ${keys.length} cached file(s)?`, 'Delete'))) return; try { const res = await api('/api/admin/cache', { method: 'DELETE', body: JSON.stringify({ keys }) }); selCache.clear(); broadcastSync(res.version); toast(`Deleted ${res.deleted} cache file(s)`); await fetchCache(); } catch (e) { toast(e.message); } }
+async function askPurgeCache() { if (!DATA.cache.length) return toast('Cache is already empty'); if (!(await askConfirm('Purge All Cached Scans', `Delete all ${DATA.cache.length} cached masks and plates?`, 'Purge All'))) return; try { const res = await api('/api/admin/cache', { method: 'DELETE' }); selCache.clear(); broadcastSync(res.version); toast('Cache purged · Live'); await fetchCache(); } catch (e) { toast(e.message); } }
+function renderLogs() { const q = $('logSearch').value.trim().toLowerCase(), list = DATA.logs.filter(l => { const a = String(l.action || '').toLowerCase(); if (lFilter === 'error' && !/fail|error/.test(a)) return false; if (lFilter === 'login' && !a.includes('login')) return false; if (lFilter === 'ai' && !/(floor_detect|wall_detect|clean_plate|clean_wall|ai_refine|tile_ai_extract|prep|refine)/.test(a)) return false; if (q && !a.includes(q) && !(l.user_name || '').toLowerCase().includes(q) && !(l.detail || '').toLowerCase().includes(q) && !(l.ip || '').includes(q)) return false; return true; }); $('logCountBadge').textContent = `${fmtNum(list.length)} events`; $('logsBody').innerHTML = list.length ? list.map(l => { const isErr = /fail|error/i.test(l.action); return `<tr><td class="tnum" style="white-space:nowrap;color:var(--muted);">${fmtDate(l.created_at)}</td><td><strong>${esc(l.user_name || 'system')}</strong></td><td><span class="badge ${isErr ? 'badge-off' : 'badge-gold'}">${esc(l.action)}</span></td><td style="color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(l.detail || '')}">${esc(l.detail || '—')}</td><td class="mono" style="color:var(--muted);">${esc(l.ip || '—')}</td></tr>`; }).join('') : '<tr><td colspan="5"><div class="empty">No matching log events.</div></td></tr>'; }
+async function clearAllLogs() { if (!DATA.logs.length) return toast('Logs are already empty'); if (!(await askConfirm('Clear All Audit Logs', 'Permanently delete all stored activity logs?', 'Clear Logs'))) return; try { const res = await api('/api/admin/logs', { method: 'DELETE' }); broadcastSync(res.version); toast('Audit logs cleared'); await fetchLogs(); } catch (e) { toast(e.message); } }
 function dlBlob(content, name, mime) { const b = content instanceof Blob ? content : new Blob([content], { type: mime }), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
 async function exportData(fmt) { try { const dump = await api('/api/admin/export'), stamp = new Date().toISOString().slice(0, 10); if (fmt === 'csv') { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, lines = [['id','name','phone','active','photos_used','photo_limit','refines_used','refine_limit','custom_key_last4','notes'].join(',')]; dump.users.forEach(u => lines.push([u.id,u.name,u.phone,u.active,u.photos_used,u.photo_limit??'default',u.refines_used,u.refine_limit??'default',u.ws_key_last4||'',u.notes||''].map(q).join(','))); dlBlob('\uFEFF' + lines.join('\r\n'), `bhoomi-users-${stamp}.csv`, 'text/csv;charset=utf-8;'); } else if (fmt === 'xlsx') { if (!window.XLSX) { toast('Excel library unavailable — exporting CSV.'); return exportData('csv'); } const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.users), 'Users'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.tiles), 'Tiles'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.wall_paints || []), 'Wall Paints'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.demos), 'Demos'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.cache), 'Cache'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dump.logs), 'Logs'); XLSX.writeFile(wb, `bhoomi-export-${stamp}.xlsx`); } else { const rows = (arr, cols) => arr.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join(''); dlBlob(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>BHOOMI Report ${stamp}</title><style>body{font-family:-apple-system,Inter,Segoe UI,sans-serif;background:#EAE7E0;color:#1F242B;padding:32px;max-width:1100px;margin:auto}h1{border-bottom:2px solid #D4AF37;padding-bottom:10px}h2{margin-top:28px;font-size:15px}table{width:100%;border-collapse:collapse;background:#F6F4EF;border:1px solid #DDD;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #DDD;font-size:12px;text-align:left}th{background:#11141B;color:#E5C760}</style></head><body><h1>BHOOMI Executive Report</h1><p style="color:#646D7A;font-size:12px">Generated ${esc(dump.exported_at)}</p><h2>Users (${dump.users.length})</h2><table><thead><tr><th>Name</th><th>Phone</th><th>Photos</th><th>Refines</th><th>Active</th></tr></thead><tbody>${rows(dump.users,['name','phone','photos_used','refines_used','active'])}</tbody></table><h2>Tiles (${dump.tiles.length})</h2><table><thead><tr><th>Name</th><th>Category</th><th>Finish</th><th>W</th><th>H</th></tr></thead><tbody>${rows(dump.tiles,['name','cat','finish','w_mm','h_mm'])}</tbody></table><h2>Wall Paints (${(dump.wall_paints||[]).length})</h2><table><thead><tr><th>Name</th><th>Code</th><th>Brand</th><th>Hex</th><th>Sheen</th></tr></thead><tbody>${rows(dump.wall_paints||[],['name','code','brand','hex','sheen'])}</tbody></table></body></html>`, `bhoomi-report-${stamp}.html`, 'text/html;charset=utf-8;'); } toast(`Exported .${fmt.toUpperCase()}`); } catch (e) { toast(e.message); } }
 
 initCustomSelects();
+populateAdminCategoryUI();
 syncTheme();
 syncSliderTrack($('tGlossRange'));
-if (TOKEN) { enterApp(); refreshAll(); }
+if (TOKEN) { enterApp(); refreshCore(); }
 </script>
 </body>
 </html>
